@@ -212,7 +212,7 @@ h2.sub + .tarjetas{margin-top:18px}
  <div class="cont dos">
   <div>
    <span class="etq">Contacto</span>
-   <h2>Habla con Rodrigo</h2>
+   <h2>Habla con el Dr. Rodrigo Olivares</h2>
    <a class="fono" href="https://wa.me/56956620576" target="_blank" rel="noopener">WhatsApp +56 9 5662 0576</a>
    <p style="color:var(--suave);margin:6px 0 22px">Providencia</p>
    <a class="btn btn-a" href="https://wa.me/56956620576" target="_blank" rel="noopener">Abrir WhatsApp</a>
@@ -233,7 +233,7 @@ h2.sub + .tarjetas{margin-top:18px}
 document.querySelectorAll('[data-motivo]').forEach(function(b){b.addEventListener('click',function(){document.getElementById('motivo').value=b.dataset.motivo;document.getElementById('agenda').scrollIntoView({behavior:'smooth'});});});
 document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();var g=function(i){return document.getElementById(i).value.trim();},err=document.getElementById('error');
  if(!g('nombre')){err.textContent='Escribe tu nombre.';return;} if(g('telefono').replace(/\D/g,'').length<8){err.textContent='Escribe un teléfono válido.';return;} err.textContent='';
- var l=['Hola Rodrigo, quiero pedir una hora en Urgencias Dentales y Medicina Estética:','Nombre: '+g('nombre'),'Teléfono: '+g('telefono'),'Motivo: '+g('motivo'),'Horario: '+g('horario')]; if(g('mensaje'))l.push('Detalle: '+g('mensaje'));
+ var l=['Hola Dr. Rodrigo Olivares, quiero pedir una hora en Urgencias Dentales y Medicina Estética:','Nombre: '+g('nombre'),'Teléfono: '+g('telefono'),'Motivo: '+g('motivo'),'Horario: '+g('horario')]; if(g('mensaje'))l.push('Detalle: '+g('mensaje'));
  window.open('https://wa.me/56956620576?text='+encodeURIComponent(l.join('\n')),'_blank');});
 </script>
 <script src="https://agendabot-backend-bbw5.onrender.com/chat-web/widget.js" data-clave="demo-urgencias-dentales" defer></script>
