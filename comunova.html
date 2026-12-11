@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COMUNOVA · Software para administrar tu comunidad</title>
+<meta name="claude:search" content="Sitio web de muestra para COMUNOVA, un software de administración de comunidades y condominios: celular animado, funciones, objetivos, planes de ejemplo, preguntas frecuentes y un formulario para pedir una demo gratis, además de un asistente 24/7.">
+<meta name="description" content="COMUNOVA: software para administrar comunidades y condominios con cuentas claras. Pide tu demo gratis.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Muestra Multidigital para COMUNOVA (preparada el 11-dic-2026, v2).
+     Inspirada solo en la ESTRUCTURA de una página de venta de software para condominios; textos, colores y marca son propios.
+     Sin fotos: el sistema se muestra con celulares animados hechos en CSS/JS. Funciones, objetivos, planes y respuestas marcados "Ejemplo": se ajustan a lo que ofrece COMUNOVA. Sin precios ni cifras reales. -->
+<style>
+/* VOICE: claro y confiable. IDEA: la cuenta de tu comunidad en la palma de la mano. PICTURE: celulares con pantallas que cambian solas.
+   COLOUR: azul marino, turquesa y un toque cálido. TYPE: Sora para títulos, Inter para texto. */
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+:root{--navy:#0E1E3C;--navy2:#16294F;--teal:#17A99A;--teal2:#6FE0D2;--sun:#F4A259;--ink:#16202F;--mut:#5B677A;--bg:#F5F8FC;--card:#fff;--line:#E1E8F2}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:clip;font-size:16px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;text-wrap:balance;line-height:1.1}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .25s,box-shadow .25s}
+header.solid{background:rgba(14,30,60,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 24px rgba(0,0,0,.2)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1160px;margin:0 auto;padding:12px 18px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-family:Sora,sans-serif;font-weight:700;font-size:21px;letter-spacing:.02em}
+.logo small{display:block;font-family:Inter,sans-serif;font-size:11.5px;font-weight:600;color:var(--teal2);letter-spacing:0;margin-top:-2px}
+.nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.nav a{color:#E6EEF9;font-weight:600;font-size:14.5px;padding:10px 12px;border-radius:999px}
+.nav a:hover{color:var(--teal2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 22px;font-weight:700;font-size:15px;border:0;cursor:pointer;white-space:nowrap;font-family:inherit;min-height:44px}
+.btn-teal{background:var(--teal);color:#05241F}.btn-teal:hover{background:var(--teal2)}
+.btn-line{background:rgba(255,255,255,.06);color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy2)}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:20px;cursor:pointer}
+/* portada */
+.hero{position:relative;background:radial-gradient(900px 520px at 80% 20%,#1E3A72 0%,transparent 62%),linear-gradient(180deg,var(--navy) 0%,#13284F 100%);color:#fff;padding:112px 0 64px;overflow:hidden}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(111,224,210,.5);color:var(--teal2);padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600}
+.hero h1{font-size:clamp(36px,5.4vw,60px);margin:18px 0 14px}
+.hero h1 span{color:var(--teal2)}
+.hero p.lead{font-size:18px;color:#CFDBEE;max-width:540px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.assur{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;color:#BFD0EA;font-size:14px;font-weight:600}
+.assur span::before{content:"✓ ";color:var(--teal2)}
+.stage{position:relative;display:grid;place-items:center;min-height:560px}
+.glow{position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(23,169,154,.45),transparent 65%);filter:blur(10px)}
+/* celular */
+.phone{position:relative;width:272px;height:548px;background:#fff;border:10px solid #070F22;border-radius:42px;box-shadow:0 34px 70px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.08);overflow:hidden;color:var(--ink)}
+.phone::before{content:"";position:absolute;top:7px;left:50%;width:84px;height:20px;transform:translateX(-50%);background:#070F22;border-radius:0 0 14px 14px;z-index:5}
+.phone .top{display:flex;justify-content:space-between;align-items:center;padding:30px 16px 8px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff}
+.phone .top b{font-family:Sora,sans-serif;font-size:14px}
+.phone .top span{font-size:11px;color:var(--teal2);font-weight:600}
+.scr{position:absolute;left:0;right:0;top:66px;bottom:34px;padding:14px 14px 8px;display:grid;gap:9px;align-content:start;opacity:0;transform:translateX(18px);transition:opacity .6s,transform .6s;pointer-events:none}
+.scr.on{opacity:1;transform:none}
+.scr h4{font-family:Sora,sans-serif;font-size:16px;letter-spacing:-.01em}
+.scr small{font-size:11px;color:var(--mut);font-weight:600}
+.big{background:linear-gradient(135deg,#E6FAF6,#EAF1FB);border:1px solid var(--line);border-radius:14px;padding:12px}
+.big b{display:block;font-family:Sora,sans-serif;font-size:24px}
+.li{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;border:1px solid var(--line);border-radius:11px;padding:9px 10px;background:#fff}
+.li em{font-style:normal;font-weight:700;font-size:10.5px;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.ok{background:#DDF6F1;color:#0B6B5F}.pend{background:#FFEBD6;color:#9A5410}.info2{background:#E4ECFA;color:#244A8A}
+.meter{height:7px;border-radius:99px;background:#E6EDF7;overflow:hidden}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--teal2));transition:width 1.4s .3s}
+.scr.on .meter i{width:var(--w,70%)}
+.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;z-index:4}
+.dots i{width:7px;height:7px;border-radius:50%;background:#CBD6E8;transition:all .3s}
+.dots i.on{width:20px;border-radius:99px;background:var(--teal)}
+/* globos flotantes */
+.chip{position:absolute;display:flex;align-items:center;gap:8px;background:#fff;color:var(--ink);font-weight:700;font-size:13px;padding:10px 14px;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.3);animation:flota 4.5s ease-in-out infinite;z-index:6}
+.chip b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#05241F;font-size:14px}
+.chip.c1{left:-8px;top:26%}.chip.c2{right:-6px;bottom:20%;animation-delay:-2.2s}
+@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+/* secciones */
+.band{padding:clamp(48px,6vw,84px) 0}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dark{background:var(--navy);color:#fff}
+.head{max-width:700px;margin-bottom:30px}
+.head.c{margin-inline:auto;text-align:center}
+.kick{color:#0E8A7D;font-weight:700;font-size:14px}
+.dark .kick{color:var(--teal2)}
+.head h2{font-size:clamp(28px,3.8vw,42px);margin:6px 0 10px}
+.head h2 span{color:var(--teal)}
+.head p{color:var(--mut);font-size:17px}
+.dark .head p{color:#BFD0EA}
+/* palma de la mano */
+.palm{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:center}
+.col{display:grid;gap:26px}
+.it{display:flex;gap:14px;align-items:flex-start}
+.col.l .it{flex-direction:row-reverse;text-align:right}
+.it .ic{flex:none;width:52px;height:52px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 22px rgba(14,30,60,.08);display:grid;place-items:center;font-size:23px}
+.it h3{font-size:19px;margin-bottom:4px}
+.it p{color:var(--mut);font-size:15px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;color:#0B6B5F;background:#DDF6F1;border-radius:999px;padding:2px 9px;margin-top:6px}
+.note{font-size:13px;color:var(--mut);margin-top:22px;text-align:center}
+.dark .note{color:#9FB2CF}
+/* gráfico vertical */
+.chart{background:linear-gradient(180deg,#16294F,#10213F);border:1px solid rgba(255,255,255,.12);border-radius:26px;padding:clamp(20px,3vw,34px);max-width:920px;margin:0 auto}
+.chart h3{font-size:22px;margin-bottom:4px}
+.plot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,3vw,34px);align-items:end;height:290px;margin-top:22px;padding:0 6px;border-bottom:2px solid rgba(255,255,255,.2);background:repeating-linear-gradient(to top,transparent 0 71px,rgba(255,255,255,.07) 71px 72px)}
+.colm{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.colm .b{width:min(100%,86px);height:0;border-radius:14px 14px 0 0;background:linear-gradient(180deg,var(--teal2),var(--teal));box-shadow:0 0 28px rgba(111,224,210,.25);transition:height 1.5s cubic-bezier(.2,.8,.2,1)}
+.colm:nth-child(2) .b{transition-delay:.15s}.colm:nth-child(3) .b{transition-delay:.3s}.colm:nth-child(4) .b{transition-delay:.45s}
+.chart.go .colm .b{height:var(--h)}
+.labs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,3vw,34px);margin-top:10px;padding:0 6px}
+.labs span{font-size:14px;font-weight:600;text-align:center;color:#E6EEF9;line-height:1.3}
+/* quienes */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.who{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.who h3{font-size:24px;margin-bottom:10px}
+.who ul{list-style:none;display:grid;gap:8px;color:var(--mut)}
+.who li::before{content:"✓ ";color:var(--teal);font-weight:800}
+/* planes */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px 24px;display:grid;gap:12px;align-content:start;text-align:center;justify-items:center}
+.pl .nm{font-weight:700;letter-spacing:.12em;font-size:13px;color:var(--mut);text-transform:uppercase}
+.pl .pr{font-family:Sora,sans-serif;font-weight:700;font-size:clamp(38px,4.4vw,52px);line-height:1}
+.pl .pr small{font-size:17px;font-weight:600;color:var(--mut)}
+.pl .ds{color:var(--mut);font-size:15px}
+.pl ul{list-style:none;display:grid;gap:9px;text-align:left;margin:6px 0 10px}
+.pl li{display:flex;gap:10px;align-items:center;font-size:15px}
+.pl li::before{content:"✓";display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#05241F;font-size:12px;font-weight:800}
+.pl.hot{background:linear-gradient(180deg,#16294F,var(--navy));color:#fff;border:0;box-shadow:0 26px 60px rgba(14,30,60,.35);transform:translateY(-8px)}
+.pl.hot .nm{color:var(--teal2)}.pl.hot .pr small,.pl.hot .ds{color:#BFD0EA}
+.pl .btn{margin-top:auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0;margin-bottom:10px}
+summary{cursor:pointer;list-style:none;font-weight:700;padding:16px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--teal);font-weight:700}
+details[open] summary::after{content:"–"}
+details p{padding:0 18px 16px;color:var(--mut)}
+/* contacto */
+.cwrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.info{list-style:none;display:grid;gap:10px;margin-top:18px}
+.info li{display:flex;gap:12px;align-items:baseline;font-size:15.5px}
+.info b{min-width:96px}
+.cf{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:12px;color:var(--ink)}
+.cf label{font-weight:600;font-size:14px;display:block}
+.cf input,.cf select,.cf textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin-top:5px}
+.cf input:focus,.cf select:focus,.cf textarea:focus{border-color:var(--teal);outline:none}
+.cf select.empty{color:var(--mut)}
+.cf .r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cf .hint{font-weight:400;color:var(--mut)}
+.cf .nt{font-size:13px;color:var(--mut)}
+.out{display:none;background:#DDF6F1;border-radius:14px;padding:12px 14px;white-space:pre-line;font-size:14px;color:#07423B}
+.out.on{display:block}
+footer{background:var(--navy);color:#B7C7E2;padding:34px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+footer nav a{color:#fff;font-weight:600}
+@media (max-width:900px){
+ .palm{grid-template-columns:minmax(0,1fr)}
+ .palm .phone-wrap{order:-1;justify-self:center}
+ .col.l .it{flex-direction:row;text-align:left}
+}
+@media (max-width:860px){
+ .hero{padding-top:100px}
+ .hero-in,.two,.cwrap,.plans{grid-template-columns:minmax(0,1fr)}
+ .stage{min-height:0;padding:10px 0 10px}
+ .chip.c1{left:4px}.chip.c2{right:4px}
+ .pl.hot{transform:none}
+ .burger{display:block}
+ .nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;align-items:stretch;padding:10px 18px 18px}
+ .nav.open{display:flex}
+}
+@media (max-width:560px){.cf .r2{grid-template-columns:minmax(0,1fr)}.plot{height:230px}.labs span{font-size:12px}.phone{width:254px;height:520px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chip{animation:none}.scr{transition:none}.colm .b,.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header id="header"><div class="bar">
+ <a href="#inicio" class="logo"><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6FE0D2"/><stop offset="1" stop-color="#17A99A"/></linearGradient></defs><path d="M24 3l18 10.4v21.2L24 45 6 34.6V13.4z" fill="none" stroke="url(#g)" stroke-width="2.5"/><circle cx="24" cy="17" r="4.2" fill="url(#g)"/><circle cx="15.5" cy="29.5" r="4.2" fill="url(#g)"/><circle cx="32.5" cy="29.5" r="4.2" fill="url(#g)"/><path d="M24 21v4M20 27l-3 1M28 27l3 1" stroke="#F4A259" stroke-width="2" stroke-linecap="round"/></svg><span>COMUNOVA<small>Administración de comunidades</small></span></a>
+ <nav class="nav" id="nav"><a href="#funciones">Funciones</a><a href="#objetivos">Objetivos</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a><a class="btn btn-teal" href="#demo" style="margin-left:6px;padding:10px 18px;color:#05241F">Pedir demo gratis</a></nav>
+ <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">☰</button>
+</div></header>
+
+<main>
+<section class="hero" id="inicio"><div class="wrap hero-in">
+ <div>
+  <span class="pill">Software para comunidades y condominios</span>
+  <h1>La cuenta de tu comunidad, <span>clara y sin planillas</span></h1>
+  <p class="lead">COMUNOVA ordena los gastos comunes, los cobros, los avisos y los documentos en un solo lugar. Cada vecino ve lo suyo desde el celular, sin instalar nada.</p>
+  <div class="cta"><a class="btn btn-teal" href="#demo">Pedir demo gratis →</a><a class="btn btn-line" href="#funciones">Ver funciones</a></div>
+  <div class="assur"><span>Demo gratis</span><span>Sin instalar nada</span><span>Soporte por WhatsApp</span></div>
+ </div>
+ <div class="stage" aria-label="Celular con el sistema (ejemplo)">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="phone" data-phone="0"><div class="top"><b>COMUNOVA</b><span>Casa 12 · ejemplo</span></div><div class="dots"></div></div>
+  <div class="chip c1" aria-hidden="true"><b>✓</b>Pago registrado</div>
+  <div class="chip c2" aria-hidden="true"><b>✉</b>Aviso enviado a cada casa</div>
+ </div>
+</div></section>
+
+<section class="band" id="funciones"><div class="wrap">
+ <div class="head c"><div class="kick">Funciones</div><h2>Todo en la palma de la mano, <span>para cada vecino</span></h2><p>El administrador trabaja desde el computador. Cada residente ve lo suyo en el celular, entrando por un enlace.</p></div>
+ <div class="palm">
+  <div class="col l">
+   <div class="it"><div class="ic">🧾</div><div><h3>Gastos comunes</h3><p>Carga los gastos del mes y el sistema los reparte entre las unidades.</p></div></div>
+   <div class="it"><div class="ic">💳</div><div><h3>Cobros y pagos</h3><p>Registra lo que paga cada unidad y mira al instante quién está al día.</p></div></div>
+   <div class="it"><div class="ic">🗂️</div><div><h3>Documentos</h3><p>Boletas, actas y comprobantes ordenados y fáciles de encontrar.</p></div></div>
+  </div>
+  <div class="phone-wrap"><div class="phone" data-phone="2"><div class="top"><b>COMUNOVA</b><span>Casa 02 · ejemplo</span></div><div class="dots"></div></div></div>
+  <div class="col">
+   <div class="it"><div class="ic">📊</div><div><h3>Informes</h3><p>Reportes del mes para el comité y la asamblea, listos para descargar.</p></div></div>
+   <div class="it"><div class="ic">📣</div><div><h3>Comunicados</h3><p>Avisa a toda la comunidad o a una sola unidad, y guarda el historial.</p></div></div>
+   <div class="it"><div class="ic">🤖</div><div><h3>Asistente con IA</h3><p>Responde a los residentes las preguntas de siempre, a cualquier hora.</p></div></div>
+  </div>
+ </div>
+ <p class="note">Funciones de ejemplo: se ajustan a lo que realmente ofrece COMUNOVA.</p>
+</div></section>
+
+<section class="band dark" id="objetivos"><div class="wrap">
+ <div class="chart" id="chart">
+  <h3>Lo que buscamos lograr contigo</h3>
+  <p style="color:#BFD0EA;font-size:15px">Objetivos de ejemplo, sin cifras: se definen con los resultados reales del sistema.</p>
+  <div class="plot" role="img" aria-label="Gráfico de barras verticales con cuatro objetivos de ejemplo">
+   <div class="colm"><div class="b" style="--h:74%"></div></div>
+   <div class="colm"><div class="b" style="--h:58%"></div></div>
+   <div class="colm"><div class="b" style="--h:88%"></div></div>
+   <div class="colm"><div class="b" style="--h:80%"></div></div>
+  </div>
+  <div class="labs"><span>Menos tiempo cerrando el mes</span><span>Menos consultas repetidas</span><span>Pagos al día sin planilla</span><span>Documentos al instante</span></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+ <div class="who"><h3>Para el administrador</h3><ul><li>Un solo lugar para gastos, cobros y documentos.</li><li>Menos tiempo cerrando el mes y menos errores.</li><li>Informes listos para el comité y la asamblea.</li><li>Historial de todo lo que se comunicó.</li></ul></div>
+ <div class="who"><h3>Para cada residente</h3><ul><li>Su cuenta y su saldo a la mano, a toda hora.</li><li>Avisos y documentos sin pedirlos por WhatsApp.</li><li>Reserva de espacios comunes desde el celular.</li><li>Un asistente que responde sus dudas.</li></ul></div>
+</div></section>
+
+<section class="band alt" id="planes"><div class="wrap">
+ <div class="head c"><div class="kick">Planes</div><h2>Precios claros, <span>sin sorpresas</span></h2><p>Planes de ejemplo: los valores reales se definen con COMUNOVA.</p></div>
+ <div class="plans">
+  <div class="pl"><span class="nm">Una comunidad</span><div class="pr">$00.000<small>/mes</small></div><span class="tag">Valor de ejemplo</span><p class="ds">Para quien administra una sola comunidad.</p><ul><li>Todas las funciones</li><li>Portal de residentes</li><li>Soporte por WhatsApp</li></ul><a class="btn btn-navy" href="#demo">Pedir demo gratis</a></div>
+  <div class="pl hot"><span class="nm">Varias comunidades</span><div class="pr">$00.000<small>/mes</small></div><span class="tag">Valor de ejemplo</span><p class="ds" style="color:#BFD0EA">Para quien administra dos o más comunidades.</p><ul><li>Todas las funciones</li><li>Panel con varias comunidades</li><li>Soporte prioritario</li></ul><a class="btn btn-teal" href="#demo">Pedir demo gratis</a></div>
+  <div class="pl"><span class="nm">Administradores</span><div class="pr">$00.000<small>/mes</small></div><span class="tag">Valor de ejemplo</span><p class="ds">Para administradores profesionales con muchas comunidades.</p><ul><li>Plan a medida</li><li>Acompañamiento al comenzar</li><li>Soporte directo</li></ul><a class="btn btn-navy" href="#demo">Hablemos</a></div>
+ </div>
+</div></section>
+
+<section class="band" id="preguntas"><div class="wrap" style="max-width:860px">
+ <div class="head c"><div class="kick">Preguntas frecuentes</div><h2>Lo que más nos preguntan</h2></div>
+ <details><summary>¿Cuánto cuesta COMUNOVA?</summary><p>Ejemplo: los valores dependen del plan y del tamaño de la comunidad. Pide tu demo gratis y te enviamos la propuesta.</p></details>
+ <details><summary>¿Puedo probarlo antes de contratar?</summary><p>Ejemplo: sí, la demo es gratis y sin compromiso. Te mostramos el sistema con datos de ejemplo o con los de tu comunidad.</p></details>
+ <details><summary>¿Los vecinos tienen que instalar algo?</summary><p>Ejemplo: no. Entran desde el celular o el computador con su acceso personal.</p></details>
+ <details><summary>¿Qué pasa con mis datos y los de los vecinos?</summary><p>Ejemplo: cada residente ve solo la información de su unidad. Aquí va el detalle real de cómo se protegen los datos.</p></details>
+ <details><summary>¿Cómo me ayudan si tengo una duda?</summary><p>Ejemplo: por WhatsApp o por correo, y el asistente responde las preguntas básicas a cualquier hora.</p></details>
+</div></section>
+
+<section class="band dark" id="demo"><div class="wrap cwrap">
+ <div>
+  <div class="head" style="margin-bottom:0"><div class="kick">Demo gratis</div><h2>Mira COMUNOVA funcionando</h2><p>Déjanos tus datos y Fabián te escribe por WhatsApp para coordinar tu demo gratis. También puedes hablar con el asistente, abajo a la derecha.</p></div>
+  <ul class="info">
+   <li><b>WhatsApp</b><span style="color:var(--teal2);font-weight:700">+56 9 XXXX XXXX</span></li>
+   <li><b>Correo</b><span style="color:var(--teal2);font-weight:700">contacto@tudominio.cl</span></li>
+   <li><b>Ciudad</b><span style="color:var(--teal2);font-weight:700">Viña del Mar</span></li>
+   <li><b>Asistente</b><span>Botón de chat, abajo a la derecha</span></li>
+  </ul>
+ </div>
+ <form class="cf" id="demoForm" novalidate>
+  <div class="r2"><label>Nombre *<input id="dNombre" data-l="Nombre" autocomplete="name" placeholder="Tu nombre"></label><label>WhatsApp *<input id="dTel" data-l="WhatsApp" inputmode="tel" autocomplete="tel" placeholder="+56 9 ..."></label></div>
+  <label>Nombre de la comunidad o condominio<input data-l="Comunidad" placeholder="Ej.: Condominio Los Aromos"></label>
+  <div class="r2">
+   <label>Tipo de comunidad *<select id="dTipo" data-l="Tipo"><option value="">Selecciona una opción</option><option>Condominio de casas</option><option>Edificio de departamentos</option><option>Parcelación</option><option>Comunidad mixta</option><option>Administro varias comunidades</option></select></label>
+   <label>Cantidad de unidades<select data-l="Unidades"><option value="">Selecciona una opción</option><option>Hasta 30</option><option>31 a 80</option><option>81 a 200</option><option>Más de 200</option></select></label>
+  </div>
+  <div class="r2">
+   <label>¿Cómo administran hoy?<select data-l="Hoy administran con"><option value="">Selecciona una opción</option><option>Planilla de Excel</option><option>Otro software</option><option>Empresa administradora</option><option>Recién comenzamos</option></select></label>
+   <label>¿Qué te interesa más?<select data-l="Interés"><option value="">Selecciona una opción</option><option>Gastos comunes</option><option>Cobros y pagos</option><option>Comunicados</option><option>Todo el sistema</option></select></label>
+  </div>
+  <label>Cuéntanos más <span class="hint">(opcional)</span><textarea data-l="Mensaje" rows="3" placeholder="Qué te gustaría resolver o ver en la demo"></textarea></label>
+  <button class="btn btn-teal" type="submit">Pedir demo gratis</button>
+  <p class="nt">Las opciones son de ejemplo y se ajustan a lo que ofrece COMUNOVA. En el sitio final, esta solicitud abre WhatsApp hacia Fabián con el mensaje ya escrito.</p>
+  <div class="out" id="dOut" role="status" aria-live="polite"></div>
+ </form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>COMUNOVA · Viña del Mar · © 2026</span>
+ <nav aria-label="Menú del pie"><a href="#funciones">Funciones</a><a href="#objetivos">Objetivos</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a><a href="#demo">Pedir demo gratis</a></nav></div></footer>
+
+<script>
+{
+const h=document.getElementById('header'),nav=document.getElementById('nav'),bu=document.getElementById('burger');
+const onS=()=>h.classList.toggle('solid',(window.scrollY||document.documentElement.scrollTop)>30);window.addEventListener('scroll',onS,{passive:true});onS();
+bu.addEventListener('click',()=>{const o=nav.classList.toggle('open');bu.setAttribute('aria-expanded',o?'true':'false');h.classList.add('solid')});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');bu.setAttribute('aria-expanded','false')}));
+
+/* pantallas de ejemplo del celular */
+const S=[
+ '<h4>Tu cuenta</h4><small>Saldo del mes</small><div class="big"><small>Gasto común</small><b>$ 0</b><div class="meter" style="margin-top:8px"><i style="--w:72%"></i></div></div><div class="li"><span>Gasto común</span><em class="ok">Pagado</em></div><div class="li"><span>Fondo de reserva</span><em class="pend">Pendiente</em></div>',
+ '<h4>Gastos del mes</h4><small>Reparto por unidad</small><div class="li"><span>Remuneraciones</span><em class="info2">$ 0</em></div><div class="li"><span>Cuentas básicas</span><em class="info2">$ 0</em></div><div class="li"><span>Mantención</span><em class="info2">$ 0</em></div><div class="meter"><i style="--w:64%"></i></div>',
+ '<h4>Avisos</h4><small>De la administración</small><div class="li"><span>🔔 Corte de agua programado</span></div><div class="li"><span>📅 Asamblea de la comunidad</span></div><div class="li"><span>🧾 Ya está tu cuenta del mes</span></div>',
+ '<h4>Documentos</h4><small>Siempre a mano</small><div class="li"><span>📄 Acta de asamblea</span><em class="info2">PDF</em></div><div class="li"><span>🧾 Boleta del mes</span><em class="info2">PDF</em></div><div class="li"><span>📊 Informe mensual</span><em class="info2">PDF</em></div>'
+];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('.phone').forEach(p=>{
+ let i=+p.dataset.phone||0;const dots=p.querySelector('.dots');
+ const scr=S.map((x,k)=>{const d=document.createElement('div');d.className='scr';d.innerHTML=x;p.insertBefore(d,dots);dots.appendChild(document.createElement('i'));return d});
+ const show=n=>{i=(n+S.length)%S.length;scr.forEach((d,k)=>d.classList.toggle('on',k===i));[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i))};
+ show(i);
+ [...dots.children].forEach((d,k)=>{d.style.cursor='pointer';d.addEventListener('click',()=>show(k))});
+ if(!reduce)setInterval(()=>{if(!document.hidden)show(i+1)},3200);
+});
+
+/* gráfico vertical: crece al aparecer */
+const ch=document.getElementById('chart');
+if('IntersectionObserver'in window&&!reduce){new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){ch.classList.add('go');o.disconnect()}},{threshold:.35}).observe(ch)}else{ch.classList.add('go')}
+
+/* formulario */
+const f=document.getElementById('demoForm');
+const mark=()=>f.querySelectorAll('select').forEach(x=>x.classList.toggle('empty',!x.value));
+f.addEventListener('change',mark);mark();
+f.addEventListener('submit',e=>{e.preventDefault();
+ const n=document.getElementById('dNombre').value.trim(),t=document.getElementById('dTel').value.trim(),o=document.getElementById('dOut');
+ if(!n||!t||!document.getElementById('dTipo').value){o.textContent='Completa tu nombre, tu WhatsApp y el tipo de comunidad para pedir la demo.';o.classList.add('on');return}
+ const lines=[];f.querySelectorAll('[data-l]').forEach(el=>{const v=el.value.trim();if(v)lines.push(el.dataset.l+': '+v)});
+ o.textContent='¡Gracias, '+n+'! Así le llegaría tu solicitud de demo gratis a Fabián por WhatsApp:\n\nHola, quiero una demo gratis de COMUNOVA.\n'+lines.join('\n')+'\n\n(Muestra: en el sitio final, este mensaje se abre en WhatsApp hacia Fabián, ya escrito.)';o.classList.add('on')});
+}
+</script>
+<script src="visita.js" defer></script>
+<!-- Asistente 24/7: la clave "demo-comunova" debe existir en Totemsystem para que el chat aparezca. -->
+<script src="https://agendabot-backend-bbw5.onrender.com/chat-web/widget.js" data-clave="demo-comunova" defer></script>
+</body>
+</html>
