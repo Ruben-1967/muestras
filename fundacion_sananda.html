@@ -94,6 +94,21 @@ input:focus,select:focus,textarea:focus{border-color:var(--deep);outline:none}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .ok{display:none;background:var(--soft);border:1px solid #C7DAD4;border-radius:16px;padding:16px;white-space:pre-line;font-size:14.5px}
 .ok.on{display:block}
+/* formulario de contacto */
+.cf fieldset{border:0;padding:0;margin:0;min-width:0}
+.cf legend{font-weight:600;font-size:14px;padding:0;margin-bottom:8px}
+.cf .hint{font-weight:400;color:var(--muted);font-size:13px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative;font-weight:600}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0;padding:0}
+.opt span{display:inline-flex;align-items:center;min-height:44px;padding:9px 15px;border:1.5px solid var(--line);border-radius:999px;font-size:14px;cursor:pointer;background:var(--bg);color:var(--ink)}
+.opt input:checked+span{background:var(--deep);border-color:var(--deep);color:#fff}
+.opt input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.cond{display:none}.cond.on{display:grid;gap:12px}
+.cf .note{font-size:13px;color:var(--muted)}
+.cf h3{font-size:22px;color:var(--deep2)}
+.cf .sec{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:12px}
+
 .care{background:var(--deep2);color:#E4EFEC;border-radius:20px;padding:20px 22px;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
 .care b{color:#fff}
 .ph{color:var(--accent);font-weight:700}
@@ -218,7 +233,7 @@ footer a:hover{color:#fff}
 </div></section>
 <section class="band"><div class="wrap">
  <div class="head"><div class="kicker">Apoya a la fundación</div><h2>Súmate a Sananda</h2><p>Un espacio para quienes quieran colaborar, ser voluntarios o apoyar el trabajo de la fundación. <span class="ph">Aquí van las formas de aportar.</span></p></div>
- <a class="btn btn-deep" href="#contacto">Quiero colaborar →</a>
+ <a class="btn btn-deep" href="#contacto" data-colab>Quiero colaborar →</a>
 </div></section>
 </div>
 
@@ -245,11 +260,100 @@ footer a:hover{color:#fff}
 <!-- ============ CONTACTO ============ -->
 <div class="view" id="v-contacto">
 <section class="band"><div class="wrap">
- <div class="head"><div class="kicker">Contacto</div><h2>Hablemos</h2><p>Escríbenos por el asistente, por WhatsApp o por correo.</p></div>
+ <div class="head"><div class="kicker">Contacto</div><h2>Hablemos</h2><p>Escríbenos por el asistente, por WhatsApp, por correo o con el formulario de más abajo.</p></div>
  <div class="grid3">
   <article class="card"><div class="b"><h3>Asistente 24/7</h3><p>Abre el chat abajo a la derecha. Responde a cualquier hora y agenda por ti.</p></div></article>
   <article class="card"><div class="b"><h3>WhatsApp</h3><p><span class="ph">+56 9 XXXX XXXX</span><br>Atención de Angélica y el equipo.</p></div></article>
   <article class="card"><div class="b"><h3>Dirección y correo</h3><p><span class="ph">Dirección en Santiago</span><br><span class="ph">correo@fundacionsananda.cl</span></p></div></article>
+ </div>
+
+ <div class="split" style="align-items:start;margin-top:34px">
+  <div>
+   <div class="kicker">Formulario de contacto</div>
+   <h2 style="font-size:clamp(28px,3.6vw,40px);line-height:1.08;margin:6px 0 12px;color:var(--deep2)">Cuéntanos qué necesitas</h2>
+   <p style="color:var(--muted);font-size:17px">Con estas respuestas el equipo sabe a quién derivarte y te propone la terapia, el taller o la charla que mejor te acomoda. Solo nombre y teléfono son obligatorios.</p>
+   <ul class="steps"><li>Nos dices para quién es y qué buscas.</li><li>Eliges modalidad, horario y cómo prefieres que te contactemos.</li><li>El equipo te responde con una propuesta.</li></ul>
+  </div>
+  <form class="f cf" id="contactForm" novalidate>
+   <h3>Tus datos</h3>
+   <div class="row2"><label>Nombre *<input id="kNombre" data-l="Nombre" autocomplete="name" placeholder="Tu nombre"></label><label>Teléfono o WhatsApp *<input id="kTel" data-l="Teléfono" inputmode="tel" autocomplete="tel" placeholder="+56 9 ..."></label></div>
+   <label>Correo <span class="hint">(opcional)</span><input data-l="Correo" type="email" autocomplete="email" placeholder="tu@correo.cl"></label>
+
+   <div class="sec">
+    <fieldset data-l="La consulta es"><legend>¿Para quién es la consulta?</legend><div class="opts">
+     <label class="opt"><input type="radio" name="para" value="Para mí"><span>Para mí</span></label>
+     <label class="opt"><input type="radio" name="para" value="Para un familiar o mi pareja"><span>Para un familiar o mi pareja</span></label>
+     <label class="opt"><input type="radio" name="para" value="Para mi hijo o hija"><span>Para mi hijo o hija</span></label>
+     <label class="opt"><input type="radio" name="para" value="Para un colegio, empresa o grupo"><span>Para un colegio, empresa o grupo</span></label>
+    </div></fieldset>
+    <div class="cond" data-when="para=Para mí|Para un familiar o mi pareja">
+     <label>Edad de quien se atenderá<select data-l="Edad"><option value="">Elige un rango</option><option>18 a 29 años</option><option>30 a 44 años</option><option>45 a 59 años</option><option>60 años o más</option></select></label>
+    </div>
+    <div class="cond" data-when="para=Para mi hijo o hija">
+     <label>Edad del niño, niña o adolescente<select data-l="Edad del niño, niña o adolescente"><option value="">Elige un rango</option><option>Menos de 6 años</option><option>6 a 11 años</option><option>12 a 17 años</option></select></label>
+    </div>
+    <div class="cond" data-when="para=Para un colegio, empresa o grupo">
+     <div class="row2"><label>Institución<input data-l="Institución" placeholder="Nombre del colegio o empresa"></label><label>Cantidad aproximada de personas<input data-l="Personas" inputmode="numeric" placeholder="Ej.: 25"></label></div>
+    </div>
+   </div>
+
+   <div class="sec">
+    <fieldset data-l="Busca"><legend>¿Qué buscas? <span class="hint">(puedes marcar varias)</span></legend><div class="opts">
+     <label class="opt"><input type="checkbox" name="busca" value="Terapia individual"><span>Terapia individual</span></label>
+     <label class="opt"><input type="checkbox" name="busca" value="Terapia de pareja o familia"><span>Terapia de pareja o familia</span></label>
+     <label class="opt"><input type="checkbox" name="busca" value="Taller grupal"><span>Taller grupal</span></label>
+     <label class="opt"><input type="checkbox" name="busca" value="Charla para mi institución"><span>Charla para mi institución</span></label>
+     <label class="opt"><input type="checkbox" name="busca" value="Orientación para empezar"><span>No sé, quiero orientación</span></label>
+     <label class="opt"><input type="checkbox" name="busca" value="Colaborar con la fundación" id="kColab"><span>Quiero colaborar con la fundación</span></label>
+    </div></fieldset>
+    <div class="cond" data-when="busca=Colaborar con la fundación">
+     <fieldset data-l="Quiere colaborar con"><legend>¿Cómo te gustaría colaborar?</legend><div class="opts">
+      <label class="opt"><input type="checkbox" name="colab" value="Voluntariado"><span>Voluntariado</span></label>
+      <label class="opt"><input type="checkbox" name="colab" value="Donación"><span>Donación</span></label>
+      <label class="opt"><input type="checkbox" name="colab" value="Alianza con mi empresa"><span>Alianza con mi empresa</span></label>
+     </div></fieldset>
+    </div>
+    <fieldset data-l="Le gustaría trabajar"><legend>¿Qué te gustaría trabajar? <span class="hint">(opcional)</span></legend><div class="opts">
+     <label class="opt"><input type="checkbox" name="tema" value="Ansiedad o estrés"><span>Ansiedad o estrés</span></label>
+     <label class="opt"><input type="checkbox" name="tema" value="Ánimo bajo"><span>Ánimo bajo</span></label>
+     <label class="opt"><input type="checkbox" name="tema" value="Duelo o pérdida"><span>Duelo o pérdida</span></label>
+     <label class="opt"><input type="checkbox" name="tema" value="Relaciones de pareja o familia"><span>Pareja o familia</span></label>
+     <label class="opt"><input type="checkbox" name="tema" value="Sueño y descanso"><span>Sueño y descanso</span></label>
+     <label class="opt"><input type="checkbox" name="tema" value="Autoestima"><span>Autoestima</span></label>
+     <label class="opt"><input type="checkbox" name="tema" value="Prefiere contarlo en la sesión"><span>Prefiero contarlo en la sesión</span></label>
+    </div></fieldset>
+    <fieldset data-l="Atención previa"><legend>¿Has tenido atención de salud mental antes?</legend><div class="opts">
+     <label class="opt"><input type="radio" name="antes" value="Es primera vez"><span>Es primera vez</span></label>
+     <label class="opt"><input type="radio" name="antes" value="Sí, antes"><span>Sí, antes</span></label>
+     <label class="opt"><input type="radio" name="antes" value="Está en tratamiento ahora"><span>Estoy en tratamiento ahora</span></label>
+    </div></fieldset>
+   </div>
+
+   <div class="sec">
+    <fieldset data-l="Modalidad"><legend>Modalidad</legend><div class="opts">
+     <label class="opt"><input type="radio" name="mod" value="Presencial en Santiago"><span>Presencial en Santiago</span></label>
+     <label class="opt"><input type="radio" name="mod" value="En línea"><span>En línea</span></label>
+     <label class="opt"><input type="radio" name="mod" value="Cualquiera"><span>Me da lo mismo</span></label>
+    </div></fieldset>
+    <fieldset data-l="Horario preferido"><legend>Horario que te acomoda <span class="hint">(puedes marcar varios)</span></legend><div class="opts">
+     <label class="opt"><input type="checkbox" name="hora" value="Mañana"><span>Mañana</span></label>
+     <label class="opt"><input type="checkbox" name="hora" value="Tarde"><span>Tarde</span></label>
+     <label class="opt"><input type="checkbox" name="hora" value="Después de las 18:00"><span>Después de las 18:00</span></label>
+     <label class="opt"><input type="checkbox" name="hora" value="Sábado"><span>Sábado</span></label>
+    </div></fieldset>
+    <label>Previsión de salud <span class="hint">(opcional)</span><select data-l="Previsión"><option value="">Elige una opción</option><option>Fonasa</option><option>Isapre</option><option>Particular</option><option>Prefiero no decir</option></select></label>
+    <fieldset data-l="Prefiere que lo contacten por"><legend>¿Cómo prefieres que te contactemos?</legend><div class="opts">
+     <label class="opt"><input type="radio" name="via" value="WhatsApp"><span>WhatsApp</span></label>
+     <label class="opt"><input type="radio" name="via" value="Llamada"><span>Llamada</span></label>
+     <label class="opt"><input type="radio" name="via" value="Correo"><span>Correo</span></label>
+    </div></fieldset>
+    <label>Algo más que quieras contarnos <span class="hint">(opcional)</span><textarea data-l="Mensaje" rows="3" placeholder="Lo que quieras contarnos"></textarea></label>
+   </div>
+
+   <button class="btn btn-deep" type="submit">Enviar consulta</button>
+   <p class="note">Este formulario no es para urgencias. Si estás en crisis, llama al *4141 o al 131. Las opciones son de ejemplo y se ajustan a lo que ofrece la fundación.</p>
+   <div class="ok" id="kOk" role="status" aria-live="polite"></div>
+  </form>
  </div>
  <div class="faq" style="margin-top:28px;max-width:820px">
   <details open><summary>¿Atienden en línea?</summary><p>Ejemplo: sí, puedes elegir “En línea” al agendar.</p></details>
@@ -300,6 +404,20 @@ function show(){let h=(location.hash||'#inicio').slice(1);if(!views.includes(h))
 window.addEventListener('hashchange',show);show();
 burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o?'true':'false');});
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){const v=document.getElementById('heroVideo');v.removeAttribute('autoplay');v.pause();}
+
+const cf=document.getElementById('contactForm');
+function conds(){cf.querySelectorAll('.cond').forEach(c=>{const [n,v]=c.dataset.when.split('=');const vals=v.split('|');c.classList.toggle('on',[...cf.querySelectorAll('[name="'+n+'"]')].some(i=>i.checked&&vals.includes(i.value)))})}
+cf.addEventListener('change',conds);conds();
+document.addEventListener('click',e=>{if(e.target.closest('[data-colab]')){document.getElementById('kColab').checked=true;conds();}});
+function resumen(f){const out=[];f.querySelectorAll('[data-l]').forEach(el=>{if(el.closest('.cond:not(.on)'))return;let v='';
+ if(el.tagName==='FIELDSET')v=[...el.querySelectorAll('input:checked')].map(i=>i.value).join(', ');
+ else v=el.value.trim();
+ if(v)out.push(el.dataset.l+': '+v)});return out.join('\n')}
+cf.addEventListener('submit',e=>{e.preventDefault();
+ const n=document.getElementById('kNombre').value.trim(),t=document.getElementById('kTel').value.trim(),ok=document.getElementById('kOk');
+ if(!n||!t){ok.textContent='Completa tu nombre y teléfono para enviar la consulta.';ok.classList.add('on');return;}
+ ok.textContent='¡Gracias, '+n+'! Así le llega tu consulta al equipo:\n\n'+resumen(cf)+'\n\n(Muestra: en el sitio final, esta consulta llega al WhatsApp y al correo de la fundación.)';
+ ok.classList.add('on');});
 document.getElementById('agendaForm').addEventListener('submit',e=>{e.preventDefault();
  const n=document.getElementById('nombre').value.trim(),t=document.getElementById('telefono').value.trim(),ok=document.getElementById('ok');
  if(!n||!t){ok.textContent='Completa tu nombre y teléfono para enviar la solicitud.';ok.classList.add('on');return;}
