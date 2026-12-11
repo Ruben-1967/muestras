@@ -122,29 +122,21 @@ header.solid{background:rgba(20,17,13,.94);backdrop-filter:blur(12px);-webkit-ba
 .panel input{width:100%;font:inherit;font-size:16px;padding:11px 14px;border:1.5px solid var(--lineL);border-radius:12px;background:#fff}
 .ok{display:none;background:#EFE8DB;border-radius:14px;padding:12px 14px;white-space:pre-line;font-size:14px}
 .ok.on{display:block}
-/* formulario de contacto */
-.cfw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:34px}
-.cf{background:#fff;border:1px solid var(--lineL);border-radius:22px;padding:22px;display:grid;gap:14px}
-.cf h3{font-size:26px}
+/* contacto corto */
+.cwrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.info{list-style:none;display:grid;gap:10px;margin-top:18px}
+.info li{display:flex;gap:12px;align-items:baseline;font-size:15.5px}
+.info b{min-width:92px}
+.cf{background:#fff;border:1px solid var(--lineL);border-radius:22px;padding:22px;display:grid;gap:12px}
 .cf label{font-weight:600;font-size:14px;display:block}
-.cf input:not([type=radio]):not([type=checkbox]),.cf select,.cf textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--lineL);border-radius:12px;background:var(--ivory);color:var(--ink);margin-top:5px}
+.cf input,.cf select,.cf textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--lineL);border-radius:12px;background:var(--ivory);color:var(--ink);margin-top:5px}
 .cf input:focus,.cf select:focus,.cf textarea:focus{border-color:var(--gold);outline:none}
-.cf fieldset{border:0;padding:0;margin:0;min-width:0}
-.cf legend{font-weight:600;font-size:14px;padding:0;margin-bottom:8px}
-.cf .hint{font-weight:400;color:var(--mutedL);font-size:13px}
+.cf select.empty{color:var(--mutedL)}
+.cf .hint{font-weight:400;color:var(--mutedL)}
 .cf .r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.cf .sec{border-top:1px solid var(--lineL);padding-top:14px;display:grid;gap:12px}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opt{position:relative}
-.opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
-.opt span{display:inline-flex;align-items:center;min-height:44px;padding:9px 15px;border:1.5px solid var(--lineL);border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;background:var(--ivory);color:var(--ink)}
-.opt input:checked+span{background:var(--night);border-color:var(--night);color:var(--champ)}
-.opt input:focus-visible+span{outline:3px solid var(--gold2);outline-offset:2px}
-.cond{display:none}.cond.on{display:grid;gap:12px}
 .cf .note{font-size:13px;color:var(--mutedL)}
 .selnote{background:#EFE8DB;border-radius:14px;padding:10px 14px;font-size:14px}
-.cfw .steps li{background:#fff}
-@media (max-width:820px){.cfw{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:820px){.cwrap{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.cf .r2{grid-template-columns:minmax(0,1fr)}}
 
 footer{background:var(--night);color:#BDB29F;padding:34px 0;font-size:14px;border-top:1px solid var(--line)}
@@ -223,96 +215,36 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
  </div>
 </div></section>
 
-<section class="band" id="contacto"><div class="wrap">
- <div class="head"><div class="kicker">Contacto</div><h2>Visítanos o escríbenos</h2><p>Estamos en Hualpén. Escríbenos por el asistente, por WhatsApp o con el formulario.</p></div>
- <div class="contact">
-  <div class="box"><h3>Asistente 24/7</h3><p>Abre el chat abajo a la derecha y consulta cuando quieras.</p></div>
-  <div class="box"><h3>WhatsApp</h3><p><span class="ph">+56 9 XXXX XXXX</span><br>Atención de Diego.</p></div>
-  <div class="box"><h3>Dónde estamos</h3><p><span class="ph">Dirección en Hualpén</span><br><span class="ph">Horario de atención</span></p></div>
+<section class="band" id="contacto"><div class="wrap cwrap">
+ <div>
+  <div class="kicker">Contacto</div>
+  <h2 style="font-size:clamp(30px,3.8vw,42px);line-height:1.05;margin:4px 0 10px">Cuéntanos qué joya buscas</h2>
+  <p style="color:var(--mutedL);font-size:17px">Elige las opciones y Diego te responde por WhatsApp con ideas y precios.</p>
+  <ul class="info">
+   <li><b>WhatsApp</b><span class="ph">+56 9 XXXX XXXX</span></li>
+   <li><b>Dirección</b><span class="ph">Dirección en Hualpén</span></li>
+   <li><b>Horario</b><span class="ph">Horario de atención</span></li>
+   <li><b>Asistente</b><span>Botón de chat, abajo a la derecha</span></li>
+  </ul>
  </div>
-
- <div class="cfw">
-  <div>
-   <div class="kicker">Formulario de contacto</div>
-   <h2 style="font-size:clamp(30px,3.8vw,42px);line-height:1.05;margin:4px 0 10px">Cuéntanos qué joya buscas</h2>
-   <p style="color:var(--mutedL);font-size:17px">Mientras más nos cuentes, mejor te podemos recomendar: el tipo de joya, el material, si es para regalo y tu presupuesto. Solo nombre y WhatsApp son obligatorios.</p>
-   <ul class="steps light" style="margin-top:18px"><li>Marcas lo que buscas y para cuándo lo necesitas.</li><li>Si es un encargo o un grabado, nos cuentas la idea.</li><li>Diego te responde por WhatsApp con opciones.</li></ul>
+ <form class="cf" id="contactForm" novalidate>
+  <div class="r2"><label>Nombre *<input id="kNombre" data-l="Nombre" autocomplete="name" placeholder="Tu nombre"></label><label>WhatsApp *<input id="kTel" data-l="WhatsApp" inputmode="tel" autocomplete="tel" placeholder="+56 9 ..."></label></div>
+  <label>¿Qué necesitas? *<select id="kNec" data-l="Necesita"><option value="">Selecciona una opción</option><option>Comprar una joya del catálogo</option><option>Encargar una joya a medida</option><option>Grabar una joya</option><option>Ajustar talla o reparar</option><option>Comprar por mayor</option></select></label>
+  <div class="r2">
+   <label>¿Qué tipo de joya?<select data-l="Tipo de joya"><option value="">Selecciona una opción</option><option>Anillo</option><option>Argollas</option><option>Collar o cadena</option><option>Aros</option><option>Pulsera</option><option>Conjunto</option><option>Aún no lo sé</option></select></label>
+   <label>Material<select data-l="Material"><option value="">Selecciona una opción</option><option>Plata 925</option><option>Oro</option><option>Enchapado en oro</option><option>Acero quirúrgico</option><option>Necesito asesoría</option></select></label>
   </div>
-  <form class="cf" id="contactForm" novalidate>
-   <h3>Tus datos</h3>
-   <div class="r2"><label>Nombre *<input id="kNombre" data-l="Nombre" autocomplete="name" placeholder="Tu nombre"></label><label>WhatsApp *<input id="kTel" data-l="WhatsApp" inputmode="tel" autocomplete="tel" placeholder="+56 9 ..."></label></div>
-   <label>Comuna<select data-l="Comuna"><option value="">Elige tu comuna</option><option>Hualpén</option><option>Concepción</option><option>Talcahuano</option><option>San Pedro de la Paz</option><option>Chiguayante</option><option>Otra comuna o ciudad</option></select></label>
-
-   <div class="sec">
-    <fieldset data-l="Necesita"><legend>¿Qué necesitas?</legend><div class="opts">
-     <label class="opt"><input type="radio" name="nec" value="Comprar una joya del catálogo"><span>Comprar del catálogo</span></label>
-     <label class="opt"><input type="radio" name="nec" value="Encargar una joya a medida"><span>Encargar una joya a medida</span></label>
-     <label class="opt"><input type="radio" name="nec" value="Grabar una joya"><span>Grabar una joya</span></label>
-     <label class="opt"><input type="radio" name="nec" value="Ajustar talla o reparar"><span>Ajustar talla o reparar</span></label>
-     <label class="opt"><input type="radio" name="nec" value="Comprar por mayor"><span>Comprar por mayor</span></label>
-    </div></fieldset>
-    <fieldset data-l="Tipo de joya"><legend>¿Qué tipo de joya? <span class="hint">(puedes marcar varias)</span></legend><div class="opts">
-     <label class="opt"><input type="checkbox" name="tipo" value="Anillo"><span>Anillo</span></label>
-     <label class="opt"><input type="checkbox" name="tipo" value="Argollas"><span>Argollas</span></label>
-     <label class="opt"><input type="checkbox" name="tipo" value="Collar o cadena"><span>Collar o cadena</span></label>
-     <label class="opt"><input type="checkbox" name="tipo" value="Aros"><span>Aros</span></label>
-     <label class="opt"><input type="checkbox" name="tipo" value="Pulsera"><span>Pulsera</span></label>
-     <label class="opt"><input type="checkbox" name="tipo" value="Conjunto"><span>Conjunto</span></label>
-    </div></fieldset>
-    <div class="cond" data-when="tipo=Anillo|Argollas">
-     <label>Talla de anillo <span class="hint">(si la sabes; si no, déjala en blanco)</span><input data-l="Talla de anillo" placeholder="Ej.: 14"></label>
-    </div>
-    <div class="cond" data-when="tipo=Collar o cadena">
-     <label>Largo de la cadena<select data-l="Largo de cadena"><option value="">Elige un largo</option><option>40 cm, pegado al cuello</option><option>45 cm</option><option>50 cm</option><option>60 cm, largo</option><option>No sé</option></select></label>
-    </div>
-    <fieldset data-l="Material"><legend>Material que prefieres</legend><div class="opts">
-     <label class="opt"><input type="radio" name="mat" value="Plata 925"><span>Plata 925</span></label>
-     <label class="opt"><input type="radio" name="mat" value="Oro"><span>Oro</span></label>
-     <label class="opt"><input type="radio" name="mat" value="Enchapado en oro"><span>Enchapado en oro</span></label>
-     <label class="opt"><input type="radio" name="mat" value="Acero quirúrgico"><span>Acero quirúrgico</span></label>
-     <label class="opt"><input type="radio" name="mat" value="Necesita asesoría"><span>Necesito asesoría</span></label>
-    </div></fieldset>
-    <div class="cond" data-when="nec=Encargar una joya a medida|Grabar una joya|Ajustar talla o reparar">
-     <label>Cuéntanos la idea <span class="hint">(diseño, texto a grabar o qué hay que arreglar)</span><textarea data-l="Detalle del encargo" rows="3" placeholder="Ej.: grabar “Siempre juntos” y la fecha 14-02-2027 por dentro"></textarea></label>
-     <label>Foto de referencia <span class="hint">(opcional)</span><input data-l="Foto de referencia" type="file" accept="image/*"></label>
-    </div>
-   </div>
-
-   <div class="sec">
-    <fieldset data-l="Es para regalo"><legend>¿Es para regalo?</legend><div class="opts">
-     <label class="opt"><input type="radio" name="reg" value="Sí"><span>Sí, es un regalo</span></label>
-     <label class="opt"><input type="radio" name="reg" value="No, es para mí"><span>No, es para mí</span></label>
-    </div></fieldset>
-    <div class="cond" data-when="reg=Sí">
-     <label>¿Para quién es?<select data-l="Para"><option value="">Elige una opción</option><option>Mi pareja</option><option>Mi mamá</option><option>Mi hija o hijo</option><option>Una amiga o amigo</option><option>Otra persona</option></select></label>
-     <fieldset data-l="Ocasión"><legend>¿Qué se celebra?</legend><div class="opts">
-      <label class="opt"><input type="radio" name="oca" value="Cumpleaños"><span>Cumpleaños</span></label>
-      <label class="opt"><input type="radio" name="oca" value="Aniversario"><span>Aniversario</span></label>
-      <label class="opt"><input type="radio" name="oca" value="Compromiso o matrimonio"><span>Compromiso o matrimonio</span></label>
-      <label class="opt"><input type="radio" name="oca" value="Graduación"><span>Graduación</span></label>
-      <label class="opt"><input type="radio" name="oca" value="Día de la Madre"><span>Día de la Madre</span></label>
-      <label class="opt"><input type="radio" name="oca" value="Navidad"><span>Navidad</span></label>
-      <label class="opt"><input type="radio" name="oca" value="Otra ocasión"><span>Otra</span></label>
-     </div></fieldset>
-    </div>
-    <div class="r2">
-     <label>Presupuesto aproximado<select data-l="Presupuesto"><option value="">Elige un rango</option><option>Hasta $30.000</option><option>$30.000 a $60.000</option><option>$60.000 a $120.000</option><option>Más de $120.000</option><option>Prefiero que me asesoren</option></select></label>
-     <label>¿Para cuándo la necesitas?<input data-l="Para cuándo" type="date"></label>
-    </div>
-    <fieldset data-l="Entrega"><legend>¿Cómo la quieres recibir?</legend><div class="opts">
-     <label class="opt"><input type="radio" name="ent" value="Retiro en Hualpén"><span>Retiro en Hualpén</span></label>
-     <label class="opt"><input type="radio" name="ent" value="Despacho en el Gran Concepción"><span>Despacho en el Gran Concepción</span></label>
-     <label class="opt"><input type="radio" name="ent" value="Envío a otra ciudad"><span>Envío a otra ciudad</span></label>
-    </div></fieldset>
-    <div class="selnote" id="kSelNote" hidden></div>
-    <label>Algo más que quieras contarnos <span class="hint">(opcional)</span><textarea data-l="Mensaje" rows="3" placeholder="Ej.: le gustan las joyas finas y doradas"></textarea></label>
-   </div>
-
-   <button class="btn btn-dark" type="submit">Enviar consulta</button>
-   <p class="note">Las opciones de servicio, material y entrega son de ejemplo y se ajustan a lo que ofrece Lobo dorado.</p>
-   <div class="ok" id="kOk" role="status" aria-live="polite"></div>
-  </form>
- </div>
+  <label>¿Es para regalo?<select data-l="Regalo"><option value="">Selecciona una opción</option><option>No, es para mí</option><option>Sí, de cumpleaños</option><option>Sí, de aniversario</option><option>Sí, de compromiso o matrimonio</option><option>Sí, para el Día de la Madre</option><option>Sí, de Navidad</option><option>Sí, otra ocasión</option></select></label>
+  <div class="r2">
+   <label>Presupuesto<select data-l="Presupuesto"><option value="">Selecciona una opción</option><option>Hasta $30.000</option><option>$30.000 a $60.000</option><option>$60.000 a $120.000</option><option>Más de $120.000</option><option>Prefiero que me asesoren</option></select></label>
+   <label>¿Para cuándo la necesitas?<select data-l="Para cuándo"><option value="">Selecciona una opción</option><option>Lo antes posible</option><option>Esta semana</option><option>Este mes</option><option>Para una fecha especial</option><option>Sin apuro</option></select></label>
+  </div>
+  <div class="selnote" id="kSelNote" hidden></div>
+  <label>Cuéntanos más <span class="hint">(opcional)</span><textarea data-l="Mensaje" rows="3" placeholder="Talla, texto a grabar, idea del diseño o la fecha"></textarea></label>
+  <button class="btn btn-dark" type="submit">Enviar consulta</button>
+  <p class="note">Las opciones son de ejemplo y se ajustan a lo que ofrece Lobo dorado.</p>
+  <div class="ok" id="kOk" role="status" aria-live="polite"></div>
+ </form>
 </div></section>
 </main>
 
@@ -327,7 +259,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
    <input id="cn" autocomplete="name" placeholder="Tu nombre *">
    <input id="ct" inputmode="tel" autocomplete="tel" placeholder="Tu teléfono *">
    <button class="btn btn-dark" type="submit">Consultar estas piezas</button>
-   <a href="#contacto" data-close style="text-align:center;font-weight:600;font-size:14px;text-decoration:underline">¿Quieres dar más detalles? Usa el formulario completo</a>
+   <a href="#contacto" data-close style="text-align:center;font-weight:600;font-size:14px;text-decoration:underline">¿Quieres dar más detalles? Usa el formulario</a>
    <div class="ok" id="ok" role="status" aria-live="polite"></div>
   </form>
  </div>
@@ -385,20 +317,17 @@ document.addEventListener('click',e=>{
 });
 
 const cf=document.getElementById('contactForm');
-function conds(){cf.querySelectorAll('.cond').forEach(c=>{const [n,v]=c.dataset.when.split('=');const vals=v.split('|');c.classList.toggle('on',[...cf.querySelectorAll('[name="'+n+'"]')].some(i=>i.checked&&vals.includes(i.value)))})}
-cf.addEventListener('change',conds);conds();
+const mark=()=>cf.querySelectorAll('select').forEach(x=>x.classList.toggle('empty',!x.value));
+cf.addEventListener('change',mark);mark();
 function selTxt(){return sel.map(id=>P.find(p=>p.id===id).n).join(', ')}
-function syncSel(){const selNote=document.getElementById('kSelNote');if(sel.length){selNote.hidden=false;selNote.textContent='Se incluyen las piezas de tu selección: '+selTxt()+'.'}else selNote.hidden=true}
-function resumen(f){const out=[];f.querySelectorAll('[data-l]').forEach(el=>{if(el.closest('.cond:not(.on)'))return;let v='';
- if(el.tagName==='FIELDSET')v=[...el.querySelectorAll('input:checked')].map(i=>i.value).join(', ');
- else if(el.type==='file')v=el.files&&el.files[0]?el.files[0].name:'';
- else if(el.type==='date')v=el.value?el.value.split('-').reverse().join('-'):'';
- else v=el.value.trim();
- if(v)out.push(el.dataset.l+': '+v)});if(sel.length)out.push('Piezas de su selección: '+selTxt());return out.join('\n')}
+function syncSel(){const el=document.getElementById('kSelNote');if(!el)return;if(sel.length){el.hidden=false;el.textContent='Se incluyen las piezas de tu selección: '+selTxt()+'.'}else el.hidden=true}
+syncSel();
 cf.addEventListener('submit',e=>{e.preventDefault();
  const n=document.getElementById('kNombre').value.trim(),t=document.getElementById('kTel').value.trim(),ok=document.getElementById('kOk');
- if(!n||!t){ok.textContent='Completa tu nombre y WhatsApp para enviar la consulta.';ok.classList.add('on');return}
- ok.textContent='¡Gracias, '+n+'! Así le llega tu consulta a Lobo dorado:\n\n'+resumen(cf)+'\n\n(Muestra: en el sitio final, la consulta llega al WhatsApp de la tienda.)';ok.classList.add('on')});
+ if(!n||!t||!document.getElementById('kNec').value){ok.textContent='Completa tu nombre, tu WhatsApp y qué necesitas para enviar la consulta.';ok.classList.add('on');return}
+ const out=[];cf.querySelectorAll('[data-l]').forEach(el=>{const v=el.value.trim();if(v)out.push(el.dataset.l+': '+v)});
+ if(sel.length)out.push('Piezas de su selección: '+selTxt());
+ ok.textContent='¡Gracias, '+n+'! Así le llega tu consulta a Lobo dorado:\n\n'+out.join('\n')+'\n\n(Muestra: en el sitio final, la consulta llega al WhatsApp de la tienda.)';ok.classList.add('on')});
 document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
 const dr=document.getElementById('drawer');let last=null;
 function openD(){last=document.activeElement;dr.classList.add('on');dr.setAttribute('aria-hidden','false');document.querySelector('.x').focus()}
