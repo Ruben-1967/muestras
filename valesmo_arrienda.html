@@ -72,7 +72,8 @@ header.solid{background:rgba(23,25,29,.94);backdrop-filter:blur(12px);-webkit-ba
 .cat .lbl{position:absolute;left:14px;top:14px;background:var(--red);color:#fff;font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;padding:6px 12px;border-radius:6px}
 .cat span.t{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(180deg,transparent,rgba(23,25,29,.92));color:var(--ivory);font-family:Archivo,Inter,sans-serif;font-size:22px;font-weight:700;line-height:1.15}
 .cat span.t small{display:block;font-family:Inter,sans-serif;font-size:13px;font-weight:500;color:#E8E2DB;margin-top:4px}
-.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:#fff;border:1px solid var(--lineL);border-radius:18px;padding:14px;margin-bottom:20px}
+.filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;background:#fff;border:1px solid var(--lineL);border-radius:18px;padding:14px;margin-bottom:20px}
+.src-note{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:-8px 0 14px}.src-note i{width:9px;height:9px;border-radius:50%;background:#B9B2B2;flex:none}.src-note.ok i{background:#1E9E5A}
 .filters label{font-size:13px;font-weight:600;color:var(--muted)}
 .filters select{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--lineL);border-radius:12px;background:var(--ivory);color:var(--ink);margin-top:4px;min-height:44px}
 .count{font-size:14px;color:var(--muted);margin-bottom:14px}
@@ -217,16 +218,18 @@ footer nav a{color:var(--champ);font-weight:600}
 </div></section>
 
 <section class="band" id="propiedades" style="background:var(--soft)"><div class="wrap">
- <div class="head"><div class="kicker">Propiedades en arriendo</div><h2>Elige por comuna y dormitorios</h2><p>Cada propiedad trae su información básica, 10 fotos y un video corto. Marca las que te interesen y te enviamos el valor y la disponibilidad por WhatsApp.</p></div>
+ <div class="head"><div class="kicker">Propiedades</div><h2>Elige por operación y comuna</h2><p>Cada propiedad trae su información básica, 10 fotos y un video corto. Marca las que te interesen y te enviamos el valor y la disponibilidad por WhatsApp.</p></div>
  <div class="filters" role="search">
+  <label>Operación<select id="fOp"><option value="Arriendo">Arriendo</option><option value="Venta">Venta</option><option value="">Arriendo y venta</option></select></label>
   <label>Comuna<select id="fCom"><option value="">Todas</option></select></label>
   <label>Dormitorios<select id="fDor"><option value="">Todos</option><option value="1">1 dormitorio</option><option value="2">2 dormitorios</option><option value="3">3 o más</option></select></label>
   <label>Tipo<select id="fTipo"><option value="">Todos</option><option>Departamento</option><option>Casa</option><option>Estudio</option></select></label>
   <label>Estacionamiento<select id="fEst"><option value="">Da igual</option><option value="1">Con estacionamiento</option></select></label>
  </div>
  <p class="count" id="cnt" aria-live="polite"></p>
+ <p class="src-note" id="srcNote"><i></i><span>Propiedades de ejemplo. En el sitio final se cargan solas desde una planilla de Google que Valeria actualiza.</span></p>
  <div class="grid" id="grid"></div>
- <p class="sample">Propiedades, fotos y comunas de ejemplo. El sitio final muestra las propiedades reales de VALESMO (preparado para unas 50), sin precios ni fechas publicadas.</p>
+ <p class="sample">Propiedades, fotos y comunas de ejemplo. Sitio autoadministrable: Valeria agrega, cambia o saca propiedades en su planilla de Google y el sitio se actualiza solo, sin tocar código (preparado para unas 50). Si deja el precio en blanco, se muestra "por WhatsApp".</p>
 </div></section>
 
 <section class="band" id="como"><div class="wrap split">
@@ -320,7 +323,7 @@ document.querySelectorAll('img[data-img]').forEach(function(i){i.src=IMG[i.datas
 (function(){
 const COMUNAS=['Santiago centro','Providencia','Ñuñoa','Las Condes','San Miguel','Estación Central','La Florida','Maipú'];
 const POOL=['liv1','liv2','liv3','liv4','liv5','coc','liv6','edif','sky','hero'];
-const P=[
+let P=[
  {id:'VA-001',t:'Departamento',com:'Providencia',d:2,b:2,m:62,e:1,n:'Luminoso, cerca del metro',c:'liv1'},
  {id:'VA-002',t:'Departamento',com:'Santiago centro',d:1,b:1,m:38,e:0,n:'A pasos del metro y servicios',c:'liv5'},
  {id:'VA-003',t:'Departamento',com:'Ñuñoa',d:2,b:1,m:55,e:1,n:'Con terraza y vista a la cordillera',c:'liv2'},
@@ -331,42 +334,77 @@ const P=[
  {id:'VA-008',t:'Departamento',com:'Maipú',d:2,b:1,m:50,e:1,n:'Cerca de colegios y comercio',c:'liv4'},
  {id:'VA-009',t:'Departamento',com:'Providencia',d:1,b:1,m:42,e:0,n:'Piso alto, muy buena luz',c:'liv6'}
 ];
-const V=[
+let V=[
  {id:'VV-01',t:'Casa',com:'La Florida',d:4,b:3,m:160,e:1,n:'Casa familiar con jardín',c:'casa'},
  {id:'VV-02',t:'Departamento',com:'Ñuñoa',d:3,b:2,m:85,e:1,n:'Departamento con vista despejada',c:'liv3'}
 ];
-const ALL=P.concat(V);
+V.forEach(p=>p.v=1);
+let ALL=P.concat(V),fromSheet=false;
+const src=k=>/^https:\/\//.test(k)?k:IMG[k];
+const isV=id=>{const p=ALL.find(x=>x.id===id);return !!(p&&p.v)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let sel=[];try{sel=JSON.parse(localStorage.getItem('valesmo-sel')||'[]').filter(id=>ALL.some(p=>p.id===id))}catch(e){sel=[]}
 const save=()=>{try{localStorage.setItem('valesmo-sel',JSON.stringify(sel))}catch(e){}};
 const fCom=document.getElementById('fCom'),kCom=document.getElementById('kCom'),kProp=document.getElementById('kProp');
-COMUNAS.forEach(c=>{fCom.insertAdjacentHTML('beforeend','<option>'+c+'</option>');kCom.insertAdjacentHTML('beforeend','<option>'+c+'</option>')});
-kCom.insertAdjacentHTML('beforeend','<option>Otra comuna de la región</option>');
-ALL.forEach(p=>kProp.insertAdjacentHTML('beforeend','<option value="'+p.id+'">'+p.id+' · '+esc(p.t)+' '+p.d+'D · '+esc(p.com)+'</option>'));
-function card(p,venta){const inS=sel.includes(p.id);return `<article class="prop"><button class="ph" type="button" data-open="${p.id}" aria-label="Ver fotos y video de ${p.id}"><img src="${IMG[p.c]}" alt="${esc(p.t)} en ${esc(p.com)}" loading="lazy"><span class="badges"><span class="b${venta?' r':''}">${venta?'En venta':'En arriendo'}</span><span class="b">Ejemplo</span></span><span class="media">10 fotos · video</span></button><div class="body"><span class="code">${p.id} · ${esc(p.com)}</span><h3>${esc(p.t)} · ${esc(p.n)}</h3><div class="specs"><span><b>${p.d}</b> dorm.</span><span><b>${p.b}</b> baño${p.b>1?'s':''}</span><span><b>${p.m}</b> m²</span><span>${p.e?'Con estacionamiento':'Sin estacionamiento'}</span></div><span class="priv">Valor y disponibilidad: por WhatsApp</span><div class="acts"><button class="btn btn-soft" type="button" data-open="${p.id}">Fotos y video</button><button class="btn btn-dark btn-int${inS?' in':''}" type="button" data-int="${p.id}">${inS?'Me interesa ✓':'Me interesa'}</button></div></div></article>`}
+function opts(){
+ const coms=[...new Set(ALL.map(p=>p.com))].sort((a,b)=>{const i=COMUNAS.indexOf(a),j=COMUNAS.indexOf(b);return (i<0?99:i)-(j<0?99:j)||a.localeCompare(b,'es')});
+ const keep=fCom.value;fCom.innerHTML='<option value="">Todas</option>'+coms.map(c=>'<option>'+esc(c)+'</option>').join('');if(coms.includes(keep))fCom.value=keep;
+ const kc=[...new Set(COMUNAS.concat(coms))];kCom.innerHTML='<option value="">Selecciona una opción</option>'+kc.map(c=>'<option>'+esc(c)+'</option>').join('')+'<option>Otra comuna de la región</option>';
+ kProp.innerHTML='<option value="">Aún no elijo</option>'+ALL.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.id)+' · '+esc(p.t)+' '+p.d+'D · '+esc(p.com)+(p.v?' · venta':'')+'</option>').join('');
+}
+opts();
+function card(p){const venta=p.v,inS=sel.includes(p.id);return `<article class="prop"><button class="ph" type="button" data-open="${esc(p.id)}" aria-label="Ver fotos y video de ${esc(p.id)}"><img src="${esc(src(p.c))}" alt="${esc(p.t)} en ${esc(p.com)}" loading="lazy"><span class="badges"><span class="b${venta?' r':''}">${venta?'En venta':'En arriendo'}</span><span class="b">Ejemplo</span></span><span class="media">10 fotos · video</span></button><div class="body"><span class="code">${esc(p.id)} · ${esc(p.com)}</span><h3>${esc(p.t)} · ${esc(p.n)}</h3><div class="specs"><span><b>${p.d}</b> dorm.</span><span><b>${p.b}</b> baño${p.b>1?'s':''}</span><span><b>${p.m}</b> m²</span><span>${p.e?'Con estacionamiento':'Sin estacionamiento'}</span></div><span class="priv">${p.pr?'Valor: '+esc(p.pr):'Valor y disponibilidad: por WhatsApp'}</span><div class="acts"><button class="btn btn-soft" type="button" data-open="${esc(p.id)}">Fotos y video</button><button class="btn btn-dark btn-int${inS?' in':''}" type="button" data-int="${esc(p.id)}">${inS?'Me interesa ✓':'Me interesa'}</button></div></div></article>`}
 function render(){
- const c=fCom.value,d=document.getElementById('fDor').value,t=document.getElementById('fTipo').value,e=document.getElementById('fEst').value;
- const list=P.filter(p=>(!c||p.com===c)&&(!d||(d==='3'?p.d>=3:p.d==d))&&(!t||p.t===t)&&(!e||p.e));
- document.getElementById('grid').innerHTML=list.length?list.map(p=>card(p,0)).join(''):'<p class="empty">No hay propiedades de ejemplo con esos filtros. Prueba con otra comuna o pregúntale al asistente.</p>';
- document.getElementById('cnt').textContent=list.length+' de '+P.length+' propiedades de ejemplo';
- document.getElementById('ventaGrid').innerHTML=V.map(p=>card(p,1)).join('');
+ const o=document.getElementById('fOp').value,c=fCom.value,d=document.getElementById('fDor').value,t=document.getElementById('fTipo').value,e=document.getElementById('fEst').value;
+ const base=ALL.filter(p=>!o||(o==='Venta'?p.v:!p.v));
+ const list=base.filter(p=>(!c||p.com===c)&&(!d||(d==='3'?p.d>=3:p.d==d))&&(!t||p.t===t)&&(!e||p.e));
+ document.getElementById('grid').innerHTML=list.length?list.map(card).join(''):'<p class="empty">No hay propiedades con esos filtros. Prueba con otra comuna o pregúntale al asistente.</p>';
+ document.getElementById('cnt').textContent=list.length+' de '+base.length+' propiedades'+(o?' en '+o.toLowerCase():'')+(fromSheet?'':' de ejemplo');
+ document.getElementById('ventaGrid').innerHTML=V.length?V.map(card).join(''):'<p class="empty">Por ahora no hay propiedades en venta.</p>';
  document.getElementById('count').textContent=sel.length;
  const el=document.getElementById('kSelNote');if(sel.length){el.hidden=false;el.textContent='Se incluyen las propiedades que marcaste: '+sel.join(', ')+'.'}else el.hidden=true;
 }
-['fCom','fDor','fTipo','fEst'].forEach(id=>document.getElementById(id).addEventListener('change',render));
+['fOp','fCom','fDor','fTipo','fEst'].forEach(id=>document.getElementById(id).addEventListener('change',render));
 render();
+/* Propiedades desde la planilla de Google de Valeria (solo lectura, sin claves). Si no carga, quedan las de respaldo. */
+const HOJA='1qFY5IEeWVuWy7-E5487cMcxI0Hh47CeanXL5iSh4res';
+const norm=x=>String(x==null?'':x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+const num=x=>{const n=parseFloat(String(x==null?'':x).replace(',','.'));return isNaN(n)?0:n};
+window.__valesmoHoja=function(r){try{
+ if(!r||r.status!=='ok'||!r.table)return;
+ const cols=r.table.cols.map(c=>norm(c.label||c.id));
+ const at=(row,k)=>{const i=cols.indexOf(k);if(i<0||!row.c[i])return '';const c=row.c[i];return c.f!=null?c.f:(c.v==null?'':c.v)};
+ const items=[];
+ r.table.rows.forEach((row,k)=>{
+  if(norm(at(row,'publicar'))==='no')return;
+  const id=String(at(row,'codigo')).trim(),com=String(at(row,'comuna')).trim();
+  if(!id||!com)return;
+  const foto=String(at(row,'foto')).trim();
+  items.push({id:id.slice(0,20),t:String(at(row,'tipo')).trim()||'Departamento',com:com,d:num(at(row,'dormitorios')),b:num(at(row,'banos'))||1,m:num(at(row,'m2')),
+   e:norm(at(row,'estacionamiento')).startsWith('s')?1:0,n:String(at(row,'descripcion')).trim()||'Consulta por esta propiedad',
+   pr:String(at(row,'precio')).trim(),c:/^https:\/\//.test(foto)?foto:POOL[k%POOL.length],v:norm(at(row,'operacion')).startsWith('vent')?1:0});
+ });
+ if(!items.length)return;
+ P=items.filter(p=>!p.v);V=items.filter(p=>p.v);ALL=P.concat(V);fromSheet=true;
+ sel=sel.filter(id=>ALL.some(p=>p.id===id));save();
+ opts();render();
+ const sn=document.getElementById('srcNote');sn.classList.add('ok');sn.querySelector('span').textContent='Se cargan desde la planilla de Google de Valeria: lo que ella cambia ahí aparece aquí solo.';
+}catch(e){}};
+(function(){const sc=document.createElement('script');sc.async=true;
+ sc.src='https://docs.google.com/spreadsheets/d/'+HOJA+'/gviz/tq?headers=1&tqx=out:json;responseHandler:__valesmoHoja';
+ sc.onerror=function(){};document.head.appendChild(sc);})();
 /* Ficha con 10 fotos + video */
 const modal=document.getElementById('modal'),stage=document.getElementById('stage'),thumbs=document.getElementById('thumbs'),detail=document.getElementById('detail');
 let cur=null,idx=0,slides=[],last=null;
 function show(i){idx=(i+slides.length)%slides.length;const s=slides[idx];
- stage.innerHTML=(s==='video'?'<div class="vid"><div><div class="play"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><b>Video corto de la propiedad</b><br><span style="font-size:14px;color:#E5DCDC">En el sitio final aquí va el video de '+cur.id+' (de ejemplo).</span></div></div>':'<img src="'+IMG[s]+'" alt="Foto '+(idx+1)+' de '+cur.id+'">')+'<span class="counter">'+(s==='video'?'Video':'Foto '+(idx+1)+' de 10')+'</span><button class="nb p" type="button" data-nav="-1" aria-label="Anterior">‹</button><button class="nb n" type="button" data-nav="1" aria-label="Siguiente">›</button>';
+ stage.innerHTML=(s==='video'?'<div class="vid"><div><div class="play"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><b>Video corto de la propiedad</b><br><span style="font-size:14px;color:#E5DCDC">En el sitio final aquí va el video de '+cur.id+' (de ejemplo).</span></div></div>':'<img src="'+esc(src(s))+'" alt="Foto '+(idx+1)+' de '+cur.id+'">')+'<span class="counter">'+(s==='video'?'Video':'Foto '+(idx+1)+' de 10')+'</span><button class="nb p" type="button" data-nav="-1" aria-label="Anterior">‹</button><button class="nb n" type="button" data-nav="1" aria-label="Siguiente">›</button>';
  thumbs.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===idx));}
 function openM(id){cur=ALL.find(p=>p.id===id);if(!cur)return;last=document.activeElement;
  const st=POOL.indexOf(cur.c);const rot=POOL.slice(Math.max(st,0)).concat(POOL.slice(0,Math.max(st,0)));
- slides=rot.slice(0,10).concat(['video']);
- thumbs.innerHTML=slides.map((s,k)=>s==='video'?'<button type="button" data-th="'+k+'">▶ Video</button>':'<button type="button" data-th="'+k+'" aria-label="Foto '+(k+1)+'"><img src="'+IMG[s]+'" alt=""></button>').join('');
- const inS=sel.includes(cur.id),venta=cur.id.startsWith('VV');
- detail.innerHTML='<button class="x" type="button" data-close aria-label="Cerrar">×</button><span class="code" style="color:var(--muted);font-weight:600;font-size:13px">'+cur.id+' · '+(venta?'En venta':'En arriendo')+' · Ejemplo</span><h3 id="mT">'+esc(cur.t)+' en '+esc(cur.com)+'</h3><p>'+esc(cur.n)+'.</p><ul><li><b>Dormitorios</b>'+cur.d+'</li><li><b>Baños</b>'+cur.b+'</li><li><b>Superficie</b>'+cur.m+' m²</li><li><b>Estacionamiento</b>'+(cur.e?'Sí':'No')+'</li><li><b>Comuna</b>'+esc(cur.com)+'</li><li><b>Fotos</b>10 + video</li></ul><div class="pv">El valor y la disponibilidad no se publican: te los enviamos por WhatsApp, en privado.</div><button class="btn btn-red btn-int'+(inS?' in':'')+'" type="button" data-int="'+cur.id+'">'+(inS?'Me interesa ✓':'Me interesa')+'</button><a class="btn btn-soft" href="#contacto" data-pick="'+cur.id+'">Pedir información de esta propiedad</a>';
+ slides=(st<0?[cur.c].concat(POOL.slice(0,9)):rot.slice(0,10)).concat(['video']);
+ thumbs.innerHTML=slides.map((s,k)=>s==='video'?'<button type="button" data-th="'+k+'">▶ Video</button>':'<button type="button" data-th="'+k+'" aria-label="Foto '+(k+1)+'"><img src="'+esc(src(s))+'" alt=""></button>').join('');
+ const inS=sel.includes(cur.id),venta=cur.v;
+ detail.innerHTML='<button class="x" type="button" data-close aria-label="Cerrar">×</button><span class="code" style="color:var(--muted);font-weight:600;font-size:13px">'+esc(cur.id)+' · '+(venta?'En venta':'En arriendo')+' · Ejemplo</span><h3 id="mT">'+esc(cur.t)+' en '+esc(cur.com)+'</h3><p>'+esc(cur.n)+'.</p><ul><li><b>Dormitorios</b>'+cur.d+'</li><li><b>Baños</b>'+cur.b+'</li><li><b>Superficie</b>'+cur.m+' m²</li><li><b>Estacionamiento</b>'+(cur.e?'Sí':'No')+'</li><li><b>Comuna</b>'+esc(cur.com)+'</li><li><b>Fotos</b>10 + video</li></ul><div class="pv">'+(cur.pr?'Valor: '+esc(cur.pr)+'. La disponibilidad te la enviamos por WhatsApp.':'El valor y la disponibilidad no se publican: te los enviamos por WhatsApp, en privado.')+'</div><button class="btn btn-red btn-int'+(inS?' in':'')+'" type="button" data-int="'+esc(cur.id)+'">'+(inS?'Me interesa ✓':'Me interesa')+'</button><a class="btn btn-soft" href="#contacto" data-pick="'+esc(cur.id)+'">Pedir información de esta propiedad</a>';
  show(0);modal.classList.add('on');modal.setAttribute('aria-hidden','false');detail.querySelector('.x').focus();}
 function closeM(){modal.classList.remove('on');modal.setAttribute('aria-hidden','true');if(last&&last.focus)last.focus()}
 document.addEventListener('click',e=>{const t=e.target;
@@ -374,7 +412,7 @@ document.addEventListener('click',e=>{const t=e.target;
  const n=t.closest('[data-nav]');if(n){show(idx+ +n.dataset.nav);return}
  const th=t.closest('[data-th]');if(th){show(+th.dataset.th);return}
  const it=t.closest('[data-int]');if(it){const id=it.dataset.int;sel=sel.includes(id)?sel.filter(x=>x!==id):sel.concat(id);save();render();if(modal.classList.contains('on'))openM(id);return}
- const pk=t.closest('[data-pick]');if(pk){kProp.value=pk.dataset.pick;document.getElementById('kQuiero').value=pk.dataset.pick.startsWith('VV')?'Comprar una propiedad':'Arrendar una propiedad';mark();closeM();return}
+ const pk=t.closest('[data-pick]');if(pk){kProp.value=pk.dataset.pick;document.getElementById('kQuiero').value=isV(pk.dataset.pick)?'Comprar una propiedad':'Arrendar una propiedad';mark();closeM();return}
  const q=t.closest('[data-quiero]');if(q){document.getElementById('kQuiero').value=q.dataset.quiero;mark();return}
  if(t.closest('[data-close]'))closeM();
 });
