@@ -32,7 +32,7 @@ header.solid{background:rgba(21,24,28,.94);backdrop-filter:blur(12px);-webkit-ba
 .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1180px;margin:0 auto;padding:12px 18px}
 .logo{display:flex;align-items:center;gap:10px;color:var(--champ)}
 .logo svg{flex:none;width:44px;height:44px;border-radius:12px;box-shadow:0 0 0 2px rgba(255,255,255,.3)}
-.logo b{font-family:Archivo,Inter,sans-serif;font-size:21px;font-weight:800;line-height:1.05;display:block;letter-spacing:.005em}
+.logo b{white-space:nowrap;font-family:Archivo,Inter,sans-serif;font-size:21px;font-weight:800;line-height:1.05;display:block;letter-spacing:.005em}
 .logo small{display:block;font-size:12px;color:var(--gold2);font-weight:600}
 .nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .nav a{color:var(--champ);font-weight:600;font-size:14.5px;padding:10px 12px;border-radius:999px}
@@ -157,11 +157,14 @@ footer{background:var(--night);color:#C9C2B6;padding:34px 0;font-size:14px;borde
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
 footer nav a{color:var(--champ);font-weight:600}
-@media (max-width:820px){
- .cwrap{grid-template-columns:minmax(0,1fr)}
+@media (max-width:1080px){
  .burger{display:block}
  .nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--night);flex-direction:column;align-items:stretch;padding:10px 18px 18px}
  .nav.open{display:flex}
+ .tr{margin-left:auto}
+}
+@media (max-width:820px){
+ .cwrap{grid-template-columns:minmax(0,1fr)}
  .split{grid-template-columns:minmax(0,1fr)}
  .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .cats .cat:last-child{grid-column:1/-1;aspect-ratio:16/9}
@@ -173,6 +176,7 @@ footer nav a{color:var(--champ);font-weight:600}
  .hero{align-items:flex-end}
 }
 @media (max-width:600px){.trust{padding-right:76px}.hero p{font-size:16.5px}.grid{grid-template-columns:minmax(0,1fr)}.pair img:last-child{margin-top:24px}.cf .r2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.logo b{white-space:normal}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cat img{transition:none}}
 /* Traductor de Google: menú de idiomas discreto en el encabezado, sin la barra superior */
 .tr{margin-left:auto;display:flex;align-items:center}
