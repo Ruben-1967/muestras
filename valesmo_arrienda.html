@@ -73,7 +73,7 @@ header.solid{background:rgba(23,25,29,.94);backdrop-filter:blur(12px);-webkit-ba
 .cat span.t{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(180deg,transparent,rgba(23,25,29,.92));color:var(--ivory);font-family:Archivo,Inter,sans-serif;font-size:22px;font-weight:700;line-height:1.15}
 .cat span.t small{display:block;font-family:Inter,sans-serif;font-size:13px;font-weight:500;color:#E8E2DB;margin-top:4px}
 .filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;background:#fff;border:1px solid var(--lineL);border-radius:18px;padding:14px;margin-bottom:20px}
-.src-note{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:-8px 0 14px}.src-note i{width:9px;height:9px;border-radius:50%;background:#B9B2B2;flex:none}.src-note.ok i{background:#1E9E5A}
+.src-note{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:-8px 0 14px}.src-note i{width:9px;height:9px;border-radius:50%;background:#B9B2B2;flex:none}.src-note.hoja i{background:#1E9E5A}
 .filters label{font-size:13px;font-weight:600;color:var(--muted)}
 .filters select{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--lineL);border-radius:12px;background:var(--ivory);color:var(--ink);margin-top:4px;min-height:44px}
 .count{font-size:14px;color:var(--muted);margin-bottom:14px}
@@ -388,7 +388,7 @@ window.__valesmoHoja=function(r){try{
  P=items.filter(p=>!p.v);V=items.filter(p=>p.v);ALL=P.concat(V);fromSheet=true;
  sel=sel.filter(id=>ALL.some(p=>p.id===id));save();
  opts();render();
- const sn=document.getElementById('srcNote');sn.classList.add('ok');sn.querySelector('span').textContent='Se cargan desde la planilla de Google de Valeria: lo que ella cambia ahí aparece aquí solo.';
+ const sn=document.getElementById('srcNote');sn.classList.add('hoja');sn.querySelector('span').textContent='Se cargan desde la planilla de Google de Valeria: lo que ella cambia ahí aparece aquí solo.';
 }catch(e){}};
 (function(){const sc=document.createElement('script');sc.async=true;
  sc.src='https://docs.google.com/spreadsheets/d/'+HOJA+'/gviz/tq?headers=1&tqx=out:json;responseHandler:__valesmoHoja';
