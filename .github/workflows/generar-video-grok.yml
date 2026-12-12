@@ -54,6 +54,11 @@ on:
           - '16:9'
           - '9:16'
           - '1:1'
+      con_audio:
+        description: 'Guardar también una copia con sonido (<slug>_video_audio.mp4), para videos con voz'
+        required: false
+        type: boolean
+        default: false
       reemplazar:
         description: 'Reemplazar el video si ya existe'
         required: false
@@ -88,6 +93,7 @@ jobs:
       RESOLUCION: ${{ inputs.resolucion }}
       FORMATO: ${{ inputs.formato }}
       REEMPLAZAR: ${{ inputs.reemplazar }}
+      CON_AUDIO: ${{ inputs.con_audio }}
       MODO: ${{ inputs.modo }}
       MODELO: grok-imagine-video
     steps:
@@ -210,6 +216,11 @@ jobs:
           POSTER="${SLUG}_poster.jpg"
           # Sin audio y con el índice al inicio, para que parta rápido en el navegador.
           ffmpeg -y -loglevel error -i crudo.mp4 -map 0:v:0 -c:v copy -an -movflags +faststart "$VIDEO"
+          if [ "$CON_AUDIO" = "true" ]; then
+            # Copia con sonido (voz), para redes sociales.
+            ffmpeg -y -loglevel error -i crudo.mp4 -c copy -movflags +faststart "${SLUG}_video_audio.mp4"
+            echo "- Copia con sonido: \`${SLUG}_video_audio.mp4\`" >> "$GITHUB_STEP_SUMMARY"
+          fi
           ffmpeg -y -loglevel error -i "$VIDEO" -frames:v 1 -vf "scale='min(1280,iw)':-2" -q:v 4 "$POSTER"
           tam=$(du -h "$VIDEO" | cut -f1)
           dim=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x "$VIDEO")
@@ -226,6 +237,8 @@ jobs:
           path: |
             ${{ inputs.slug }}_video.mp4
             ${{ inputs.slug }}_poster.jpg
+            ${{ inputs.slug }}_video_audio.mp4
+          if-no-files-found: warn
           retention-days: 30
 
       - name: Subir al repo
@@ -235,6 +248,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "${SLUG}_video.mp4" "${SLUG}_poster.jpg"
+          if [ -f "${SLUG}_video_audio.mp4" ]; then git add "${SLUG}_video_audio.mp4"; fi
           if git diff --cached --quiet; then echo "Sin cambios que subir"; exit 0; fi
           git commit -q -m "Video Grok para ${SLUG} (${DURACION} s, ${RESOLUCION})"
           for intento in 1 2 3 4; do
