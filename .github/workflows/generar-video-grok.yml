@@ -1,0 +1,248 @@
+# Genera el video de portada de una demo con la API de Grok (xAI) y lo deja en
+# este repo como <slug>_video.mp4 (sin audio, listo para la web) junto a
+# <slug>_poster.jpg (primer cuadro, para el atributo poster del <video>).
+# Se lanza a mano (pestaña Actions > "Generar video Grok" > Run workflow) o por
+# la API de GitHub.
+#
+# - Modo "prueba" (por defecto): revisa los datos y muestra el costo estimado.
+#   NO llama a xAI y no gasta saldo.
+# - Modo "aplicar": genera el video (gasta saldo de xAI), lo procesa y lo sube.
+# - Si xAI responde que no hay saldo, el registro muestra SIN_SALDO_GROK y la
+#   acción falla sin subir nada: ese es el aviso para hacer el video en Canva.
+# - No toca ninguna página: enlazar el video en el HTML es un paso aparte.
+# - Precio de referencia xAI: US$0,07 por segundo en 720p y US$0,05 en 480p.
+#
+# Necesita UN secreto del repo: XAI_API_KEY (clave creada en console.x.ai, con
+# saldo cargado). La clave nunca se imprime en el registro.
+
+name: Generar video Grok
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: 'Nombre base del archivo, ej. servicios_hogar_directv (queda servicios_hogar_directv_video.mp4)'
+        required: true
+        type: string
+      prompt:
+        description: 'Descripción del video para Grok (escena, cámara, luz, estilo). Sin textos ni logos.'
+        required: true
+        type: string
+      imagen_url:
+        description: 'Opcional: URL https de una imagen para animarla (imagen a video)'
+        required: false
+        type: string
+      duracion:
+        description: 'Segundos (1 a 15)'
+        required: true
+        type: string
+        default: '8'
+      resolucion:
+        description: 'Resolución'
+        required: true
+        type: choice
+        default: 720p
+        options:
+          - 720p
+          - 480p
+      formato:
+        description: 'Proporción'
+        required: true
+        type: choice
+        default: '16:9'
+        options:
+          - '16:9'
+          - '9:16'
+          - '1:1'
+      reemplazar:
+        description: 'Reemplazar el video si ya existe'
+        required: false
+        type: boolean
+        default: false
+      modo:
+        description: 'prueba = revisa y estima el costo sin gastar; aplicar = genera y sube el video'
+        required: true
+        type: choice
+        default: prueba
+        options:
+          - prueba
+          - aplicar
+
+permissions:
+  contents: write
+
+# Un video a la vez, para no cruzar cambios en el repo.
+concurrency:
+  group: generar-video-grok
+  cancel-in-progress: false
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      SLUG: ${{ inputs.slug }}
+      PROMPT: ${{ inputs.prompt }}
+      IMAGEN_URL: ${{ inputs.imagen_url }}
+      DURACION: ${{ inputs.duracion }}
+      RESOLUCION: ${{ inputs.resolucion }}
+      FORMATO: ${{ inputs.formato }}
+      REEMPLAZAR: ${{ inputs.reemplazar }}
+      MODO: ${{ inputs.modo }}
+      MODELO: grok-imagine-video
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Revisar datos y estimar costo
+        run: |
+          set -euo pipefail
+          if ! [[ "$SLUG" =~ ^[a-z0-9][a-z0-9_-]{1,60}$ ]]; then
+            echo "::error::slug inválido: usa minúsculas, números, _ o - (ej. servicios_hogar_directv)"; exit 1
+          fi
+          if ! [[ "$DURACION" =~ ^[0-9]+$ ]] || [ "$DURACION" -lt 1 ] || [ "$DURACION" -gt 15 ]; then
+            echo "::error::duracion debe ser un número de 1 a 15"; exit 1
+          fi
+          largo=${#PROMPT}
+          if [ "$largo" -lt 15 ] || [ "$largo" -gt 2000 ]; then
+            echo "::error::el prompt debe tener entre 15 y 2000 caracteres (tiene $largo)"; exit 1
+          fi
+          if [ -n "$IMAGEN_URL" ] && ! [[ "$IMAGEN_URL" =~ ^https:// ]]; then
+            echo "::error::imagen_url debe empezar con https://"; exit 1
+          fi
+          VIDEO="${SLUG}_video.mp4"
+          if [ -f "$VIDEO" ] && [ "$REEMPLAZAR" != "true" ]; then
+            echo "::error::$VIDEO ya existe. Marca 'reemplazar' si quieres uno nuevo."; exit 1
+          fi
+          if [ "$RESOLUCION" = "720p" ]; then precio=0.07; else precio=0.05; fi
+          costo=$(awk -v d="$DURACION" -v p="$precio" 'BEGIN{printf "%.2f", d*p}')
+          {
+            echo "### Video Grok: $VIDEO"
+            echo "- Modo: **$MODO**"
+            echo "- $DURACION s, $RESOLUCION, $FORMATO$( [ -n "$IMAGEN_URL" ] && echo ', desde imagen' )"
+            echo "- Costo estimado: **US\$$costo**"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Costo estimado: US\$$costo ($DURACION s a US\$$precio/s)"
+          if [ "$MODO" = "prueba" ]; then
+            echo "Modo prueba: no se llama a xAI. Para generar, vuelve a lanzar con modo = aplicar."
+            echo "- Modo prueba: no se llamó a xAI." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Pedir el video a xAI
+        if: inputs.modo == 'aplicar'
+        env:
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${XAI_API_KEY:-}" ]; then
+            echo "::error::Falta el secreto XAI_API_KEY en el repo (Settings > Secrets and variables > Actions)."; exit 1
+          fi
+          cuerpo=$(jq -n \
+            --arg model "$MODELO" --arg prompt "$PROMPT" --argjson duration "$DURACION" \
+            --arg aspect "$FORMATO" --arg res "$RESOLUCION" --arg img "$IMAGEN_URL" \
+            '{model:$model, prompt:$prompt, duration:$duration, aspect_ratio:$aspect, resolution:$res}
+             + (if $img == "" then {} else {image:{url:$img}} end)')
+
+          sin_saldo() {
+            echo "$1" | grep -qiE 'credit|balance|spending limit|billing|insufficient|quota|exhausted'
+          }
+
+          codigo=$(curl -sS -o resp.json -w '%{http_code}' -X POST https://api.x.ai/v1/videos/generations \
+            -H "Authorization: Bearer $XAI_API_KEY" -H 'Content-Type: application/json' -d "$cuerpo")
+          if [ "$codigo" != "200" ] && [ "$codigo" != "201" ] && [ "$codigo" != "202" ]; then
+            msg=$(head -c 600 resp.json)
+            if [ "$codigo" = "402" ] || sin_saldo "$msg"; then
+              echo "SIN_SALDO_GROK: xAI no tiene saldo para este video (HTTP $codigo). Hacer el video en Canva."
+              echo "::error::SIN_SALDO_GROK (HTTP $codigo): $msg"
+              echo "- **SIN_SALDO_GROK**: xAI no tiene saldo. No se subió nada." >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "::error::xAI rechazó el pedido (HTTP $codigo): $msg"
+            fi
+            exit 1
+          fi
+          id=$(jq -r '.request_id // empty' resp.json)
+          [ -n "$id" ] || { echo "::error::xAI no devolvió request_id: $(head -c 400 resp.json)"; exit 1; }
+          echo "Pedido aceptado, id $id. Esperando el video…"
+
+          # Consulta cada 10 s, hasta 20 minutos.
+          for i in $(seq 1 120); do
+            sleep 10
+            codigo=$(curl -sS -o estado.json -w '%{http_code}' "https://api.x.ai/v1/videos/$id" \
+              -H "Authorization: Bearer $XAI_API_KEY")
+            if [ "$codigo" != "200" ]; then
+              msg=$(head -c 600 estado.json)
+              if [ "$codigo" = "402" ] || sin_saldo "$msg"; then
+                echo "SIN_SALDO_GROK: xAI no tiene saldo para este video (HTTP $codigo). Hacer el video en Canva."
+                echo "::error::SIN_SALDO_GROK (HTTP $codigo): $msg"; exit 1
+              fi
+              echo "Consulta $i: HTTP $codigo, reintento"; continue
+            fi
+            estado=$(jq -r '.status // "desconocido"' estado.json)
+            avance=$(jq -r '.progress // ""' estado.json)
+            echo "Consulta $i: $estado ${avance:+($avance%)}"
+            case "$estado" in
+              done)
+                url=$(jq -r '.video.url // empty' estado.json)
+                [ -n "$url" ] || { echo "::error::El video terminó sin URL"; exit 1; }
+                if [ "$(jq -r '.video.respect_moderation // true' estado.json)" = "false" ]; then
+                  echo "::error::xAI marcó el video por moderación; no se sube. Cambia el prompt."; exit 1
+                fi
+                curl -sS -L --fail -o crudo.mp4 "$url"
+                ticks=$(jq -r '.usage.cost_in_usd_ticks // empty' estado.json)
+                if [ -n "$ticks" ]; then
+                  real=$(awk -v t="$ticks" 'BEGIN{printf "%.2f", t/1e10}')
+                  echo "Costo informado por xAI: US\$$real"
+                  echo "- Costo informado por xAI: **US\$$real**" >> "$GITHUB_STEP_SUMMARY"
+                fi
+                exit 0 ;;
+              failed|expired|error|cancelled)
+                echo "::error::xAI no pudo generar el video (estado $estado): $(jq -c '.error // .message // empty' estado.json | head -c 400)"
+                exit 1 ;;
+            esac
+          done
+          echo "::error::El video no estuvo listo en 20 minutos (id $id)."; exit 1
+
+      - name: Preparar el video para la web
+        if: inputs.modo == 'aplicar'
+        run: |
+          set -euo pipefail
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          VIDEO="${SLUG}_video.mp4"
+          POSTER="${SLUG}_poster.jpg"
+          # Sin audio y con el índice al inicio, para que parta rápido en el navegador.
+          ffmpeg -y -loglevel error -i crudo.mp4 -map 0:v:0 -c:v copy -an -movflags +faststart "$VIDEO"
+          ffmpeg -y -loglevel error -i "$VIDEO" -frames:v 1 -vf "scale='min(1280,iw)':-2" -q:v 4 "$POSTER"
+          tam=$(du -h "$VIDEO" | cut -f1)
+          dim=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x "$VIDEO")
+          dur=$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$VIDEO" | awk '{printf "%.1f", $1}')
+          echo "Listo: $VIDEO ($dim, $dur s, $tam) y $POSTER"
+          echo "- Archivos: \`$VIDEO\` ($dim, $dur s, $tam) y \`$POSTER\`" >> "$GITHUB_STEP_SUMMARY"
+          rm -f crudo.mp4 resp.json estado.json
+
+      - name: Guardar copia descargable
+        if: inputs.modo == 'aplicar'
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ inputs.slug }}
+          path: |
+            ${{ inputs.slug }}_video.mp4
+            ${{ inputs.slug }}_poster.jpg
+          retention-days: 30
+
+      - name: Subir al repo
+        if: inputs.modo == 'aplicar'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${SLUG}_video.mp4" "${SLUG}_poster.jpg"
+          if git diff --cached --quiet; then echo "Sin cambios que subir"; exit 0; fi
+          git commit -q -m "Video Grok para ${SLUG} (${DURACION} s, ${RESOLUCION})"
+          for intento in 1 2 3 4; do
+            if git push -q origin HEAD:${{ github.ref_name }}; then
+              echo "Subido. Queda en https://muestras.multidigital.cl/${SLUG}_video.mp4 en 1 a 2 minutos."
+              echo "- Publicado: https://muestras.multidigital.cl/${SLUG}_video.mp4" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep $((intento * 5)); git pull -q --rebase origin ${{ github.ref_name }}
+          done
+          echo "::error::No se pudo subir al repo"; exit 1
