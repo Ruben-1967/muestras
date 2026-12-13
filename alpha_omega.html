@@ -14,7 +14,7 @@
      Logo: monograma provisional "AΩ" (se reemplaza con el logo real).
      Fotos: banco de fotos ya publicado en Muestras (escritorio, firma, timbre, balanza), recortadas.
      Plazos, países, pasos, número de solicitud y pago son de ejemplo. Sin precios. Solo español (sin traductor). -->
-<!-- drive-usados: 1_F4ABTKGwfBcpgEQoqMVd6p9Foq_v6x7,1vdKHlxEmbnI-bIxdYgsprFOvjjguMVrU; fotos de personas reutilizadas de garantes.html -->
+<!-- drive-usados: 1_F4ABTKGwfBcpgEQoqMVd6p9Foq_v6x7,1vdKHlxEmbnI-bIxdYgsprFOvjjguMVrU,10MXTdp6-pacziWYvGpS_Cqjnq6LbFuM6,1kKqFgHqCBPuvN0u4tIayXbr7YP6MEOsK,1fAvuyxgjyFX-7XPFI3tGg-LIWZKCVGRl,1nZuCBhjOZX29a83r4F0QaBwi1A9XIus5,1A2CWf9XLj2wgOdRR_40VfmE7xiqdEO4P,1fw-Jg0JB616Ut8XLJp7FDVklCFjbty47 (galería clientes); fotos de personas reutilizadas de garantes.html -->
 <style>
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 :root{--navy:#13253D;--navy2:#1F3A5F;--gold:#C9A227;--gold2:#E2C46A;--cream:#F6F2E8;--ivory:#FBFAF6;--ink:#17202B;--muted:#5A6573;--line:#2C4565;--lineL:#E3DDCF;--soft:#F1ECE0}
@@ -81,6 +81,12 @@ header.solid{background:rgba(19,37,61,.95);backdrop-filter:blur(12px);-webkit-ba
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .pair img{width:100%;height:clamp(240px,30vw,400px);object-fit:cover;border-radius:20px}
 .pair img:last-child{margin-top:40px}
+.clientes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.clientes figure{position:relative;margin:0;border-radius:18px;overflow:hidden;aspect-ratio:3/2;background:var(--soft)}
+.clientes img{width:100%;height:100%;object-fit:cover;display:block}
+.clientes figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;color:#fff;font-size:14.5px;font-weight:600;background:linear-gradient(to top,rgba(19,37,61,.85),rgba(19,37,61,0))}
+@media (max-width:820px){.clientes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.clientes{grid-template-columns:minmax(0,1fr)}}
 .steps{display:grid;gap:12px;margin-top:18px;counter-reset:s}
 .steps li{list-style:none;display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--navy2)}
 .steps.light li{background:#fff;border-color:var(--lineL)}
@@ -210,6 +216,18 @@ footer nav a{color:var(--cream);font-weight:600}
   <ul class="steps light"><li>Eliges el trámite y respondes unas pocas preguntas.</li><li>Adjuntas tus documentos en el formulario.</li><li>Pagas en línea y recibes tu número de solicitud con el plazo estimado.</li><li>Te avisamos por WhatsApp o correo cuando está listo para entregar.</li></ul>
   <p class="sample">Pasos de ejemplo: se ajustan a cómo trabaja Alpha &amp; Omega.</p>
   <div class="cta"><a class="btn btn-dark" href="#solicitud">Empezar ahora →</a></div>
+ </div>
+</div></section>
+
+<section class="band" id="clientes"><div class="wrap">
+ <div class="head"><div class="kicker">Clientes</div><h2 class="h2">Personas con su trámite listo</h2></div>
+ <div class="clientes">
+  <figure><img src="alpha_omega_cliente_1.jpg" alt="Asesora entregando una carpeta con documentos a una pareja sonriente" loading="lazy" style="object-position:50% 50%"><figcaption>Entrega de documentos listos</figcaption></figure>
+  <figure><img src="alpha_omega_cliente_2.jpg" alt="Asesor entregando una carpeta azul a una pareja feliz" loading="lazy" style="object-position:55% 50%"><figcaption>Tu carpeta con el trámite terminado</figcaption></figure>
+  <figure><img src="alpha_omega_cliente_3.jpg" alt="Pareja recibiendo sus documentos de manos de una asesora" loading="lazy" style="object-position:45% 50%"><figcaption>Asesoría para toda la familia</figcaption></figure>
+  <figure><img src="alpha_omega_cliente_4.jpg" alt="Clienta sonriente con su pasaporte y un documento timbrado" loading="lazy" style="object-position:50% 40%"><figcaption>Pasaporte y papeles en regla</figcaption></figure>
+  <figure><img src="alpha_omega_cliente_5.jpg" alt="Clienta feliz mostrando su pasaporte y su documento timbrado" loading="lazy" style="object-position:45% 35%"><figcaption>Trámite listo, sin filas</figcaption></figure>
+  <figure><img src="alpha_omega_cliente_6.jpg" alt="Clienta contenta con su pasaporte y una hoja con timbres" loading="lazy" style="object-position:50% 35%"><figcaption>Documentos timbrados y al día</figcaption></figure>
  </div>
 </div></section>
 
