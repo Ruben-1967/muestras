@@ -199,6 +199,46 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
 footer nav a{color:#C9C6E4;font-size:15px}footer nav a:hover{color:var(--yl)}
 footer p{font-size:14px;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1)}
 </style>
+<style>
+:root{--pa:#E0218A;--pa2:#FFC93C;--pn:#16132E;--ps:#F7F6FC;--pm:#5D5A78;--pl:#E4E2EF;--pi:#16132E}
+/* ==== Agregado 13-dic: saludo, herramienta del rubro y reseñas ==== */
+.pp-hi{display:flex;flex-direction:column;gap:3px;width:fit-content;max-width:min(560px,100%);margin:0 0 16px;padding:10px 15px;border-radius:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;text-shadow:none;font-size:14.5px;line-height:1.4}
+.pp-hi b{font-size:13.5px;letter-spacing:.01em;color:var(--pa2)}
+.pp-hi a{color:#fff;font-weight:700;font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
+.pp-sec{padding:clamp(44px,6vw,80px) 0}
+.pp-sec.pp-soft{background:var(--ps)}
+.pp-ej{display:inline-block;vertical-align:middle;margin-left:8px;font-size:12px;font-weight:700;letter-spacing:.03em;padding:3px 9px;border-radius:999px;background:var(--pn);color:#fff}
+.pp-tool{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.pp-in{background:#fff;border:1px solid var(--pl);border-radius:20px;padding:20px;display:grid;gap:12px;align-content:start}
+.pp-in label{font-weight:600;font-size:14px;display:block;color:var(--pi)}
+.pp-in select,.pp-in input{width:100%;font:inherit;font-size:16px;padding:11px 13px;border:1.5px solid var(--pl);border-radius:12px;background:#fff;color:var(--pi);margin-top:5px;min-height:46px}
+.pp-in select:focus,.pp-in input:focus{border-color:var(--pa);outline:none}
+.pp-r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pp-out{background:var(--pn);color:#fff;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.pp-out h3{margin:0;font-size:15px;font-weight:700;color:var(--pa2);letter-spacing:.02em}
+.pp-big{font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1.05}
+.pp-big small{font-size:16px;font-weight:600;opacity:.85}
+.pp-out ul{margin:2px 0 0;padding-left:20px;display:grid;gap:5px;font-size:15.5px}
+.pp-out p{margin:0;font-size:15px;opacity:.92}
+.pp-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.pp-cta .btn{border:0;cursor:pointer}
+.pp-note{font-size:13px;color:var(--pm);margin-top:14px}
+.pp-out .pp-note{color:#fff;opacity:.72;margin:0}
+.pp-rv{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:16px;align-items:stretch}
+.pp-sum{background:#fff;border:1px solid var(--pl);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.pp-g{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--pl);font-weight:800;font-size:22px;color:#4285F4;font-family:Arial,sans-serif}
+.pp-sum b{font-size:17px;color:var(--pi)}
+.pp-st{color:#C9C9CF;font-size:20px;letter-spacing:2px;line-height:1}
+.pp-sum span{font-size:14px;color:var(--pm)}
+.pp-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pp-rc{background:#fff;border:1.5px dashed var(--pl);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.pp-rc p{margin:0;color:var(--pm);font-size:15px;font-style:italic}
+.pp-who{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--pm);margin-top:auto}
+.pp-who i{width:32px;height:32px;border-radius:50%;background:var(--ps);border:1px solid var(--pl);flex:none}
+@media (max-width:900px){.pp-rv{grid-template-columns:minmax(0,1fr)}.pp-cards{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.pp-tool{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.pp-r2{grid-template-columns:minmax(0,1fr)}.pp-hi{font-size:14px}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -234,6 +274,7 @@ footer p{font-size:14px;margin-top:24px;padding-top:20px;border-top:1px solid rg
 <video id="hv" muted playsinline preload="auto" poster="kreaimagen_poster.jpg"><source src="kreaimagen_video.mp4" type="video/mp4"></video>
 <div class="wrap">
 <div class="hbox">
+<div class="pp-hi" role="note"><b>Preparado para Carolina, KREAIMAGEN</b><span>Una página más moderna y atractiva, con tu catálogo, para que tus clientes armen su diseño y coticen por WhatsApp.</span></div>
 <span class="xmas"><svg class="i"><use href="#i-gift"/></svg>Reconocimientos y regalos para este fin de año</span>
 <h1>Reconoce, regala y <em>haz brillar tu marca</em></h1>
 <p class="lead">Estampados y regalos corporativos en Antofagasta: galvanos, medallas, polerones, lápices y regalos con tu logo, para empresas, instituciones, colegios, clubes y eventos.</p>
@@ -317,6 +358,16 @@ footer p{font-size:14px;margin-top:24px;padding-top:20px;border-top:1px solid rg
 </div>
 <div class="note">Conversación de ejemplo.</div>
 </div>
+</div></section>
+
+<section class="sec" id="resenas"><div class="wrap">
+<span class="kick"><span class="dots"><i></i><i></i><i></i></span>Reseñas de Google</span><h2>Lo que dicen nuestros clientes<span class="pp-ej">Ejemplo</span></h2>
+<p class="lead">Aquí se mostrarán tus reseñas de Google.</p>
+ <div class="pp-rv">
+  <div class="pp-sum"><div class="pp-g" aria-hidden="true">G</div><b>Calificación en Google</b><div class="pp-st" aria-label="Estrellas de ejemplo">★★★★★</div><span>Aquí van la nota promedio y el total de reseñas.</span></div>
+  <div class="pp-cards"><article class="pp-rc"><div class="pp-st" aria-label="Estrellas de ejemplo">★★★★★</div><p>Aquí aparecerá el comentario de un cliente real, tal como lo dejó en Google.</p><div class="pp-who"><i></i><span>Nombre del cliente · Reseña de Google</span></div></article><article class="pp-rc"><div class="pp-st" aria-label="Estrellas de ejemplo">★★★★★</div><p>Aquí aparecerá el comentario de un cliente real, tal como lo dejó en Google.</p><div class="pp-who"><i></i><span>Nombre del cliente · Reseña de Google</span></div></article><article class="pp-rc"><div class="pp-st" aria-label="Estrellas de ejemplo">★★★★★</div><p>Aquí aparecerá el comentario de un cliente real, tal como lo dejó en Google.</p><div class="pp-who"><i></i><span>Nombre del cliente · Reseña de Google</span></div></article></div>
+ </div>
+ <p class="pp-note">Sección de ejemplo. KREAIMAGEN ya aparece en Google Maps, pero todavía sin reseñas. Cuando sus clientes las dejen, aquí se muestran las mejores, con la nota promedio y un botón para dejar una reseña.</p>
 </div></section>
 
 <section class="sec alt" id="preguntas"><div class="wrap">

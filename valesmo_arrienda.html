@@ -186,6 +186,47 @@ footer nav a{color:var(--champ);font-weight:600}
 @media (max-width:420px){.logo b{font-size:18px}.logo small{font-size:11px}.logo svg{width:38px;height:38px}.bar{gap:8px;padding:10px 12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cat img{transition:none}}
 </style>
+<style>
+:root{--pa:#C8102E;--pa2:#FF8D9B;--pn:#17191D;--ps:#F4F0EB;--pm:#5D6168;--pl:#E6E1DB;--pi:#1B1D21}
+/* ==== Agregado 13-dic: saludo, herramienta del rubro y reseñas ==== */
+.pp-hi{display:flex;flex-direction:column;gap:3px;width:fit-content;max-width:min(560px,100%);margin:0 0 16px;padding:10px 15px;border-radius:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;text-shadow:none;font-size:14.5px;line-height:1.4}
+.pp-hi b{font-size:13.5px;letter-spacing:.01em;color:var(--pa2)}
+.pp-hi a{color:#fff;font-weight:700;font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
+.pp-sec{padding:clamp(44px,6vw,80px) 0}
+.pp-sec.pp-soft{background:var(--ps)}
+.pp-ej{display:inline-block;vertical-align:middle;margin-left:8px;font-size:12px;font-weight:700;letter-spacing:.03em;padding:3px 9px;border-radius:999px;background:var(--pn);color:#fff}
+.pp-tool{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.pp-in{background:#fff;border:1px solid var(--pl);border-radius:20px;padding:20px;display:grid;gap:12px;align-content:start}
+.pp-in label{font-weight:600;font-size:14px;display:block;color:var(--pi)}
+.pp-in select,.pp-in input{width:100%;font:inherit;font-size:16px;padding:11px 13px;border:1.5px solid var(--pl);border-radius:12px;background:#fff;color:var(--pi);margin-top:5px;min-height:46px}
+.pp-in select:focus,.pp-in input:focus{border-color:var(--pa);outline:none}
+.pp-r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pp-out{background:var(--pn);color:#fff;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.pp-out h3{margin:0;font-size:15px;font-weight:700;color:var(--pa2);letter-spacing:.02em}
+.pp-big{font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1.05}
+.pp-big small{font-size:16px;font-weight:600;opacity:.85}
+.pp-out ul{margin:2px 0 0;padding-left:20px;display:grid;gap:5px;font-size:15.5px}
+.pp-out p{margin:0;font-size:15px;opacity:.92}
+.pp-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.pp-cta .btn{border:0;cursor:pointer}
+.pp-note{font-size:13px;color:var(--pm);margin-top:14px}
+.pp-out .pp-note{color:#fff;opacity:.72;margin:0}
+.pp-rv{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:16px;align-items:stretch}
+.pp-sum{background:#fff;border:1px solid var(--pl);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.pp-g{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--pl);font-weight:800;font-size:22px;color:#4285F4;font-family:Arial,sans-serif}
+.pp-sum b{font-size:17px;color:var(--pi)}
+.pp-st{color:#C9C9CF;font-size:20px;letter-spacing:2px;line-height:1}
+.pp-sum span{font-size:14px;color:var(--pm)}
+.pp-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pp-rc{background:#fff;border:1.5px dashed var(--pl);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.pp-rc p{margin:0;color:var(--pm);font-size:15px;font-style:italic}
+.pp-who{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--pm);margin-top:auto}
+.pp-who i{width:32px;height:32px;border-radius:50%;background:var(--ps);border:1px solid var(--pl);flex:none}
+@media (max-width:900px){.pp-rv{grid-template-columns:minmax(0,1fr)}.pp-cards{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.pp-tool{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.pp-r2{grid-template-columns:minmax(0,1fr)}.pp-hi{font-size:14px}}
+.cf textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--lineL);border-radius:12px;background:var(--ivory);color:var(--ink);margin-top:5px;resize:vertical}.cf textarea:focus{border-color:var(--red);outline:none}.cf .hint{font-weight:400;color:var(--muted)}
+</style>
 </head>
 <body>
 <header id="header"><div class="bar">
@@ -201,6 +242,7 @@ footer nav a{color:var(--champ);font-weight:600}
  <span class="vid-tag">Video de ejemplo</span>
  <div class="shade"></div>
  <div class="hero-in">
+  <div class="pp-hi" role="note"><b>Preparado para Valeria, VALESMO Arrienda</b><span>Tus propiedades con fotos y video y sin precios publicados: cada interesado deja sus datos y tú le respondes en privado.</span><a href="#cuanto">Prueba la calculadora de arriendo ↓</a></div>
   <span class="pill"><i></i> Departamentos en arriendo · Región Metropolitana</span>
   <h1>Encuentra tu próximo <span>departamento</span> en arriendo</h1>
   <p>Revisa cada propiedad con sus fotos y su video. El valor y la disponibilidad te los enviamos por WhatsApp, en privado.</p>
@@ -232,6 +274,23 @@ footer nav a{color:var(--champ);font-weight:600}
  <p class="sample">Propiedades, fotos y comunas de ejemplo. Sitio autoadministrable: Valeria agrega, cambia o saca propiedades en su planilla de Google y el sitio se actualiza solo, sin tocar código (preparado para unas 50). Si deja el precio en blanco, se muestra "por WhatsApp".</p>
 </div></section>
 
+<section class="pp-sec" id="cuanto"><div class="wrap">
+ <div class="head"><div class="kicker">¿Cuánto arriendo puedes pagar?</div><h2>Calcula tu arriendo y te enviamos opciones</h2><p>Pon la renta de tu hogar y lo que buscas. Te mostramos hasta cuánto arriendo te conviene y Valeria te envía lo que calza.</p></div>
+ <div class="pp-tool">
+  <div class="pp-in">
+   <label>Renta líquida mensual del hogar<input id="vaR" type="text" inputmode="numeric" placeholder="Ej.: 1.500.000"></label>
+   <div class="pp-r2"><label>Comuna<select id="vaC"><option value="">Cualquiera</option></select></label><label>Dormitorios<select id="vaD"><option>1 dormitorio</option><option>2 dormitorios</option><option>3 o más</option></select></label></div>
+   <div class="pp-r2"><label>¿Tienes mascotas?<select id="vaM"><option>No</option><option>Sí</option></select></label><label>Estacionamiento<select id="vaE"><option>Da igual</option><option>Lo necesito</option></select></label></div>
+  </div>
+  <div class="pp-out" aria-live="polite">
+   <h3>Puedes arrendar hasta</h3>
+   <div class="pp-big" id="vaBig">—</div>
+   <ul id="vaList"></ul>
+   <p class="pp-note">Es una guía: muchas corredoras piden una renta de 3 veces el arriendo. Valeria te confirma los requisitos de cada propiedad. Tu renta no se envía.</p>
+   <div class="pp-cta"><button class="btn btn-red" type="button" id="vaGo">Que me envíen opciones</button><button class="btn btn-line" type="button" id="vaVer">Ver propiedades</button></div>
+  </div>
+ </div>
+</div></section>
 <section class="band" id="como"><div class="wrap split">
  <div class="pair"><img data-img="firma" alt="Asesora revisando planos de un departamento con una pareja" loading="lazy"><img data-img="asesor" alt="Asesor mostrando fotos de una propiedad en una tablet" loading="lazy"></div>
  <div>
@@ -272,6 +331,14 @@ footer nav a{color:var(--champ);font-weight:600}
  </div>
 </div></section>
 
+<section class="pp-sec pp-soft" id="resenas"><div class="wrap">
+ <div class="head"><div class="kicker">Reseñas de Google</div><h2>Lo que dicen nuestros clientes<span class="pp-ej">Ejemplo</span></h2><p>Aquí se mostrarán tus reseñas de Google.</p></div>
+ <div class="pp-rv">
+  <div class="pp-sum"><div class="pp-g" aria-hidden="true">G</div><b>Calificación en Google</b><div class="pp-st" aria-label="Estrellas de ejemplo">★★★★★</div><span>Aquí van la nota promedio y el total de reseñas.</span></div>
+  <div class="pp-cards"><article class="pp-rc"><div class="pp-st" aria-label="Estrellas de ejemplo">★★★★★</div><p>Aquí aparecerá el comentario de un cliente real, tal como lo dejó en Google.</p><div class="pp-who"><i></i><span>Nombre del cliente · Reseña de Google</span></div></article><article class="pp-rc"><div class="pp-st" aria-label="Estrellas de ejemplo">★★★★★</div><p>Aquí aparecerá el comentario de un cliente real, tal como lo dejó en Google.</p><div class="pp-who"><i></i><span>Nombre del cliente · Reseña de Google</span></div></article><article class="pp-rc"><div class="pp-st" aria-label="Estrellas de ejemplo">★★★★★</div><p>Aquí aparecerá el comentario de un cliente real, tal como lo dejó en Google.</p><div class="pp-who"><i></i><span>Nombre del cliente · Reseña de Google</span></div></article></div>
+ </div>
+ <p class="pp-note">Sección de ejemplo. No encontramos todavía una ficha de VALESMO Arrienda en Google Maps. La creamos sin costo junto con el sitio, y cuando sus arrendatarios dejen reseñas, aquí se muestran las mejores, con la nota promedio y un botón para dejar una reseña.</p>
+</div></section>
 <section class="band" id="contacto"><div class="wrap cwrap">
  <div>
   <div class="kicker">Contacto</div>
@@ -294,6 +361,7 @@ footer nav a{color:var(--champ);font-weight:600}
    <label>Comuna<select id="kCom" data-l="Comuna"><option value="">Selecciona una opción</option></select></label>
    <label>¿Para cuándo?<select data-l="Para cuándo"><option value="">Selecciona una opción</option><option>Lo antes posible</option><option>Dentro de 1 mes</option><option>En 1 a 3 meses</option><option>Solo estoy mirando</option></select></label>
   </div>
+  <label>Lo que buscas <span class="hint">(opcional)</span><textarea data-l="Lo que busca" rows="2" placeholder="Comuna, dormitorios, mascotas o lo que necesites"></textarea></label>
   <div class="selnote" id="kSelNote" hidden></div>
   <button class="btn btn-dark" type="submit">Pedir información</button>
   <p class="note">Opciones de ejemplo: se ajustan a lo que ofrece VALESMO Arrienda.</p>
@@ -431,6 +499,41 @@ const h=document.getElementById('header'),nav=document.getElementById('nav'),bu=
 const onS=()=>h.classList.toggle('solid',(window.scrollY||document.documentElement.scrollTop)>30);window.addEventListener('scroll',onS,{passive:true});onS();
 bu.addEventListener('click',()=>{const o=nav.classList.toggle('open');bu.setAttribute('aria-expanded',o?'true':'false');h.classList.add('solid')});
 nav.querySelectorAll('a,button').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');bu.setAttribute('aria-expanded','false')}));
+})();
+</script>
+<script>
+(function(){
+ function ppFill(map){
+  var cf=document.getElementById('contactForm')||document.getElementById('fm');if(!cf)return;
+  Object.keys(map).forEach(function(k){var el=cf.querySelector('[data-l="'+k+'"]');if(!el||map[k]==null)return;
+   if(el.tagName==='SELECT'){var o=[].slice.call(el.options).find(function(o){return o.value===map[k]||o.text===map[k]});if(!o)return;el.value=o.value}else el.value=map[k];
+   el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))});
+ }
+ function ppAdd(ids,key){var s=[];try{s=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+  ids.forEach(function(id){if(s.indexOf(id)>-1)return;var b=document.querySelector('#grid [data-add="'+id+'"]')||document.querySelector('[data-add="'+id+'"]');
+   if(!b){var all=document.querySelector('[data-chip="Todo"]');if(all){all.click();b=document.querySelector('[data-add="'+id+'"]')}}
+   if(b)b.click()});
+ }
+ function ppGo(){var c=document.getElementById('contacto');if(c)c.scrollIntoView({behavior:'smooth'})}
+
+ var $=function(i){return document.getElementById(i)};
+ var num=function(s){return parseInt(String(s).replace(/\D/g,''),10)||0};
+ var clp=function(n){return '$'+Math.round(n).toLocaleString('es-CL')};
+ function fillCom(){var src=$('fCom');if(!src)return;var v=$('vaC').value;$('vaC').innerHTML='<option value="">Cualquiera</option>'+[].slice.call(src.options).filter(function(o){return o.value}).map(function(o){return '<option>'+o.text+'</option>'}).join('');$('vaC').value=v}
+ function calc(){var r=num($('vaR').value),li=[];
+  $('vaBig').textContent=r?clp(Math.floor(r/3/1000)*1000):'—';
+  li.push(($('vaD').value)+($('vaC').value?' en '+$('vaC').value:' en cualquier comuna'));
+  if($('vaM').value==='Sí')li.push('Que acepte mascotas');if($('vaE').value==='Lo necesito')li.push('Con estacionamiento');
+  if(!r)li.unshift('Escribe la renta líquida para calcular');
+  $('vaList').innerHTML=li.map(function(x){return '<li>'+x+'</li>'}).join('');}
+ $('vaR').addEventListener('input',function(){var n=num(this.value);this.value=n?n.toLocaleString('es-CL'):'';calc()});
+ ['vaC','vaD','vaM','vaE'].forEach(function(i){$(i).addEventListener('change',calc)});
+ fillCom();setTimeout(function(){fillCom();calc()},1500);calc();
+ function desc(){var r=num($('vaR').value),p=[$('vaD').value];if($('vaC').value)p.push('en '+$('vaC').value);if($('vaM').value==='Sí')p.push('que acepte mascotas');if($('vaE').value==='Lo necesito')p.push('con estacionamiento');if(r)p.push('arriendo de hasta '+clp(Math.floor(r/3/1000)*1000));return 'Busco '+p.join(', ')+'.'}
+ $('vaGo').addEventListener('click',function(){ppFill({'Quiero':'Arrendar una propiedad','Comuna':$('vaC').value||null,'Lo que busca':desc()});ppGo()});
+ $('vaVer').addEventListener('click',function(){var set=function(id,v){var e=$(id);if(!e)return;e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))};
+  set('fOp','Arriendo');set('fCom',$('vaC').value);set('fDor',{'1 dormitorio':'1','2 dormitorios':'2','3 o más':'3'}[$('vaD').value]);set('fEst',$('vaE').value==='Lo necesito'?'1':'');
+  $('propiedades').scrollIntoView({behavior:'smooth'})});
 })();
 </script>
 <script src="visita.js" defer></script>
