@@ -55,16 +55,18 @@ header.solid{background:rgba(22,19,46,.95);backdrop-filter:blur(12px);-webkit-ba
 }
 /* hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;color:#fff;overflow:hidden;background:var(--ink);padding:110px 0 44px}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(22,19,46,.86),rgba(22,19,46,.55) 55%,rgba(22,19,46,.15)),linear-gradient(180deg,rgba(22,19,46,.2),rgba(22,19,46,0) 40%,rgba(22,19,46,.45))}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(1.06) saturate(1.12)}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(22,19,46,.38),rgba(22,19,46,.08) 50%,rgba(22,19,46,0)),linear-gradient(180deg,rgba(22,19,46,.32),rgba(22,19,46,0) 22%,rgba(22,19,46,0) 72%,rgba(22,19,46,.3))}
+.hbox{max-width:690px;background:rgba(22,19,46,.6);border:1px solid rgba(255,255,255,.16);border-radius:28px;padding:34px 36px 36px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 24px 60px rgba(14,12,30,.35)}
+@media(max-width:640px){.hbox{padding:24px 20px 26px;border-radius:22px}}
 .hero .wrap{position:relative;z-index:2}
 .xmas{display:inline-flex;align-items:center;gap:8px;background:var(--yl);color:var(--ink);font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px;margin-bottom:18px}
-.hero h1{font-size:clamp(40px,7.2vw,78px);max-width:820px;text-shadow:0 2px 18px rgba(0,0,0,.4)}
+.hero h1{font-size:clamp(36px,6.2vw,66px);max-width:820px;text-shadow:0 2px 18px rgba(0,0,0,.4)}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--cy),var(--m) 55%,var(--yl));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.lead{color:#EDEBFA;font-size:clamp(17px,2.2vw,21px);max-width:600px;margin-top:20px}
 .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
-.pts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:54px;max-width:900px}
-.pt{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:13px 15px;font-weight:700;font-size:15px;line-height:1.25;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px;max-width:900px}
+.pt{display:flex;align-items:center;gap:10px;background:rgba(22,19,46,.55);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:13px 15px;font-weight:700;font-size:15px;line-height:1.25;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .pt svg{font-size:22px;color:var(--yl)}
 @media(max-width:820px){.pts{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.pts{margin-top:34px}.cta .btn{width:100%}}
@@ -76,13 +78,25 @@ header.solid{background:rgba(22,19,46,.95);backdrop-filter:blur(12px);-webkit-ba
 .card{position:relative;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 8px 28px rgba(22,19,46,.08);border:1px solid rgba(22,19,46,.06);display:flex;flex-direction:column;transition:.25s}
 .card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(22,19,46,.14)}
 .card .ph{aspect-ratio:4/3;overflow:hidden;background:var(--bg)}
-.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .ph{position:relative}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease,opacity .25s ease,object-position .55s ease}
+.card .ph img.sw{opacity:0}
+.ncol{position:absolute;right:12px;bottom:12px;z-index:2;background:rgba(255,255,255,.92);color:var(--ink);font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;display:flex;align-items:center;gap:6px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.ncol .rb{width:14px;height:14px;border-radius:50%;background:conic-gradient(#E0218A,#FFC93C,#2DBE60,#14B5D8,#3B4CCA,#E0218A)}
+.vr{position:absolute;left:12px;bottom:12px;z-index:2;background:rgba(22,19,46,.72);color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;display:none}
+.vr.on{display:block}
+.var{width:100%;margin-top:6px}
+.var label{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:5px}
+.vsel{position:relative}
+.vsel .dot{position:absolute;left:12px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px #CFCDE0;pointer-events:none;transition:background .25s}
+.vsel select{padding:10px 36px 10px 42px;font-size:15px;font-weight:600;border-radius:12px;appearance:none;-webkit-appearance:none;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2316132E' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;cursor:pointer}
+.vsel.nodot select{padding-left:14px}.vsel.nodot .dot{display:none}
 .card .ph.ill{display:grid;place-items:center;background:linear-gradient(135deg,var(--m),#7B3FD0 55%,var(--cy))}
 .card .ph.ill .i{width:76px;height:76px;color:#fff;stroke-width:1.4;opacity:.95}
 .card .bd{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1;align-items:flex-start}
 .card .cat{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--cy)}
 .card h3{font-size:20px}.card p{color:var(--mut);font-size:15.5px;line-height:1.5;flex:1}
-.card .btn{margin-top:10px}
+.card .btn{margin-top:12px}
 .small{font-size:14px;color:var(--mut);margin-top:20px}
 /* split */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
@@ -154,6 +168,31 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(224,33,138,.25);b
 .q.on .pl{transform:rotate(135deg)}
 .q .a{max-height:0;overflow:hidden;transition:max-height .3s;padding:0 20px;color:var(--mut)}
 .q.on .a{max-height:220px}.q .a p{padding-bottom:18px}
+/* aparición al hacer scroll */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+/* franja */
+.mq{background:var(--m);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font-weight:800;font-size:17px;letter-spacing:.02em}
+.mq .tr{display:inline-flex;gap:34px;padding-right:34px;animation:mq 38s linear infinite}
+.mq span{display:inline-flex;align-items:center;gap:34px}.mq span:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--yl)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.mq .tr{animation:none}}
+/* arma tu diseño */
+.dz{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;margin-top:36px}
+@media(max-width:900px){.dz{grid-template-columns:1fr;gap:24px}}
+.stage{position:relative;background:radial-gradient(circle at 50% 42%,#fff 0,#EEEDF7 62%,#E1DFEE 100%);border-radius:28px;aspect-ratio:1/1;box-shadow:inset 0 0 0 1px rgba(22,19,46,.06),0 20px 48px rgba(22,19,46,.12);overflow:hidden;max-width:560px;width:100%;justify-self:center}
+.stage svg{width:100%;height:100%;display:block}
+.stage .lbl{position:absolute;left:16px;top:16px;background:var(--ink);color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.dctl{background:#fff;border-radius:24px;padding:26px;box-shadow:0 14px 40px rgba(22,19,46,.1);border:1px solid rgba(22,19,46,.06);display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.dctl .f.full{grid-column:1/-1}
+.up{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.up input{display:none}
+.up .btn{background:var(--bg);border:1.5px dashed #BDBAD6;color:var(--ink);font-size:15px;padding:11px 16px}
+.up .btn:hover{border-color:var(--m);color:var(--m)}
+.up small,.dctl small{font-size:13px;color:var(--mut)}
+.dctl .send{margin-top:2px}
+@media(max-width:640px){.dctl{grid-template-columns:1fr;padding:20px 16px}}
 footer{background:var(--ink);color:#C9C6E4;padding:40px 0 30px}
 footer .top{display:flex;flex-wrap:wrap;gap:22px 40px;justify-content:space-between;align-items:center}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
@@ -179,6 +218,7 @@ footer p{font-size:14px;margin-top:24px;padding-top:20px;border-top:1px solid rg
 <symbol id="i-ok" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
 <symbol id="i-l" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
 <symbol id="i-r" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
 </defs></svg>
 
@@ -186,17 +226,19 @@ footer p{font-size:14px;margin-top:24px;padding-top:20px;border-top:1px solid rg
 <a class="logo" href="#top" aria-label="KREAIMAGEN"><span class="mk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>KREA<span>IMAGEN</span></b><small>Estampados · Antofagasta</small></span></a>
 <button class="burger" id="bg" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav class="links" id="lk">
-<a href="#catalogo">Catálogo</a><a href="#empresas">Empresas</a><a href="#como">Cómo pedir</a><a href="#galeria">Trabajos</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
+<a href="#catalogo">Catálogo</a><a href="#disena">Diseña</a><a href="#empresas">Empresas</a><a href="#como">Cómo pedir</a><a href="#galeria">Trabajos</a><a href="#contacto">Contacto</a>
 <a class="btn btn-m" href="#contacto"><svg class="i"><use href="#i-chat"/></svg>Cotiza gratis</a>
 </nav></div></header>
 
 <section class="hero" id="top">
 <video id="hv" muted playsinline preload="auto" poster="kreaimagen_poster.jpg"><source src="kreaimagen_video.mp4" type="video/mp4"></video>
 <div class="wrap">
+<div class="hbox">
 <span class="xmas"><svg class="i"><use href="#i-gift"/></svg>Reconocimientos y regalos para este fin de año</span>
 <h1>Reconoce, regala y <em>haz brillar tu marca</em></h1>
 <p class="lead">Estampados y regalos corporativos en Antofagasta: galvanos, medallas, polerones, lápices y regalos con tu logo, para empresas, instituciones, colegios, clubes y eventos.</p>
-<div class="cta"><a class="btn btn-m" href="#contacto"><svg class="i"><use href="#i-chat"/></svg>Cotiza tu pedido</a><a class="btn btn-line" href="#catalogo">Ver catálogo</a></div>
+<div class="cta"><a class="btn btn-m" href="#contacto"><svg class="i"><use href="#i-chat"/></svg>Cotiza tu pedido</a><a class="btn btn-line" href="#disena">Diseña el tuyo</a></div>
+</div>
 <div class="pts">
 <div class="pt"><svg class="i"><use href="#i-medal"/></svg>Galvanos y medallas</div>
 <div class="pt"><svg class="i"><use href="#i-shirt"/></svg>Polerones</div>
@@ -204,16 +246,34 @@ footer p{font-size:14px;margin-top:24px;padding-top:20px;border-top:1px solid rg
 <div class="pt"><svg class="i"><use href="#i-brief"/></svg>Empresas y colegios</div>
 </div></div></section>
 
+<div class="mq" aria-hidden="true"><div class="tr" id="mqt"></div></div>
+
 <section class="sec" id="catalogo"><div class="wrap">
 <span class="kick"><span class="dots"><i></i><i></i><i></i></span>Catálogo</span><h2>Elige qué quieres personalizar</h2>
-<p class="lead">Elige un producto, cuéntanos tu idea y te confirmamos diseño, valor y plazo por WhatsApp.</p>
+<p class="lead">Elige el producto y su color en el menú de cada tarjeta. Te confirmamos diseño, valor y plazo por WhatsApp.</p>
 <div class="chips" id="chips" role="tablist" aria-label="Filtrar catálogo"></div>
 <div class="grid" id="grid"></div>
-<p class="small">Productos y fotos del catálogo de KREAIMAGEN.</p>
+<p class="small">Productos y fotos del catálogo de KREAIMAGEN. Los colores marcados como "vista referencial" son una simulación del tono.</p>
 </div></section>
 
+<section class="sec alt" id="disena"><div class="wrap">
+<span class="kick"><span class="dots"><i></i><i></i><i></i></span>Arma tu diseño</span><h2>Mira cómo queda antes de pedir</h2>
+<p class="lead">Elige el producto y el color, escribe tu frase o sube tu logo, y cotiza ese mismo diseño con un clic.</p>
+<div class="dz">
+<div class="stage rv"><span class="lbl">Vista previa</span><svg id="mk" viewBox="0 0 400 400" role="img" aria-label="Vista previa del producto personalizado"></svg></div>
+<div class="dctl rv" id="dctl">
+<div class="f"><label for="d-prod">Producto</label><select id="d-prod"></select></div>
+<div class="f"><label for="d-col">Color</label><div class="vsel"><span class="dot" id="d-dot"></span><select id="d-col"></select></div></div>
+<div class="f full"><label for="d-txt">Tu frase o nombre</label><input id="d-txt" maxlength="28" value="Mi equipo 2026" placeholder="Ej: Curso 4°B · Generación 2026"></div>
+<div class="f"><label for="d-tc">Color del texto</label><select id="d-tc"><option value="auto">Automático</option><option value="#FFFFFF">Blanco</option><option value="#16132E">Negro</option><option value="#E0218A">Fucsia</option><option value="#FFC93C">Amarillo</option><option value="#C9A227">Dorado</option></select></div>
+<div class="f"><label for="d-font">Letra</label><select id="d-font"><option value="900|Inter,Segoe UI,Arial,sans-serif">Moderna</option><option value="700|Georgia,Times New Roman,serif">Elegante</option><option value="700|Brush Script MT,Segoe Script,cursive">Manuscrita</option><option value="900|Impact,Arial Black,sans-serif">Deportiva</option></select></div>
+<div class="f full"><label>Tu logo o foto <span style="font-weight:400;color:var(--mut)">(opcional)</span></label><div class="up"><label class="btn" for="d-logo"><svg class="i"><use href="#i-up"/></svg>Subir imagen</label><input type="file" id="d-logo" accept="image/*"><button type="button" class="btn btn-sm" id="d-rm" style="display:none;background:transparent;color:var(--mut);padding:8px 10px">Quitar</button></div><small>Tu imagen solo se ve en tu pantalla, no se sube a internet.</small></div>
+<div class="send"><button class="btn btn-m" type="button" id="d-go"><svg class="i"><use href="#i-chat"/></svg>Cotizar este diseño</button><small>La vista es referencial: KREAIMAGEN te envía el diseño final para aprobar.</small></div>
+</div>
+</div></div></section>
+
 <section class="sec alt" id="regalos"><div class="wrap split rev">
-<div class="pic"><img src="kreaimagen_reconocimientos.jpg" alt="Galvano, medallas y regalos corporativos con logo" loading="lazy"></div>
+<div class="pic rv"><img src="kreaimagen_reconocimientos.jpg" alt="Galvano, medallas y regalos corporativos con logo" loading="lazy"></div>
 <div class="about"><span class="kick"><span class="dots"><i></i><i></i><i></i></span>Reconocimientos de fin de año</span><h2>Premia a quienes lo hicieron posible</h2>
 <p>Galvanos grabados, medallas con tu logo y regalos para cierres de año, premiaciones, aniversarios y eventos. Ideal para empresas, instituciones, colegios y clubes deportivos.</p>
 <ul class="ticks"><li><svg class="i"><use href="#i-ok"/></svg>Galvanos con nombre, cargo y logo</li><li><svg class="i"><use href="#i-ok"/></svg>Medallas para premiaciones y deportes</li><li><svg class="i"><use href="#i-ok"/></svg>Ves el diseño antes de producir</li></ul>
@@ -225,22 +285,22 @@ footer p{font-size:14px;margin-top:24px;padding-top:20px;border-top:1px solid rg
 <p>Lápices, tazones, botellas y termos, jockeys, libretas y polerones con el logo de tu empresa, tu colegio o tu club. Para regalar a clientes y equipos, o para campañas internas, como las de seguridad.</p>
 <ul class="ticks"><li><svg class="i"><use href="#i-ok"/></svg>Pedidos por cantidad</li><li><svg class="i"><use href="#i-ok"/></svg>Diseño a pedido, revisado contigo</li><li><svg class="i"><use href="#i-ok"/></svg>Para empresas, eventos, colegios y clubes</li></ul>
 <a class="btn btn-m" href="#contacto" data-pick="Regalos corporativos">Cotizar para mi empresa</a></div>
-<div class="pic"><img src="kreaimagen_lapices_empresas.jpg" alt="Lápices personalizados con logos y mensajes" loading="lazy"></div>
+<div class="pic rv"><img src="kreaimagen_lapices_empresas.jpg" alt="Lápices personalizados con logos y mensajes" loading="lazy"></div>
 </div></section>
 
 <section class="sec alt" id="como"><div class="wrap">
 <span class="kick"><span class="dots"><i></i><i></i><i></i></span>Cómo pedir</span><h2>Pedir es simple</h2>
 <div class="steps">
-<div class="step"><span class="n">01</span><h3>Cuéntanos tu idea</h3><p>Producto, cantidad y tu foto, frase o logo.</p></div>
-<div class="step"><span class="n">02</span><h3>Ves el diseño</h3><p>Te mostramos cómo quedará antes de estampar.</p></div>
-<div class="step"><span class="n">03</span><h3>Confirmas</h3><p>Valor, plazo y forma de entrega, contigo.</p></div>
-<div class="step"><span class="n">04</span><h3>Retiras o te llega</h3><p>Retiro en Antofagasta o despacho a coordinar.</p></div>
+<div class="step rv"><span class="n">01</span><h3>Cuéntanos tu idea</h3><p>Producto, cantidad y tu foto, frase o logo.</p></div>
+<div class="step rv"><span class="n">02</span><h3>Ves el diseño</h3><p>Te mostramos cómo quedará antes de estampar.</p></div>
+<div class="step rv"><span class="n">03</span><h3>Confirmas</h3><p>Valor, plazo y forma de entrega, contigo.</p></div>
+<div class="step rv"><span class="n">04</span><h3>Retiras o te llega</h3><p>Retiro en Antofagasta o despacho a coordinar.</p></div>
 </div></div></section>
 
 <section class="sec" id="galeria"><div class="wrap">
 <span class="kick"><span class="dots"><i></i><i></i><i></i></span>Trabajos</span><h2>Así quedan los estampados</h2>
 <p class="lead">Galvanos, regalos, polerones y más, hechos por KREAIMAGEN en Antofagasta.</p>
-<div class="gal" id="gal"></div>
+<div class="rv gal" id="gal"></div>
 </div></section>
 <div class="lb" id="lb"><button class="x" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button><button class="p" aria-label="Anterior"><svg class="i"><use href="#i-l"/></svg></button><img id="lbi" alt=""><button class="n" aria-label="Siguiente"><svg class="i"><use href="#i-r"/></svg></button></div>
 
@@ -248,7 +308,7 @@ footer p{font-size:14px;margin-top:24px;padding-top:20px;border-top:1px solid rg
 <div><span class="kick" style="color:var(--yl)"><span class="dots"><i></i><i></i><i></i></span>Asistente 24/7</span><h2>Cotiza a cualquier hora</h2>
 <p class="lead">El asistente de KREAIMAGEN responde dudas sobre los productos y deja tu pedido listo para que te contacten. Ábrelo con el botón de chat, abajo a la derecha.</p>
 <ul class="ticks"><li><svg class="i"><use href="#i-ok"/></svg>Cuéntale qué quieres personalizar</li><li><svg class="i"><use href="#i-ok"/></svg>Te pregunta la cantidad y para cuándo</li><li><svg class="i"><use href="#i-ok"/></svg>Deja tus datos y te responden por WhatsApp</li></ul></div>
-<div class="chat" aria-label="Ejemplo de conversación con el asistente">
+<div class="chat rv" aria-label="Ejemplo de conversación con el asistente">
 <div class="top"><i></i> Asistente KREAIMAGEN</div>
 <div class="msgs">
 <div class="m bot">¡Hola! Soy el asistente de KREAIMAGEN. ¿Qué necesitas: reconocimientos, regalos corporativos o algo estampado?</div>
@@ -261,7 +321,7 @@ footer p{font-size:14px;margin-top:24px;padding-top:20px;border-top:1px solid rg
 
 <section class="sec alt" id="preguntas"><div class="wrap">
 <span class="kick"><span class="dots"><i></i><i></i><i></i></span>Dudas</span><h2>Preguntas frecuentes</h2>
-<div class="faq">
+<div class="rv faq">
 <div class="q"><button aria-expanded="false">¿Cuánto cuesta personalizar un producto?<span class="pl">+</span></button><div class="a"><p>Depende del producto, el diseño y la cantidad. Cuéntanos tu idea y te cotizamos sin costo por WhatsApp.</p></div></div>
 <div class="q"><button aria-expanded="false">¿Puedo enviar mi propia foto o logo?<span class="pl">+</span></button><div class="a"><p>Sí. Nos lo envías por WhatsApp y te mostramos cómo quedará antes de estampar.</p></div></div>
 <div class="q"><button aria-expanded="false">¿Hacen galvanos y medallas con nombre y logo?<span class="pl">+</span></button><div class="a"><p>Sí. Galvanos grabados con nombre, cargo y logo, y medallas con tu logo al centro, para premiaciones, colegios, eventos y deportes.</p></div></div>
@@ -283,6 +343,7 @@ footer p{font-size:14px;margin-top:24px;padding-top:20px;border-top:1px solid rg
 <div class="f"><label for="f-nombre">Nombre *</label><input id="f-nombre" data-l="Nombre" autocomplete="name" placeholder="Tu nombre"></div>
 <div class="f"><label for="f-tel">WhatsApp *</label><input id="f-tel" data-l="WhatsApp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 ..."></div>
 <div class="f"><label for="f-prod">¿Qué quieres personalizar? *</label><select id="f-prod" data-l="Producto"></select></div>
+<div class="f"><label for="f-color">Color o modelo</label><select id="f-color" data-l="Color"></select></div>
 <div class="f"><label for="f-para">¿Para qué es?</label><select id="f-para" data-l="Es para"></select></div>
 <div class="f"><label for="f-cant">Cantidad</label><select id="f-cant" data-l="Cantidad"></select></div>
 <div class="f"><label for="f-dis">¿Tienes tu diseño?</label><select id="f-dis" data-l="Diseño"></select></div>
@@ -296,32 +357,66 @@ footer p{font-size:14px;margin-top:24px;padding-top:20px;border-top:1px solid rg
 
 <footer><div class="wrap">
 <div class="top"><a class="logo" href="#top"><span class="mk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>KREA<span>IMAGEN</span></b><small>Estampados · Antofagasta</small></span></a>
-<nav aria-label="Menú del pie"><a href="#catalogo">Catálogo</a><a href="#empresas">Empresas</a><a href="#como">Cómo pedir</a><a href="#galeria">Trabajos</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a></nav></div>
+<nav aria-label="Menú del pie"><a href="#catalogo">Catálogo</a><a href="#disena">Diseña</a><a href="#empresas">Empresas</a><a href="#como">Cómo pedir</a><a href="#galeria">Trabajos</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a></nav></div>
 <p>KREAIMAGEN · Estampados y productos personalizados · Antofagasta · www.kreaimagen.cl · © 2026</p>
 </div></footer>
 
 <script>
 (function(){
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+/* Catálogo: cada producto con su menú de color o modelo.
+   img = foto propia de ese color; spot = foco sobre esa parte de la foto; ref = tono simulado (vista referencial) */
 var P=[
- {n:'Galvanos personalizados',c:'Reconocimientos',img:'galvano',d:'De vidrio o acrílico, grabados con nombre, cargo y logo, en caja de regalo.',pick:'Galvanos'},
- {n:'Medallas de reconocimiento',c:'Reconocimientos',img:'medallas',d:'Con tu logo al centro, para premiaciones, colegios, eventos y deportes.',pick:'Medallas'},
- {n:'Regalos de fin de año',c:'Empresas',img:'cajas',d:'Cajas armadas con tazones, botellas, jockeys y libretas con tu logo, para clientes y colaboradores.',pick:'Regalos corporativos'},
- {n:'Lápices personalizados',c:'Empresas',img:'lapices',d:'Con tu logo o tu mensaje. Para empresas, eventos, campañas y colegios.',pick:'Lápices personalizados'},
- {n:'Tazones con tu logo',c:'Empresas',img:'tazones',ref:1,d:'Con tu logo, foto o frase. Un regalo que se usa todos los días.',pick:'Tazones'},
- {n:'Botellas y termos',c:'Empresas',img:'botellas',d:'Con tu marca, para regalos corporativos y eventos.',pick:'Botellas y termos'},
- {n:'Polerones personalizados',c:'Ropa y accesorios',img:'polerones',d:'Diseño a todo color, adelante y atrás, para clubes, equipos, cursos y empresas.',pick:'Polerones'},
- {n:'Mochilas saco',c:'Ropa y accesorios',img:'mochilas',d:'Con cordón, en varios colores y con tu diseño sublimado. Para eventos, colegios y deportes.',pick:'Mochilas saco'}
+ {n:'Galvanos personalizados',c:'Reconocimientos',img:'galvano',d:'De vidrio o acrílico, grabados con nombre, cargo y logo, en caja de regalo.',pick:'Galvanos',
+  vl:'Material',v:[{n:'Vidrio'},{n:'Acrílico'}]},
+ {n:'Medallas de reconocimiento',c:'Reconocimientos',img:'medallas',d:'Con tu logo al centro, para premiaciones, colegios, eventos y deportes.',pick:'Medallas',
+  vl:'Terminación',v:[{n:'Dorada',h:'#D4A72C',spot:'18% 74%'},{n:'Plateada',h:'#BFC3CB',spot:'50% 74%'},{n:'Bronce',h:'#B8733E',spot:'82% 74%'}]},
+ {n:'Regalos de fin de año',c:'Empresas',img:'cajas',d:'Cajas armadas con tazones, botellas, jockeys y libretas con tu logo, para clientes y colaboradores.',pick:'Regalos corporativos',
+  vl:'Caja',v:[{n:'Caja negra',h:'#1E1E24',spot:'64% 52%'},{n:'Caja roja',h:'#D3302F',spot:'20% 68%'}]},
+ {n:'Lápices personalizados',c:'Empresas',img:'lapices',d:'Con tu logo o tu mensaje. Para empresas, eventos, campañas y colegios.',pick:'Lápices personalizados',
+  vl:'Color',v:[{n:'Blanco',h:'#FFFFFF'},{n:'Azul',h:'#1F5FD1',img:'g_lapices',spot:'31% 50%'},{n:'Negro',h:'#1E1E24',img:'g_lapices',spot:'49% 50%'},{n:'Rojo',h:'#D3302F',img:'g_lapices',spot:'66% 50%'}]},
+ {n:'Tazones con tu logo',c:'Empresas',img:'tazones',ref:1,d:'Con tu logo, foto o frase. Un regalo que se usa todos los días.',pick:'Tazones',
+  vl:'Color',v:[{n:'Blanco',h:'#FFFFFF'},{n:'Interior y asa roja',h:'#D3302F'},{n:'Interior y asa azul',h:'#1F5FD1'},{n:'Interior y asa negra',h:'#1E1E24'},{n:'Interior y asa rosada',h:'#F28DB5'}]},
+ {n:'Botellas y termos',c:'Empresas',img:'botellas',d:'Con tu marca, para regalos corporativos y eventos.',pick:'Botellas y termos',
+  vl:'Modelo',v:[{n:'Botella de acero plateada',h:'#C3C7CE',spot:'30% 56%'},{n:'Vaso térmico blanco',h:'#FFFFFF',spot:'64% 56%'}]},
+ {n:'Polerones personalizados',c:'Ropa y accesorios',img:'polerones',d:'Diseño a todo color, adelante y atrás, para clubes, equipos, cursos y empresas.',pick:'Polerones',
+  vl:'Color',v:[{n:'Naranjo',h:'#F26A1B'},{n:'Azul rey',h:'#1F4FC9',img:'g_polerones'},{n:'Rojo',h:'#CC1F1F',img:'c_pol_rojo',ref:1},{n:'Verde',h:'#1E8F3A',img:'c_pol_verde',ref:1},{n:'Burdeo',h:'#7A1730',img:'c_pol_burdeo',ref:1},{n:'Gris',h:'#9A9CA3',img:'c_pol_gris',ref:1},{n:'Negro',h:'#1E1E24',img:'c_pol_negro',ref:1}]},
+ {n:'Mochilas saco',c:'Ropa y accesorios',img:'mochilas',d:'Con cordón, en varios colores y con tu diseño sublimado. Para eventos, colegios y deportes.',pick:'Mochilas saco',
+  vl:'Color',v:[{n:'Roja',h:'#D3162F'},{n:'Amarilla',h:'#FFD21F',img:'g_mochilas'},{n:'Azul',h:'#1450E0',img:'c_moc_azul',ref:1},{n:'Celeste',h:'#29B6F0',img:'c_moc_celeste',ref:1},{n:'Fucsia',h:'#E0218A',img:'c_moc_fucsia',ref:1},{n:'Verde',h:'#17B63A',img:'c_moc_verde',ref:1},{n:'Negra',h:'#1E1E24',img:'c_moc_negro',ref:1}]}
 ];
 var CATS=['Todo','Reconocimientos','Empresas','Ropa y accesorios'],cat='Todo';
 var chips=document.getElementById('chips'),grid=document.getElementById('grid');
 chips.innerHTML=CATS.map(function(c){return '<button class="chip" type="button" role="tab" data-chip="'+c+'">'+c+'</button>'}).join('');
+P.forEach(function(p,i){p.i=i;p.sel=0});
+function spotCss(o){return o.spot?'background:radial-gradient(circle at '+o.spot+',rgba(255,255,255,0) 0,rgba(255,255,255,0) 21%,rgba(255,255,255,.72) 31%)':'background:none'}
+function cardHtml(p){var o=p.v[p.sel],hasDot=p.v.some(function(x){return x.h});
+ return '<article class="card rv" data-p="'+p.i+'">'+(p.ref?'<span class="tag">Foto referencial</span>':'')
+ +'<div class="ph"><img src="kreaimagen_'+(o.img||p.img)+'.jpg" alt="'+esc(p.n+' · '+o.n)+'" loading="lazy"><span class="spot" style="position:absolute;inset:0;z-index:1;transition:background .45s;'+spotCss(o)+'"></span>'
+ +(p.v.length>2?'<span class="ncol"><span class="rb"></span>'+p.v.length+' opciones</span>':'')+'<span class="vr'+(o.ref?' on':'')+'">Vista referencial</span></div>'
+ +'<div class="bd"><span class="cat">'+esc(p.c)+'</span><h3>'+esc(p.n)+'</h3><p>'+esc(p.d)+'</p>'
+ +'<div class="var"><label for="v-'+p.i+'">'+esc(p.vl)+'</label><div class="vsel'+(hasDot?'':' nodot')+'"><span class="dot" style="background:'+(o.h||'transparent')+'"></span><select id="v-'+p.i+'" data-v="'+p.i+'">'
+ +p.v.map(function(x,j){return '<option value="'+j+'"'+(j===p.sel?' selected':'')+'>'+esc(x.n)+'</option>'}).join('')+'</select></div></div>'
+ +'<button class="btn btn-ink btn-sm" type="button" data-pick="'+esc(p.pick)+'" data-col="'+esc(o.n)+'">Cotizar</button></div></article>'}
 function render(){
  chips.querySelectorAll('.chip').forEach(function(b){var on=b.dataset.chip===cat;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
- grid.innerHTML=P.filter(function(p){return cat==='Todo'||p.c===cat}).map(function(p){return '<article class="card">'+(p.ref?'<span class="tag">Foto referencial</span>':'')+(p.img?'<div class="ph"><img src="kreaimagen_'+p.img+'.jpg" alt="'+esc(p.n)+'" loading="lazy"></div>':'<div class="ph ill" role="img" aria-label="'+esc(p.n)+'"><svg class="i"><use href="#i-'+p.ic+'"/></svg></div>')+'<div class="bd"><span class="cat">'+esc(p.c)+'</span><h3>'+esc(p.n)+'</h3><p>'+esc(p.d)+'</p><button class="btn btn-ink btn-sm" type="button" data-pick="'+esc(p.pick)+'">Cotizar</button></div></article>'}).join('');
+ grid.innerHTML=P.filter(function(p){return cat==='Todo'||p.c===cat}).map(cardHtml).join('');
+ grid.querySelectorAll('.rv').forEach(watch);
 }
-render();
+grid.addEventListener('change',function(e){var s=e.target.closest('[data-v]');if(!s)return;var p=P[+s.dataset.v];p.sel=+s.value;var o=p.v[p.sel],card=s.closest('.card'),img=card.querySelector('.ph img'),src='kreaimagen_'+(o.img||p.img)+'.jpg';
+ card.querySelector('.dot').style.background=o.h||'transparent';card.querySelector('.vr').classList.toggle('on',!!o.ref);card.querySelector('.spot').setAttribute('style','position:absolute;inset:0;z-index:1;transition:background .45s;'+spotCss(o));
+ var b=card.querySelector('[data-pick]');b.dataset.col=o.n;img.alt=p.n+' · '+o.n;
+ if(img.getAttribute('src')!==src){img.classList.add('sw');var nw=new Image();nw.onload=nw.onerror=function(){img.src=src;img.classList.remove('sw')};nw.src=src}});
 chips.addEventListener('click',function(e){var b=e.target.closest('[data-chip]');if(b){cat=b.dataset.chip;render()}});
+/* precarga suave de las fotos de colores */
+setTimeout(function(){P.forEach(function(p){p.v.forEach(function(o){if(o.img){var im=new Image();im.src='kreaimagen_'+o.img+'.jpg'}})})},2500);
+/* aparición al hacer scroll */
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'}):null;
+function watch(el){if(io)io.observe(el);else el.classList.add('in')}
+document.querySelectorAll('.rv').forEach(watch);
+render();
+/* franja */
+document.getElementById('mqt').innerHTML=(function(){var w=['Galvanos','Medallas','Polerones','Lápices','Tazones','Botellas y termos','Mochilas saco','Regalos corporativos','Hecho en Antofagasta'].map(function(x){return '<span>'+x+'</span>'}).join('');return w+w})();
+/* formulario */
 var O={prod:['Galvanos','Medallas','Regalos corporativos','Lápices personalizados','Tazones','Botellas y termos','Jockeys','Libretas','Polerones','Mochilas saco','Otro producto'],
  para:['Reconocimiento o premiación','Regalo de fin de año para clientes o equipo','Colegio o curso','Club o equipo deportivo','Evento o campaña','Regalo personal'],
  cant:['1 unidad','2 a 10','11 a 50','51 a 100','Más de 100'],
@@ -329,10 +424,56 @@ var O={prod:['Galvanos','Medallas','Regalos corporativos','Lápices personalizad
  ent:['Retiro en Antofagasta','Despacho en Antofagasta','Envío a otra ciudad','Aún no lo sé'],
  cuando:['Lo antes posible','Para Navidad','Este mes','El próximo mes','Solo estoy cotizando']};
 Object.keys(O).forEach(function(k){var s=document.getElementById('f-'+k);s.innerHTML='<option value="">Selecciona una opción</option>'+O[k].map(function(x){return '<option>'+x+'</option>'}).join('')});
-var fm=document.getElementById('fm');
+var fm=document.getElementById('fm'),fprod=document.getElementById('f-prod'),fcol=document.getElementById('f-color');
+function colorsFor(pick){var p=P.filter(function(x){return x.pick===pick})[0];return p?p.v.map(function(x){return x.n}):[]}
+function fillColors(keep){var c=colorsFor(fprod.value);fcol.innerHTML='<option value="">'+(fprod.value?(c.length?'Selecciona una opción':'A definir al cotizar'):'Primero elige el producto')+'</option>'+c.map(function(x){return '<option>'+esc(x)+'</option>'}).join('');fcol.disabled=!c.length;if(keep&&c.indexOf(keep)>-1)fcol.value=keep}
+fprod.addEventListener('change',function(){fillColors()});fillColors();
 function mark(){fm.querySelectorAll('select').forEach(function(x){x.classList.toggle('empty',!x.value)})}
 fm.addEventListener('change',mark);mark();
-document.addEventListener('click',function(e){var b=e.target.closest('[data-pick]');if(!b)return;e.preventDefault();document.getElementById('f-prod').value=b.dataset.pick;mark();document.getElementById('contacto').scrollIntoView({behavior:'smooth'})});
+function goForm(pick,col,idea){fprod.value=pick;fillColors(col);if(idea!=null){document.getElementById('f-msg').value=idea}mark();document.getElementById('contacto').scrollIntoView({behavior:'smooth'})}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-pick]');if(!b)return;e.preventDefault();goForm(b.dataset.pick,b.dataset.col)});
+/* Arma tu diseño: vista previa en el navegador (la imagen no sale del equipo) */
+var D={
+ 'Polerones':{lbl:'Polerón',cols:['Negro','Azul rey','Rojo','Verde','Burdeo','Gris','Naranjo'],area:{x:200,y:206,w:124,h:110}},
+ 'Tazones':{lbl:'Tazón',cols:['Blanco','Interior y asa roja','Interior y asa azul','Interior y asa negra','Interior y asa rosada'],area:{x:184,y:236,w:150,h:120}},
+ 'Botellas y termos':{lbl:'Botella',cols:['Botella de acero plateada','Vaso térmico blanco'],area:{x:200,y:262,w:104,h:120}},
+ 'Mochilas saco':{lbl:'Mochila saco',cols:['Roja','Amarilla','Azul','Celeste','Fucsia','Verde','Negra'],area:{x:200,y:236,w:150,h:130}}
+};
+function hexOf(pick,name){var p=P.filter(function(x){return x.pick===pick})[0],o=p&&p.v.filter(function(x){return x.n===name})[0];return o&&o.h||'#FFFFFF'}
+function lum(h){h=h.replace('#','');var r=parseInt(h.substr(0,2),16),g=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16);return (r*299+g*587+b*114)/255000}
+function shade(h,f){h=h.replace('#','');var c=[0,2,4].map(function(i){var v=parseInt(h.substr(i,2),16);v=f<0?v*(1+f):v+(255-v)*f;return Math.max(0,Math.min(255,Math.round(v)))});return '#'+c.map(function(v){return ('0'+v.toString(16)).slice(-2)}).join('')}
+var defs='<defs><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".35" stop-color="#fff" stop-opacity=".16"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".26"/></linearGradient><linearGradient id="met" x1="0" x2="1"><stop offset="0" stop-color="#8E939B"/><stop offset=".3" stop-color="#F3F4F6"/><stop offset=".55" stop-color="#B9BEC6"/><stop offset=".8" stop-color="#E6E8EB"/><stop offset="1" stop-color="#7E838B"/></linearGradient><filter id="ds" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#16132E" flood-opacity=".18"/></filter></defs>';
+function shapes(prod,col){var c=hexOf(prod,col),d=shade(c,-.25),l=shade(c,.18);
+ if(prod==='Polerones'){var body='M128 96C150 70 250 70 272 96L330 122C344 128 352 140 356 156L384 300L340 312L312 196L310 368C250 380 150 380 90 368L88 196L60 312L16 300L44 156C48 140 56 128 70 122Z';
+  return '<g filter="url(#ds)"><path d="M120 104C120 40 280 40 280 104C268 70 132 70 120 104Z" fill="'+d+'"/><path d="'+body+'" fill="'+c+'"/><path d="'+body+'" fill="url(#sh)"/>'
+  +'<path d="M150 98C160 150 240 150 250 98C232 82 168 82 150 98Z" fill="'+shade(c,-.45)+'"/><path d="M186 140L183 196M214 140L217 196" stroke="'+l+'" stroke-width="4" stroke-linecap="round"/>'
+  +'<path d="M138 292H262L276 344H124Z" fill="none" stroke="'+d+'" stroke-width="3"/><path d="M90 356C150 368 250 368 310 356" stroke="'+d+'" stroke-width="10" fill="none" opacity=".6"/><path d="M18 290L60 302M340 302L382 290" stroke="'+d+'" stroke-width="12" stroke-linecap="round" opacity=".6"/></g>'}
+ if(prod==='Tazones'){var w='#FFFFFF',inr=col==='Blanco'?'#E9E8EF':c,asa=col==='Blanco'?'#F4F4F7':c;
+  return '<g filter="url(#ds)"><path d="M300 170C372 168 372 300 300 300" fill="none" stroke="'+asa+'" stroke-width="26" stroke-linecap="round"/><path d="M300 170C372 168 372 300 300 300" fill="none" stroke="#000" stroke-opacity=".08" stroke-width="26" stroke-linecap="round"/>'
+  +'<path d="M84 128H300V318C300 340 284 352 262 352H122C100 352 84 340 84 318Z" fill="'+w+'"/><path d="M84 128H300V318C300 340 284 352 262 352H122C100 352 84 340 84 318Z" fill="url(#sh)" opacity=".7"/>'
+  +'<ellipse cx="192" cy="128" rx="108" ry="22" fill="'+w+'"/><ellipse cx="192" cy="130" rx="96" ry="16" fill="'+inr+'"/><ellipse cx="192" cy="130" rx="96" ry="16" fill="#000" opacity=".12"/></g>'}
+ if(prod==='Botellas y termos'){if(col==='Vaso térmico blanco'){return '<g filter="url(#ds)"><path d="M118 96H282L266 352C265 362 256 368 246 368H154C144 368 135 362 134 352Z" fill="#FFFFFF"/><path d="M118 96H282L266 352C265 362 256 368 246 368H154C144 368 135 362 134 352Z" fill="url(#sh)" opacity=".7"/>'
+  +'<rect x="110" y="70" width="180" height="30" rx="10" fill="url(#met)"/><rect x="122" y="58" width="156" height="16" rx="8" fill="#C8DDF0" opacity=".9"/><path d="M132 340H268L266 356H134Z" fill="url(#met)"/></g>'}
+  var b='M168 92H232V112C232 132 268 150 268 190V350C268 362 258 372 246 372H154C142 372 132 362 132 350V190C132 150 168 132 168 112Z';
+  return '<g filter="url(#ds)"><path d="'+b+'" fill="url(#met)"/><rect x="164" y="40" width="72" height="58" rx="12" fill="url(#met)"/><rect x="164" y="84" width="72" height="8" fill="#6F747C" opacity=".5"/></g>'}
+ var bag='M88 108L312 108L334 352C334 362 326 368 316 368H84C74 368 66 362 66 352Z';
+ return '<g filter="url(#ds)"><path d="M94 112C60 60 92 30 120 70L80 360M306 112C340 60 308 30 280 70L320 360" stroke="#1E1E24" stroke-width="5" fill="none" stroke-linecap="round"/><path d="'+bag+'" fill="'+c+'"/><path d="'+bag+'" fill="url(#sh)"/>'
+  +'<path d="M88 108C110 128 130 100 150 122S190 100 210 122S250 100 270 122S300 104 312 108L314 128C290 140 110 140 86 128Z" fill="'+d+'"/><circle cx="76" cy="356" r="6" fill="#1E1E24"/><circle cx="324" cy="356" r="6" fill="#1E1E24"/></g>'}
+var mk=document.getElementById('mk'),dp=document.getElementById('d-prod'),dc=document.getElementById('d-col'),dt=document.getElementById('d-txt'),dtc=document.getElementById('d-tc'),df=document.getElementById('d-font'),dl=document.getElementById('d-logo'),drm=document.getElementById('d-rm'),logo=null;
+dp.innerHTML=Object.keys(D).map(function(k){return '<option value="'+k+'">'+D[k].lbl+'</option>'}).join('');
+function fillD(){dc.innerHTML=D[dp.value].cols.map(function(x){return '<option>'+esc(x)+'</option>'}).join('')}
+function draw(){var k=dp.value,col=dc.value,a=D[k].area,base=k==='Tazones'||(k==='Botellas y termos')?(col==='Vaso térmico blanco'||k==='Tazones'?'#FFFFFF':'#D9DCE0'):hexOf(k,col);
+ document.getElementById('d-dot').style.background=hexOf(k,col);
+ var tc=dtc.value==='auto'?(lum(base)>.6?'#16132E':'#FFFFFF'):dtc.value,fo=df.value.split('|'),t=dt.value.trim(),ty=a.y+(logo?a.h*.34:0),out=defs+shapes(k,col);
+ if(logo){var ls=logo&&t?a.h*.62:a.h*.9;out+='<image href="'+logo+'" x="'+(a.x-ls/2)+'" y="'+(a.y-(t?a.h*.5:ls/2))+'" width="'+ls+'" height="'+ls+'" preserveAspectRatio="xMidYMid meet"/>'}
+ if(t){var fs=Math.max(13,Math.min(logo?24:34,a.w*1.75/Math.max(t.length,4)));out+='<text x="'+a.x+'" y="'+(ty+fs*.35)+'" text-anchor="middle" font-family="'+fo[1]+'" font-weight="'+fo[0]+'" font-size="'+fs.toFixed(1)+'" fill="'+tc+'">'+esc(t)+'</text>'}
+ if(!t&&!logo)out+='<text x="'+a.x+'" y="'+a.y+'" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15" fill="'+(lum(base)>.6?'#8A87A3':'rgba(255,255,255,.7)')+'">Tu diseño aquí</text>';
+ mk.innerHTML=out}
+dp.addEventListener('change',function(){fillD();draw()});[dc,dtc,df].forEach(function(x){x.addEventListener('change',draw)});dt.addEventListener('input',draw);
+dl.addEventListener('change',function(){var f=dl.files&&dl.files[0];if(!f||!/^image\//.test(f.type))return;var r=new FileReader();r.onload=function(){logo=r.result;drm.style.display='';draw()};r.readAsDataURL(f)});
+drm.addEventListener('click',function(){logo=null;dl.value='';drm.style.display='none';draw()});
+fillD();draw();
+document.getElementById('d-go').addEventListener('click',function(){var t=dt.value.trim();goForm(dp.value,dc.value,(t?'Texto: "'+t+'"':'')+(logo?(t?'. ':'')+'Tengo logo: lo envío por WhatsApp.':''));if(logo){document.getElementById('f-dis').value='Sí, tengo mi foto o logo';mark()}});
 fm.addEventListener('submit',function(e){e.preventDefault();
  var g=function(k){return document.getElementById('f-'+k).value.trim()},ok=document.getElementById('ok');
  if(g('nombre').length<2||g('tel').replace(/\D/g,'').length<8||!g('prod')){ok.textContent='Completa tu nombre, tu WhatsApp y el producto para enviar la cotización.';ok.className='ok on bad';return}
