@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daniela · Psicóloga en Santiago y online</title>
+<meta name="description" content="Atención psicológica para adultos, adolescentes y parejas, presencial en Santiago y online. Pide tu hora por WhatsApp o con el asistente 24/7.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Muestra Multidigital para Daniela, psicóloga (consulta personal, sin nombre de negocio; preparada el 13-dic-2026 por el agente de demos).
+     Lo que contó en su conversación: es psicóloga, atiende en Santiago y su consulta es personal. No dio más detalles.
+     No se pudo confirmar sitio ni redes: tipos de atención, horarios, enfoque, reembolso y textos son de ejemplo.
+     Sin precios. Solo en español. Portada e ilustraciones: dibujo SVG propio (prompt de video para Grok en el aviso a Ruben).
+     Logo: ícono provisional (se reemplaza con su logo y su foto). -->
+<!-- drive-usados: -->
+<style>
+:root{--night:#24403A;--night2:#2E4F47;--gold:#E3B28C;--gold2:#F2CDAE;--ongold:#2A1A0E;--champ:#F7F1E8;--ivory:#FBF8F3;--ink:#1F2A27;--mutedL:#5E6662;--mutedD:#C3D2CC;--line:#3B5E55;--lineL:#E6DDD0;--soft:#F3EDE4;--kick:#9A5B32;--herop:#EEF1EC;--hf:Fraunces;--hdr:rgba(36,64,58,.95);--shade:linear-gradient(90deg,rgba(30,54,48,.9) 0%,rgba(30,54,48,.62) 42%,rgba(30,54,48,0) 70%);--shadem:linear-gradient(180deg,rgba(36,64,58,0) 0%,rgba(36,64,58,0) 44%,rgba(36,64,58,1) 60%)}
+
+
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.6;overflow-x:clip;font-size:16px}
+a{color:inherit;text-decoration:none}img,svg{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:var(--hf),Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .25s}
+header.solid{background:var(--hdr);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1180px;margin:0 auto;padding:12px 18px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--champ)}
+.logo svg{flex:none;width:44px;height:44px;border-radius:12px}
+.logo b{font-family:var(--hf),Inter,sans-serif;font-size:19px;font-weight:800;line-height:1.05;display:block}
+.logo small{display:block;font-size:12px;color:var(--gold2);font-weight:600}
+.nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.nav a{color:var(--champ);font-weight:600;font-size:14.5px;padding:10px 12px;border-radius:999px}
+.nav a:hover{color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 22px;font-weight:700;font-size:15px;border:0;cursor:pointer;white-space:nowrap;font-family:inherit;min-height:44px;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:var(--ongold)}.btn-gold:hover{background:var(--gold2)}
+.btn-line{background:rgba(0,0,0,.25);color:var(--champ);border:1.5px solid rgba(255,255,255,.65)}
+.btn-dark{background:var(--night);color:var(--champ)}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:transparent;color:var(--champ);font-size:20px;cursor:pointer}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;background:var(--night);color:var(--champ);overflow:hidden}
+.hero .art{position:absolute;inset:0;width:100%;height:100%}
+.hero .shade{position:absolute;inset:0;background:var(--shade)}
+.hero-in{position:relative;width:100%;max-width:1180px;margin:0 auto;padding:110px 18px 60px;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.55);color:var(--champ);padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(0,0,0,.28)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 4px rgba(255,255,255,.15)}
+.hero h1{font-size:clamp(36px,5.6vw,64px);line-height:1.05;max-width:720px;margin:18px 0 14px;color:#fff}
+.hero h1 span{color:var(--gold2)}
+.hero p{font-size:18px;max-width:560px;color:var(--herop)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;text-shadow:none}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-size:14px;font-weight:600;color:var(--herop);text-shadow:none}
+.trust span::before{content:"✓";color:var(--gold2);margin-right:6px}
+.band{padding:clamp(48px,6vw,84px) 0}
+.dark{background:var(--night);color:var(--champ)}
+.soft{background:var(--soft)}
+.head{max-width:720px;margin-bottom:26px}
+.kicker{color:var(--kick);font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.dark .kicker{color:var(--gold2)}
+.head h2,.h2{font-size:clamp(28px,3.8vw,42px);line-height:1.1;margin:4px 0 10px}
+.head p,.lead{color:var(--mutedL);font-size:17px}
+.dark .head p,.dark .lead{color:var(--mutedD)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{border-radius:20px;padding:22px 20px;background:var(--night2);color:var(--champ);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.tile svg{width:40px;height:40px;color:var(--gold2)}
+.tile b{font-family:var(--hf),Inter,sans-serif;font-size:21px}
+.tile span{color:var(--mutedD);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{border:1.5px solid var(--lineL);background:#fff;color:var(--ink);padding:9px 16px;border-radius:999px;font:inherit;font-weight:600;font-size:14px;cursor:pointer;min-height:44px}
+.chip.on{background:var(--night);color:var(--champ);border-color:var(--night)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--lineL);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px;position:relative}
+.card.top{border:2px solid var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.08)}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card .ic{width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center;color:var(--kick)}
+.card .ic svg{width:26px;height:26px}
+.card .tag{background:#EEF1F4;color:#46505B;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px}
+.card .t{font-size:13px;color:var(--mutedL);font-weight:600}
+.card h3{font-size:20px;line-height:1.2}
+.card p{font-size:14.5px;color:var(--mutedL)}
+.card ul{list-style:none;display:grid;gap:5px;font-size:14px;color:var(--mutedL);margin:2px 0 4px}
+.card li::before{content:"✓";color:var(--gold);font-weight:800;margin-right:7px}
+.card .btn{margin-top:auto;width:100%;padding:11px 12px;font-size:14px}
+.card .best{position:absolute;top:-11px;right:16px;background:var(--gold);color:var(--ongold);font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px}
+.sample{font-size:13px;color:var(--mutedL);margin-top:16px}
+.dark .sample{color:var(--mutedD)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,52px);align-items:center}
+.steps{display:grid;gap:12px;margin-top:18px;counter-reset:s}
+.steps li{list-style:none;display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--night2)}
+.steps.light li{background:#fff;border-color:var(--lineL)}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--ongold);display:grid;place-items:center;font-weight:800}
+.zonas{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.zonas span{background:#fff;border:1px solid var(--lineL);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600;color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.facts div{background:#fff;border:1px solid var(--lineL);border-radius:18px;padding:16px 18px}
+.facts b{font-family:var(--hf),Inter,sans-serif;font-size:18px;display:block;line-height:1.2;margin-bottom:4px}
+.facts span{color:var(--mutedL);font-size:15px}
+.pic{border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.chat{background:var(--ivory);color:var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4);max-width:440px;width:100%;justify-self:center}
+.chat .top{background:var(--night2);color:var(--champ);padding:14px 18px;display:flex;align-items:center;gap:10px;font-weight:700;border-bottom:1px solid var(--line)}
+.chat .top i{width:10px;height:10px;border-radius:50%;background:#5BE38F;display:inline-block}
+.msgs{padding:16px;display:grid;gap:10px;font-size:14.5px}
+.m{max-width:85%;padding:10px 13px;border-radius:16px}
+.m.bot{background:var(--soft);border-bottom-left-radius:4px}
+.m.me{background:var(--night);color:var(--champ);justify-self:end;border-bottom-right-radius:4px}
+.chat .note{font-size:12.5px;color:var(--mutedL);padding:0 16px 16px}
+.ph{color:var(--kick);font-weight:700}
+.dark .ph{color:var(--gold2)}
+.cwrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:start}
+.info{list-style:none;display:grid;gap:10px;margin-top:18px}
+.info li{display:flex;gap:12px;align-items:baseline;font-size:15.5px}
+.info b{min-width:92px}
+.cf{background:#fff;border:1px solid var(--lineL);border-radius:22px;padding:22px;display:grid;gap:12px}
+.cf label{font-weight:600;font-size:14px;display:block}
+.cf input,.cf select,.cf textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--lineL);border-radius:12px;background:var(--ivory);color:var(--ink);margin-top:5px}
+.cf input:focus,.cf select:focus,.cf textarea:focus{border-color:var(--gold);outline:none}
+.cf select.empty{color:var(--mutedL)}
+.cf .hint{font-weight:400;color:var(--mutedL)}
+.cf .r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cf .note{font-size:13px;color:var(--mutedL)}
+.hecho{display:none;background:var(--soft);border-radius:14px;padding:12px 14px;white-space:pre-line;font-size:14px}
+.hecho.on{display:block}
+footer{background:var(--night);color:var(--mutedD);padding:34px 0;font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+footer nav a{color:var(--champ);font-weight:600}
+@media (max-width:1000px){
+ .burger{display:block}
+ .nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--night);flex-direction:column;align-items:stretch;padding:10px 18px 18px}
+ .nav.open{display:flex}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:820px){
+ .cwrap,.split{grid-template-columns:minmax(0,1fr)}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .facts{grid-template-columns:minmax(0,1fr)}
+ .hero{align-items:flex-end}
+ .hero .shade{background:var(--shadem)}
+}
+@media (max-width:600px){.trust{padding-right:76px}.hero p{font-size:16.5px}.grid{grid-template-columns:minmax(0,1fr)}.cf .r2{grid-template-columns:minmax(0,1fr)}.logo b{font-size:16.5px}.logo small{font-size:11px}.logo svg{width:38px;height:38px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+
+
+@media (max-width:820px){.hero .art{height:60%}}
+.pic svg{width:100%;height:auto}
+</style>
+</head>
+<body>
+<header id="header"><div class="bar">
+ <a href="#inicio" class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#E3B28C"/><path d="M32 50c-9-6-15-13-15-21a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 8-6 15-15 21z" fill="none" stroke="#24403A" stroke-width="3.5" stroke-linejoin="round"/><path d="M32 25v22M32 34c-4-2-6-5-6-8M32 38c4-2 6-5 6-8" fill="none" stroke="#24403A" stroke-width="3" stroke-linecap="round"/></svg><span><b>Daniela · Psicóloga</b><small>Consulta en Santiago y online</small></span></a>
+ <nav class="nav" id="nav"><a href="#atencion">Atención</a><a href="#como">Primera sesión</a><a href="#sobre">Sobre mí</a><a href="#asistente">Asistente</a><a href="#contacto">Contacto</a><a class="btn btn-gold" href="#contacto">Pedir hora</a></nav>
+ <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">☰</button>
+</div></header>
+<main>
+<section class="hero" id="inicio">
+ <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+ <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B4A42"/><stop offset="1" stop-color="#1F3732"/></linearGradient>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CC3D6"/><stop offset=".7" stop-color="#F4D9BE"/><stop offset="1" stop-color="#F6C9A0"/></linearGradient>
+ <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B4E3A"/><stop offset="1" stop-color="#3E2C21"/></linearGradient>
+ <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE9C9" stop-opacity=".55"/><stop offset="1" stop-color="#FFE9C9" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1600" height="900" fill="url(#wall)"/>
+<rect x="880" y="120" width="560" height="440" rx="10" fill="#E9DCCB"/>
+<rect x="900" y="140" width="520" height="400" fill="url(#sky)"/>
+<path d="M900 430 L980 380 L1050 410 L1130 350 L1210 400 L1280 360 L1360 395 L1420 375 L1420 540 L900 540Z" fill="#8C8FA8" opacity=".75"/>
+<path d="M1100 362 L1130 350 L1160 366 L1140 364 L1130 358 L1115 366Z M1265 368 L1280 360 L1298 372 L1285 370 L1280 366 L1272 372Z" fill="#fff" opacity=".9"/>
+<path d="M900 470 L1420 455 L1420 540 L900 540Z" fill="#6E8C7A" opacity=".8"/>
+<rect x="1155" y="140" width="10" height="400" fill="#E9DCCB"/><rect x="900" y="335" width="520" height="10" fill="#E9DCCB"/>
+<circle cx="1150" cy="420" r="420" fill="url(#glow)"/>
+<rect y="700" width="1600" height="200" fill="url(#floor)"/>
+<ellipse cx="1150" cy="760" rx="380" ry="40" fill="#C9A98A" opacity=".55"/>
+<g>
+ <path d="M880 760 V620 c0 -40 20 -60 60 -60 h120 c40 0 60 20 60 60 V760z" fill="#D7B49A"/>
+ <rect x="860" y="640" width="40" height="120" rx="18" fill="#C9A385"/><rect x="1100" y="640" width="40" height="120" rx="18" fill="#C9A385"/>
+ <rect x="900" y="680" width="200" height="44" rx="14" fill="#E3C3A8"/>
+ <rect x="910" y="760" width="10" height="34" fill="#4A3426"/><rect x="1080" y="760" width="10" height="34" fill="#4A3426"/>
+</g>
+<g>
+ <rect x="1190" y="700" width="120" height="8" rx="4" fill="#4A3426"/><rect x="1245" y="708" width="10" height="70" fill="#4A3426"/>
+ <path d="M1230 700 c0 -18 12 -26 20 -26 s20 8 20 26z" fill="#EFE6DA"/><rect x="1246" y="672" width="8" height="6" fill="#EFE6DA"/>
+</g>
+<g>
+ <path d="M1330 760 V600 c0 -40 20 -60 60 -60 h100 c40 0 60 20 60 60 V760z" fill="#8FA894"/>
+ <rect x="1310" y="630" width="38" height="130" rx="18" fill="#7F9884"/><rect x="1532" y="630" width="38" height="130" rx="18" fill="#7F9884"/>
+ <rect x="1350" y="672" width="180" height="44" rx="14" fill="#A3BBA7"/>
+</g>
+<g>
+ <rect x="760" y="690" width="70" height="80" rx="8" fill="#D9C6B0"/>
+ <path d="M795 690 C760 620 730 600 720 560 M795 690 C800 610 790 560 800 520 M795 690 C820 630 850 600 870 570" stroke="#4F7A5D" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <g fill="#6E9E78"><ellipse cx="725" cy="565" rx="26" ry="12" transform="rotate(-35 725 565)"/><ellipse cx="760" cy="610" rx="24" ry="11" transform="rotate(-20 760 610)"/><ellipse cx="800" cy="525" rx="12" ry="26"/><ellipse cx="792" cy="580" rx="11" ry="24" transform="rotate(10 792 580)"/><ellipse cx="865" cy="575" rx="26" ry="12" transform="rotate(30 865 575)"/><ellipse cx="830" cy="620" rx="24" ry="11" transform="rotate(20 830 620)"/></g>
+</g>
+</svg>
+ <div class="shade"></div>
+ <div class="hero-in">
+  <span class="pill"><i></i>Santiago · presencial y online</span>
+  <h1>Un espacio para hablar <span>con calma y sin juicios</span></h1>
+  <p>Atención psicológica para adultos, adolescentes y parejas. Pide tu primera hora cuando quieras: el asistente te ayuda a agendar a cualquier hora.</p>
+  <div class="cta"><a class="btn btn-gold" href="#contacto">Pedir mi hora →</a><a class="btn btn-line" href="#atencion">Ver atención</a></div>
+  <div class="trust"><span>Confidencialidad</span><span>Presencial u online</span><span>Agenda por WhatsApp</span></div>
+ </div>
+</section>
+
+<section class="band dark"><div class="wrap">
+ <div class="head"><div class="kicker">Te puedo acompañar en</div><h2>Lo que estás viviendo merece ser escuchado</h2></div>
+ <div class="tiles">
+  <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><b>Ansiedad y estrés</b><span>Herramientas para recuperar la calma en tu día a día.</span></div>
+  <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><b>Estado de ánimo</b><span>Cuando cuesta encontrar energía o motivación.</span></div>
+  <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><b>Relaciones</b><span>Pareja, familia y vínculos que te importan.</span></div>
+  <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4 4 6 7 6 10a6 6 0 0 1-12 0c0-3 2-6 6-10z"/></svg><b>Duelos y cambios</b><span>Pérdidas, separaciones y etapas nuevas.</span></div>
+ </div>
+</div></section>
+
+<section class="band soft" id="atencion"><div class="wrap">
+ <div class="head"><div class="kicker">Atención</div><h2>¿Qué tipo de atención buscas?</h2><p>Elige una opción y pide tu hora en el formulario. Te respondo por WhatsApp.</p></div>
+ <div class="chips" role="tablist" aria-label="Filtrar atención"><button class="chip on" type="button" role="tab" data-chip="Todo">Todo</button><button class="chip" type="button" role="tab" data-chip="Presencial">Presencial</button><button class="chip" type="button" role="tab" data-chip="Online">Online</button></div>
+ <div class="grid">
+  <article class="card top" data-g="Presencial,Online"><span class="best">Más pedido</span><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><span class="tag">Ejemplo</span></div><h3>Terapia individual adultos</h3><p>Sesiones de 50 minutos para trabajar lo que te preocupa, a tu ritmo.</p><ul><li>Presencial en Santiago u online</li><li>Frecuencia semanal o quincenal</li></ul><a class="btn btn-dark" href="#contacto" data-pick="Terapia individual adultos">Pedir hora</a></article>
+  <article class="card" data-g="Presencial,Online"><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M6 21v-3a6 6 0 0 1 12 0v3"/></svg></span><span class="tag">Ejemplo</span></div><h3>Adolescentes</h3><p>Un espacio propio para jóvenes, con orientación a la familia cuando hace falta.</p><ul><li>Desde los 14 años</li><li>Entrevista inicial con los padres</li></ul><a class="btn btn-dark" href="#contacto" data-pick="Adolescentes">Pedir hora</a></article>
+  <article class="card" data-g="Presencial,Online"><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 2.7-5.5 6-5.5s6 2.5 6 5.5M10 20c0-3 2.7-5.5 6-5.5s6 2.5 6 5.5"/></svg></span><span class="tag">Ejemplo</span></div><h3>Terapia de pareja</h3><p>Para mejorar la comunicación y tomar decisiones juntos.</p><ul><li>Sesiones de 60 minutos</li><li>Presencial u online</li></ul><a class="btn btn-dark" href="#contacto" data-pick="Terapia de pareja">Pedir hora</a></article>
+  <article class="card" data-g="Online"><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="tag">Ejemplo</span></div><h3>Atención online</h3><p>Sesiones por videollamada desde cualquier lugar de Chile.</p><ul><li>Mismo horario que presencial</li><li>Solo necesitas un lugar tranquilo</li></ul><a class="btn btn-dark" href="#contacto" data-pick="Atención online">Pedir hora</a></article>
+  <article class="card" data-g="Presencial"><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/></svg></span><span class="tag">Ejemplo</span></div><h3>Consulta presencial</h3><p>Una consulta tranquila y privada en Santiago centro.</p><ul><li>Cerca del metro</li><li>Horarios vespertinos</li></ul><a class="btn btn-dark" href="#contacto" data-pick="Consulta presencial">Pedir hora</a></article>
+  <article class="card" data-g="Presencial,Online"><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span class="tag">Ejemplo</span></div><h3>Primera entrevista</h3><p>Una primera conversación para conocernos y ver cómo te puedo ayudar.</p><ul><li>Sin compromiso de continuar</li><li>Presencial u online</li></ul><a class="btn btn-dark" href="#contacto" data-pick="Primera entrevista">Pedir hora</a></article>
+ </div>
+ <p class="sample">Tipos de atención, duración y horarios de ejemplo: se ajustan a como trabaja Daniela.</p>
+</div></section>
+
+<section class="band" id="como"><div class="wrap split">
+ <div class="pic"><svg viewBox="0 0 520 440" role="img" aria-label="Ilustración de dos tazas de té sobre una mesa, junto a una planta">
+<rect width="520" height="440" rx="24" fill="#E9E1D6"/>
+<rect x="0" y="300" width="520" height="140" fill="#D7C2AA"/>
+<rect x="60" y="60" width="180" height="140" rx="10" fill="#F6EFE6" stroke="#C9B9A5" stroke-width="4"/><path d="M60 160 L110 120 L150 145 L190 110 L240 150 L240 200 L60 200Z" fill="#A7BFAF"/>
+<g><path d="M170 300 h70 v-8 c0 -26 -16 -40 -35 -40 s-35 14 -35 40z" fill="#FFFFFF" stroke="#BFAE98" stroke-width="3"/><path d="M240 270 c18 0 18 24 0 24" fill="none" stroke="#BFAE98" stroke-width="4"/><path d="M190 240 c-6 -12 6 -18 0 -30 M210 238 c-6 -12 6 -18 0 -30" stroke="#BFAE98" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<g><path d="M290 300 h70 v-8 c0 -26 -16 -40 -35 -40 s-35 14 -35 40z" fill="#8FA894"/><path d="M360 270 c18 0 18 24 0 24" fill="none" stroke="#7F9884" stroke-width="4"/></g>
+<g><rect x="400" y="230" width="60" height="70" rx="8" fill="#C9A98A"/><path d="M430 230 C410 180 390 170 380 140 M430 230 C432 170 428 140 436 110 M430 230 C450 185 470 170 485 150" stroke="#4F7A5D" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#6E9E78"><ellipse cx="383" cy="145" rx="18" ry="8" transform="rotate(-35 383 145)"/><ellipse cx="436" cy="115" rx="8" ry="18"/><ellipse cx="482" cy="152" rx="18" ry="8" transform="rotate(30 482 152)"/></g></g>
+<text x="440" y="420" font-family="Inter,Arial,sans-serif" font-size="12" fill="#8A7A68">Imagen de ejemplo</text>
+</svg></div>
+ <div>
+  <div class="kicker">Primera sesión</div>
+  <h2 class="h2">Pedir hora es simple</h2>
+  <p class="lead">No necesitas saber exactamente qué te pasa. Basta con que quieras conversarlo.</p>
+  <ul class="steps light"><li>Eliges el tipo de atención y tu horario en el formulario, por WhatsApp o con el asistente.</li><li>Te confirmo el día, la hora y si será presencial u online.</li><li>Conversamos en una primera sesión sobre lo que te trae a consulta.</li><li>Juntos vemos cómo seguir, sin compromiso.</li></ul>
+  <div class="cta"><a class="btn btn-dark" href="#contacto">Pedir mi primera hora →</a></div>
+ </div>
+</div></section>
+
+<section class="band soft" id="sobre"><div class="wrap">
+ <div class="head"><div class="kicker">Sobre mí</div><h2>Hola, soy Daniela</h2><p>Soy psicóloga y atiendo en Santiago y online. Aquí va una breve presentación con tu formación, tu enfoque y tu experiencia.</p></div>
+ <div class="facts">
+  <div><b>Formación</b><span>Título y especialización: <span class="ph">se completa con tus datos</span>.</span></div>
+  <div><b>Enfoque</b><span>Cómo trabajas en terapia: <span class="ph">se completa con tus datos</span>.</span></div>
+  <div><b>Reembolso</b><span>Boleta de honorarios para reembolso en Isapre o seguro complementario, según tu plan.</span></div>
+ </div>
+ <p class="sample">Texto de ejemplo: se reemplaza con tu presentación, tu foto y tus datos profesionales.</p>
+</div></section>
+
+<section class="band dark" id="asistente"><div class="wrap split">
+ <div>
+  <div class="kicker">Asistente 24/7</div>
+  <h2 class="h2">Tus pacientes piden hora aunque estés en sesión</h2>
+  <p class="lead">El asistente responde las dudas sobre la atención, toma los datos y te los deja listos para que confirmes la hora por WhatsApp. No da diagnósticos ni consejos clínicos.</p>
+ </div>
+ <div class="chat" aria-label="Conversación de ejemplo con el asistente">
+  <div class="top"><i></i>Asistente de Daniela, psicóloga</div>
+  <div class="msgs">
+   <div class="m me">Hola, quería saber si atienden online y en qué horarios</div>
+   <div class="m bot">¡Hola! Sí, Daniela atiende presencial en Santiago y también online 😊 ¿Te acomoda más en la mañana, en la tarde o en la noche? Déjame tu nombre y tu WhatsApp y te confirma una hora.</div>
+   <div class="m me">En la tarde, después de las 6</div>
+   <div class="m bot">Perfecto. Con tu nombre y tu WhatsApp, Daniela te escribe para confirmar tu primera sesión.</div>
+  </div>
+  <div class="note">Conversación de ejemplo. Prueba el asistente real con el botón de chat, abajo a la derecha: responde las 24 horas.</div>
+ </div>
+</div></section>
+
+<section class="band soft" id="contacto"><div class="wrap cwrap">
+ <div>
+  <div class="kicker">Contacto</div>
+  <h2 class="h2">Pide tu hora</h2>
+  <p class="lead">Elige las opciones y te respondo por WhatsApp para confirmar.</p>
+  <ul class="info">
+   <li><b>WhatsApp</b><span class="ph">+56 9 XXXX XXXX</span></li>
+   <li><b>Consulta</b><span>Santiago y online</span></li>
+   <li><b>Horario</b><span>Lunes a sábado, con reserva</span></li>
+   <li><b>Asistente</b><span>Botón de chat, abajo a la derecha</span></li>
+  </ul>
+ </div>
+ <form class="cf" id="contactForm" novalidate>
+  <div class="r2"><label>Nombre *<input id="kNombre" data-l="Nombre" autocomplete="name" placeholder="Tu nombre"></label><label>WhatsApp *<input id="kTel" data-l="WhatsApp" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678"></label></div>
+  <label>Tipo de atención *<select id="kNec" data-l="Atención"><option value="">Selecciona una opción</option><option>Terapia individual adultos</option><option>Adolescentes</option><option>Terapia de pareja</option><option>Primera entrevista</option><option>Atención online</option><option>Consulta presencial</option></select></label>
+  <div class="r2"><label>Modalidad<select data-l="Modalidad"><option value="">Selecciona una opción</option><option>Presencial en Santiago</option><option>Online</option><option>Me da lo mismo</option></select></label><label>Horario que prefieres<select data-l="Horario"><option value="">Selecciona una opción</option><option>Mañana</option><option>Tarde</option><option>Después de las 18:00</option><option>Sábado</option></select></label></div>
+  <div class="r2"><label>Motivo (opcional)<select data-l="Motivo"><option value="">Prefiero contarlo en la sesión</option><option>Ansiedad o estrés</option><option>Ánimo</option><option>Relaciones o pareja</option><option>Duelo o pérdida</option><option>Autoestima</option><option>Otro</option></select></label><label>¿Es tu primera vez en terapia?<select data-l="Primera vez"><option value="">Selecciona una opción</option><option>Sí, es mi primera vez</option><option>No, ya he ido antes</option></select></label></div>
+  <button class="btn btn-dark" type="submit">Pedir hora</button>
+  <p class="note">Las opciones son de ejemplo y se ajustan a como trabaja Daniela. Si estás en una emergencia, llama al 131 o a la línea de prevención del suicidio *4141.</p>
+  <div class="hecho" id="kOk" role="status" aria-live="polite"></div>
+ </form>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Daniela · Psicóloga · Santiago · © 2026</span>
+ <nav aria-label="Menú del pie"><a href="#atencion">Atención</a><a href="#como">Primera sesión</a><a href="#sobre">Sobre mí</a><a href="#contacto">Contacto</a></nav>
+ <span>Instagram: <span class="ph">@tu_cuenta</span></span></div></footer>
+<script>window.FALTA='Completa tu nombre, tu WhatsApp y el tipo de atención para pedir tu hora.';window.LLEGA='Así le llega tu solicitud a Daniela:';window.NOTA='(Muestra: en el sitio final, la solicitud llega al WhatsApp de la consulta.)';</script>
+
+<script>
+{
+const h=document.getElementById('header'),nav=document.getElementById('nav'),bu=document.getElementById('burger');
+const onS=()=>h.classList.toggle('solid',(window.scrollY||document.documentElement.scrollTop)>30);window.addEventListener('scroll',onS,{passive:true});onS();
+bu.addEventListener('click',()=>{const o=nav.classList.toggle('open');bu.setAttribute('aria-expanded',o?'true':'false');h.classList.add('solid')});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');bu.setAttribute('aria-expanded','false')}));
+const cf=document.getElementById('contactForm');
+const mark=()=>cf.querySelectorAll('select').forEach(x=>x.classList.toggle('empty',!x.value));
+cf.addEventListener('change',mark);mark();
+document.addEventListener('click',e=>{
+ const p=e.target.closest('[data-pick]');if(p){const s=document.getElementById('kNec');s.value=p.dataset.pick;mark();}
+ const c=e.target.closest('[data-chip]');if(c){const v=c.dataset.chip;document.querySelectorAll('[data-chip]').forEach(b=>{const on=b===c;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});document.querySelectorAll('[data-g]').forEach(k=>{k.hidden=!(v==='Todo'||k.dataset.g.split(',').includes(v))});}
+});
+cf.addEventListener('submit',e=>{e.preventDefault();
+ const n=document.getElementById('kNombre').value.trim(),t=document.getElementById('kTel').value.trim(),ok=document.getElementById('kOk');
+ if(!n||!t||!document.getElementById('kNec').value){ok.textContent=window.FALTA;ok.classList.add('on');return}
+ const out=[];cf.querySelectorAll('[data-l]').forEach(el=>{const v=el.value.trim();if(v)out.push(el.dataset.l+': '+v)});
+ ok.textContent='¡Gracias, '+n+'! '+window.LLEGA+'\n\n'+out.join('\n')+'\n\n'+window.NOTA;ok.classList.add('on')});
+}
+</script>
+<script src="visita.js" defer></script>
+
+<script src="https://agendabot-backend-bbw5.onrender.com/chat-web/widget.js" data-clave="demo-psicologiadaniela" defer></script>
+</body>
+</html>

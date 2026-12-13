@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Villatours · Transporte privado de pasajeros en Santiago</title>
+<meta name="description" content="Traslados al aeropuerto, ejecutivos, eventos, grupos y paseos desde Santiago centro. Cotiza por WhatsApp o con el asistente 24/7.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Muestra Multidigital para Villatours (preparada el 13-dic-2026 por el agente de demos).
+     Lo que contó en su conversación: transporte privado de pasajeros, en Santiago centro. No dio más detalles.
+     No se encontró sitio ni redes públicas confirmadas: servicios, destinos, vehículos y horarios son de ejemplo.
+     Sin precios. Solo en español (no está claro si atiende extranjeros).
+     Portada e ilustraciones: dibujo SVG propio (no hay video que calce; prompt de video para Grok en el aviso a Ruben).
+     Logo: ícono provisional de van (se reemplaza con el logo real). -->
+<!-- drive-usados: -->
+<style>
+:root{--night:#0E2233;--night2:#16304A;--gold:#2EC4B6;--gold2:#7FE3D9;--ongold:#03201D;--champ:#F2F6F8;--ivory:#FAFBFC;--ink:#14202B;--mutedL:#56636F;--mutedD:#B3C3D1;--line:#25425F;--lineL:#DDE4EA;--soft:#EEF3F6;--kick:#0E7F74;--herop:#E6EEF4;--hf:Archivo;--hdr:rgba(14,34,51,.94);--shade:linear-gradient(90deg,rgba(11,26,42,.88) 0%,rgba(11,26,42,.6) 42%,rgba(11,26,42,0) 70%);--shadem:linear-gradient(180deg,rgba(14,34,51,0) 0%,rgba(14,34,51,0) 44%,rgba(14,34,51,1) 60%)}
+
+
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.6;overflow-x:clip;font-size:16px}
+a{color:inherit;text-decoration:none}img,svg{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:var(--hf),Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .25s}
+header.solid{background:var(--hdr);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1180px;margin:0 auto;padding:12px 18px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--champ)}
+.logo svg{flex:none;width:44px;height:44px;border-radius:12px}
+.logo b{font-family:var(--hf),Inter,sans-serif;font-size:19px;font-weight:800;line-height:1.05;display:block}
+.logo small{display:block;font-size:12px;color:var(--gold2);font-weight:600}
+.nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.nav a{color:var(--champ);font-weight:600;font-size:14.5px;padding:10px 12px;border-radius:999px}
+.nav a:hover{color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 22px;font-weight:700;font-size:15px;border:0;cursor:pointer;white-space:nowrap;font-family:inherit;min-height:44px;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:var(--ongold)}.btn-gold:hover{background:var(--gold2)}
+.btn-line{background:rgba(0,0,0,.25);color:var(--champ);border:1.5px solid rgba(255,255,255,.65)}
+.btn-dark{background:var(--night);color:var(--champ)}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:transparent;color:var(--champ);font-size:20px;cursor:pointer}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;background:var(--night);color:var(--champ);overflow:hidden}
+.hero .art{position:absolute;inset:0;width:100%;height:100%}
+.hero .shade{position:absolute;inset:0;background:var(--shade)}
+.hero-in{position:relative;width:100%;max-width:1180px;margin:0 auto;padding:110px 18px 60px;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.55);color:var(--champ);padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(0,0,0,.28)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 4px rgba(255,255,255,.15)}
+.hero h1{font-size:clamp(36px,5.6vw,64px);line-height:1.05;max-width:720px;margin:18px 0 14px;color:#fff}
+.hero h1 span{color:var(--gold2)}
+.hero p{font-size:18px;max-width:560px;color:var(--herop)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;text-shadow:none}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-size:14px;font-weight:600;color:var(--herop);text-shadow:none}
+.trust span::before{content:"✓";color:var(--gold2);margin-right:6px}
+.band{padding:clamp(48px,6vw,84px) 0}
+.dark{background:var(--night);color:var(--champ)}
+.soft{background:var(--soft)}
+.head{max-width:720px;margin-bottom:26px}
+.kicker{color:var(--kick);font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.dark .kicker{color:var(--gold2)}
+.head h2,.h2{font-size:clamp(28px,3.8vw,42px);line-height:1.1;margin:4px 0 10px}
+.head p,.lead{color:var(--mutedL);font-size:17px}
+.dark .head p,.dark .lead{color:var(--mutedD)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{border-radius:20px;padding:22px 20px;background:var(--night2);color:var(--champ);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.tile svg{width:40px;height:40px;color:var(--gold2)}
+.tile b{font-family:var(--hf),Inter,sans-serif;font-size:21px}
+.tile span{color:var(--mutedD);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{border:1.5px solid var(--lineL);background:#fff;color:var(--ink);padding:9px 16px;border-radius:999px;font:inherit;font-weight:600;font-size:14px;cursor:pointer;min-height:44px}
+.chip.on{background:var(--night);color:var(--champ);border-color:var(--night)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--lineL);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px;position:relative}
+.card.top{border:2px solid var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.08)}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card .ic{width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center;color:var(--kick)}
+.card .ic svg{width:26px;height:26px}
+.card .tag{background:#EEF1F4;color:#46505B;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px}
+.card .t{font-size:13px;color:var(--mutedL);font-weight:600}
+.card h3{font-size:20px;line-height:1.2}
+.card p{font-size:14.5px;color:var(--mutedL)}
+.card ul{list-style:none;display:grid;gap:5px;font-size:14px;color:var(--mutedL);margin:2px 0 4px}
+.card li::before{content:"✓";color:var(--gold);font-weight:800;margin-right:7px}
+.card .btn{margin-top:auto;width:100%;padding:11px 12px;font-size:14px}
+.card .best{position:absolute;top:-11px;right:16px;background:var(--gold);color:var(--ongold);font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px}
+.sample{font-size:13px;color:var(--mutedL);margin-top:16px}
+.dark .sample{color:var(--mutedD)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,52px);align-items:center}
+.steps{display:grid;gap:12px;margin-top:18px;counter-reset:s}
+.steps li{list-style:none;display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--night2)}
+.steps.light li{background:#fff;border-color:var(--lineL)}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--ongold);display:grid;place-items:center;font-weight:800}
+.zonas{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.zonas span{background:#fff;border:1px solid var(--lineL);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600;color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.facts div{background:#fff;border:1px solid var(--lineL);border-radius:18px;padding:16px 18px}
+.facts b{font-family:var(--hf),Inter,sans-serif;font-size:18px;display:block;line-height:1.2;margin-bottom:4px}
+.facts span{color:var(--mutedL);font-size:15px}
+.pic{border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.chat{background:var(--ivory);color:var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4);max-width:440px;width:100%;justify-self:center}
+.chat .top{background:var(--night2);color:var(--champ);padding:14px 18px;display:flex;align-items:center;gap:10px;font-weight:700;border-bottom:1px solid var(--line)}
+.chat .top i{width:10px;height:10px;border-radius:50%;background:#5BE38F;display:inline-block}
+.msgs{padding:16px;display:grid;gap:10px;font-size:14.5px}
+.m{max-width:85%;padding:10px 13px;border-radius:16px}
+.m.bot{background:var(--soft);border-bottom-left-radius:4px}
+.m.me{background:var(--night);color:var(--champ);justify-self:end;border-bottom-right-radius:4px}
+.chat .note{font-size:12.5px;color:var(--mutedL);padding:0 16px 16px}
+.ph{color:var(--kick);font-weight:700}
+.dark .ph{color:var(--gold2)}
+.cwrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:start}
+.info{list-style:none;display:grid;gap:10px;margin-top:18px}
+.info li{display:flex;gap:12px;align-items:baseline;font-size:15.5px}
+.info b{min-width:92px}
+.cf{background:#fff;border:1px solid var(--lineL);border-radius:22px;padding:22px;display:grid;gap:12px}
+.cf label{font-weight:600;font-size:14px;display:block}
+.cf input,.cf select,.cf textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--lineL);border-radius:12px;background:var(--ivory);color:var(--ink);margin-top:5px}
+.cf input:focus,.cf select:focus,.cf textarea:focus{border-color:var(--gold);outline:none}
+.cf select.empty{color:var(--mutedL)}
+.cf .hint{font-weight:400;color:var(--mutedL)}
+.cf .r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cf .note{font-size:13px;color:var(--mutedL)}
+.hecho{display:none;background:var(--soft);border-radius:14px;padding:12px 14px;white-space:pre-line;font-size:14px}
+.hecho.on{display:block}
+footer{background:var(--night);color:var(--mutedD);padding:34px 0;font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+footer nav a{color:var(--champ);font-weight:600}
+@media (max-width:1000px){
+ .burger{display:block}
+ .nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--night);flex-direction:column;align-items:stretch;padding:10px 18px 18px}
+ .nav.open{display:flex}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:820px){
+ .cwrap,.split{grid-template-columns:minmax(0,1fr)}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .facts{grid-template-columns:minmax(0,1fr)}
+ .hero{align-items:flex-end}
+ .hero .shade{background:var(--shadem)}
+}
+@media (max-width:600px){.trust{padding-right:76px}.hero p{font-size:16.5px}.grid{grid-template-columns:minmax(0,1fr)}.cf .r2{grid-template-columns:minmax(0,1fr)}.logo b{font-size:16.5px}.logo small{font-size:11px}.logo svg{width:38px;height:38px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+
+
+@media (max-width:820px){.hero .art{height:60%}}
+.pic svg{width:100%;height:auto}
+</style>
+</head>
+<body>
+<header id="header"><div class="bar">
+ <a href="#inicio" class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2EC4B6"/><path d="M12 40V26c0-3 2-5 5-5h22c3 0 5 1.5 6.5 3.5L51 32c1 1.2 1.5 2.6 1.5 4V40z" fill="#0E2233"/><path d="M17 25h9v7h-9zM29 25h9v7h-9zM41 25h2l4.5 7H41z" fill="#BFF3EE"/><circle cx="21" cy="42" r="5" fill="#0E2233" stroke="#BFF3EE" stroke-width="2.5"/><circle cx="44" cy="42" r="5" fill="#0E2233" stroke="#BFF3EE" stroke-width="2.5"/></svg><span><b>Villatours</b><small>Transporte privado de pasajeros</small></span></a>
+ <nav class="nav" id="nav"><a href="#servicios">Servicios</a><a href="#como">Cómo funciona</a><a href="#destinos">Destinos</a><a href="#asistente">Asistente</a><a href="#contacto">Contacto</a><a class="btn btn-gold" href="#contacto">Cotizar viaje</a></nav>
+ <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">☰</button>
+</div></header>
+<main>
+<section class="hero" id="inicio">
+ <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1A2A"/><stop offset=".45" stop-color="#28405E"/><stop offset=".7" stop-color="#C77D6B"/><stop offset=".84" stop-color="#F3B27A"/></linearGradient>
+ <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E3440"/><stop offset="1" stop-color="#14181F"/></linearGradient>
+ <linearGradient id="van" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D4DCE3"/></linearGradient>
+ <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE7B8"/><stop offset=".6" stop-color="#FFC07A" stop-opacity=".8"/><stop offset="1" stop-color="#FF9A5A" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<circle cx="1240" cy="520" r="170" fill="url(#sun)"/>
+<path d="M0 520 L140 430 L250 470 L380 360 L520 450 L640 390 L780 460 L900 370 L1040 440 L1180 360 L1320 430 L1460 380 L1600 440 L1600 600 L0 600Z" fill="#5C5372"/>
+<path d="M330 380 L380 360 L430 392 L400 388 L380 378 L355 392Z M860 392 L900 370 L940 396 L915 392 L900 384 L880 396Z M1140 384 L1180 360 L1222 388 L1196 384 L1180 376 L1160 390Z" fill="#F4ECEF" opacity=".9"/>
+<g fill="#22324A">
+ <rect x="80" y="520" width="60" height="110"/><rect x="150" y="480" width="44" height="150"/><rect x="205" y="540" width="70" height="90"/><rect x="290" y="500" width="50" height="130"/>
+ <path d="M600 630 V430 l26 -60 l26 60 V630z"/>
+ <rect x="680" y="510" width="60" height="120"/><rect x="750" y="540" width="80" height="90"/><rect x="980" y="520" width="56" height="110"/><rect x="1050" y="490" width="40" height="140"/><rect x="1380" y="530" width="70" height="100"/><rect x="1460" y="505" width="50" height="125"/>
+</g>
+<g fill="#FFD9A0" opacity=".55"><rect x="160" y="500" width="6" height="8"/><rect x="176" y="520" width="6" height="8"/><rect x="300" y="520" width="6" height="8"/><rect x="616" y="460" width="5" height="8"/><rect x="630" y="500" width="5" height="8"/><rect x="1060" y="510" width="6" height="8"/><rect x="1470" y="530" width="6" height="8"/></g>
+<rect y="628" width="1600" height="272" fill="#1C2433"/>
+<path d="M0 700 L1600 660 L1600 820 L0 900Z" fill="url(#road)"/>
+<g stroke="#F3D38A" stroke-width="6" stroke-linecap="round" opacity=".85"><path d="M40 798 L160 794"/><path d="M300 789 L420 785"/><path d="M560 780 L680 776"/><path d="M820 771 L940 767"/><path d="M1080 762 L1200 758"/><path d="M1340 753 L1460 749"/></g>
+<g>
+ <ellipse cx="1140" cy="790" rx="250" ry="16" fill="#000" opacity=".35"/>
+ <path d="M900 780 V640 c0 -22 16 -38 38 -38 h270 c22 0 38 8 52 24 l66 76 c10 12 16 26 16 42 V780z" fill="url(#van)"/>
+ <rect x="900" y="728" width="442" height="14" fill="#2EC4B6"/>
+ <g fill="#21384F"><rect x="930" y="620" width="74" height="56" rx="8"/><rect x="1016" y="620" width="74" height="56" rx="8"/><rect x="1102" y="620" width="74" height="56" rx="8"/><path d="M1190 620 h40 c10 0 18 4 24 11 l40 45 h-104z"/></g>
+ <text x="1040" y="716" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="26" fill="#0E2233">VILLATOURS</text>
+ <rect x="1326" y="742" width="18" height="16" rx="3" fill="#FFE08A"/>
+ <g fill="#16181D" stroke="#56606B" stroke-width="7"><circle cx="980" cy="786" r="32"/><circle cx="1260" cy="786" r="32"/></g>
+ <g fill="#A4ADB6"><circle cx="980" cy="786" r="11"/><circle cx="1260" cy="786" r="11"/></g>
+</g>
+</svg>
+ <div class="shade"></div>
+ <div class="hero-in">
+  <span class="pill"><i></i>Santiago · traslados puerta a puerta</span>
+  <h1>Llega a tu destino <span>cómodo y a la hora</span></h1>
+  <p>Transporte privado de pasajeros desde Santiago centro: aeropuerto, empresas, eventos, grupos y paseos fuera de la ciudad. Reserva tu viaje cuando quieras.</p>
+  <div class="cta"><a class="btn btn-gold" href="#contacto">Cotizar mi viaje →</a><a class="btn btn-line" href="#servicios">Ver servicios</a></div>
+  <div class="trust"><span>Conductores con experiencia</span><span>Puntualidad</span><span>Reserva por WhatsApp</span></div>
+ </div>
+</section>
+
+<section class="band dark"><div class="wrap">
+ <div class="head"><div class="kicker">A quién llevamos</div><h2>Un viaje a la medida de cada pasajero</h2></div>
+ <div class="tiles">
+  <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16l8-3 9-8c1-1 3 0 2 2l-8 9-3 8-2-1 1-6-5 2z"/></svg><b>Viajeros</b><span>Ida y regreso al aeropuerto sin preocuparte del taxi.</span></div>
+  <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg><b>Empresas</b><span>Traslado de ejecutivos, visitas y personal.</span></div>
+  <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><b>Eventos</b><span>Matrimonios, fiestas y celebraciones, ida y vuelta.</span></div>
+  <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6M14 20c0-2.6 1.4-4.6 3-4.6s4 1.6 4 4.6"/></svg><b>Grupos y familias</b><span>Viajan juntos, con espacio para todo el equipaje.</span></div>
+ </div>
+</div></section>
+
+<section class="band soft" id="servicios"><div class="wrap">
+ <div class="head"><div class="kicker">Servicios</div><h2>¿A dónde te llevamos?</h2><p>Elige un servicio y cotízalo en el formulario. Te respondemos por WhatsApp.</p></div>
+ <div class="chips" role="tablist" aria-label="Filtrar servicios"><button class="chip on" type="button" role="tab" data-chip="Todo">Todo</button><button class="chip" type="button" role="tab" data-chip="Aeropuerto">Aeropuerto</button><button class="chip" type="button" role="tab" data-chip="Empresas">Empresas</button><button class="chip" type="button" role="tab" data-chip="Eventos">Eventos</button><button class="chip" type="button" role="tab" data-chip="Paseos">Paseos</button></div>
+ <div class="grid">
+  <article class="card top" data-g="Aeropuerto"><span class="best">Más pedido</span><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16l8-3 9-8c1-1 3 0 2 2l-8 9-3 8-2-1 1-6-5 2z"/></svg></span><span class="tag">Ejemplo</span></div><h3>Traslado al aeropuerto</h3><p>Te buscamos en tu casa, hotel u oficina y te dejamos en el terminal, o te esperamos a tu llegada.</p><ul><li>Ida, regreso o ida y vuelta</li><li>Seguimiento de tu vuelo</li></ul><a class="btn btn-dark" href="#contacto" data-pick="Traslado al aeropuerto">Cotizar</a></article>
+  <article class="card" data-g="Empresas"><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/></svg></span><span class="tag">Ejemplo</span></div><h3>Traslados ejecutivos</h3><p>Reuniones, visitas y traslados de personal con horario fijo.</p><ul><li>Servicio por viaje o por jornada</li><li>Factura para empresas</li></ul><a class="btn btn-dark" href="#contacto" data-pick="Traslado ejecutivo o de empresa">Cotizar</a></article>
+  <article class="card" data-g="Eventos"><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 3h10l-1 7a4 4 0 0 1-8 0z"/></svg></span><span class="tag">Ejemplo</span></div><h3>Eventos y celebraciones</h3><p>Llevamos a tus invitados al matrimonio, la fiesta o la cena, y los traemos de vuelta.</p><ul><li>Varios viajes en la misma noche</li><li>Coordinación con el evento</li></ul><a class="btn btn-dark" href="#contacto" data-pick="Evento o celebración">Cotizar</a></article>
+  <article class="card" data-g="Paseos"><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20l7-12 4 7 3-4 6 9z"/></svg></span><span class="tag">Ejemplo</span></div><h3>Paseos y excursiones</h3><p>Salidas por el día a la costa, la cordillera o las viñas cercanas a Santiago.</p><ul><li>Valparaíso, Viña del Mar, Cajón del Maipo</li><li>Esperamos y regresamos contigo</li></ul><a class="btn btn-dark" href="#contacto" data-pick="Paseo o excursión">Cotizar</a></article>
+  <article class="card" data-g="Eventos,Paseos"><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/></svg></span><span class="tag">Ejemplo</span></div><h3>Grupos y familias</h3><p>Viajes en van para grupos, con espacio para maletas y coches de guagua.</p><ul><li>Paseos de curso, iglesias y clubes</li><li>Viajes a otras regiones</li></ul><a class="btn btn-dark" href="#contacto" data-pick="Viaje en grupo">Cotizar</a></article>
+  <article class="card" data-g="Empresas"><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5-7-11a7 7 0 0 1 14 0c0 6-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="tag">Ejemplo</span></div><h3>Traslados particulares</h3><p>Consultas médicas, trámites o visitas: te llevamos y te esperamos.</p><ul><li>Viaje con espera</li><li>Adultos mayores acompañados</li></ul><a class="btn btn-dark" href="#contacto" data-pick="Traslado particular">Cotizar</a></article>
+ </div>
+ <p class="sample">Servicios de ejemplo: se ajustan a lo que realmente ofrece Villatours.</p>
+</div></section>
+
+<section class="band" id="como"><div class="wrap split">
+ <div class="pic"><svg viewBox="0 0 520 440" role="img" aria-label="Mapa de ejemplo con rutas desde Santiago centro al aeropuerto, Valparaíso, Viña del Mar y el Cajón del Maipo">
+<rect width="520" height="440" rx="24" fill="#0E2233"/>
+<path d="M0 360 C120 330 240 380 520 340" stroke="#1E3A55" stroke-width="30" fill="none" opacity=".5"/>
+<g stroke="#2EC4B6" stroke-width="4" fill="none" stroke-dasharray="10 8" stroke-linecap="round">
+ <path d="M300 230 C260 200 220 190 190 180"/><path d="M300 230 C220 220 140 210 70 150"/><path d="M300 230 C220 200 140 150 90 100"/><path d="M300 230 C340 280 380 320 420 360"/>
+</g>
+<g font-family="Inter,Arial,sans-serif" font-size="15" font-weight="600" fill="#F2F6F8">
+ <circle cx="300" cy="230" r="11" fill="#2EC4B6"/><text x="318" y="226">Santiago centro</text>
+ <circle cx="190" cy="180" r="8" fill="#9BE7DF"/><text x="150" y="168">Aeropuerto</text>
+ <circle cx="70" cy="150" r="8" fill="#9BE7DF"/><text x="40" y="136">Valparaíso</text>
+ <circle cx="90" cy="100" r="8" fill="#9BE7DF"/><text x="60" y="86">Viña del Mar</text>
+ <circle cx="420" cy="360" r="8" fill="#9BE7DF"/><text x="330" y="392">Cajón del Maipo</text>
+ <text x="370" y="420" font-size="12" fill="#8FA7BD">Mapa de ejemplo</text>
+</g></svg></div>
+ <div>
+  <div class="kicker">Cómo funciona</div>
+  <h2 class="h2">Reservas, te confirmamos y te pasamos a buscar</h2>
+  <p class="lead">Nos cuentas desde dónde, hacia dónde y cuántos viajan. Te confirmamos el valor y la hora antes del viaje.</p>
+  <ul class="steps light"><li>Cotizas en el formulario, por WhatsApp o con el asistente, a cualquier hora.</li><li>Te confirmamos el valor, el vehículo y la hora en que te pasamos a buscar.</li><li>El día del viaje te avisamos cuando vamos llegando.</li><li>Te dejamos en tu destino y, si lo pediste, te esperamos para el regreso.</li></ul>
+  <div class="cta"><a class="btn btn-dark" href="#contacto">Pedir una cotización →</a></div>
+ </div>
+</div></section>
+
+<section class="band soft" id="destinos"><div class="wrap">
+ <div class="head"><div class="kicker">Destinos</div><h2>Desde Santiago centro a donde necesites</h2><p>Viajes dentro de Santiago y a otras ciudades. Otros destinos se conversan.</p></div>
+ <div class="zonas" aria-label="Destinos de ejemplo"><span>Aeropuerto de Santiago</span><span>Providencia y Las Condes</span><span>Maipú y Pudahuel</span><span>Valparaíso</span><span>Viña del Mar</span><span>Cajón del Maipo</span><span>Viñas del valle central</span><span>Rancagua</span><span>Otras regiones</span></div>
+ <div class="facts">
+  <div><b>Autos y van</b><span>Para viajes de 1 a 15 pasajeros, con espacio para equipaje.</span></div>
+  <div><b>Todos los días</b><span>Viajes temprano en la mañana y de noche, con reserva previa.</span></div>
+  <div><b>Puerta a puerta</b><span>Te buscamos y te dejamos en la dirección que indiques.</span></div>
+ </div>
+ <p class="sample">Destinos, vehículos y horarios de ejemplo: se confirman con Villatours antes de publicar el sitio.</p>
+</div></section>
+
+<section class="band dark" id="asistente"><div class="wrap split">
+ <div>
+  <div class="kicker">Asistente 24/7</div>
+  <h2 class="h2">Tus pasajeros cotizan aunque estés manejando</h2>
+  <p class="lead">El asistente responde las dudas, toma los datos del viaje y te los deja listos para que confirmes por WhatsApp.</p>
+ </div>
+ <div class="chat" aria-label="Conversación de ejemplo con el asistente">
+  <div class="top"><i></i>Asistente de Villatours</div>
+  <div class="msgs">
+   <div class="m me">Hola, necesito ir al aeropuerto el viernes a las 6 de la mañana, somos 3</div>
+   <div class="m bot">¡Hola! Claro, te llevamos 🚐 ¿Desde qué comuna te buscamos y cuántas maletas llevan? Déjame tu nombre y tu WhatsApp y te enviamos la cotización.</div>
+   <div class="m me">Desde Santiago centro, con 3 maletas grandes</div>
+   <div class="m bot">Perfecto. Con tu nombre y tu WhatsApp, Villatours te confirma el valor y la hora en que te pasan a buscar.</div>
+  </div>
+  <div class="note">Conversación de ejemplo. Prueba el asistente real con el botón de chat, abajo a la derecha: responde las 24 horas.</div>
+ </div>
+</div></section>
+
+<section class="band soft" id="contacto"><div class="wrap cwrap">
+ <div>
+  <div class="kicker">Contacto</div>
+  <h2 class="h2">Cotiza tu viaje</h2>
+  <p class="lead">Elige las opciones y te respondemos por WhatsApp con el valor.</p>
+  <ul class="info">
+   <li><b>WhatsApp</b><span class="ph">+56 9 XXXX XXXX</span></li>
+   <li><b>Salida</b><span>Santiago centro</span></li>
+   <li><b>Horario</b><span>Todos los días, con reserva</span></li>
+   <li><b>Asistente</b><span>Botón de chat, abajo a la derecha</span></li>
+  </ul>
+ </div>
+ <form class="cf" id="contactForm" novalidate>
+  <div class="r2"><label>Nombre *<input id="kNombre" data-l="Nombre" autocomplete="name" placeholder="Tu nombre"></label><label>WhatsApp *<input id="kTel" data-l="WhatsApp" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678"></label></div>
+  <label>Servicio *<select id="kNec" data-l="Servicio"><option value="">Selecciona una opción</option><option>Traslado al aeropuerto</option><option>Traslado ejecutivo o de empresa</option><option>Evento o celebración</option><option>Paseo o excursión</option><option>Viaje en grupo</option><option>Traslado particular</option></select></label>
+  <div class="r2"><label>Desde<select data-l="Desde"><option value="">Selecciona una opción</option><option>Santiago centro</option><option>Otra comuna de Santiago</option><option>Aeropuerto de Santiago</option><option>Otra ciudad</option></select></label><label>Hacia<select data-l="Hacia"><option value="">Selecciona una opción</option><option>Aeropuerto de Santiago</option><option>Dentro de Santiago</option><option>Valparaíso o Viña del Mar</option><option>Cajón del Maipo</option><option>Viñas del valle central</option><option>Otra ciudad o región</option></select></label></div>
+  <div class="r2"><label>Pasajeros<select data-l="Pasajeros"><option value="">Selecciona una opción</option><option>1 a 3</option><option>4 a 6</option><option>7 a 10</option><option>11 a 15</option><option>Más de 15</option></select></label><label>Viaje<select data-l="Viaje"><option value="">Selecciona una opción</option><option>Solo ida</option><option>Ida y vuelta</option><option>Con espera</option><option>Por jornada</option></select></label></div>
+  <div class="r2"><label>¿Para cuándo?<select data-l="Fecha"><option value="">Selecciona una opción</option><option>Hoy o mañana</option><option>Esta semana</option><option>La próxima semana</option><option>Este mes</option><option>Más adelante</option></select></label><label>Equipaje<select data-l="Equipaje"><option value="">Selecciona una opción</option><option>Solo bolsos de mano</option><option>1 o 2 maletas</option><option>3 o más maletas</option><option>Equipaje especial (bicicletas, esquíes, coches)</option></select></label></div>
+  <button class="btn btn-dark" type="submit">Enviar cotización</button>
+  <p class="note">Las opciones son de ejemplo y se ajustan a lo que ofrece Villatours.</p>
+  <div class="hecho" id="kOk" role="status" aria-live="polite"></div>
+ </form>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Villatours · Santiago · © 2026</span>
+ <nav aria-label="Menú del pie"><a href="#servicios">Servicios</a><a href="#como">Cómo funciona</a><a href="#destinos">Destinos</a><a href="#contacto">Contacto</a></nav>
+ <span>Instagram: <span class="ph">@tu_cuenta</span></span></div></footer>
+<script>window.FALTA='Completa tu nombre, tu WhatsApp y el servicio para enviar la cotización.';window.LLEGA='Así le llega tu cotización a Villatours:';window.NOTA='(Muestra: en el sitio final, la cotización llega al WhatsApp del negocio.)';</script>
+
+<script>
+{
+const h=document.getElementById('header'),nav=document.getElementById('nav'),bu=document.getElementById('burger');
+const onS=()=>h.classList.toggle('solid',(window.scrollY||document.documentElement.scrollTop)>30);window.addEventListener('scroll',onS,{passive:true});onS();
+bu.addEventListener('click',()=>{const o=nav.classList.toggle('open');bu.setAttribute('aria-expanded',o?'true':'false');h.classList.add('solid')});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');bu.setAttribute('aria-expanded','false')}));
+const cf=document.getElementById('contactForm');
+const mark=()=>cf.querySelectorAll('select').forEach(x=>x.classList.toggle('empty',!x.value));
+cf.addEventListener('change',mark);mark();
+document.addEventListener('click',e=>{
+ const p=e.target.closest('[data-pick]');if(p){const s=document.getElementById('kNec');s.value=p.dataset.pick;mark();}
+ const c=e.target.closest('[data-chip]');if(c){const v=c.dataset.chip;document.querySelectorAll('[data-chip]').forEach(b=>{const on=b===c;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});document.querySelectorAll('[data-g]').forEach(k=>{k.hidden=!(v==='Todo'||k.dataset.g.split(',').includes(v))});}
+});
+cf.addEventListener('submit',e=>{e.preventDefault();
+ const n=document.getElementById('kNombre').value.trim(),t=document.getElementById('kTel').value.trim(),ok=document.getElementById('kOk');
+ if(!n||!t||!document.getElementById('kNec').value){ok.textContent=window.FALTA;ok.classList.add('on');return}
+ const out=[];cf.querySelectorAll('[data-l]').forEach(el=>{const v=el.value.trim();if(v)out.push(el.dataset.l+': '+v)});
+ ok.textContent='¡Gracias, '+n+'! '+window.LLEGA+'\n\n'+out.join('\n')+'\n\n'+window.NOTA;ok.classList.add('on')});
+}
+</script>
+<script src="visita.js" defer></script>
+
+<script src="https://agendabot-backend-bbw5.onrender.com/chat-web/widget.js" data-clave="demo-villatours" defer></script>
+</body>
+</html>
