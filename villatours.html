@@ -13,7 +13,7 @@
      Sin precios. Solo en español (no está claro si atiende extranjeros).
      Portada e ilustraciones: dibujo SVG propio (no hay video que calce; prompt de video para Grok en el aviso a Ruben).
      Logo: ícono provisional de van (se reemplaza con el logo real). -->
-<!-- drive-usados: -->
+<!-- drive-usados: 1bg7GE2AaKliLOkdBnrD71jkFbSuhYXyk -->
 <style>
 :root{--night:#0E2233;--night2:#16304A;--gold:#2EC4B6;--gold2:#7FE3D9;--ongold:#03201D;--champ:#F2F6F8;--ivory:#FAFBFC;--ink:#14202B;--mutedL:#56636F;--mutedD:#B3C3D1;--line:#25425F;--lineL:#DDE4EA;--soft:#EEF3F6;--kick:#0E7F74;--herop:#E6EEF4;--hf:Archivo;--hdr:rgba(14,34,51,.94);--shade:linear-gradient(90deg,rgba(11,26,42,.88) 0%,rgba(11,26,42,.6) 42%,rgba(11,26,42,0) 70%);--shadem:linear-gradient(180deg,rgba(14,34,51,0) 0%,rgba(14,34,51,0) 44%,rgba(14,34,51,1) 60%)}
 
@@ -43,7 +43,8 @@ header.solid{background:var(--hdr);backdrop-filter:blur(12px);-webkit-backdrop-f
 .burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:transparent;color:var(--champ);font-size:20px;cursor:pointer}
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;background:var(--night);color:var(--champ);overflow:hidden}
 .hero .art{position:absolute;inset:0;width:100%;height:100%}
-.hero .shade{position:absolute;inset:0;background:var(--shade)}
+.hero video.art{object-fit:cover;object-position:50% 50%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,26,42,.55) 0%,rgba(11,26,42,0) 16%),var(--shade)}
 .hero-in{position:relative;width:100%;max-width:1180px;margin:0 auto;padding:110px 18px 60px;text-shadow:0 2px 14px rgba(0,0,0,.55)}
 .pill{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.55);color:var(--champ);padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(0,0,0,.28)}
 .pill i{width:8px;height:8px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 4px rgba(255,255,255,.15)}
@@ -155,37 +156,11 @@ footer nav a{color:var(--champ);font-weight:600}
 </div></header>
 <main>
 <section class="hero" id="inicio">
- <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<defs>
- <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1A2A"/><stop offset=".45" stop-color="#28405E"/><stop offset=".7" stop-color="#C77D6B"/><stop offset=".84" stop-color="#F3B27A"/></linearGradient>
- <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E3440"/><stop offset="1" stop-color="#14181F"/></linearGradient>
- <linearGradient id="van" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D4DCE3"/></linearGradient>
- <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE7B8"/><stop offset=".6" stop-color="#FFC07A" stop-opacity=".8"/><stop offset="1" stop-color="#FF9A5A" stop-opacity="0"/></radialGradient>
-</defs>
-<rect width="1600" height="900" fill="url(#sky)"/>
-<circle cx="1240" cy="520" r="170" fill="url(#sun)"/>
-<path d="M0 520 L140 430 L250 470 L380 360 L520 450 L640 390 L780 460 L900 370 L1040 440 L1180 360 L1320 430 L1460 380 L1600 440 L1600 600 L0 600Z" fill="#5C5372"/>
-<path d="M330 380 L380 360 L430 392 L400 388 L380 378 L355 392Z M860 392 L900 370 L940 396 L915 392 L900 384 L880 396Z M1140 384 L1180 360 L1222 388 L1196 384 L1180 376 L1160 390Z" fill="#F4ECEF" opacity=".9"/>
-<g fill="#22324A">
- <rect x="80" y="520" width="60" height="110"/><rect x="150" y="480" width="44" height="150"/><rect x="205" y="540" width="70" height="90"/><rect x="290" y="500" width="50" height="130"/>
- <path d="M600 630 V430 l26 -60 l26 60 V630z"/>
- <rect x="680" y="510" width="60" height="120"/><rect x="750" y="540" width="80" height="90"/><rect x="980" y="520" width="56" height="110"/><rect x="1050" y="490" width="40" height="140"/><rect x="1380" y="530" width="70" height="100"/><rect x="1460" y="505" width="50" height="125"/>
-</g>
-<g fill="#FFD9A0" opacity=".55"><rect x="160" y="500" width="6" height="8"/><rect x="176" y="520" width="6" height="8"/><rect x="300" y="520" width="6" height="8"/><rect x="616" y="460" width="5" height="8"/><rect x="630" y="500" width="5" height="8"/><rect x="1060" y="510" width="6" height="8"/><rect x="1470" y="530" width="6" height="8"/></g>
-<rect y="628" width="1600" height="272" fill="#1C2433"/>
-<path d="M0 700 L1600 660 L1600 820 L0 900Z" fill="url(#road)"/>
-<g stroke="#F3D38A" stroke-width="6" stroke-linecap="round" opacity=".85"><path d="M40 798 L160 794"/><path d="M300 789 L420 785"/><path d="M560 780 L680 776"/><path d="M820 771 L940 767"/><path d="M1080 762 L1200 758"/><path d="M1340 753 L1460 749"/></g>
-<g>
- <ellipse cx="1140" cy="790" rx="250" ry="16" fill="#000" opacity=".35"/>
- <path d="M900 780 V640 c0 -22 16 -38 38 -38 h270 c22 0 38 8 52 24 l66 76 c10 12 16 26 16 42 V780z" fill="url(#van)"/>
- <rect x="900" y="728" width="442" height="14" fill="#2EC4B6"/>
- <g fill="#21384F"><rect x="930" y="620" width="74" height="56" rx="8"/><rect x="1016" y="620" width="74" height="56" rx="8"/><rect x="1102" y="620" width="74" height="56" rx="8"/><path d="M1190 620 h40 c10 0 18 4 24 11 l40 45 h-104z"/></g>
- <text x="1040" y="716" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="26" fill="#0E2233">VILLATOURS</text>
- <rect x="1326" y="742" width="18" height="16" rx="3" fill="#FFE08A"/>
- <g fill="#16181D" stroke="#56606B" stroke-width="7"><circle cx="980" cy="786" r="32"/><circle cx="1260" cy="786" r="32"/></g>
- <g fill="#A4ADB6"><circle cx="980" cy="786" r="11"/><circle cx="1260" cy="786" r="11"/></g>
-</g>
-</svg>
+<video class="art" id="heroVideo" src="villatours_video.mp4" poster="villatours_poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+<script>/* Portada: video de Ruben (Drive, 13-dic-2026), se reproduce 2 veces y queda detenido en el último cuadro */
+(()=>{const hv=document.getElementById('heroVideo');
+if(hv&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){ let plays=1;hv.muted=true;
+ hv.addEventListener('ended',()=>{if(plays<2){plays++;hv.currentTime=0;hv.play().catch(()=>{})}}); hv.play().catch(()=>{});}})();</script>
  <div class="shade"></div>
  <div class="hero-in">
   <span class="pill"><i></i>Santiago · traslados puerta a puerta</span>
