@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Servicios de Transportes Antofagasta · Carga, fletes y mudanzas en la Segunda Región</title>
+<meta name="description" content="Transporte de carga, fletes y mudanzas en Antofagasta, Calama y faenas mineras. Cotiza por WhatsApp o con el asistente 24/7.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Muestra Multidigital para Servicios de Transportes Antofagasta (preparada el 13-dic-2026 por el agente de demos).
+     Lo que pidió en su conversación: sitio web con correos para su negocio de transporte y fletes, para empresas y pymes.
+     Datos tomados de su sitio actual (transportesnmb.cl, que él mismo compartió): carga, fletes, mudanzas, embalaje, cobertura en la Segunda Región,
+     camión de hasta 5 toneladas, horario y formas de pago. Sin precios. Solo en español (no atiende extranjeros).
+     Portada e ilustraciones: dibujo SVG propio (no hay video que calce; prompt de video para Grok en el aviso a Ruben).
+     Logo: ícono provisional de camión (se reemplaza con el logo real). -->
+<!-- drive-usados: -->
+<style>
+:root{--night:#14243A;--night2:#1C2F48;--gold:#F28C28;--gold2:#FFB25E;--ongold:#1A1205;--champ:#F5EFE6;--ivory:#FBFAF7;--ink:#17202B;--mutedL:#57616D;--mutedD:#B8C3D0;--line:#2C4260;--lineL:#E4DED3;--soft:#F4EEE4;--kick:#B85F0C;--herop:#F0E6D8;--hf:Archivo;--hdr:rgba(20,36,58,.94);--shade:linear-gradient(90deg,rgba(15,27,45,.88) 0%,rgba(15,27,45,.6) 42%,rgba(15,27,45,0) 70%);--shadem:linear-gradient(180deg,rgba(20,36,58,0) 0%,rgba(20,36,58,0) 44%,rgba(20,36,58,1) 60%)}
+
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.6;overflow-x:clip;font-size:16px}
+a{color:inherit;text-decoration:none}img,svg{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:var(--hf),Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .25s}
+header.solid{background:var(--hdr);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1180px;margin:0 auto;padding:12px 18px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--champ)}
+.logo svg{flex:none;width:44px;height:44px;border-radius:12px}
+.logo b{font-family:var(--hf),Inter,sans-serif;font-size:19px;font-weight:800;line-height:1.05;display:block}
+.logo small{display:block;font-size:12px;color:var(--gold2);font-weight:600}
+.nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.nav a{color:var(--champ);font-weight:600;font-size:14.5px;padding:10px 12px;border-radius:999px}
+.nav a:hover{color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 22px;font-weight:700;font-size:15px;border:0;cursor:pointer;white-space:nowrap;font-family:inherit;min-height:44px;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:var(--ongold)}.btn-gold:hover{background:var(--gold2)}
+.btn-line{background:rgba(0,0,0,.25);color:var(--champ);border:1.5px solid rgba(255,255,255,.65)}
+.btn-dark{background:var(--night);color:var(--champ)}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:transparent;color:var(--champ);font-size:20px;cursor:pointer}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;background:var(--night);color:var(--champ);overflow:hidden}
+.hero .art{position:absolute;inset:0;width:100%;height:100%}
+.hero .shade{position:absolute;inset:0;background:var(--shade)}
+.hero-in{position:relative;width:100%;max-width:1180px;margin:0 auto;padding:110px 18px 60px;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.55);color:var(--champ);padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(0,0,0,.28)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 4px rgba(255,255,255,.15)}
+.hero h1{font-size:clamp(36px,5.6vw,64px);line-height:1.05;max-width:720px;margin:18px 0 14px;color:#fff}
+.hero h1 span{color:var(--gold2)}
+.hero p{font-size:18px;max-width:560px;color:var(--herop)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;text-shadow:none}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-size:14px;font-weight:600;color:var(--herop);text-shadow:none}
+.trust span::before{content:"✓";color:var(--gold2);margin-right:6px}
+.band{padding:clamp(48px,6vw,84px) 0}
+.dark{background:var(--night);color:var(--champ)}
+.soft{background:var(--soft)}
+.head{max-width:720px;margin-bottom:26px}
+.kicker{color:var(--kick);font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.dark .kicker{color:var(--gold2)}
+.head h2,.h2{font-size:clamp(28px,3.8vw,42px);line-height:1.1;margin:4px 0 10px}
+.head p,.lead{color:var(--mutedL);font-size:17px}
+.dark .head p,.dark .lead{color:var(--mutedD)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{border-radius:20px;padding:22px 20px;background:var(--night2);color:var(--champ);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.tile svg{width:40px;height:40px;color:var(--gold2)}
+.tile b{font-family:var(--hf),Inter,sans-serif;font-size:21px}
+.tile span{color:var(--mutedD);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{border:1.5px solid var(--lineL);background:#fff;color:var(--ink);padding:9px 16px;border-radius:999px;font:inherit;font-weight:600;font-size:14px;cursor:pointer;min-height:44px}
+.chip.on{background:var(--night);color:var(--champ);border-color:var(--night)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--lineL);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px;position:relative}
+.card.top{border:2px solid var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.08)}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card .ic{width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center;color:var(--kick)}
+.card .ic svg{width:26px;height:26px}
+.card .tag{background:#EEF1F4;color:#46505B;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px}
+.card .t{font-size:13px;color:var(--mutedL);font-weight:600}
+.card h3{font-size:20px;line-height:1.2}
+.card p{font-size:14.5px;color:var(--mutedL)}
+.card ul{list-style:none;display:grid;gap:5px;font-size:14px;color:var(--mutedL);margin:2px 0 4px}
+.card li::before{content:"✓";color:var(--gold);font-weight:800;margin-right:7px}
+.card .btn{margin-top:auto;width:100%;padding:11px 12px;font-size:14px}
+.card .best{position:absolute;top:-11px;right:16px;background:var(--gold);color:var(--ongold);font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px}
+.sample{font-size:13px;color:var(--mutedL);margin-top:16px}
+.dark .sample{color:var(--mutedD)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,52px);align-items:center}
+.steps{display:grid;gap:12px;margin-top:18px;counter-reset:s}
+.steps li{list-style:none;display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--night2)}
+.steps.light li{background:#fff;border-color:var(--lineL)}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--ongold);display:grid;place-items:center;font-weight:800}
+.zonas{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.zonas span{background:#fff;border:1px solid var(--lineL);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600;color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.facts div{background:#fff;border:1px solid var(--lineL);border-radius:18px;padding:16px 18px}
+.facts b{font-family:var(--hf),Inter,sans-serif;font-size:18px;display:block;line-height:1.2;margin-bottom:4px}
+.facts span{color:var(--mutedL);font-size:15px}
+.pic{border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.chat{background:var(--ivory);color:var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4);max-width:440px;width:100%;justify-self:center}
+.chat .top{background:var(--night2);color:var(--champ);padding:14px 18px;display:flex;align-items:center;gap:10px;font-weight:700;border-bottom:1px solid var(--line)}
+.chat .top i{width:10px;height:10px;border-radius:50%;background:#5BE38F;display:inline-block}
+.msgs{padding:16px;display:grid;gap:10px;font-size:14.5px}
+.m{max-width:85%;padding:10px 13px;border-radius:16px}
+.m.bot{background:var(--soft);border-bottom-left-radius:4px}
+.m.me{background:var(--night);color:var(--champ);justify-self:end;border-bottom-right-radius:4px}
+.chat .note{font-size:12.5px;color:var(--mutedL);padding:0 16px 16px}
+.ph{color:var(--kick);font-weight:700}
+.dark .ph{color:var(--gold2)}
+.cwrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:start}
+.info{list-style:none;display:grid;gap:10px;margin-top:18px}
+.info li{display:flex;gap:12px;align-items:baseline;font-size:15.5px}
+.info b{min-width:92px}
+.cf{background:#fff;border:1px solid var(--lineL);border-radius:22px;padding:22px;display:grid;gap:12px}
+.cf label{font-weight:600;font-size:14px;display:block}
+.cf input,.cf select,.cf textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--lineL);border-radius:12px;background:var(--ivory);color:var(--ink);margin-top:5px}
+.cf input:focus,.cf select:focus,.cf textarea:focus{border-color:var(--gold);outline:none}
+.cf select.empty{color:var(--mutedL)}
+.cf .hint{font-weight:400;color:var(--mutedL)}
+.cf .r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cf .note{font-size:13px;color:var(--mutedL)}
+.hecho{display:none;background:var(--soft);border-radius:14px;padding:12px 14px;white-space:pre-line;font-size:14px}
+.hecho.on{display:block}
+footer{background:var(--night);color:var(--mutedD);padding:34px 0;font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+footer nav a{color:var(--champ);font-weight:600}
+@media (max-width:1000px){
+ .burger{display:block}
+ .nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--night);flex-direction:column;align-items:stretch;padding:10px 18px 18px}
+ .nav.open{display:flex}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:820px){
+ .cwrap,.split{grid-template-columns:minmax(0,1fr)}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .facts{grid-template-columns:minmax(0,1fr)}
+ .hero{align-items:flex-end}
+ .hero .shade{background:var(--shadem)}
+}
+@media (max-width:600px){.trust{padding-right:76px}.hero p{font-size:16.5px}.grid{grid-template-columns:minmax(0,1fr)}.cf .r2{grid-template-columns:minmax(0,1fr)}.logo b{font-size:16.5px}.logo small{font-size:11px}.logo svg{width:38px;height:38px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+
+@keyframes bump{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}.bounce{animation:bump .9s ease-in-out infinite}
+@media (max-width:820px){.hero .art{height:60%}.truck{transform:translateX(-270px)}}
+.pic svg{width:100%;height:auto}
+</style>
+</head>
+<body>
+<header id="header"><div class="bar">
+ <a href="#inicio" class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#F28C28"/><path d="M12 22h24v20H12zM36 29h9l7 8v5H36" fill="#14243A"/><circle cx="20" cy="45" r="5" fill="#fff" stroke="#14243A" stroke-width="3"/><circle cx="44" cy="45" r="5" fill="#fff" stroke="#14243A" stroke-width="3"/></svg><span><b>Transportes Antofagasta</b><small>Carga · Fletes · Mudanzas</small></span></a>
+ <nav class="nav" id="nav"><a href="#servicios">Servicios</a><a href="#como">Cómo funciona</a><a href="#cobertura">Cobertura</a><a href="#empresas">Empresas</a><a href="#contacto">Contacto</a><a class="btn btn-gold" href="#contacto" style="margin-left:6px">Cotizar</a></nav>
+ <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">☰</button>
+</div></header>
+<main>
+<section class="hero" id="inicio">
+ <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F1B2D"/><stop offset=".45" stop-color="#3B3552"/><stop offset=".72" stop-color="#C8664A"/><stop offset=".86" stop-color="#F2A65A"/></linearGradient>
+ <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9773F"/><stop offset="1" stop-color="#6E3F23"/></linearGradient>
+ <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3436"/><stop offset="1" stop-color="#1B1A1D"/></linearGradient>
+ <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE3A3"/><stop offset=".6" stop-color="#FFB766" stop-opacity=".9"/><stop offset="1" stop-color="#FF9A4A" stop-opacity="0"/></radialGradient>
+ <linearGradient id="box" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF8F2"/><stop offset="1" stop-color="#D9D3C7"/></linearGradient>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<g fill="#fff" opacity=".7"><circle cx="160" cy="90" r="1.6"/><circle cx="420" cy="60" r="1.2"/><circle cx="700" cy="120" r="1.4"/><circle cx="980" cy="70" r="1.1"/><circle cx="1260" cy="110" r="1.5"/><circle cx="1480" cy="50" r="1.2"/><circle cx="560" cy="180" r="1"/><circle cx="1120" cy="190" r="1"/></g>
+<circle cx="1180" cy="560" r="150" fill="url(#sun)"/>
+<path d="M0 560 L120 520 L260 545 L420 470 L560 530 L700 480 L860 540 L1000 500 L1150 535 L1300 470 L1460 520 L1600 490 L1600 640 L0 640Z" fill="#5A3446" opacity=".85"/>
+<path d="M0 600 L180 560 L340 590 L520 540 L700 585 L880 555 L1060 595 L1240 560 L1420 590 L1600 565 L1600 660 L0 660Z" fill="#8A4A3C"/>
+<rect y="630" width="1600" height="270" fill="url(#sand)"/>
+<path d="M760 630 L840 630 L1500 900 L-40 900Z" fill="url(#road)"/>
+<g stroke="#F4D28A" stroke-width="6" stroke-linecap="round"><path d="M800 640 L800 652"/><path d="M800 672 L801 692"/><path d="M801 718 L802 748"/><path d="M802 784 L804 830"/><path d="M804 870 L805 900"/></g>
+<g fill="#7A4628" opacity=".55"><ellipse cx="260" cy="720" rx="80" ry="6"/><ellipse cx="1380" cy="760" rx="110" ry="8"/><ellipse cx="1520" cy="680" rx="60" ry="5"/></g>
+<g class="truck"><g class="bounce">
+ <ellipse cx="1180" cy="792" rx="230" ry="16" fill="#000" opacity=".35"/>
+ <rect x="960" y="600" width="300" height="170" rx="8" fill="url(#box)"/>
+ <rect x="960" y="700" width="300" height="16" fill="#F28C28"/>
+ <text x="1110" y="672" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="30" fill="#14243A">TRANSPORTES</text>
+ <text x="1110" y="694" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="700" font-size="16" fill="#14243A" letter-spacing="3">ANTOFAGASTA</text>
+ <path d="M1262 640 h78 l52 62 v68 h-130z" fill="#F28C28"/>
+ <path d="M1278 652 h56 l38 46 h-94z" fill="#BFD7EA"/>
+ <rect x="950" y="764" width="450" height="14" rx="4" fill="#26262A"/>
+ <rect x="1384" y="740" width="16" height="22" rx="3" fill="#FFE08A"/>
+ <g fill="#1B1B1E" stroke="#555" stroke-width="6"><circle cx="1020" cy="784" r="30"/><circle cx="1090" cy="784" r="30"/><circle cx="1330" cy="784" r="30"/></g>
+ <g fill="#9A9AA0"><circle cx="1020" cy="784" r="10"/><circle cx="1090" cy="784" r="10"/><circle cx="1330" cy="784" r="10"/></g>
+</g></g>
+</svg>
+ <div class="shade"></div>
+ <div class="hero-in">
+  <span class="pill"><i></i>Antofagasta y toda la Segunda Región</span>
+  <h1>Tu carga llega <span>donde tiene que estar</span></h1>
+  <p>Fletes, mudanzas y transporte de carga para empresas, pymes y hogares. Retiro y entrega puerta a puerta, de Antofagasta a Calama, Mejillones, Tocopilla, Taltal y faenas mineras.</p>
+  <div class="cta"><a class="btn btn-gold" href="#contacto">Cotizar mi traslado →</a><a class="btn btn-line" href="#servicios">Ver servicios</a></div>
+  <div class="trust"><span>Hasta 5 toneladas</span><span>Factura electrónica</span><span>Cotización por WhatsApp</span></div>
+ </div>
+</section>
+
+<section class="band dark"><div class="wrap">
+ <div class="head"><div class="kicker">Para quién trabajamos</div><h2>Movemos lo que tu negocio o tu casa necesita</h2></div>
+ <div class="tiles">
+  <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20l6-10 4 6 3-4 7 8z"/><path d="M14 4l4 4M18 4l-4 4"/></svg><b>Minería</b><span>Insumos y equipos hacia faenas de la región.</span></div>
+  <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M10 21v-4h4v4"/></svg><b>Empresas</b><span>Órdenes de compra, factura y despachos programados.</span></div>
+  <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1-5h14l1 5M4 9h16v11H4zM9 20v-6h6v6"/></svg><b>Pymes y comercio</b><span>Repartos y fletes para emprendedores y tiendas.</span></div>
+  <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><rect x="9" y="14" width="6" height="6"/></svg><b>Hogares</b><span>Mudanzas y fletes con cuidado de tus cosas.</span></div>
+ </div>
+</div></section>
+
+<section class="band soft" id="servicios"><div class="wrap">
+ <div class="head"><div class="kicker">Servicios</div><h2>¿Qué necesitas trasladar?</h2><p>Elige un servicio y cotízalo en el formulario. Te respondemos por WhatsApp.</p></div>
+ <div class="chips" role="tablist" aria-label="Filtrar servicios"><button class="chip on" type="button" role="tab" data-chip="Todo">Todo</button><button class="chip" type="button" role="tab" data-chip="Carga">Carga</button><button class="chip" type="button" role="tab" data-chip="Fletes">Fletes</button><button class="chip" type="button" role="tab" data-chip="Mudanzas">Mudanzas</button><button class="chip" type="button" role="tab" data-chip="Empresas">Empresas</button></div>
+ <div class="grid"><article class="card top" data-g="Carga"><span class="best">Más pedido</span><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><span class="tag">Ejemplo</span></div><span class="t">Carga</span><h3>Carga general e industrial</h3><p>Mercadería, insumos y equipos para tu empresa.</p><ul><li>Hasta 5 toneladas por viaje</li><li>Retiro y entrega puerta a puerta</li></ul><a class="btn btn-dark" href="#contacto" data-pick="Carga general e industrial">Cotizar este servicio</a></article><article class="card" data-g="Fletes"><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><span class="tag">Ejemplo</span></div><span class="t">Fletes</span><h3>Fletes en Antofagasta</h3><p>Traslados dentro de la ciudad el mismo día o con hora.</p><ul><li>Muebles, electrodomésticos y cajas</li><li>Barrio Industrial La Negra</li></ul><a class="btn btn-dark" href="#contacto" data-pick="Fletes en Antofagasta">Cotizar este servicio</a></article><article class="card top" data-g="Fletes,Empresas"><span class="best">Más pedido</span><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/></svg></span><span class="tag">Ejemplo</span></div><span class="t">Fletes</span><h3>Fletes regionales</h3><p>Viajes a Calama, Mejillones, Tocopilla, Taltal y más.</p><ul><li>Coordinación de fecha y hora</li><li>Aviso de llegada por WhatsApp</li></ul><a class="btn btn-dark" href="#contacto" data-pick="Fletes regionales">Cotizar este servicio</a></article><article class="card top" data-g="Mudanzas"><span class="best">Más pedido</span><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><rect x="9" y="14" width="6" height="6"/></svg></span><span class="tag">Ejemplo</span></div><span class="t">Mudanzas</span><h3>Mudanza de casa o departamento</h3><p>Te ayudamos a cambiarte sin estrés.</p><ul><li>Embalaje, carga y descarga</li><li>Cuidado de muebles y cajas</li></ul><a class="btn btn-dark" href="#contacto" data-pick="Mudanza de casa o departamento">Cotizar este servicio</a></article><article class="card" data-g="Mudanzas,Empresas"><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M10 21v-4h4v4"/></svg></span><span class="tag">Ejemplo</span></div><span class="t">Mudanzas</span><h3>Mudanza de oficina o local</h3><p>Traslado ordenado de escritorios, archivos y equipos.</p><ul><li>Coordinado para no parar tu negocio</li><li>Fuera de horario si lo necesitas</li></ul><a class="btn btn-dark" href="#contacto" data-pick="Mudanza de oficina o local">Cotizar este servicio</a></article><article class="card" data-g="Carga,Empresas"><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20l6-10 4 6 3-4 7 8z"/><path d="M14 4l4 4M18 4l-4 4"/></svg></span><span class="tag">Ejemplo</span></div><span class="t">Carga</span><h3>Apoyo a faenas y construcción</h3><p>Insumos, herramientas y materiales hacia faenas mineras y obras.</p><ul><li>Orden de compra y factura</li><li>Rutas mineras de la región</li></ul><a class="btn btn-dark" href="#contacto" data-pick="Apoyo a faenas y construcción">Cotizar este servicio</a></article><article class="card" data-g="Fletes,Empresas"><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1-5h14l1 5M4 9h16v11H4zM9 20v-6h6v6"/></svg></span><span class="tag">Ejemplo</span></div><span class="t">Fletes</span><h3>Despachos para pymes y comercio</h3><p>Repartos para tiendas, emprendedores y comercio.</p><ul><li>Despachos programados</li><li>Retiro en tu local o bodega</li></ul><a class="btn btn-dark" href="#contacto" data-pick="Despachos para pymes y comercio">Cotizar este servicio</a></article><article class="card" data-g="Mudanzas,Carga"><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h4l3 2h5a2 2 0 0 0 0-4h-3"/><path d="M4 20h10l6-4"/><rect x="11" y="3" width="8" height="7" rx="1"/></svg></span><span class="tag">Ejemplo</span></div><span class="t">Mudanzas</span><h3>Embalaje, carga y descarga</h3><p>Te ayudamos a embalar, subir y bajar la carga.</p><ul><li>Personal de apoyo</li><li>Materiales de embalaje</li></ul><a class="btn btn-dark" href="#contacto" data-pick="Embalaje, carga y descarga">Cotizar este servicio</a></article></div>
+ <p class="sample">Servicios de ejemplo, tomados de lo que publica Servicios de Transportes Antofagasta: se ajustan a lo que realmente ofrece.</p>
+</div></section>
+
+<section class="band" id="como"><div class="wrap split">
+ <div class="pic"><svg viewBox="0 0 520 440" role="img" aria-label="Mapa de ejemplo con las rutas a Calama, Mejillones, Tocopilla, Taltal y La Negra">
+<rect width="520" height="440" rx="24" fill="#14243A"/>
+<path d="M70 20 C90 120 60 220 90 320 C100 360 80 400 90 440" stroke="#2E4A6B" stroke-width="40" fill="none" opacity=".5"/>
+<g stroke="#F28C28" stroke-width="4" fill="none" stroke-dasharray="10 8" stroke-linecap="round">
+ <path d="M120 250 C200 230 300 170 400 150"/><path d="M120 250 C120 200 115 170 110 120"/><path d="M120 250 C110 160 100 90 100 50"/><path d="M120 250 C130 320 130 370 125 410"/><path d="M120 250 C160 270 190 285 210 300"/>
+</g>
+<g font-family="Inter,Arial,sans-serif" font-size="15" font-weight="600" fill="#F5EFE6">
+ <circle cx="120" cy="250" r="11" fill="#F28C28"/><text x="140" y="246">Antofagasta</text>
+ <circle cx="400" cy="150" r="8" fill="#FFC27A"/><text x="370" y="132">Calama</text>
+ <circle cx="110" cy="120" r="8" fill="#FFC27A"/><text x="128" y="124">Mejillones</text>
+ <circle cx="100" cy="50" r="8" fill="#FFC27A"/><text x="118" y="54">Tocopilla</text>
+ <circle cx="125" cy="410" r="8" fill="#FFC27A"/><text x="143" y="414">Taltal</text>
+ <circle cx="210" cy="300" r="8" fill="#FFC27A"/><text x="226" y="304">La Negra</text>
+ <text x="330" y="420" font-size="12" fill="#9DB1C8">Mapa de ejemplo</text>
+</g></svg></div>
+ <div>
+  <div class="kicker">Cómo funciona</div>
+  <h2 class="h2">Cotizas, coordinamos y entregamos</h2>
+  <p class="lead">Nos cuentas qué hay que mover y adónde. Te confirmamos el valor y la fecha antes de salir.</p>
+  <ul class="steps light"><li>Cotizas en el formulario, por WhatsApp o con el asistente, a cualquier hora.</li><li>Te confirmamos el valor, el día y la hora del retiro.</li><li>Retiramos la carga en tu casa, local, bodega o faena.</li><li>Entregamos puerta a puerta y te avisamos por WhatsApp.</li></ul>
+  <div class="cta"><a class="btn btn-dark" href="#contacto">Pedir una cotización →</a></div>
+ </div>
+</div></section>
+
+<section class="band soft" id="cobertura"><div class="wrap">
+ <div class="head"><div class="kicker">Cobertura</div><h2>Llegamos donde tu carga necesita estar</h2><p>Trabajamos en Antofagasta y en toda la Segunda Región. Otros destinos se conversan.</p></div>
+ <div class="zonas" aria-label="Destinos"><span>Antofagasta</span><span>Calama</span><span>Mejillones</span><span>Tocopilla</span><span>Taltal</span><span>María Elena</span><span>Sierra Gorda</span><span>Barrio Industrial La Negra</span><span>Faenas mineras</span></div>
+ <div class="facts">
+  <div><b>Camión 3/4</b><span>Hasta 5 toneladas de capacidad por viaje.</span></div>
+  <div><b>Lunes a sábado</b><span>08:30 a 14:30 y 15:30 a 20:30. Domingo cerrado.</span></div>
+  <div><b>Puerta a puerta</b><span>Retiro y entrega en la dirección que nos indiques.</span></div>
+ </div>
+ <p class="sample">Destinos, camión y horario según lo que publica hoy el negocio: se confirman antes de publicar el sitio.</p>
+</div></section>
+
+<section class="band" id="empresas"><div class="wrap split">
+ <div>
+  <div class="kicker">Empresas y pymes</div>
+  <h2 class="h2">Pagar y facturar es simple</h2>
+  <p class="lead">Trabajamos con órdenes de compra y emitimos factura electrónica. También puedes pagar por transferencia o al contado.</p>
+  <div class="facts" style="grid-template-columns:minmax(0,1fr)">
+   <div><b>Orden de compra</b><span>Para empresas y faenas que la necesitan.</span></div>
+   <div><b>Factura electrónica</b><span>En cada servicio.</span></div>
+  </div>
+ </div>
+ <div class="chat" id="asistente" aria-label="Conversación de ejemplo con el asistente">
+  <div class="top"><i></i>Asistente de Servicios de Transportes Antofagasta</div>
+  <div class="msgs">
+   <div class="m me">Hola, necesito llevar 2 toneladas de materiales a Calama el jueves</div>
+   <div class="m bot">¡Hola! Claro, hacemos fletes a Calama 🚚 ¿Desde qué dirección retiramos y qué tipo de materiales son? Déjame tu nombre y tu WhatsApp y te enviamos la cotización.</div>
+   <div class="m me">Desde La Negra, son fierros y sacos de cemento</div>
+   <div class="m bot">Perfecto. Con tu nombre y tu WhatsApp, Nelson te confirma el valor y la hora del retiro.</div>
+  </div>
+  <div class="note">Conversación de ejemplo. Prueba el asistente real con el botón de chat, abajo a la derecha: responde las 24 horas.</div>
+ </div>
+</div></section>
+
+<section class="band soft" id="contacto"><div class="wrap cwrap">
+ <div>
+  <div class="kicker">Contacto</div>
+  <h2 class="h2">Cotiza tu traslado</h2>
+  <p class="lead">Elige las opciones y te respondemos por WhatsApp con el valor.</p>
+  <ul class="info">
+   <li><b>WhatsApp</b><span class="ph">+56 9 XXXX XXXX</span></li>
+   <li><b>Zona</b><span>Antofagasta y Segunda Región</span></li>
+   <li><b>Horario</b><span>Lunes a sábado, 08:30 a 20:30</span></li>
+   <li><b>Asistente</b><span>Botón de chat, abajo a la derecha</span></li>
+  </ul>
+ </div>
+ <form class="cf" id="contactForm" novalidate>
+  <div class="r2"><label>Nombre *<input id="kNombre" data-l="Nombre" autocomplete="name" placeholder="Tu nombre"></label><label>WhatsApp *<input id="kTel" data-l="WhatsApp" inputmode="tel" autocomplete="tel" placeholder="+56 9 ..."></label></div>
+  <label>Servicio *<select id=kNec data-l="Servicio"><option value="">Selecciona una opción</option><option>Carga general e industrial</option><option>Fletes en Antofagasta</option><option>Fletes regionales</option><option>Mudanza de casa o departamento</option><option>Mudanza de oficina o local</option><option>Apoyo a faenas y construcción</option><option>Despachos para pymes y comercio</option><option>Embalaje, carga y descarga</option><option>Otro traslado</option></select></label>
+  <div class="r2"><label>Desde<select data-l="Desde"><option value="">Selecciona una opción</option><option>Antofagasta</option><option>Calama</option><option>Mejillones</option><option>Tocopilla</option><option>Taltal</option><option>María Elena</option><option>Sierra Gorda</option><option>Barrio Industrial La Negra</option><option>Otra comuna</option></select></label><label>Hacia<select data-l="Hacia"><option value="">Selecciona una opción</option><option>Antofagasta</option><option>Calama</option><option>Mejillones</option><option>Tocopilla</option><option>Taltal</option><option>María Elena</option><option>Sierra Gorda</option><option>Barrio Industrial La Negra</option><option>Faenas mineras</option><option>Otro destino</option></select></label></div>
+  <div class="r2"><label>¿Qué trasladas?<select data-l="Carga"><option value="">Selecciona una opción</option><option>Muebles y enseres de casa</option><option>Cajas o mercadería</option><option>Materiales de construcción</option><option>Equipos o maquinaria liviana</option><option>Insumos para faena</option><option>Otro</option></select></label><label>Peso aproximado<select data-l="Peso"><option value="">Selecciona una opción</option><option>Menos de 500 kg</option><option>500 kg a 1 tonelada</option><option>1 a 3 toneladas</option><option>3 a 5 toneladas</option><option>No lo sé</option></select></label></div>
+  <div class="r2"><label>¿Para cuándo?<select data-l="Fecha"><option value="">Selecciona una opción</option><option>Hoy o mañana</option><option>Esta semana</option><option>La próxima semana</option><option>Este mes</option><option>Solo estoy cotizando</option></select></label><label>Carga y descarga<select data-l="Ayuda"><option value="">Selecciona una opción</option><option>Sí, necesito ayuda para cargar</option><option>No, yo cargo y descargo</option><option>No lo sé aún</option></select></label></div>
+  <label>Cotizas como<select data-l="Cliente"><option value="">Selecciona una opción</option><option>Particular</option><option>Pyme o comercio</option><option>Empresa con orden de compra</option><option>Faena minera</option></select></label>
+  <button class="btn btn-dark" type="submit">Enviar cotización</button>
+  <p class="note">Las opciones son de ejemplo y se ajustan a lo que ofrece Servicios de Transportes Antofagasta.</p>
+  <div class="hecho" id="kOk" role="status" aria-live="polite"></div>
+ </form>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Servicios de Transportes Antofagasta · Antofagasta · © 2026</span>
+ <nav aria-label="Menú del pie"><a href="#servicios">Servicios</a><a href="#como">Cómo funciona</a><a href="#cobertura">Cobertura</a><a href="#contacto">Contacto</a></nav>
+ <span>Instagram: <span class="ph">@tu_cuenta</span></span></div></footer>
+<script>window.FALTA='Completa tu nombre, tu WhatsApp y el servicio para enviar la cotización.';window.LLEGA='Así le llega tu cotización a Servicios de Transportes Antofagasta:';window.NOTA='(Muestra: en el sitio final, la cotización llega al WhatsApp del negocio.)';</script>
+
+<script>
+{
+const h=document.getElementById('header'),nav=document.getElementById('nav'),bu=document.getElementById('burger');
+const onS=()=>h.classList.toggle('solid',(window.scrollY||document.documentElement.scrollTop)>30);window.addEventListener('scroll',onS,{passive:true});onS();
+bu.addEventListener('click',()=>{const o=nav.classList.toggle('open');bu.setAttribute('aria-expanded',o?'true':'false');h.classList.add('solid')});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');bu.setAttribute('aria-expanded','false')}));
+const cf=document.getElementById('contactForm');
+const mark=()=>cf.querySelectorAll('select').forEach(x=>x.classList.toggle('empty',!x.value));
+cf.addEventListener('change',mark);mark();
+document.addEventListener('click',e=>{
+ const p=e.target.closest('[data-pick]');if(p){const s=document.getElementById('kNec');s.value=p.dataset.pick;mark();}
+ const c=e.target.closest('[data-chip]');if(c){const v=c.dataset.chip;document.querySelectorAll('[data-chip]').forEach(b=>{const on=b===c;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});document.querySelectorAll('[data-g]').forEach(k=>{k.hidden=!(v==='Todo'||k.dataset.g.split(',').includes(v))});}
+});
+cf.addEventListener('submit',e=>{e.preventDefault();
+ const n=document.getElementById('kNombre').value.trim(),t=document.getElementById('kTel').value.trim(),ok=document.getElementById('kOk');
+ if(!n||!t||!document.getElementById('kNec').value){ok.textContent=window.FALTA;ok.classList.add('on');return}
+ const out=[];cf.querySelectorAll('[data-l]').forEach(el=>{const v=el.value.trim();if(v)out.push(el.dataset.l+': '+v)});
+ ok.textContent='¡Gracias, '+n+'! '+window.LLEGA+'\n\n'+out.join('\n')+'\n\n'+window.NOTA;ok.classList.add('on')});
+}
+</script>
+<script src="visita.js" defer></script>
+
+<script src="https://agendabot-backend-bbw5.onrender.com/chat-web/widget.js" data-clave="demo-transportesantofagasta" defer></script>
+</body>
+</html>
