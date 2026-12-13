@@ -87,8 +87,8 @@ h1.title em{font-style:italic;color:var(--acc);transition:color 1.2s}
 .ind{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
 .ind button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:10px;color:rgba(255,255,255,.6);font-size:.82rem;font-weight:500;transition:color .4s}
 .ind button.on,.ind button:hover{color:#fff}
-.ind .track{height:3px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}
-.ind .fill{height:100%;width:0;background:var(--acc);transition:background 1.2s}
+.ind .track{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}
+.ind .fill{display:block;height:100%;width:0;background:var(--acc);transition:background 1.2s}
 .ind button.done .fill{width:100%;background:rgba(255,255,255,.75)}
 .ind button.on .fill{animation:fill var(--dur) linear forwards}
 .paused .ind button.on .fill{animation-play-state:paused}
