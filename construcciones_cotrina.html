@@ -233,6 +233,7 @@ body{top:0!important;position:static!important}
 @media (max-width:760px){.pp-tool{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.pp-r2{grid-template-columns:minmax(0,1fr)}.pp-hi{font-size:14px}}
 </style>
+<style>#ccHw[hidden]{display:none!important}</style>
 </head>
 <body>
 <header id="header"><div class="bar">
@@ -431,7 +432,7 @@ chips.innerHTML=['Todo'].concat(CATS).map(c=>`<button class="chip" type="button"
 function render(){
  chips.querySelectorAll('.chip').forEach(b=>{const on=b.dataset.chip===cat;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
  const list=P.filter(p=>cat==='Todo'||p.c===cat);
- document.getElementById('grid').innerHTML=list.length?list.map(p=>{const inS=sel.includes(p.id);return `<article class="plan${p.top?' top':''}">${p.top?'<span class="best">Más pedido</span>':''}<div class="row"><span class="ic">${ICON[p.c]}</span><span class="tag">Ejemplo</span></div><span class="t">${esc(p.c)}</span><h3>${esc(p.n)}</h3><ul>${p.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><span class="p">Valor según proyecto</span><button class="btn btn-add${inS?' in':''}" type="button" data-add="${p.id}">${inS?'En tu cotización ✓':'Agregar a mi cotización'}</button></article>`}).join(''):'<p class="empty">No hay servicios en esta categoría.</p>';
+ document.getElementById('grid').innerHTML=list.length?list.map(p=>{const inS=sel.includes(p.id);return `<article class="plan${p.top?' top':''}">${p.top?'<span class="best">Más pedido</span>':''}<div class="row"><span class="ic">${ICON[p.c]}</span></div><span class="t">${esc(p.c)}</span><h3>${esc(p.n)}</h3><ul>${p.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><span class="p">Valor según proyecto</span><button class="btn btn-add${inS?' in':''}" type="button" data-add="${p.id}">${inS?'En tu cotización ✓':'Agregar a mi cotización'}</button></article>`}).join(''):'<p class="empty">No hay servicios en esta categoría.</p>';
  document.getElementById('count').textContent=sel.length;
  syncSel();
  const l=document.getElementById('list');
