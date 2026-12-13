@@ -227,6 +227,15 @@ footer nav a{color:var(--champ);font-weight:600}
 @media (max-width:520px){.pp-r2{grid-template-columns:minmax(0,1fr)}.pp-hi{font-size:14px}}
 .cf textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--lineL);border-radius:12px;background:var(--ivory);color:var(--ink);margin-top:5px;resize:vertical}.cf textarea:focus{border-color:var(--red);outline:none}.cf .hint{font-weight:400;color:var(--muted)}
 </style>
+<style>
+.pp-hi{position:relative;overflow:hidden;transition:opacity .6s ease,max-height .7s ease,margin .7s ease,padding .7s ease;max-height:600px}
+.pp-hi .pp-x{position:absolute;top:6px;right:8px;background:none;border:0;color:#fff;opacity:.75;font-size:18px;line-height:1;cursor:pointer;padding:2px 4px}
+.pp-hi .pp-x:hover{opacity:1}
+.pp-hi b{padding-right:22px}
+.pp-hi .pp-cd{font-size:12px;opacity:.8;margin-top:2px}
+.pp-hi .pp-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--pa2,#fff);transform-origin:left;opacity:.85}
+.pp-hi.pp-gone{opacity:0;max-height:0;margin:0;padding-top:0;padding-bottom:0;border-width:0}
+</style>
 </head>
 <body>
 <header id="header"><div class="bar">
@@ -538,5 +547,17 @@ nav.querySelectorAll('a,button').forEach(a=>a.addEventListener('click',()=>{nav.
 </script>
 <script src="visita.js" defer></script>
 <script src="https://agendabot-backend-bbw5.onrender.com/chat-web/widget.js" data-clave="demo-valesmo" defer></script>
+<script>
+(function(){var c=document.querySelector('.pp-hi');if(!c)return;var T=20,left=T;
+var cd=document.createElement('span');cd.className='pp-cd';
+var bar=document.createElement('i');bar.className='pp-bar';
+var x=document.createElement('button');x.type='button';x.className='pp-x';x.setAttribute('aria-label','Cerrar mensaje');x.textContent='\u00d7';
+c.appendChild(cd);c.appendChild(bar);c.appendChild(x);
+function paint(){cd.textContent='Este mensaje se cierra en '+left+' s';bar.style.transform='scaleX('+(left/T)+')';}
+function close(){clearInterval(iv);c.classList.add('pp-gone');setTimeout(function(){c.style.display='none'},800);}
+bar.style.transition='transform 1s linear';paint();
+var iv=setInterval(function(){if(document.hidden)return;left--;paint();if(left<=0)close();},1000);
+x.addEventListener('click',close);})();
+</script>
 </body>
 </html>
