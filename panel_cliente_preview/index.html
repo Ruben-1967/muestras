@@ -219,6 +219,10 @@ h3{font-size:15px}
 .opcion-form input{flex:1;padding:9px 11px;border-radius:10px;border:1px solid var(--borde);background:var(--superficie)}
 .opcion-form button{width:34px;height:34px;border-radius:9px;background:var(--superficie-2);color:var(--texto-2)}
 
+.barra-sitio{position:fixed;left:0;right:0;bottom:calc(var(--nav-alto) + env(safe-area-inset-bottom));z-index:25;display:flex;gap:8px;padding:8px 12px;background:var(--superficie);border-top:1px solid var(--borde)}
+.barra-sitio .btn{flex:1;padding:10px}
+@media (min-width:640px){.barra-sitio{display:none}}
+.subir{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border-radius:11px;border:1px dashed var(--borde);color:var(--marca);font-weight:600;font-size:14px;cursor:pointer;background:var(--superficie)}
 /* Catálogo */
 .productos{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
 .producto{overflow:hidden;display:flex;flex-direction:column}
@@ -639,7 +643,7 @@ function vSitio(){
           <label class="campo"><span>Título</span><input data-s="titulo" value="${esc(S.titulo)}" maxlength="60"></label>
           <label class="campo"><span>Texto bajo el título</span><textarea data-s="subtitulo" maxlength="140">${esc(S.subtitulo)}</textarea></label>
           <label class="campo"><span>Texto del botón</span><input data-s="boton" value="${esc(S.boton)}" maxlength="34"></label>
-          <label class="campo"><span>Foto o video de portada</span><input type="file" accept="image/*" id="fotoPortada"></label>
+          <div class="campo"><span>Foto o video de portada</span><label class="subir">📷 Cambiar foto de portada<input type="file" accept="image/*" id="fotoPortada" hidden></label></div>
           <p class="nota" style="margin-top:-4px">Sube una foto desde tu celular. La ajustamos sola al tamaño del sitio.</p>
         </div>
         <div class="tarjeta relleno" style="margin-top:12px">
@@ -668,7 +672,7 @@ function vSitio(){
       </div>
       <div>
         <div style="position:sticky;top:76px">
-          <div class="tarjeta relleno">
+          <div class="tarjeta relleno" id="prevBloque">
             <h3 style="margin-bottom:10px">Así se ve en el celular</h3>
             <div class="telefono-prev">
               <div class="portada" id="prevPortada" style="${S.portada?`background-image:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.6)),url(${S.portada})`:''}"><b id="prevTitulo">${esc(S.titulo)}</b><span id="prevSub">${esc(S.subtitulo)}</span><i id="prevBoton">${esc(S.boton)}</i></div>
@@ -683,7 +687,9 @@ function vSitio(){
           </div>
         </div>
       </div>
-    </div>`;
+    </div>
+    <div class="barra-sitio"><button class="btn secundario" id="verPrev">Ver cómo queda</button><button class="btn primario" id="publicar2">Publicar</button></div>
+    <div style="height:56px" class="solo-cel"></div>`;
   const marcar=()=>{ S.cambiosSinPublicar=true; const e=$('#estadoPub'); e.className='estado-publicacion'; e.textContent='✏️ Tienes cambios sin publicar'; };
   const prev={titulo:'#prevTitulo',subtitulo:'#prevSub',boton:'#prevBoton',nosotros:'#prevNos',horario:'#prevHor'};
   $$('[data-s]').forEach(i=>i.oninput=()=>{ S[i.dataset.s]=i.value; if(prev[i.dataset.s]) $(prev[i.dataset.s]).textContent=i.value; marcar(); });
@@ -694,6 +700,8 @@ function vSitio(){
   $$('[data-quitar-op]').forEach(b=>b.onclick=()=>{ const [a,c]=b.dataset.quitarOp.split('-').map(Number); S.preguntas[a].ops.splice(c,1); S.cambiosSinPublicar=true; vSitio(); });
   $$('[data-agregar-op]').forEach(b=>b.onclick=()=>{ S.preguntas[+b.dataset.agregarOp].ops.push('Nueva opción'); S.cambiosSinPublicar=true; vSitio(); });
   $('#publicar').onclick=()=>{ if(!S.cambiosSinPublicar){ aviso('No hay cambios por publicar.'); return; } S.cambiosSinPublicar=false; const e=$('#estadoPub'); e.className='estado-publicacion al-dia'; e.textContent='✓ Publicado. Tu sitio se actualiza en menos de un minuto.'; aviso('Cambios publicados (en esta vista previa no se guardan).'); };
+  $('#verPrev').onclick=()=>$('#prevBloque').scrollIntoView({behavior:'smooth',block:'start'});
+  $('#publicar2').onclick=()=>$('#publicar').click();
   $('#deshacer').onclick=()=>{ aviso('En el panel real vuelve a la última versión publicada.'); };
 }
 
