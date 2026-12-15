@@ -1,0 +1,17 @@
+{
+  "name": "Panel Dulce Aroma (vista previa)",
+  "short_name": "Dulce Aroma",
+  "description": "Panel de tu sitio: contactos, asistente, catálogo, promociones y agenda.",
+  "lang": "es-CL",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F5F3",
+  "theme_color": "#B4235A",
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
