@@ -41,7 +41,7 @@ a{color:var(--marca)}
 /* Estructura */
 .app{display:flex;min-height:calc(100vh - 30px)}
 .lateral{display:none}
-.principal{flex:1;min-width:0;padding-bottom:calc(var(--nav-alto) + 24px + env(safe-area-inset-bottom))}
+.principal{flex:1;min-width:0;overflow-x:clip;padding-bottom:calc(var(--nav-alto) + 24px + env(safe-area-inset-bottom))}
 .cabecera{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--fondo) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--borde);display:flex;align-items:center;gap:12px;padding:10px 16px}
 .logo{width:36px;height:36px;border-radius:10px;background:var(--marca);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
 .cab-texto{flex:1;min-width:0}
@@ -222,7 +222,7 @@ h3{font-size:15px}
 /* Catálogo */
 .productos{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
 .producto{overflow:hidden;display:flex;flex-direction:column}
-.producto .img{aspect-ratio:4/3;display:grid;place-items:center;font-size:44px;position:relative}
+.producto .img{height:100px;display:grid;place-items:center;font-size:44px;position:relative}
 .producto .img .pill{position:absolute;top:8px;left:8px}
 .producto .info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
 .producto .nombre{font-weight:600;font-size:14.5px;line-height:1.25}
@@ -285,7 +285,7 @@ h3{font-size:15px}
 .horas button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
 
 /* Encabezado de sección con acción */
-.titulo-accion{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.titulo-accion{margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 .vacio-lista{padding:28px 16px;text-align:center;color:var(--texto-3);font-size:14px}
 
 /* Aviso flotante */
@@ -769,7 +769,7 @@ function editorPromo(){
 /* =============== Agenda =============== */
 const DIAS=[['14','lun'],['15','mar'],['16','mié'],['17','jue'],['18','vie'],['19','sáb'],['20','dom']];
 function vAgenda(){
-  const interr = `<label class="interruptor" style="font-size:12.5px;max-width:250px">Ver como cliente que tiene el asistente que agenda<input type="checkbox" id="tAgenda" ${D.conAgenda?'checked':''}></label>`;
+  const interr = `<label class="interruptor" style="font-size:12.5px">Con asistente que agenda<input type="checkbox" id="tAgenda" ${D.conAgenda?'checked':''}></label>`;
   if(!D.conAgenda){
     $('#vista').innerHTML = `<div class="titulo-accion"><div><h1>Agenda</h1><p class="sub">Horas y retiros agendados por el asistente.</p></div>${interr}</div>
       <div class="tarjeta bloqueado"><div class="grande">📅</div><h3>Tu asistente puede agendar por ti</h3>
@@ -824,6 +824,7 @@ function moverCita(c){
 const inicial=location.hash.slice(1);
 if(SECCIONES.some(s=>s.id===inicial)) seccion=inicial;
 pintar();
+window.addEventListener('hashchange',()=>{ const id=location.hash.slice(1); if(id!==seccion && SECCIONES.some(s=>s.id===id)){ seccion=id; cerrarHoja(); pintar(); window.scrollTo(0,0); } });
 </script>
 </body>
 </html>
