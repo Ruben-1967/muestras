@@ -1,0 +1,378 @@
+{
+ "_nota": "Lista de ejemplos que muestran https://www.multidigital.cl/ejemplos/ y https://muestras.multidigital.cl/portafolio.html. Ver LEEME-portafolio.md.",
+ "actualizado": "2026-12-15",
+ "opciones": {
+  "propuestas": "rotular",
+  "maxRecientes": 6
+ },
+ "recientes": [
+  {
+   "url": "construcciones_cotrina.html",
+   "imagen": "portafolio/demo_cotrina.jpg",
+   "nombre": "Construcciones Cotrina",
+   "rubro": "Construcción y remodelación",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "mats_comunicaciones.html",
+   "imagen": "portafolio/demo_mats.jpg",
+   "nombre": "MATS Comunicaciones",
+   "rubro": "Internet, TV y telefonía",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "pacific_tours.html",
+   "imagen": "portafolio/demo_pacific.jpg",
+   "nombre": "Pacific Tours Chile",
+   "rubro": "Tours y traslados",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "valesmo_arrienda.html",
+   "imagen": "portafolio/demo_valesmo.jpg",
+   "nombre": "VALESMO Arrienda",
+   "rubro": "Departamentos en arriendo",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "kreaimagen.html",
+   "imagen": "portafolio/demo_kreaimagen.jpg",
+   "nombre": "KREAIMAGEN",
+   "rubro": "Estampados y personalizados",
+   "tipo": "propuesta"
+  }
+ ],
+ "clientes": [
+  {
+   "url": "https://nexiaprevencion.cl",
+   "imagen": "portafolio/nexia.jpg",
+   "nombre": "Nexia Prevención",
+   "rubro": "Prevención de riesgos",
+   "dominio": "nexiaprevencion.cl"
+  },
+  {
+   "url": "https://punatravel.com",
+   "imagen": "portafolio/puna.jpg",
+   "nombre": "Puna Travel",
+   "rubro": "Tours en San Pedro de Atacama",
+   "dominio": "punatravel.com"
+  },
+  {
+   "url": "https://iace.cl",
+   "imagen": "portafolio/iace.jpg",
+   "nombre": "IACE",
+   "rubro": "Ingeniería eléctrica y energía solar",
+   "dominio": "iace.cl"
+  },
+  {
+   "url": "https://mundoverdecl.cl",
+   "imagen": "portafolio/mundoverde.jpg",
+   "nombre": "Mundo Verde",
+   "rubro": "Reciclaje",
+   "dominio": "mundoverdecl.cl"
+  },
+  {
+   "url": "https://tiendita-chorizola.com",
+   "imagen": "portafolio/tiendita.jpg",
+   "nombre": "Tiendita Chorizola",
+   "rubro": "Tienda de perfumes",
+   "dominio": "tiendita-chorizola.com"
+  },
+  {
+   "url": "https://enfierraduramr.cl",
+   "imagen": "portafolio/enfierradura.jpg",
+   "nombre": "Enfierradura M&R",
+   "rubro": "Corte y doblado de fierro",
+   "dominio": "enfierraduramr.cl"
+  },
+  {
+   "url": "https://rentacarnaom2.cl",
+   "imagen": "portafolio/naom.jpg",
+   "nombre": "Rent a Car Naom",
+   "rubro": "Arriendo de vehículos y grúa",
+   "dominio": "rentacarnaom2.cl"
+  },
+  {
+   "url": "https://muestras.multidigital.cl/admgana.html",
+   "imagen": "portafolio/gana.jpg",
+   "nombre": "Administración Gana",
+   "rubro": "Administración de condominios",
+   "dominio": "muestras.multidigital.cl"
+  }
+ ],
+ "rubros": [
+  {
+   "nombre": "Corredora de propiedades",
+   "url": "ejemplo_propiedades.html",
+   "imagen": "portafolio/ejemplo_propiedades.jpg"
+  },
+  {
+   "nombre": "Clínica dental y estética",
+   "url": "ejemplo_dental.html",
+   "imagen": "portafolio/ejemplo_dental.jpg"
+  },
+  {
+   "nombre": "Escuela de conductores",
+   "url": "ejemplo_autoescuela.html",
+   "imagen": "portafolio/ejemplo_autoescuela.jpg"
+  },
+  {
+   "nombre": "Piscinas y jardines",
+   "url": "ejemplo_piscinas.html",
+   "imagen": "portafolio/ejemplo_piscinas.jpg"
+  },
+  {
+   "nombre": "Funeraria",
+   "url": "ejemplo_funeraria.html",
+   "imagen": "portafolio/ejemplo_funeraria.jpg"
+  }
+ ],
+ "galeria": [
+  {
+   "grupo": "Construcción y hogar",
+   "items": [
+    {
+     "texto": "Casas y ampliaciones",
+     "imagen": "portafolio/g/aviles_construcciones.jpg"
+    },
+    {
+     "texto": "Maestro constructor",
+     "imagen": "portafolio/g/carlos_pacha.jpg"
+    },
+    {
+     "texto": "Ingeniería y construcción",
+     "imagen": "portafolio/g/jksf.jpg"
+    },
+    {
+     "texto": "Arquitectura y diseño",
+     "imagen": "portafolio/g/studiobauhauss.jpg"
+    },
+    {
+     "texto": "Climatización y gasfitería",
+     "imagen": "portafolio/g/construclima.jpg"
+    },
+    {
+     "texto": "Gasfitería y calefacción",
+     "imagen": "portafolio/g/kr_servicios.jpg"
+    },
+    {
+     "texto": "Reparaciones del hogar",
+     "imagen": "portafolio/g/yj_aseo_reparaciones.jpg"
+    },
+    {
+     "texto": "Remodelaciones",
+     "imagen": "portafolio/g/myv.jpg"
+    },
+    {
+     "texto": "Mantención de edificios",
+     "imagen": "portafolio/g/glak.jpg"
+    },
+    {
+     "texto": "Servicios eléctricos",
+     "imagen": "portafolio/g/global_spa.jpg"
+    },
+    {
+     "texto": "Piscinas y jardines",
+     "imagen": "portafolio/g/terrabliss.jpg"
+    },
+    {
+     "texto": "Jardines y áreas verdes",
+     "imagen": "portafolio/g/esfuerzodelsur.jpg"
+    },
+    {
+     "texto": "Paisajismo",
+     "imagen": "portafolio/g/bio-paisajista.jpg"
+    },
+    {
+     "texto": "Limpieza",
+     "imagen": "portafolio/g/servimaster360.jpg"
+    },
+    {
+     "texto": "Muebles a medida",
+     "imagen": "portafolio/g/nativa_muebles.jpg"
+    },
+    {
+     "texto": "Maderas",
+     "imagen": "portafolio/g/maderas_torrealba.jpg"
+    }
+   ]
+  },
+  {
+   "grupo": "Tiendas y productos",
+   "items": [
+    {
+     "texto": "Productos de limpieza",
+     "imagen": "portafolio/g/zavyron.jpg"
+    },
+    {
+     "texto": "Insumos para empresas",
+     "imagen": "portafolio/g/ventas_mauni.jpg"
+    },
+    {
+     "texto": "Envases y embalaje",
+     "imagen": "portafolio/g/fullpack.jpg"
+    },
+    {
+     "texto": "Insumos agrícolas",
+     "imagen": "portafolio/g/agroinsumos_sb.jpg"
+    },
+    {
+     "texto": "Artículos para bebé",
+     "imagen": "portafolio/g/wawas.jpg"
+    },
+    {
+     "texto": "Carteras y accesorios",
+     "imagen": "portafolio/g/eugge_beauty.jpg"
+    },
+    {
+     "texto": "Regalos personalizados",
+     "imagen": "portafolio/g/dmr_accesorios.jpg"
+    },
+    {
+     "texto": "Manualidades",
+     "imagen": "portafolio/g/regalosymanualidades.jpg"
+    },
+    {
+     "texto": "Talleres y regalos",
+     "imagen": "portafolio/g/lifche.jpg"
+    },
+    {
+     "texto": "Velas y jabones",
+     "imagen": "portafolio/g/lumos.jpg"
+    },
+    {
+     "texto": "Miel y mermeladas",
+     "imagen": "portafolio/g/mielmaga.jpg"
+    },
+    {
+     "texto": "Alimentos gourmet",
+     "imagen": "portafolio/g/topgala.jpg"
+    },
+    {
+     "texto": "Moldes e insumos",
+     "imagen": "portafolio/g/elrincondeleden.jpg"
+    },
+    {
+     "texto": "Sublimación y estampados",
+     "imagen": "portafolio/g/sublisu.jpg"
+    },
+    {
+     "texto": "Ropa corporativa",
+     "imagen": "portafolio/g/textil_pacific.jpg"
+    },
+    {
+     "texto": "Dotación empresarial",
+     "imagen": "portafolio/g/ltf.jpg"
+    },
+    {
+     "texto": "Productos de aviación",
+     "imagen": "portafolio/g/tienda_aviacion.jpg"
+    }
+   ]
+  },
+  {
+   "grupo": "Propiedades y servicios profesionales",
+   "items": [
+    {
+     "texto": "Corredora de propiedades",
+     "imagen": "portafolio/g/acys_propiedades.jpg"
+    },
+    {
+     "texto": "Corretaje de propiedades",
+     "imagen": "portafolio/g/navarro_spa.jpg"
+    },
+    {
+     "texto": "Venta y arriendo",
+     "imagen": "portafolio/g/materpropiedades.jpg"
+    },
+    {
+     "texto": "Departamentos nuevos",
+     "imagen": "portafolio/g/altoactivos.jpg"
+    },
+    {
+     "texto": "Contabilidad para pymes",
+     "imagen": "portafolio/g/redpyme.jpg"
+    },
+    {
+     "texto": "Estudio jurídico",
+     "imagen": "portafolio/g/estudio_rebolledo.jpg"
+    },
+    {
+     "texto": "Consultoría",
+     "imagen": "portafolio/g/garantes.jpg"
+    },
+    {
+     "texto": "Escuela de conductores",
+     "imagen": "portafolio/g/escuela_conductores.jpg"
+    },
+    {
+     "texto": "Gestión inmobiliaria",
+     "imagen": "portafolio/g/gissella.jpg"
+    }
+   ]
+  },
+  {
+   "grupo": "Salud, bienestar y funerarias",
+   "items": [
+    {
+     "texto": "Quiropraxia y kinesiología",
+     "imagen": "portafolio/g/dolor_espalda.jpg"
+    },
+    {
+     "texto": "Clínica dental",
+     "imagen": "portafolio/g/urgencias_dentales.jpg"
+    },
+    {
+     "texto": "Bienestar holístico",
+     "imagen": "portafolio/g/amar_ser.jpg"
+    },
+    {
+     "texto": "Funeraria",
+     "imagen": "portafolio/g/funeraria_lopez.jpg"
+    },
+    {
+     "texto": "Servicios funerarios",
+     "imagen": "portafolio/g/funeraria_rm.jpg"
+    }
+   ]
+  },
+  {
+   "grupo": "Turismo, comida y eventos",
+   "items": [
+    {
+     "texto": "Restaurante",
+     "imagen": "portafolio/g/serranos.jpg"
+    },
+    {
+     "texto": "Galletas decoradas",
+     "imagen": "portafolio/g/batequebate.jpg"
+    },
+    {
+     "texto": "Hotel",
+     "imagen": "portafolio/g/hotel_mellatti.jpg"
+    },
+    {
+     "texto": "Tours en el desierto",
+     "imagen": "portafolio/g/desert.jpg"
+    }
+   ]
+  },
+  {
+   "grupo": "Industria, transporte y automotriz",
+   "items": [
+    {
+     "texto": "Transporte",
+     "imagen": "portafolio/g/jimenez_global.jpg"
+    },
+    {
+     "texto": "Taller automotriz",
+     "imagen": "portafolio/g/tallerloespinoza.jpg"
+    },
+    {
+     "texto": "Exportadora de fruta",
+     "imagen": "portafolio/g/citrupal.jpg"
+    }
+   ]
+  }
+ ]
+}
