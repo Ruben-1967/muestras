@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#B4235A">
+<title>Panel de tu sitio · Vista previa · Multidigital</title>
+<style>
+:root{
+  --marca:#B4235A; --marca-2:#8E1A46; --marca-suave:#FBEAF1;
+  --fondo:#F6F5F3; --superficie:#FFFFFF; --superficie-2:#F1EFEC; --borde:#E4E1DC;
+  --texto:#1F1B1D; --texto-2:#5E585B; --texto-3:#8A8386;
+  --ok:#17803D; --ok-suave:#E6F4EA; --aviso:#9A6200; --aviso-suave:#FDF3DC; --mal:#B42318; --mal-suave:#FDECEA;
+  --info:#1D4ED8; --info-suave:#E8EEFC;
+  --radio:14px; --sombra:0 1px 2px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.05);
+  --nav-alto:64px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --marca:#E0558A; --marca-2:#F07AA6; --marca-suave:#3A1626;
+    --fondo:#151314; --superficie:#1E1B1D; --superficie-2:#282426; --borde:#36302F;
+    --texto:#F3EFF1; --texto-2:#BDB4B8; --texto-3:#8F868A;
+    --ok:#4ADE80; --ok-suave:#14301E; --aviso:#F5B83D; --aviso-suave:#3A2C0D; --mal:#F87171; --mal-suave:#3B1515;
+    --info:#7AA2FF; --info-suave:#17213D; --sombra:none;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--fondo);color:var(--texto);min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+input,select,textarea{font-size:16px}
+a{color:var(--marca)}
+.oculto{display:none!important}
+
+/* Aviso de vista previa */
+.aviso-preview{background:#1F1B1D;color:#fff;font-size:12.5px;text-align:center;padding:6px 12px}
+.aviso-preview b{color:#FFC8DB}
+
+/* Estructura */
+.app{display:flex;min-height:calc(100vh - 30px)}
+.lateral{display:none}
+.principal{flex:1;min-width:0;padding-bottom:calc(var(--nav-alto) + 24px + env(safe-area-inset-bottom))}
+.cabecera{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--fondo) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--borde);display:flex;align-items:center;gap:12px;padding:10px 16px}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--marca);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.cab-texto{flex:1;min-width:0}
+.cab-texto b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cab-texto span{font-size:12.5px;color:var(--texto-3)}
+.btn-ver-sitio{font-size:13px;font-weight:600;color:var(--marca);border:1px solid var(--borde);background:var(--superficie);border-radius:999px;padding:7px 12px;white-space:nowrap}
+.contenido{max-width:980px;margin:0 auto;padding:18px 16px}
+h1{font-size:22px;line-height:1.25;margin-bottom:4px}
+.sub{color:var(--texto-2);font-size:14px;margin-bottom:18px}
+h2{font-size:16px;margin:22px 0 10px}
+h3{font-size:15px}
+
+/* Navegación inferior (celular) */
+.nav-inferior{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--superficie);border-top:1px solid var(--borde);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+.nav-inferior button{flex:1;height:var(--nav-alto);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:var(--texto-3);position:relative}
+.nav-inferior button.activo{color:var(--marca);font-weight:600}
+.nav-inferior svg,.lateral svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.globo{position:absolute;top:8px;left:calc(50% + 6px);background:var(--marca);color:#fff;font-size:10.5px;font-weight:700;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+
+/* Lateral (escritorio) */
+@media (min-width:900px){
+  .lateral{display:flex;flex-direction:column;width:236px;flex:none;background:var(--superficie);border-right:1px solid var(--borde);padding:16px 12px;position:sticky;top:0;height:100vh}
+  .lateral .marca-lat{display:flex;gap:10px;align-items:center;padding:4px 8px 18px}
+  .lateral .marca-lat b{font-size:14.5px;line-height:1.2}
+  .lateral .marca-lat span{display:block;font-size:12px;color:var(--texto-3);font-weight:400}
+  .lateral button.item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:var(--texto-2);text-align:left;width:100%;position:relative;font-size:14.5px}
+  .lateral button.item:hover{background:var(--superficie-2)}
+  .lateral button.item.activo{background:var(--marca-suave);color:var(--marca);font-weight:600}
+  .lateral .cuenta{margin-left:auto;background:var(--marca);color:#fff;font-size:11px;font-weight:700;border-radius:9px;padding:1px 7px}
+  .lateral .pie-lat{margin-top:auto;font-size:12px;color:var(--texto-3);padding:8px}
+  .nav-inferior{display:none}
+  .principal{padding-bottom:40px}
+  .cabecera .logo{display:none}
+}
+
+/* Tarjetas */
+.tarjeta{background:var(--superficie);border:1px solid var(--borde);border-radius:var(--radio);box-shadow:var(--sombra)}
+.relleno{padding:16px}
+.rejilla{display:grid;gap:12px}
+@media (min-width:640px){.rejilla.r2{grid-template-columns:1fr 1fr}.rejilla.r3{grid-template-columns:repeat(3,1fr)}}
+
+/* Números grandes */
+.numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.numero{padding:14px 12px}
+.numero .etq{font-size:12.5px;color:var(--texto-2);line-height:1.25;min-height:32px}
+.numero .valor{font-size:28px;font-weight:700;letter-spacing:-.5px;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.numero .delta{font-size:12px;color:var(--ok);font-weight:600}
+.numero .delta.baja{color:var(--mal)}
+@media (max-width:380px){.numero .valor{font-size:23px}}
+
+/* Pendientes de hoy */
+.pendiente{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid var(--borde);width:100%;text-align:left}
+.pendiente:last-child{border-bottom:0}
+.pendiente .ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:18px;flex:none}
+.pendiente .txt{flex:1;min-width:0}
+.pendiente .txt b{display:block;font-size:14.5px}
+.pendiente .txt span{font-size:13px;color:var(--texto-2)}
+.flecha{color:var(--texto-3);font-size:18px}
+
+/* Gráfico de barras */
+.grafico{display:flex;align-items:flex-end;gap:10px;height:150px;padding:8px 4px 0;border-bottom:1px solid var(--borde);position:relative}
+.barra-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.barra{width:100%;max-width:46px;background:var(--marca);border-radius:4px 4px 0 0;min-height:3px;transition:opacity .15s}
+.barra-col:hover .barra,.barra-col:focus .barra{opacity:.8}
+.barra-col .val{font-size:12px;color:var(--texto-2);margin-bottom:4px;font-variant-numeric:tabular-nums}
+.ejes{display:flex;gap:10px;padding:6px 4px 0}
+.ejes span{flex:1;text-align:center;font-size:11.5px;color:var(--texto-3)}
+.tooltip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--texto);color:var(--superficie);font-size:12px;padding:5px 8px;border-radius:6px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s;z-index:2}
+.barra-col:hover .tooltip,.barra-col:focus .tooltip{opacity:1}
+.fila-barra{display:grid;grid-template-columns:86px 1fr 40px;gap:10px;align-items:center;font-size:13.5px;margin:9px 0}
+.fila-barra .pista{height:10px;background:var(--superficie-2);border-radius:5px;overflow:hidden}
+.fila-barra .lleno{height:100%;background:var(--marca);border-radius:0 4px 4px 0}
+.fila-barra .pct{text-align:right;color:var(--texto-2);font-variant-numeric:tabular-nums}
+.nota{font-size:12.5px;color:var(--texto-3);margin-top:10px}
+
+/* Chips de filtro */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 13px;border-radius:999px;border:1px solid var(--borde);background:var(--superficie);font-size:13.5px;color:var(--texto-2);white-space:nowrap}
+.chip.activo{background:var(--texto);color:var(--superficie);border-color:var(--texto);font-weight:600}
+.chip .n{opacity:.7;margin-left:3px}
+
+/* Contactos */
+.buscador{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--borde);background:var(--superficie);margin-bottom:12px}
+.contacto{display:flex;gap:12px;padding:14px;border-bottom:1px solid var(--borde);width:100%;text-align:left;align-items:flex-start}
+.contacto:last-child{border-bottom:0}
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none;background:var(--superficie-2);color:var(--texto-2)}
+.contacto .cuerpo{flex:1;min-width:0}
+.contacto .linea1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.contacto .linea1 b{font-size:15px}
+.contacto .hora{font-size:12px;color:var(--texto-3);white-space:nowrap}
+.contacto .resumen{font-size:13.5px;color:var(--texto-2);margin:2px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.contacto.nuevo .linea1 b::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--marca);margin-left:7px;vertical-align:middle}
+.etiquetas{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--superficie-2);color:var(--texto-2);white-space:nowrap}
+.pill.nuevo{background:var(--marca-suave);color:var(--marca)}
+.pill.contactado{background:var(--aviso-suave);color:var(--aviso)}
+.pill.vendido{background:var(--ok-suave);color:var(--ok)}
+.pill.perdido{background:var(--superficie-2);color:var(--texto-3)}
+.pill.info{background:var(--info-suave);color:var(--info)}
+
+/* Hoja (detalle) */
+.velo{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+.velo.abierto{opacity:1;pointer-events:auto}
+.hoja{position:fixed;z-index:60;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--superficie);border-radius:20px 20px 0 0;transform:translateY(105%);transition:transform .25s ease;padding:8px 18px calc(22px + env(safe-area-inset-bottom))}
+.hoja.abierta{transform:none}
+.hoja .asa{width:40px;height:5px;border-radius:3px;background:var(--borde);margin:4px auto 12px}
+.hoja .cerrar{position:absolute;right:12px;top:10px;width:34px;height:34px;border-radius:50%;background:var(--superficie-2);font-size:18px;color:var(--texto-2)}
+@media (min-width:700px){
+  .hoja{left:50%;right:auto;bottom:auto;top:50%;width:560px;max-height:86vh;border-radius:18px;transform:translate(-50%,-46%) scale(.98);opacity:0;pointer-events:none;transition:all .2s}
+  .hoja.abierta{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+  .hoja .asa{display:none}
+}
+.dato{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--borde);font-size:14px}
+.dato span:first-child{color:var(--texto-2)}
+.dato span:last-child{text-align:right;font-weight:500}
+.segmento{display:flex;background:var(--superficie-2);border-radius:12px;padding:3px;gap:3px}
+.segmento button{flex:1;padding:9px 4px;border-radius:9px;font-size:13.5px;color:var(--texto-2)}
+.segmento button.activo{background:var(--superficie);color:var(--texto);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.campo{display:block;margin:12px 0}
+.campo > span{display:block;font-size:13px;color:var(--texto-2);margin-bottom:6px;font-weight:500}
+.campo input,.campo select,.campo textarea{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--borde);background:var(--superficie)}
+.campo textarea{min-height:84px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus,.buscador:focus{outline:2px solid var(--marca);outline-offset:-1px;border-color:transparent}
+.fila-campos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;border-radius:12px;font-weight:600;font-size:14.5px}
+.btn.primario{background:var(--marca);color:#fff}
+.btn.whatsapp{background:#1FA855;color:#fff}
+.btn.secundario{background:var(--superficie-2);color:var(--texto)}
+.btn.borde{border:1px solid var(--borde);background:var(--superficie)}
+.btn.ancho{width:100%}
+.btn.chico{padding:8px 12px;font-size:13.5px;border-radius:10px}
+.acciones{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.acciones .btn{flex:1}
+.charla{background:var(--superficie-2);border-radius:12px;padding:10px;font-size:13.5px;margin-top:8px}
+.charla p{margin:6px 0;max-width:85%;padding:7px 10px;border-radius:12px;background:var(--superficie)}
+.charla p.cli{margin-left:auto;background:var(--marca-suave)}
+.mensaje-wa{background:#E7F8EC;color:#0F3D20;border-radius:12px;padding:10px 12px;font-size:14px;border:1px solid #BFE8CC}
+@media (prefers-color-scheme:dark){.mensaje-wa{background:#12301C;color:#CFF3DA;border-color:#1E5130}}
+
+/* Asistente */
+.medidor{height:10px;background:var(--superficie-2);border-radius:5px;overflow:hidden;margin:10px 0 6px}
+.medidor div{height:100%;background:var(--marca);border-radius:0 4px 4px 0}
+.pregunta{padding:14px;border-bottom:1px solid var(--borde)}
+.pregunta:last-child{border-bottom:0}
+.pregunta q{display:block;font-weight:600;font-size:15px;quotes:"“" "”"}
+.pregunta .meta{font-size:12.5px;color:var(--texto-3);margin:3px 0 8px}
+.pregunta textarea{width:100%;min-height:64px;padding:10px 12px;border-radius:11px;border:1px solid var(--borde);background:var(--superficie);resize:vertical}
+.pregunta .acciones{margin-top:8px}
+.sugerencia{font-size:12.5px;color:var(--texto-3);margin-top:6px}
+.prueba-chat{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto;padding:10px;background:var(--superficie-2);border-radius:12px;margin:10px 0}
+.prueba-chat p{max-width:85%;padding:8px 11px;border-radius:12px;font-size:14px;background:var(--superficie)}
+.prueba-chat p.cli{align-self:flex-end;background:var(--marca);color:#fff}
+.fila-enviar{display:flex;gap:8px}
+.fila-enviar input{flex:1;padding:11px 12px;border-radius:11px;border:1px solid var(--borde);background:var(--superficie)}
+
+/* Sitio */
+.seccion-sitio{display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--borde);width:100%;text-align:left}
+.seccion-sitio:last-child{border-bottom:0}
+.miniatura{width:56px;height:44px;border-radius:9px;flex:none;display:grid;place-items:center;font-size:22px}
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.foto{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-size:34px;position:relative;overflow:hidden;background-size:cover;background-position:center}
+.foto .quitar{position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:14px}
+.foto.agregar{border:2px dashed var(--borde);color:var(--texto-3);font-size:13px;font-weight:600;background:none;flex-direction:column;cursor:pointer}
+.telefono-prev{border:8px solid #1F1B1D;border-radius:30px;overflow:hidden;background:#fff;color:#1F1B1D;max-width:280px;margin:0 auto;box-shadow:var(--sombra)}
+.telefono-prev .portada{min-height:220px;padding:22px 16px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.6)),linear-gradient(135deg,#F7B6CB,#B4235A);background-size:cover;background-position:center}
+.telefono-prev .portada b{font-size:20px;line-height:1.2}
+.telefono-prev .portada span{font-size:13px;opacity:.95;margin-top:4px}
+.telefono-prev .portada i{font-style:normal;align-self:flex-start;margin-top:12px;background:#1FA855;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:600}
+.telefono-prev .bloque{padding:14px 16px;font-size:13px;color:#444}
+.telefono-prev .bloque b{display:block;color:#1F1B1D;margin-bottom:4px}
+.estado-publicacion{display:flex;gap:10px;align-items:center;font-size:13.5px;padding:12px 14px;border-radius:12px;background:var(--aviso-suave);color:var(--aviso);margin-bottom:12px}
+.estado-publicacion.al-dia{background:var(--ok-suave);color:var(--ok)}
+.opcion-form{display:flex;gap:8px;align-items:center;margin:6px 0}
+.opcion-form input{flex:1;padding:9px 11px;border-radius:10px;border:1px solid var(--borde);background:var(--superficie)}
+.opcion-form button{width:34px;height:34px;border-radius:9px;background:var(--superficie-2);color:var(--texto-2)}
+
+/* Catálogo */
+.productos{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.producto{overflow:hidden;display:flex;flex-direction:column}
+.producto .img{aspect-ratio:4/3;display:grid;place-items:center;font-size:44px;position:relative}
+.producto .img .pill{position:absolute;top:8px;left:8px}
+.producto .info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.producto .nombre{font-weight:600;font-size:14.5px;line-height:1.25}
+.producto .precio{display:flex;align-items:center;gap:4px;font-size:14px}
+.producto .precio input{width:100%;padding:6px 8px;border-radius:8px;border:1px solid var(--borde);background:var(--superficie);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.paso{display:flex;align-items:center;justify-content:space-between;background:var(--superficie-2);border-radius:10px;padding:3px}
+.paso button{width:34px;height:32px;border-radius:8px;background:var(--superficie);font-size:18px;font-weight:600}
+.paso span{font-size:13.5px;font-variant-numeric:tabular-nums}
+.interruptor{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--texto-2);cursor:pointer}
+.interruptor input{appearance:none;-webkit-appearance:none;width:40px;height:24px;border-radius:12px;background:var(--borde);position:relative;transition:background .15s;flex:none;cursor:pointer}
+.interruptor input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.interruptor input:checked{background:var(--marca)}
+.interruptor input:checked::after{left:19px}
+.producto.apagado .img,.producto.apagado .nombre{opacity:.45}
+.franja{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;padding:12px 14px;border-radius:12px;background:var(--info-suave);color:var(--info);margin-bottom:14px}
+
+/* Promos */
+.promo{display:flex;gap:12px;padding:14px;border-bottom:1px solid var(--borde);align-items:center}
+.promo:last-child{border-bottom:0}
+.promo .miniatura{width:52px;height:52px}
+.promo .txt{flex:1;min-width:0}
+.promo .txt b{display:block;font-size:14.5px}
+.promo .txt span{font-size:12.5px;color:var(--texto-2)}
+.prev-emergente{background:rgba(0,0,0,.35);border-radius:16px;padding:22px 16px;display:grid;place-items:center;min-height:300px}
+.prev-emergente .caja{background:#fff;color:#1F1B1D;border-radius:16px;overflow:hidden;width:100%;max-width:270px;box-shadow:0 10px 30px rgba(0,0,0,.25);position:relative}
+.prev-emergente .caja .img{height:120px;display:grid;place-items:center;font-size:54px}
+.prev-emergente .caja .x{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;font-size:13px}
+.prev-emergente .caja .t{padding:14px 16px 16px;text-align:center}
+.prev-emergente .caja .t b{display:block;font-size:17px;margin-bottom:4px}
+.prev-emergente .caja .t span{font-size:13px;color:#555;display:block}
+.prev-emergente .caja .t i{font-style:normal;display:inline-block;margin-top:12px;background:#B4235A;color:#fff;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600}
+.prev-emergente .caja .t small{display:block;margin-top:8px;font-size:11px;color:#888}
+.selector-img{display:flex;gap:8px;flex-wrap:wrap}
+.selector-img button{width:52px;height:52px;border-radius:10px;font-size:24px;border:2px solid transparent}
+.selector-img button.activo{border-color:var(--marca)}
+
+/* Agenda */
+.semana{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:14px}
+.dia{display:flex;flex-direction:column;align-items:center;padding:8px 0;border-radius:12px;background:var(--superficie);border:1px solid var(--borde);font-size:11.5px;color:var(--texto-2);position:relative}
+.dia b{font-size:17px;color:var(--texto);margin-top:2px}
+.dia.activo{background:var(--marca);border-color:var(--marca);color:#fff}
+.dia.activo b{color:#fff}
+.dia .punto{width:5px;height:5px;border-radius:50%;background:var(--marca);margin-top:3px}
+.dia.activo .punto{background:#fff}
+.dia.vacio .punto{visibility:hidden}
+.cita{display:flex;gap:12px;padding:14px;border-bottom:1px solid var(--borde)}
+.cita:last-child{border-bottom:0}
+.cita .hora{font-weight:700;font-size:15px;width:52px;flex:none;font-variant-numeric:tabular-nums}
+.cita .det{flex:1;min-width:0}
+.cita .det b{display:block;font-size:14.5px}
+.cita .det span{font-size:13px;color:var(--texto-2)}
+.cita .botones{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.cita.cancelada{opacity:.5}
+.cita.cancelada .det b{text-decoration:line-through}
+.bloqueado{text-align:center;padding:28px 18px}
+.bloqueado .grande{font-size:40px;margin-bottom:6px}
+.horas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.horas button{padding:10px 0;border-radius:10px;border:1px solid var(--borde);background:var(--superficie);font-weight:600;font-size:14px}
+.horas button.activo{background:var(--marca);color:#fff;border-color:var(--marca)}
+.horas button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+
+/* Encabezado de sección con acción */
+.titulo-accion{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.vacio-lista{padding:28px 16px;text-align:center;color:var(--texto-3);font-size:14px}
+
+/* Aviso flotante */
+.aviso{position:fixed;left:50%;bottom:calc(var(--nav-alto) + 16px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--texto);color:var(--superficie);padding:11px 16px;border-radius:12px;font-size:14px;z-index:80;opacity:0;transition:all .2s;max-width:calc(100% - 32px);text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.aviso.visible{opacity:1;transform:translate(-50%,0)}
+@media (min-width:900px){.aviso{bottom:28px}}
+
+/* Menú "Más" */
+.menu-mas button{display:flex;align-items:center;gap:14px;width:100%;padding:14px 4px;border-bottom:1px solid var(--borde);text-align:left;font-size:15px}
+.menu-mas button:last-child{border-bottom:0}
+.menu-mas .miniatura{width:40px;height:40px;font-size:19px}
+.menu-mas small{display:block;font-size:12.5px;color:var(--texto-3)}
+.pie-preview{max-width:980px;margin:10px auto 0;padding:0 16px;font-size:12px;color:var(--texto-3);text-align:center}
+</style>
+</head>
+<body>
+<div class="aviso-preview"><b>Vista previa</b> del panel para clientes de Multidigital · negocio y datos de ejemplo · nada se guarda</div>
+
+<div class="app">
+  <aside class="lateral" aria-label="Menú del panel">
+    <div class="marca-lat"><div class="logo">DA</div><b>Pastelería Dulce Aroma<span>Panel de tu sitio</span></b></div>
+    <nav id="navLateral"></nav>
+    <div class="pie-lat">¿Dudas? Escríbenos a Multidigital por WhatsApp.</div>
+  </aside>
+
+  <main class="principal">
+    <header class="cabecera">
+      <div class="logo">DA</div>
+      <div class="cab-texto"><b id="tituloCab">Inicio</b><span>Pastelería Dulce Aroma</span></div>
+      <button class="btn-ver-sitio" data-aviso="En el panel real abre tu sitio en otra pestaña.">Ver mi sitio ↗</button>
+    </header>
+    <div class="contenido" id="vista"></div>
+    <p class="pie-preview">Prototipo de Multidigital para mostrar cómo funcionaría el panel. El negocio, las personas y las cifras son inventados.</p>
+  </main>
+</div>
+
+<nav class="nav-inferior" id="navInferior" aria-label="Menú"></nav>
+
+<div class="velo" id="velo"></div>
+<section class="hoja" id="hoja" role="dialog" aria-modal="true"><div class="asa"></div><button class="cerrar" aria-label="Cerrar" id="cerrarHoja">✕</button><div id="hojaContenido"></div></section>
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script>
+/* =============== Íconos =============== */
+const ICO = {
+  inicio:'<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>',
+  contactos:'<svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>',
+  asistente:'<svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4M9 13h.01M15 13h.01"/></svg>',
+  agenda:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  mas:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>',
+  sitio:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><path d="m8 16 3-3 2 2 3-3"/></svg>',
+  catalogo:'<svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12.5H5.5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>',
+  promos:'<svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>'
+};
+const SECCIONES = [
+  {id:'inicio', nombre:'Inicio'},
+  {id:'contactos', nombre:'Contactos'},
+  {id:'asistente', nombre:'Asistente'},
+  {id:'sitio', nombre:'Mi sitio'},
+  {id:'catalogo', nombre:'Catálogo'},
+  {id:'promos', nombre:'Promociones'},
+  {id:'agenda', nombre:'Agenda'}
+];
+
+/* =============== Datos de ejemplo =============== */
+const D = {
+  conAgenda: true,
+  contactos: [
+    {id:1, nombre:'Javiera Soto', via:'Formulario', origen:'Instagram', hace:'hace 20 min', estado:'nuevo',
+      resp:{'Tipo de pastel':'Torta de mil hojas','N° de personas':'25','Qué se celebra':'Cumpleaños','Fecha':'sáb 20 de diciembre','Diseño especial':'Sí, con el número 40'}, nota:''},
+    {id:2, nombre:'Tomás Riquelme', via:'Asistente', origen:'Google', hace:'hace 1 h', estado:'nuevo',
+      charla:[['cli','¿Hacen tortas sin azúcar?'],['asi','¡Sí! Tenemos torta de bizcocho de nuez endulzada con stevia, para 15 o 20 personas.'],['cli','Perfecto, quiero una para el 24, ¿me pueden llamar?'],['asi','Claro, déjame tu nombre y WhatsApp y Marcela te contacta hoy.']],
+      resp:{'Interés':'Torta sin azúcar para el 24 de diciembre'}, nota:''},
+    {id:3, nombre:'Francisca Muñoz', via:'Formulario', origen:'Directo', hace:'hace 3 h', estado:'nuevo',
+      resp:{'Tipo de pastel':'Cupcakes','N° de personas':'40','Qué se celebra':'Evento de empresa','Fecha':'vie 19 de diciembre','Diseño especial':'Con el logo de la empresa'}, nota:''},
+    {id:4, nombre:'Ignacio Pérez', via:'Asistente', origen:'Instagram', hace:'ayer', estado:'contactado',
+      charla:[['cli','¿Tienen pan de pascua?'],['asi','Sí, de 500 g y 1 kg, con frutos secos o con almendras.'],['cli','Quiero 6 de 1 kg para regalar']],
+      resp:{'Interés':'6 panes de pascua de 1 kg'}, nota:'Le mandé precios. Confirma mañana.'},
+    {id:5, nombre:'Valentina Rojas', via:'Formulario', origen:'Facebook', hace:'ayer', estado:'contactado',
+      resp:{'Tipo de pastel':'Torta tres leches','N° de personas':'15','Qué se celebra':'Bautizo','Fecha':'dom 28 de diciembre','Diseño especial':'No'}, nota:''},
+    {id:6, nombre:'Diego Fuentes', via:'Formulario', origen:'Google', hace:'hace 2 días', estado:'vendido',
+      resp:{'Tipo de pastel':'Torta de chocolate','N° de personas':'30','Qué se celebra':'Matrimonio civil','Fecha':'sáb 13 de diciembre','Diseño especial':'Dos pisos, flores naturales'}, nota:'Pagó el abono. Retiró el sábado.'},
+    {id:7, nombre:'Camila Navarro', via:'Asistente', origen:'Instagram', hace:'hace 3 días', estado:'vendido',
+      charla:[['cli','¿Hacen despacho a domicilio?'],['asi','Sí, dentro de la comuna, con costo según la distancia.']],
+      resp:{'Interés':'Kuchen de frambuesa con despacho'}, nota:''},
+    {id:8, nombre:'Rodrigo Vera', via:'Formulario', origen:'Directo', hace:'hace 5 días', estado:'perdido',
+      resp:{'Tipo de pastel':'Torta de hojarasca','N° de personas':'60','Qué se celebra':'Aniversario','Fecha':'sáb 13 de diciembre','Diseño especial':'No'}, nota:'No alcanzábamos para esa fecha.'}
+  ],
+  sinRespuesta: [
+    {id:1, q:'¿Hacen tortas sin gluten?', veces:7, sug:'Ej.: Sí, de almendra y de chocolate, con 3 días de anticipación.'},
+    {id:2, q:'¿Aceptan pago con tarjeta al retirar?', veces:5, sug:'Ej.: Sí, débito y crédito en el local.'},
+    {id:3, q:'¿Hasta qué hora reciben pedidos para Navidad?', veces:4, sug:'Ej.: Hasta el lunes 22 a las 18:00.'},
+    {id:4, q:'¿Tienen estacionamiento?', veces:2, sug:''}
+  ],
+  ensenadas: [
+    {q:'¿Hacen despacho a domicilio?', r:'Sí, dentro de la comuna. El costo depende de la distancia; te lo confirmamos por WhatsApp.'}
+  ],
+  temas: [['Precios de tortas',38],['Despacho',22],['Pan de pascua',19],['Horario de atención',14],['Tortas sin azúcar o sin gluten',11],['Formas de pago',7]],
+  sitio: {
+    titulo:'Tortas y pasteles hechos en casa',
+    subtitulo:'Pedidos para cumpleaños, matrimonios y eventos. Despacho en la comuna.',
+    boton:'Pide tu torta por WhatsApp',
+    nosotros:'Somos una pastelería familiar. Marcela hornea desde 2014 con recetas de la abuela y productos de la zona.',
+    horario:'Lunes a sábado, 9:00 a 19:00',
+    direccion:'Av. Los Aromos 123 (dirección de ejemplo)',
+    instagram:'@dulcearoma.ejemplo',
+    portada:null,
+    galeria:['🎂','🧁','🍰','🥧','🍪','🍫'],
+    preguntas:[{p:'Tipo de pastel',ops:['Torta de mil hojas','Torta tres leches','Torta de chocolate','Cupcakes','Otro']},{p:'N° de personas',ops:['Hasta 10','11 a 20','21 a 40','Más de 40']},{p:'Qué se celebra',ops:['Cumpleaños','Matrimonio','Bautizo','Evento de empresa','Otro']}],
+    cambiosSinPublicar:false
+  },
+  productos: [
+    {id:1, n:'Torta mil hojas manjar (20 p.)', cat:'Tortas', p:32990, s:4, v:true, e:'🎂', c:'#F8D9C4'},
+    {id:2, n:'Torta tres leches (15 p.)', cat:'Tortas', p:24990, s:6, v:true, e:'🍰', c:'#FBE7EE'},
+    {id:3, n:'Torta sin azúcar de nuez (15 p.)', cat:'Tortas', p:27990, s:2, v:true, e:'🎂', c:'#E7E0D4'},
+    {id:4, n:'Pan de pascua 1 kg', cat:'Navidad', p:9990, s:18, v:true, e:'🍞', c:'#F1DCC0'},
+    {id:5, n:'Pan de pascua 500 g', cat:'Navidad', p:5490, s:0, v:true, e:'🍞', c:'#F6E6CF'},
+    {id:6, n:'Caja 6 cupcakes', cat:'Dulces', p:8990, s:11, v:true, e:'🧁', c:'#F3D6E4'},
+    {id:7, n:'Kuchen de frambuesa', cat:'Dulces', p:12990, s:5, v:true, e:'🥧', c:'#F5D0D6'},
+    {id:8, n:'Galletas de mantequilla (½ kg)', cat:'Dulces', p:6490, s:20, v:false, e:'🍪', c:'#EFE2CC'}
+  ],
+  promos: [
+    {id:1, t:'Navidad: 15% en tortas', d:'Encarga antes del 22 y paga 15% menos en cualquier torta.', e:'🎄', c:'#DDEFE2', desde:'2026-12-01', hasta:'2026-12-24', boton:'Pedir por WhatsApp', on:true, vistas:612, clics:58},
+    {id:2, t:'Año Nuevo: pie de limón 2x1', d:'Del 26 al 31 de diciembre, lleva dos pies de limón al precio de uno.', e:'🥧', c:'#FFF3C9', desde:'2026-12-26', hasta:'2026-12-31', boton:'Ver catálogo', on:true, vistas:0, clics:0},
+    {id:3, t:'Día de la Madre', d:'Caja de cupcakes con tarjeta de regalo.', e:'🌷', c:'#FBE3EC', desde:'2026-05-01', hasta:'2026-05-10', boton:'Pedir por WhatsApp', on:false, vistas:1430, clics:121}
+  ],
+  citas: {
+    '14':[{h:'11:00',n:'Pedro Lagos',s:'Retiro: torta tres leches',e:'confirmada'}],
+    '15':[{h:'10:00',n:'Javiera Soto',s:'Prueba de sabores para torta de matrimonio',e:'confirmada'},{h:'12:30',n:'Tomás Riquelme',s:'Retiro: torta sin azúcar',e:'porconfirmar'},{h:'17:00',n:'Andrea Silva',s:'Retiro: 2 panes de pascua',e:'confirmada'}],
+    '16':[{h:'16:00',n:'Ignacio Pérez',s:'Retiro: 6 panes de pascua',e:'porconfirmar'}],
+    '17':[],
+    '18':[{h:'11:30',n:'Paula Contreras',s:'Retiro: caja de cupcakes',e:'confirmada'}],
+    '19':[{h:'09:30',n:'Francisca Muñoz',s:'Retiro: 40 cupcakes con logo',e:'porconfirmar'},{h:'15:00',n:'Matías Rivas',s:'Prueba de sabores',e:'confirmada'}],
+    '20':[]
+  },
+  recordatorio24:true,
+  diaSel:'15'
+};
+
+/* =============== Utilidades =============== */
+const $ = (s, c=document) => c.querySelector(s);
+const $$ = (s, c=document) => [...c.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pesos = n => '$' + Number(n||0).toLocaleString('es-CL');
+const iniciales = n => n.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase();
+const ETQ_ESTADO = {nuevo:'Nuevo', contactado:'Contactado', vendido:'Vendido', perdido:'No resultó'};
+let seccion = 'inicio';
+let filtroContactos = 'todos', busqueda = '', vistaAsistente = 'sin', filtroCat = 'Todas';
+let tAviso;
+function aviso(txt){ const a=$('#aviso'); a.textContent=txt; a.classList.add('visible'); clearTimeout(tAviso); tAviso=setTimeout(()=>a.classList.remove('visible'),2600); }
+function abrirHoja(html){ $('#hojaContenido').innerHTML=html; $('#hoja').classList.add('abierta'); $('#velo').classList.add('abierto'); $('#hoja').scrollTop=0; }
+function cerrarHoja(){ $('#hoja').classList.remove('abierta'); $('#velo').classList.remove('abierto'); }
+$('#velo').onclick=cerrarHoja; $('#cerrarHoja').onclick=cerrarHoja;
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') cerrarHoja(); });
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-aviso]'); if(b) aviso(b.dataset.aviso); const g=e.target.closest('[data-ir]'); if(g){ ir(g.dataset.ir); } });
+
+const nNuevos = () => D.contactos.filter(c=>c.estado==='nuevo').length;
+const nSinResp = () => D.sinRespuesta.length;
+
+/* =============== Navegación =============== */
+function pintarNav(){
+  const globos = {contactos:nNuevos(), asistente:nSinResp()};
+  $('#navLateral').innerHTML = SECCIONES.filter(s=>s.id!=='agenda'||true).map(s=>`<button class="item ${seccion===s.id?'activo':''}" data-ir="${s.id}">${ICO[s.id]}<span>${s.nombre}</span>${globos[s.id]?`<span class="cuenta">${globos[s.id]}</span>`:''}</button>`).join('');
+  const inf = [['inicio','Inicio'],['contactos','Contactos'],['asistente','Asistente'],['agenda','Agenda'],['mas','Más']];
+  const enMas = ['sitio','catalogo','promos'].includes(seccion);
+  $('#navInferior').innerHTML = inf.map(([id,n])=>`<button class="${(seccion===id||(id==='mas'&&enMas))?'activo':''}" ${id==='mas'?'id="btnMas"':`data-ir="${id}"`}>${ICO[id]}<span>${n}</span>${globos[id]?`<span class="globo">${globos[id]}</span>`:''}</button>`).join('');
+  $('#btnMas').onclick = () => abrirHoja(`<h3 style="margin-bottom:6px">Más opciones</h3><div class="menu-mas">
+    <button data-ir="sitio"><span class="miniatura" style="background:var(--marca-suave)">🖼️</span><span>Mi sitio<small>Fotos, textos, horario y formulario</small></span></button>
+    <button data-ir="catalogo"><span class="miniatura" style="background:#FFF3C9">🛍️</span><span>Catálogo<small>Precios, stock y lo que se ve en el sitio</small></span></button>
+    <button data-ir="promos"><span class="miniatura" style="background:#DDEFE2">📣</span><span>Promociones<small>La ventana que aparece al entrar al sitio</small></span></button>
+  </div>`);
+}
+function ir(id){ seccion=id; cerrarHoja(); pintar(); window.scrollTo(0,0); history.replaceState(null,'','#'+id); }
+function pintar(){
+  pintarNav();
+  $('#tituloCab').textContent = SECCIONES.find(s=>s.id===seccion).nombre;
+  ({inicio:vInicio, contactos:vContactos, asistente:vAsistente, sitio:vSitio, catalogo:vCatalogo, promos:vPromos, agenda:vAgenda})[seccion]();
+}
+
+/* =============== Inicio =============== */
+function vInicio(){
+  const semanas = [['1–7 nov',18],['8–14 nov',22],['15–21 nov',19],['22–30 nov',27],['1–7 dic',31],['8–14 dic',36]];
+  const max = Math.max(...semanas.map(s=>s[1]));
+  const origenes = [['Instagram',46],['Google',28],['Directo',15],['Facebook',11]];
+  const citasHoy = (D.citas['15']||[]).filter(c=>c.e==='porconfirmar').length;
+  const promoActiva = D.promos.find(p=>p.on && p.desde<='2026-12-15' && p.hasta>='2026-12-15');
+  const pend = [
+    nNuevos() && {ico:'💬',bg:'var(--marca-suave)',t:`${nNuevos()} contacto${nNuevos()>1?'s':''} nuevo${nNuevos()>1?'s':''} sin responder`,s:'El más antiguo llegó hace 3 horas',ir:'contactos'},
+    nSinResp() && {ico:'🤖',bg:'var(--info-suave)',t:`${nSinResp()} pregunta${nSinResp()>1?'s':''} que el asistente no supo responder`,s:'Respóndelas una vez y el asistente aprende',ir:'asistente'},
+    D.conAgenda && citasHoy && {ico:'📅',bg:'var(--aviso-suave)',t:`${citasHoy} hora${citasHoy>1?'s':''} de hoy sin confirmar`,s:'Ya les llegó el recordatorio por WhatsApp',ir:'agenda'},
+    {ico:'📦',bg:'#FFF3C9',t:'Pan de pascua 500 g está agotado',s:'El asistente ya no lo ofrece',ir:'catalogo'},
+    promoActiva && {ico:'📣',bg:'var(--ok-suave)',t:`“${promoActiva.t}” termina el 24 de diciembre`,s:`${promoActiva.clics} personas tocaron el botón`,ir:'promos'}
+  ].filter(Boolean);
+  $('#vista').innerHTML = `
+    <h1>Hola, Marcela</h1>
+    <p class="sub">Así va tu sitio en diciembre (del 1 al 15).</p>
+    <div class="numeros">
+      <div class="tarjeta numero"><div class="etq">Visitas al sitio</div><div class="valor">1.284</div><div class="delta">▲ 18% vs. noviembre</div></div>
+      <div class="tarjeta numero"><div class="etq">Clics a WhatsApp</div><div class="valor">142</div><div class="delta">▲ 9%</div></div>
+      <div class="tarjeta numero"><div class="etq">Contactos recibidos</div><div class="valor">${31+D.contactos.length-2}</div><div class="delta">▲ 24%</div></div>
+    </div>
+    <h2>Para hoy</h2>
+    <div class="tarjeta">${pend.map(p=>`<button class="pendiente" data-ir="${p.ir}"><span class="ico" style="background:${p.bg}">${p.ico}</span><span class="txt"><b>${esc(p.t)}</b><span>${esc(p.s)}</span></span><span class="flecha">›</span></button>`).join('')}</div>
+    <div class="rejilla r2" style="margin-top:12px">
+      <div class="tarjeta relleno">
+        <h3>Contactos por semana</h3>
+        <div class="nota" style="margin:2px 0 12px">Formulario y asistente sumados</div>
+        <div class="grafico" role="img" aria-label="Contactos por semana: ${semanas.map(s=>s[0]+' '+s[1]).join(', ')}">
+          ${semanas.map(s=>`<div class="barra-col" tabindex="0"><span class="tooltip">${s[0]}: ${s[1]} contactos</span><span class="val">${s[1]}</span><div class="barra" style="height:${Math.round(s[1]/max*82)}%"></div></div>`).join('')}
+        </div>
+        <div class="ejes">${semanas.map(s=>`<span>${s[0]}</span>`).join('')}</div>
+      </div>
+      <div class="tarjeta relleno">
+        <h3>De dónde llegan las visitas</h3>
+        <div class="nota" style="margin:2px 0 8px">Porcentaje de las 1.284 visitas</div>
+        ${origenes.map(o=>`<div class="fila-barra"><span>${o[0]}</span><div class="pista"><div class="lleno" style="width:${o[1]/origenes[0][1]*100}%"></div></div><span class="pct">${o[1]}%</span></div>`).join('')}
+        <p class="nota">Tu publicación de Instagram del 9 de diciembre trajo 210 visitas.</p>
+      </div>
+    </div>
+    <div class="tarjeta relleno" style="margin-top:12px">
+      <div class="titulo-accion"><div><h3>Tu plan</h3><p class="nota" style="margin-top:2px">Sitio con asistente 24/7${D.conAgenda?' y asistente que agenda':''}</p></div><button class="btn chico borde" data-aviso="En el panel real abre la descarga del informe de noviembre en PDF.">Informe de noviembre</button></div>
+      <div class="medidor"><div style="width:${86/150*100}%"></div></div>
+      <div class="nota" style="margin-top:0">86 de 150 conversaciones del asistente usadas este mes</div>
+    </div>`;
+}
+
+/* =============== Contactos =============== */
+function vContactos(){
+  const cuenta = e => D.contactos.filter(c=>e==='todos'||c.estado===e).length;
+  const lista = D.contactos.filter(c=>(filtroContactos==='todos'||c.estado===filtroContactos) && (c.nombre+' '+Object.values(c.resp).join(' ')).toLowerCase().includes(busqueda.toLowerCase()));
+  $('#vista').innerHTML = `
+    <h1>Contactos</h1>
+    <p class="sub">Todo lo que llega por el formulario y por el asistente, en un solo lugar.</p>
+    <input class="buscador" id="busca" type="search" placeholder="Buscar por nombre o pedido" value="${esc(busqueda)}">
+    <div class="chips">${[['todos','Todos'],['nuevo','Nuevos'],['contactado','Contactados'],['vendido','Vendidos'],['perdido','No resultó']].map(([k,n])=>`<button class="chip ${filtroContactos===k?'activo':''}" data-filtro="${k}">${n}<span class="n">${cuenta(k)}</span></button>`).join('')}</div>
+    <div class="tarjeta">${lista.length?lista.map(c=>`
+      <button class="contacto ${c.estado==='nuevo'?'nuevo':''}" data-contacto="${c.id}">
+        <span class="avatar">${iniciales(c.nombre)}</span>
+        <span class="cuerpo">
+          <span class="linea1"><b>${esc(c.nombre)}</b><span class="hora">${c.hace}</span></span>
+          <span class="resumen" style="display:block">${esc(resumenContacto(c))}</span>
+          <span class="etiquetas"><span class="pill ${c.estado}">${ETQ_ESTADO[c.estado]}</span><span class="pill">${c.via==='Asistente'?'🤖 Asistente':'📝 Formulario'}</span><span class="pill">${c.origen}</span></span>
+        </span>
+      </button>`).join(''):`<div class="vacio-lista">No hay contactos en esta lista.</div>`}</div>
+    <p class="nota">Cada contacto nuevo también te llega por correo, como hoy.</p>`;
+  $('#busca').oninput = e => { busqueda=e.target.value; const pos=e.target.selectionStart; vContactos(); const b=$('#busca'); b.focus(); b.setSelectionRange(pos,pos); };
+  $$('[data-filtro]').forEach(b=>b.onclick=()=>{filtroContactos=b.dataset.filtro; vContactos();});
+  $$('[data-contacto]').forEach(b=>b.onclick=()=>detalleContacto(+b.dataset.contacto));
+}
+function resumenContacto(c){
+  const r=c.resp; if(r['Interés']) return r['Interés'];
+  return [r['Tipo de pastel'], r['N° de personas']&&r['N° de personas']+' personas', r['Qué se celebra'], r['Fecha']].filter(Boolean).join(' · ');
+}
+function detalleContacto(id){
+  const c = D.contactos.find(x=>x.id===id);
+  const nombre1 = c.nombre.split(' ')[0];
+  const msg = c.resp['Tipo de pastel']
+    ? `Hola ${nombre1}, te escribe Marcela de Dulce Aroma. Recibí tu pedido de ${c.resp['Tipo de pastel'].toLowerCase()} para ${c.resp['N° de personas']} personas (${c.resp['Fecha']}). ¿Te cuento opciones y precios?`
+    : `Hola ${nombre1}, te escribe Marcela de Dulce Aroma. Vi tu consulta en nuestro sitio: ${c.resp['Interés'].toLowerCase()}. ¿Te ayudo con eso?`;
+  abrirHoja(`
+    <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;padding-right:40px"><span class="avatar">${iniciales(c.nombre)}</span><div><h3>${esc(c.nombre)}</h3><span class="nota">${c.via==='Asistente'?'Conversó con el asistente':'Llenó el formulario'} · ${c.origen} · ${c.hace}</span></div></div>
+    <div class="segmento" id="segEstado">${['nuevo','contactado','vendido','perdido'].map(e=>`<button data-e="${e}" class="${c.estado===e?'activo':''}">${ETQ_ESTADO[e]}</button>`).join('')}</div>
+    <h3 style="margin:16px 0 4px">${c.via==='Asistente'?'Lo que pidió':'Respuestas del formulario'}</h3>
+    ${Object.entries(c.resp).map(([k,v])=>`<div class="dato"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}
+    <div class="dato"><span>WhatsApp</span><span>+56 9 •••• ••${(10+c.id*7)%100}</span></div>
+    ${c.charla?`<h3 style="margin:16px 0 0">Conversación con el asistente</h3><div class="charla">${c.charla.map(([q,t])=>`<p class="${q}">${esc(t)}</p>`).join('')}</div>`:''}
+    <label class="campo"><span>Mensaje para responder</span><textarea id="msgWa">${esc(msg)}</textarea></label>
+    <button class="btn whatsapp ancho" id="btnWa">Responder por WhatsApp</button>
+    <label class="campo"><span>Notas (solo tú las ves)</span><textarea id="notaC" placeholder="Ej.: pagó abono, retira el sábado">${esc(c.nota)}</textarea></label>
+  `);
+  $$('#segEstado button').forEach(b=>b.onclick=()=>{ c.estado=b.dataset.e; $$('#segEstado button').forEach(x=>x.classList.toggle('activo',x===b)); pintarNav(); if(seccion==='contactos') vContactos(); aviso(`${nombre1} quedó como “${ETQ_ESTADO[c.estado]}”`); });
+  $('#btnWa').onclick=()=>{ if(c.estado==='nuevo'){ c.estado='contactado'; pintarNav(); if(seccion==='contactos') vContactos(); $$('#segEstado button').forEach(x=>x.classList.toggle('activo',x.dataset.e==='contactado')); } aviso('En el panel real se abre WhatsApp con este mensaje listo. Lo marqué como Contactado.'); };
+  $('#notaC').oninput=e=>c.nota=e.target.value;
+}
+
+/* =============== Asistente =============== */
+function vAsistente(){
+  const maxT = Math.max(...D.temas.map(t=>t[1]));
+  const tabs = [['sin',`Sin respuesta (${D.sinRespuesta.length})`],['temas','Lo más preguntado'],['ens',`Lo que le enseñaste (${D.ensenadas.length})`],['probar','Probarlo']];
+  let cuerpo='';
+  if(vistaAsistente==='sin'){
+    cuerpo = D.sinRespuesta.length ? `<div class="tarjeta">${D.sinRespuesta.map(p=>`
+      <div class="pregunta"><q>${esc(p.q)}</q><div class="meta">Le preguntaron ${p.veces} veces este mes</div>
+        <textarea data-resp="${p.id}" placeholder="Escribe la respuesta como se la dirías a un cliente"></textarea>
+        ${p.sug?`<div class="sugerencia">${esc(p.sug)}</div>`:''}
+        <div class="acciones"><button class="btn primario chico" data-ensenar="${p.id}">Enseñar al asistente</button><button class="btn secundario chico" data-ignorar="${p.id}">No aplica</button></div>
+      </div>`).join('')}</div>`
+      : `<div class="tarjeta vacio-lista">¡Listo! El asistente sabe responder todo lo que le preguntaron este mes.</div>`;
+  } else if(vistaAsistente==='temas'){
+    cuerpo = `<div class="tarjeta relleno"><h3>Temas de diciembre</h3><div class="nota" style="margin:2px 0 8px">Cuántas conversaciones tocaron cada tema</div>
+      ${D.temas.map(t=>`<div class="fila-barra" style="grid-template-columns:minmax(120px,190px) 1fr 34px"><span>${t[0]}</span><div class="pista"><div class="lleno" style="width:${t[1]/maxT*100}%"></div></div><span class="pct">${t[1]}</span></div>`).join('')}
+      <p class="nota">Idea: “Pan de pascua” sube cada semana. Una promoción de pan de pascua podría convertir esas consultas en pedidos.</p></div>`;
+  } else if(vistaAsistente==='ens'){
+    cuerpo = `<div class="tarjeta">${D.ensenadas.map((x,i)=>`<div class="pregunta"><q>${esc(x.q)}</q><div class="meta" style="margin-bottom:6px">Respuesta que usa el asistente</div><textarea data-edit="${i}">${esc(x.r)}</textarea><div class="acciones"><button class="btn secundario chico" data-guardar-ens="${i}">Guardar cambio</button><button class="btn secundario chico" data-borrar-ens="${i}">Quitar</button></div></div>`).join('')}</div>`;
+  } else {
+    cuerpo = `<div class="tarjeta relleno"><h3>Pregúntale algo como si fueras un cliente</h3><p class="nota" style="margin-top:2px">Prueba lo que le enseñaste. Estas pruebas no cuentan en tu plan.</p>
+      <div class="prueba-chat" id="pruebaChat"><p>¡Hola! Soy el asistente de Dulce Aroma 🎂 ¿En qué te ayudo?</p></div>
+      <div class="fila-enviar"><input id="pruebaTxt" placeholder="Ej.: ¿hacen tortas sin gluten?"><button class="btn primario" id="pruebaEnviar">Enviar</button></div></div>`;
+  }
+  $('#vista').innerHTML = `
+    <h1>Tu asistente</h1>
+    <p class="sub">Lo que tus clientes le preguntan al asistente de tu sitio, y lo que todavía no sabe.</p>
+    <div class="tarjeta relleno" style="margin-bottom:14px">
+      <div class="titulo-accion"><div><b>86 conversaciones</b> <span class="nota">de 150 de tu plan este mes</span></div><span class="pill vendido">Respondió solo el 91%</span></div>
+      <div class="medidor"><div style="width:${86/150*100}%"></div></div>
+      <div class="nota" style="margin-top:0">Te avisamos por correo si llegas al 80%.</div>
+    </div>
+    <div class="chips">${tabs.map(([k,n])=>`<button class="chip ${vistaAsistente===k?'activo':''}" data-tab="${k}">${n}</button>`).join('')}</div>
+    ${cuerpo}`;
+  $$('[data-tab]').forEach(b=>b.onclick=()=>{vistaAsistente=b.dataset.tab; vAsistente();});
+  $$('[data-ensenar]').forEach(b=>b.onclick=()=>{
+    const id=+b.dataset.ensenar, t=$(`[data-resp="${id}"]`).value.trim();
+    if(!t){ aviso('Escribe primero la respuesta.'); $(`[data-resp="${id}"]`).focus(); return; }
+    const p=D.sinRespuesta.find(x=>x.id===id); D.ensenadas.unshift({q:p.q,r:t}); D.sinRespuesta=D.sinRespuesta.filter(x=>x.id!==id);
+    pintarNav(); vAsistente(); aviso('Listo. Desde ahora el asistente responde esto.');
+  });
+  $$('[data-ignorar]').forEach(b=>b.onclick=()=>{ D.sinRespuesta=D.sinRespuesta.filter(x=>x.id!==+b.dataset.ignorar); pintarNav(); vAsistente(); aviso('Pregunta descartada. Si vuelve a salir, te la mostramos otra vez.'); });
+  $$('[data-guardar-ens]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.guardarEns; D.ensenadas[i].r=$(`[data-edit="${i}"]`).value; aviso('Respuesta actualizada.'); });
+  $$('[data-borrar-ens]').forEach(b=>b.onclick=()=>{ D.ensenadas.splice(+b.dataset.borrarEns,1); vAsistente(); aviso('El asistente ya no usará esa respuesta.'); });
+  if(vistaAsistente==='probar'){
+    const enviar=()=>{
+      const inp=$('#pruebaTxt'), t=inp.value.trim(); if(!t) return; inp.value='';
+      const chat=$('#pruebaChat'); chat.insertAdjacentHTML('beforeend',`<p class="cli">${esc(t)}</p>`);
+      chat.insertAdjacentHTML('beforeend',`<p>${esc(responderPrueba(t))}</p>`); chat.scrollTop=chat.scrollHeight;
+    };
+    $('#pruebaEnviar').onclick=enviar; $('#pruebaTxt').onkeydown=e=>{ if(e.key==='Enter') enviar(); };
+  }
+}
+function normal(s){ return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' '); }
+function responderPrueba(t){
+  const q=normal(t), pal=q.split(/\s+/).filter(w=>w.length>3);
+  let mejor=null, pts=0;
+  for(const x of D.ensenadas){ const n=normal(x.q); const p=pal.filter(w=>n.includes(w)).length; if(p>pts){pts=p;mejor=x;} }
+  if(mejor && pts>=1) return mejor.r;
+  const prod=D.productos.find(p=>pal.some(w=>normal(p.n).includes(w)));
+  if(prod){ if(!prod.v) return 'Ese producto no está disponible en el sitio por ahora. ¿Te muestro otra opción?'; if(prod.s===0) return `El ${prod.n.toLowerCase()} se nos agotó por ahora. ¿Te sirve otra opción del catálogo?`; return `Sí, tenemos ${prod.n.toLowerCase()} a ${pesos(prod.p)}. ¿Quieres encargarlo?`; }
+  if(/horario|hora|abren|atienden/.test(q)) return `Atendemos ${D.sitio.horario.toLowerCase()}.`;
+  return 'Esa no la sé todavía. Déjame tu nombre y WhatsApp y Marcela te responde. (En el panel real, esta pregunta aparecería en “Sin respuesta”.)';
+}
+
+/* =============== Mi sitio =============== */
+function vSitio(){
+  const S=D.sitio;
+  $('#vista').innerHTML = `
+    <div class="titulo-accion"><div><h1>Mi sitio</h1><p class="sub">Cambia fotos y textos sin pedírselo a nadie. Revisa el cambio y publícalo.</p></div></div>
+    <div class="estado-publicacion ${S.cambiosSinPublicar?'':'al-dia'}" id="estadoPub">${S.cambiosSinPublicar?'✏️ Tienes cambios sin publicar':'✓ Tu sitio está al día'}</div>
+    <div class="rejilla r2">
+      <div>
+        <div class="tarjeta relleno">
+          <h3>Portada</h3>
+          <label class="campo"><span>Título</span><input data-s="titulo" value="${esc(S.titulo)}" maxlength="60"></label>
+          <label class="campo"><span>Texto bajo el título</span><textarea data-s="subtitulo" maxlength="140">${esc(S.subtitulo)}</textarea></label>
+          <label class="campo"><span>Texto del botón</span><input data-s="boton" value="${esc(S.boton)}" maxlength="34"></label>
+          <label class="campo"><span>Foto o video de portada</span><input type="file" accept="image/*" id="fotoPortada"></label>
+          <p class="nota" style="margin-top:-4px">Sube una foto desde tu celular. La ajustamos sola al tamaño del sitio.</p>
+        </div>
+        <div class="tarjeta relleno" style="margin-top:12px">
+          <h3>Quiénes somos</h3>
+          <label class="campo"><span>Texto</span><textarea data-s="nosotros">${esc(S.nosotros)}</textarea></label>
+        </div>
+        <div class="tarjeta relleno" style="margin-top:12px">
+          <div class="titulo-accion"><h3>Galería de fotos</h3><span class="nota">${S.galeria.length} de 12</span></div>
+          <div class="galeria" id="galeria">
+            ${S.galeria.map((g,i)=>`<div class="foto" style="${g.startsWith('blob:')?`background-image:url(${g})`:`background:var(--superficie-2)`}">${g.startsWith('blob:')?'':g}<button class="quitar" data-quitar="${i}" aria-label="Quitar foto">✕</button></div>`).join('')}
+            ${S.galeria.length<12?`<label class="foto agregar"><span style="font-size:24px">＋</span>Agregar<input type="file" accept="image/*" id="fotoGaleria" hidden></label>`:''}
+          </div>
+        </div>
+        <div class="tarjeta relleno" style="margin-top:12px">
+          <h3>Horario y datos</h3>
+          <label class="campo"><span>Horario</span><input data-s="horario" value="${esc(S.horario)}"></label>
+          <label class="campo"><span>Dirección</span><input data-s="direccion" value="${esc(S.direccion)}"></label>
+          <label class="campo"><span>Instagram</span><input data-s="instagram" value="${esc(S.instagram)}"></label>
+          <p class="nota">El asistente usa este horario y dirección para responder.</p>
+        </div>
+        <div class="tarjeta relleno" style="margin-top:12px">
+          <h3>Preguntas del formulario</h3>
+          <p class="nota" style="margin:2px 0 6px">Las opciones que ven tus clientes en cada menú desplegable.</p>
+          ${S.preguntas.map((p,i)=>`<label class="campo"><span>${esc(p.p)}</span>${p.ops.map((o,j)=>`<div class="opcion-form"><input data-op="${i}-${j}" value="${esc(o)}"><button data-quitar-op="${i}-${j}" aria-label="Quitar opción">✕</button></div>`).join('')}<button class="btn chico secundario" data-agregar-op="${i}" style="margin-top:4px">+ Agregar opción</button></label>`).join('')}
+        </div>
+      </div>
+      <div>
+        <div style="position:sticky;top:76px">
+          <div class="tarjeta relleno">
+            <h3 style="margin-bottom:10px">Así se ve en el celular</h3>
+            <div class="telefono-prev">
+              <div class="portada" id="prevPortada" style="${S.portada?`background-image:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.6)),url(${S.portada})`:''}"><b id="prevTitulo">${esc(S.titulo)}</b><span id="prevSub">${esc(S.subtitulo)}</span><i id="prevBoton">${esc(S.boton)}</i></div>
+              <div class="bloque"><b>Quiénes somos</b><span id="prevNos">${esc(S.nosotros)}</span></div>
+              <div class="bloque" style="padding-top:0"><b>Horario</b><span id="prevHor">${esc(S.horario)}</span></div>
+            </div>
+            <div class="acciones">
+              <button class="btn secundario" id="deshacer">Deshacer cambios</button>
+              <button class="btn primario" id="publicar">Publicar cambios</button>
+            </div>
+            <p class="nota">Antes de publicar revisamos que las fotos pesen poco, para que el sitio siga cargando rápido. Puedes volver a una versión anterior cuando quieras.</p>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  const marcar=()=>{ S.cambiosSinPublicar=true; const e=$('#estadoPub'); e.className='estado-publicacion'; e.textContent='✏️ Tienes cambios sin publicar'; };
+  const prev={titulo:'#prevTitulo',subtitulo:'#prevSub',boton:'#prevBoton',nosotros:'#prevNos',horario:'#prevHor'};
+  $$('[data-s]').forEach(i=>i.oninput=()=>{ S[i.dataset.s]=i.value; if(prev[i.dataset.s]) $(prev[i.dataset.s]).textContent=i.value; marcar(); });
+  $('#fotoPortada').onchange=e=>{ const f=e.target.files[0]; if(!f) return; S.portada=URL.createObjectURL(f); $('#prevPortada').style.backgroundImage=`linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.6)),url(${S.portada})`; marcar(); aviso('Foto de portada cambiada. Solo la ves tú hasta publicar.'); };
+  const fg=$('#fotoGaleria'); if(fg) fg.onchange=e=>{ const f=e.target.files[0]; if(!f) return; S.galeria.push(URL.createObjectURL(f)); S.cambiosSinPublicar=true; vSitio(); aviso('Foto agregada a la galería.'); };
+  $$('[data-quitar]').forEach(b=>b.onclick=()=>{ S.galeria.splice(+b.dataset.quitar,1); S.cambiosSinPublicar=true; vSitio(); });
+  $$('[data-op]').forEach(i=>i.oninput=()=>{ const [a,b]=i.dataset.op.split('-').map(Number); S.preguntas[a].ops[b]=i.value; marcar(); });
+  $$('[data-quitar-op]').forEach(b=>b.onclick=()=>{ const [a,c]=b.dataset.quitarOp.split('-').map(Number); S.preguntas[a].ops.splice(c,1); S.cambiosSinPublicar=true; vSitio(); });
+  $$('[data-agregar-op]').forEach(b=>b.onclick=()=>{ S.preguntas[+b.dataset.agregarOp].ops.push('Nueva opción'); S.cambiosSinPublicar=true; vSitio(); });
+  $('#publicar').onclick=()=>{ if(!S.cambiosSinPublicar){ aviso('No hay cambios por publicar.'); return; } S.cambiosSinPublicar=false; const e=$('#estadoPub'); e.className='estado-publicacion al-dia'; e.textContent='✓ Publicado. Tu sitio se actualiza en menos de un minuto.'; aviso('Cambios publicados (en esta vista previa no se guardan).'); };
+  $('#deshacer').onclick=()=>{ aviso('En el panel real vuelve a la última versión publicada.'); };
+}
+
+/* =============== Catálogo =============== */
+function vCatalogo(){
+  const cats=['Todas',...new Set(D.productos.map(p=>p.cat))];
+  const lista=D.productos.filter(p=>filtroCat==='Todas'||p.cat===filtroCat);
+  $('#vista').innerHTML = `
+    <div class="titulo-accion"><div><h1>Catálogo</h1><p class="sub">Precios y stock de lo que vendes. El sitio y el asistente se actualizan al tiro.</p></div><button class="btn primario chico" id="nuevoProd">+ Agregar producto</button></div>
+    <div class="franja">🤖 <span>El asistente responde con estos precios y no ofrece lo agotado ni lo oculto.</span></div>
+    <div class="chips">${cats.map(c=>`<button class="chip ${filtroCat===c?'activo':''}" data-cat="${c}">${c}</button>`).join('')}</div>
+    <div class="productos">${lista.map(p=>`
+      <div class="tarjeta producto ${p.v?'':'apagado'}">
+        <div class="img" style="background:${p.c}">${p.e}${p.s===0?'<span class="pill perdido" style="background:#fff;color:#B42318">Agotado</span>':p.s<=3?'<span class="pill contactado" style="background:#fff">Quedan pocos</span>':''}</div>
+        <div class="info">
+          <div class="nombre">${esc(p.n)}</div>
+          <label class="precio">$<input inputmode="numeric" data-precio="${p.id}" value="${p.p.toLocaleString('es-CL')}" aria-label="Precio"></label>
+          <div class="paso"><button data-stock="${p.id}" data-d="-1" aria-label="Uno menos">−</button><span>${p.s} en stock</span><button data-stock="${p.id}" data-d="1" aria-label="Uno más">+</button></div>
+          <label class="interruptor">Visible en el sitio<input type="checkbox" data-vis="${p.id}" ${p.v?'checked':''}></label>
+        </div>
+      </div>`).join('')}</div>`;
+  $$('[data-cat]').forEach(b=>b.onclick=()=>{filtroCat=b.dataset.cat; vCatalogo();});
+  $$('[data-stock]').forEach(b=>b.onclick=()=>{ const p=D.productos.find(x=>x.id==b.dataset.stock); const antes=p.s; p.s=Math.max(0,p.s+ +b.dataset.d); vCatalogo(); if(p.s===0&&antes>0) aviso(`${p.n}: agotado. El asistente deja de ofrecerlo.`); if(antes===0&&p.s>0) aviso(`${p.n}: disponible otra vez.`); });
+  $$('[data-vis]').forEach(c=>c.onchange=()=>{ const p=D.productos.find(x=>x.id==c.dataset.vis); p.v=c.checked; vCatalogo(); aviso(p.v?'Ahora se ve en el sitio.':'Oculto del sitio y del asistente.'); });
+  $$('[data-precio]').forEach(i=>i.onchange=()=>{ const p=D.productos.find(x=>x.id==i.dataset.precio); const n=parseInt(i.value.replace(/\D/g,''),10); if(!n){ i.value=p.p.toLocaleString('es-CL'); return; } p.p=n; i.value=n.toLocaleString('es-CL'); aviso(`Precio actualizado: ${pesos(n)}`); });
+  $('#nuevoProd').onclick=()=>{
+    abrirHoja(`<h3 style="margin-bottom:6px;padding-right:40px">Agregar producto</h3>
+      <label class="campo"><span>Nombre</span><input id="npN" placeholder="Ej.: Torta de lúcuma (20 p.)"></label>
+      <div class="fila-campos"><label class="campo"><span>Precio</span><input id="npP" inputmode="numeric" placeholder="25.990"></label><label class="campo"><span>Stock</span><input id="npS" inputmode="numeric" value="5"></label></div>
+      <label class="campo"><span>Categoría</span><select id="npC">${cats.filter(c=>c!=='Todas').map(c=>`<option>${c}</option>`).join('')}</select></label>
+      <label class="campo"><span>Foto</span><input type="file" accept="image/*"></label>
+      <label class="campo"><span>Descripción (opcional, el asistente la usa)</span><textarea id="npD" placeholder="Ingredientes, tamaños, con cuánta anticipación se encarga"></textarea></label>
+      <button class="btn primario ancho" id="npOk">Agregar al catálogo</button>`);
+    $('#npOk').onclick=()=>{ const n=$('#npN').value.trim(), pr=parseInt($('#npP').value.replace(/\D/g,''),10); if(!n||!pr){ aviso('Falta el nombre o el precio.'); return; } D.productos.unshift({id:Date.now(),n,cat:$('#npC').value,p:pr,s:parseInt($('#npS').value,10)||0,v:true,e:'🎂',c:'#F3E3D3'}); cerrarHoja(); filtroCat='Todas'; vCatalogo(); aviso('Producto agregado. Ya aparece en el sitio.'); };
+  };
+}
+
+/* =============== Promociones =============== */
+function estadoPromo(p){ const h='2026-12-15'; if(!p.on) return ['Apagada','perdido']; if(p.hasta<h) return ['Terminada','perdido']; if(p.desde>h) return ['Programada','info']; return ['Activa ahora','vendido']; }
+const fechaCorta = s => { const [a,m,d]=s.split('-').map(Number); return `${d} ${['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][m-1]}`; };
+function vPromos(){
+  $('#vista').innerHTML = `
+    <div class="titulo-accion"><div><h1>Promociones</h1><p class="sub">La ventana que aparece al entrar a tu sitio. Elige las fechas y se prende y se apaga sola.</p></div><button class="btn primario chico" id="nuevaPromo">+ Nueva promoción</button></div>
+    <div class="tarjeta">${D.promos.map(p=>{ const [e,cl]=estadoPromo(p); return `
+      <div class="promo"><span class="miniatura" style="background:${p.c};font-size:26px">${p.e}</span>
+        <div class="txt"><b>${esc(p.t)}</b><span>${fechaCorta(p.desde)} al ${fechaCorta(p.hasta)}${p.vistas?` · la vieron ${p.vistas.toLocaleString('es-CL')} · ${p.clics} clics`:''}</span><div style="margin-top:5px"><span class="pill ${cl}">${e}</span></div></div>
+        <label class="interruptor" aria-label="Prender o apagar"><input type="checkbox" data-promo="${p.id}" ${p.on?'checked':''}></label>
+      </div>`; }).join('')}</div>
+    <p class="nota">Solo se muestra una promoción a la vez. Si dos coinciden, gana la que empieza después.</p>`;
+  $$('[data-promo]').forEach(c=>c.onchange=()=>{ const p=D.promos.find(x=>x.id==c.dataset.promo); p.on=c.checked; vPromos(); aviso(p.on?'Promoción prendida.':'Promoción apagada. Ya no aparece en el sitio.'); });
+  $('#nuevaPromo').onclick=editorPromo;
+}
+function editorPromo(){
+  const ims=[['🎄','#DDEFE2'],['🎂','#FBE7EE'],['🍞','#F1DCC0'],['🧁','#F3D6E4'],['🥧','#FFF3C9'],['🎁','#E3E8FB']];
+  let sel=0;
+  abrirHoja(`<h3 style="margin-bottom:6px;padding-right:40px">Nueva promoción</h3>
+    <label class="campo"><span>Título</span><input id="prT" value="Pan de pascua: 2 por $17.990" maxlength="40"></label>
+    <label class="campo"><span>Texto</span><textarea id="prD" maxlength="120">Llévate dos panes de pascua de 1 kg para regalar. Solo hasta Navidad.</textarea></label>
+    <label class="campo"><span>Imagen</span><div class="selector-img" id="prImgs">${ims.map((x,i)=>`<button data-i="${i}" class="${i===0?'activo':''}" style="background:${x[1]}">${x[0]}</button>`).join('')}</div></label>
+    <div class="fila-campos"><label class="campo"><span>Desde</span><input type="date" id="prDesde" value="2026-12-16"></label><label class="campo"><span>Hasta</span><input type="date" id="prHasta" value="2026-12-24"></label></div>
+    <div class="fila-campos"><label class="campo"><span>Botón</span><select id="prB"><option>Pedir por WhatsApp</option><option>Ver catálogo</option><option>Dejar mis datos</option></select></label><label class="campo"><span>Aparece a los</span><select id="prSeg"><option>3 segundos</option><option selected>5 segundos</option><option>10 segundos</option></select></label></div>
+    <h3 style="margin:8px 0">Vista previa</h3>
+    <div class="prev-emergente"><div class="caja"><span class="x">✕</span><div class="img" id="pvImg" style="background:${ims[0][1]}">${ims[0][0]}</div><div class="t"><b id="pvT"></b><span id="pvD"></span><i id="pvB"></i><small id="pvF"></small></div></div></div>
+    <button class="btn primario ancho" id="prOk" style="margin-top:14px">Programar promoción</button>`);
+  const upd=()=>{ $('#pvT').textContent=$('#prT').value; $('#pvD').textContent=$('#prD').value; $('#pvB').textContent=$('#prB').value; $('#pvF').textContent=`Válida del ${fechaCorta($('#prDesde').value||'2026-12-16')} al ${fechaCorta($('#prHasta').value||'2026-12-24')}`; };
+  ['#prT','#prD','#prB','#prDesde','#prHasta'].forEach(s=>$(s).oninput=upd); upd();
+  $$('#prImgs button').forEach(b=>b.onclick=()=>{ sel=+b.dataset.i; $$('#prImgs button').forEach(x=>x.classList.toggle('activo',x===b)); $('#pvImg').style.background=ims[sel][1]; $('#pvImg').textContent=ims[sel][0]; });
+  $('#prOk').onclick=()=>{ const desde=$('#prDesde').value, hasta=$('#prHasta').value; if(!desde||!hasta||hasta<desde){ aviso('Revisa las fechas.'); return; }
+    D.promos.unshift({id:Date.now(),t:$('#prT').value||'Promoción',d:$('#prD').value,e:ims[sel][0],c:ims[sel][1],desde,hasta,boton:$('#prB').value,on:true,vistas:0,clics:0});
+    cerrarHoja(); vPromos(); aviso(`Programada. Aparece sola el ${fechaCorta(desde)} y se apaga el ${fechaCorta(hasta)}.`); };
+}
+
+/* =============== Agenda =============== */
+const DIAS=[['14','lun'],['15','mar'],['16','mié'],['17','jue'],['18','vie'],['19','sáb'],['20','dom']];
+function vAgenda(){
+  const interr = `<label class="interruptor" style="font-size:12.5px;max-width:250px">Ver como cliente que tiene el asistente que agenda<input type="checkbox" id="tAgenda" ${D.conAgenda?'checked':''}></label>`;
+  if(!D.conAgenda){
+    $('#vista').innerHTML = `<div class="titulo-accion"><div><h1>Agenda</h1><p class="sub">Horas y retiros agendados por el asistente.</p></div>${interr}</div>
+      <div class="tarjeta bloqueado"><div class="grande">📅</div><h3>Tu asistente puede agendar por ti</h3>
+      <p class="sub" style="margin:6px 0 14px">Toma horas y pedidos con retiro, y le recuerda a cada cliente 24 horas antes. Aquí verías y moverías todas las citas.</p>
+      <button class="btn primario" data-aviso="En el panel real le avisa a Multidigital que te interesa.">Quiero agregarlo a mi plan</button></div>`;
+    $('#tAgenda').onchange=e=>{D.conAgenda=e.target.checked; pintar();};
+    return;
+  }
+  const citas=D.citas[D.diaSel]||[];
+  const nombreDia=DIAS.find(d=>d[0]===D.diaSel)[1];
+  $('#vista').innerHTML = `
+    <div class="titulo-accion"><div><h1>Agenda</h1><p class="sub">Lo que el asistente agendó. Mueve o cancela y el cliente recibe el aviso por WhatsApp.</p></div>${interr}</div>
+    <div class="semana">${DIAS.map(([d,n])=>`<button class="dia ${D.diaSel===d?'activo':''} ${(D.citas[d]||[]).length?'':'vacio'}" data-dia="${d}">${n}<b>${d}</b><span class="punto"></span></button>`).join('')}</div>
+    <h2 style="margin-top:4px">${nombreDia.charAt(0).toUpperCase()+nombreDia.slice(1)} ${D.diaSel} de diciembre${D.diaSel==='15'?' · hoy':''}</h2>
+    <div class="tarjeta">${citas.length?citas.map((c,i)=>`
+      <div class="cita ${c.e==='cancelada'?'cancelada':''}"><div class="hora">${c.h}</div>
+        <div class="det"><b>${esc(c.n)}</b><span>${esc(c.s)}</span>
+          <div style="margin-top:5px">${c.e==='confirmada'?'<span class="pill vendido">Confirmada</span>':c.e==='porconfirmar'?'<span class="pill contactado">Por confirmar · recordatorio enviado</span>':'<span class="pill perdido">Cancelada</span>'}</div>
+          ${c.e!=='cancelada'?`<div class="botones"><button class="btn chico borde" data-mover="${i}">Mover</button><button class="btn chico borde" data-cancelar="${i}">Cancelar</button><button class="btn chico borde" data-aviso="En el panel real abre WhatsApp con ${esc(c.n.split(' ')[0])}.">WhatsApp</button></div>`:''}
+        </div></div>`).join(''):`<div class="vacio-lista">Sin horas este día.</div>`}</div>
+    <div class="tarjeta relleno" style="margin-top:12px">
+      <label class="interruptor" style="font-size:14px;color:var(--texto)">Recordar a cada cliente 24 horas antes<input type="checkbox" id="rec24" ${D.recordatorio24?'checked':''}></label>
+      <div class="acciones"><button class="btn secundario" id="bloquearDia">Bloquear un día</button><button class="btn secundario" data-aviso="En el panel real cambias tus horarios de atención por día.">Mis horarios</button></div>
+    </div>`;
+  $('#tAgenda').onchange=e=>{D.conAgenda=e.target.checked; pintar();};
+  $$('[data-dia]').forEach(b=>b.onclick=()=>{D.diaSel=b.dataset.dia; vAgenda();});
+  $('#rec24').onchange=e=>{ D.recordatorio24=e.target.checked; aviso(e.target.checked?'Recordatorios prendidos.':'Recordatorios apagados.'); };
+  $('#bloquearDia').onclick=()=>aviso('En el panel real eliges el día y el asistente deja de ofrecer horas ese día.');
+  $$('[data-cancelar]').forEach(b=>b.onclick=()=>{ const c=citas[+b.dataset.cancelar]; c.e='cancelada'; vAgenda(); aviso(`Cancelada. ${c.n.split(' ')[0]} recibe el aviso por WhatsApp.`); });
+  $$('[data-mover]').forEach(b=>b.onclick=()=>moverCita(citas[+b.dataset.mover]));
+}
+function moverCita(c){
+  const ocupadas=(D.citas[D.diaSel]||[]).map(x=>x.h);
+  const horas=['09:00','09:30','10:00','10:30','11:00','11:30','12:00','12:30','15:00','15:30','16:00','16:30','17:00','17:30','18:00'];
+  let nueva=null, dia=D.diaSel;
+  abrirHoja(`<h3 style="padding-right:40px">Mover la hora de ${esc(c.n.split(' ')[0])}</h3><p class="nota" style="margin:2px 0 10px">${esc(c.s)} · hoy a las ${c.h}</p>
+    <label class="campo"><span>Día</span><select id="mvDia">${DIAS.filter(d=>+d[0]>=15).map(([d,n])=>`<option value="${d}" ${d===D.diaSel?'selected':''}>${n} ${d} de diciembre</option>`).join('')}</select></label>
+    <span style="font-size:13px;color:var(--texto-2);font-weight:500">Horas libres</span>
+    <div class="horas" id="mvHoras">${horas.map(h=>`<button data-h="${h}" ${ocupadas.includes(h)?'disabled':''}>${h}</button>`).join('')}</div>
+    <div class="mensaje-wa" style="margin-top:14px" id="mvMsg">Elige una hora y te mostramos el mensaje que le llega a ${esc(c.n.split(' ')[0])}.</div>
+    <button class="btn primario ancho" id="mvOk" style="margin-top:12px">Mover y avisar</button>`);
+  const pintarHoras=()=>{ const oc=(D.citas[dia]||[]).filter(x=>x!==c).map(x=>x.h); $$('#mvHoras button').forEach(b=>{ b.disabled=oc.includes(b.dataset.h); b.classList.toggle('activo',b.dataset.h===nueva); }); };
+  const msg=()=>{ if(!nueva) return; const n=DIAS.find(d=>d[0]===dia)[1]; $('#mvMsg').textContent=`Hola ${c.n.split(' ')[0]}, Dulce Aroma cambió tu hora al ${n} ${dia} de diciembre a las ${nueva}. Si no te acomoda, responde este mensaje.`; };
+  $('#mvDia').onchange=e=>{ dia=e.target.value; nueva=null; pintarHoras(); };
+  $$('#mvHoras button').forEach(b=>b.onclick=()=>{ nueva=b.dataset.h; pintarHoras(); msg(); });
+  $('#mvOk').onclick=()=>{ if(!nueva){ aviso('Elige una hora.'); return; }
+    D.citas[D.diaSel]=D.citas[D.diaSel].filter(x=>x!==c); c.h=nueva; (D.citas[dia]=D.citas[dia]||[]).push(c); D.citas[dia].sort((a,b)=>a.h.localeCompare(b.h));
+    cerrarHoja(); D.diaSel=dia; vAgenda(); aviso(`Movida. ${c.n.split(' ')[0]} recibe el aviso por WhatsApp.`); };
+}
+
+/* =============== Arranque =============== */
+const inicial=location.hash.slice(1);
+if(SECCIONES.some(s=>s.id===inicial)) seccion=inicial;
+pintar();
+</script>
+</body>
+</html>
