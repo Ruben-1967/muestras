@@ -57,7 +57,7 @@
   function dibujar(d) {
     var op = d.opciones || {}, modo = op.propuestas || 'rotular', html = '';
     var cli = (d.clientes || []).map(function (c) { return tarjeta({ url: c.url, imagen: c.imagen, dominio: c.dominio, titulo: c.nombre, sub: c.rubro, accion: 'Ver sitio →' }); });
-    if (cli.length) html += seccion('Clientes', 'Sitios <em>publicados y funcionando</em>', 'Sitios que hicimos para pymes chilenas. Toca cualquiera para visitarlo.', '<div class="mdp-g">' + cli.join('') + '</div>');
+    if (cli.length) html += seccion('Clientes', 'Sitios <em>publicados y funcionando</em>', 'Una pequeña muestra de algunos sitios publicados y funcionando.', '<div class="mdp-g">' + cli.join('') + '</div>');
 
     var rec = (d.recientes || []).slice(0, op.maxRecientes || 6);
     if (rec.length && modo !== 'ocultar') {
