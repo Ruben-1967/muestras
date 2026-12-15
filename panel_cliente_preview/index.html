@@ -482,8 +482,7 @@ function pintarNav(){
     <button data-ir="catalogo"><span class="miniatura" style="background:#FFF3C9">🛍️</span><span>Catálogo<small>Precios, stock y lo que se ve en el sitio</small></span></button>
     <button data-ir="promos"><span class="miniatura" style="background:#DDEFE2">📣</span><span>Promociones<small>La ventana que aparece al entrar al sitio</small></span></button>
     <button class="solo-navegador" id="btnInstalarMas"><span class="miniatura" style="background:var(--info-suave)">📲</span><span>Instalar en mi celular<small>Queda como app, con su ícono</small></span></button>
-  </div>`);
-  $('#btnInstalarMas').onclick = instalarApp;
+  </div>`) || ($('#btnInstalarMas').onclick = instalarApp);
 }
 function ir(id){ seccion=id; cerrarHoja(); pintar(); window.scrollTo(0,0); history.replaceState(null,'','#'+id); }
 function pintar(){
