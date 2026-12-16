@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Fernando Bravo · Psicólogo clínico en Santiago y online</title>
+<meta name="description" content="Psicólogo clínico. Atención presencial en Santiago y online.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Muestra Multidigital (16-dic-2026). Textos, servicios y horarios son de ejemplo, se confirman con el cliente. Sin precios. -->
+<!-- drive-usados: video propio (Grok, 16-dic); fotos de psicologia_daniela -->
+<style>:root{--night:#3A4023;--night2:#4A522E;--gold:#D8C28E;--gold2:#EBDBB0;--ongold:#262A12;--champ:#F6F3E8;--ivory:#FBFAF4;--ink:#22261A;--mutedL:#5C6150;--mutedD:#D3D8C2;--line:#646D40;--lineL:#E3E1D0;--soft:#F0EFE3;--kick:#68702F;--herop:#EFF1E4;--hdr:rgba(58,64,35,.95);--shade:linear-gradient(90deg,rgba(40,45,22,.66) 0%,rgba(40,45,22,.36) 42%,rgba(40,45,22,0) 66%);--shadem:linear-gradient(180deg,rgba(58,64,35,.1) 0%,rgba(58,64,35,.5) 40%,rgba(58,64,35,.97) 68%);--hf:Fraunces}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.6;overflow-x:clip;font-size:16px}
+a{color:inherit;text-decoration:none}img,svg{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:var(--hf),Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .25s}
+header.solid{background:var(--hdr);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1180px;margin:0 auto;padding:12px 18px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--champ)}
+.logo svg{flex:none;width:44px;height:44px;border-radius:12px}
+.logo b{font-family:var(--hf),Inter,sans-serif;font-size:19px;font-weight:800;line-height:1.05;display:block}
+.logo small{display:block;font-size:12px;color:var(--gold2);font-weight:600}
+.nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.nav a{color:var(--champ);font-weight:600;font-size:14.5px;padding:10px 12px;border-radius:999px}
+.nav a:hover{color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 22px;font-weight:700;font-size:15px;border:0;cursor:pointer;white-space:nowrap;font-family:inherit;min-height:44px;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:var(--ongold)}.btn-gold:hover{background:var(--gold2)}
+.btn-line{background:rgba(0,0,0,.25);color:var(--champ);border:1.5px solid rgba(255,255,255,.65)}
+.btn-dark{background:var(--night);color:var(--champ)}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:transparent;color:var(--champ);font-size:20px;cursor:pointer}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;background:var(--night);color:var(--champ);overflow:hidden}
+.hero .art{position:absolute;inset:0;width:100%;height:100%}
+.hero video.art{object-fit:cover;object-position:50% 50%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,54,48,.6) 0%,rgba(30,54,48,0) 16%),var(--shade)}
+.hero-in{position:relative;width:100%;max-width:1180px;margin:0 auto;padding:110px 18px 60px;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.55);color:var(--champ);padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(0,0,0,.28)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 4px rgba(255,255,255,.15)}
+.hero h1{font-size:clamp(36px,5.6vw,64px);line-height:1.05;max-width:720px;margin:18px 0 14px;color:#fff}
+.hero h1 span{color:var(--gold2)}
+.hero p{font-size:18px;max-width:560px;color:var(--herop)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;text-shadow:none}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-size:14px;font-weight:600;color:var(--herop);text-shadow:none}
+.trust span::before{content:"✓";color:var(--gold2);margin-right:6px}
+.band{padding:clamp(48px,6vw,84px) 0}
+.dark{background:var(--night);color:var(--champ)}
+.soft{background:var(--soft)}
+.head{max-width:720px;margin-bottom:26px}
+.kicker{color:var(--kick);font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.dark .kicker{color:var(--gold2)}
+.head h2,.h2{font-size:clamp(28px,3.8vw,42px);line-height:1.1;margin:4px 0 10px}
+.head p,.lead{color:var(--mutedL);font-size:17px}
+.dark .head p,.dark .lead{color:var(--mutedD)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{border-radius:20px;padding:22px 20px;background:var(--night2);color:var(--champ);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.tile svg{width:40px;height:40px;color:var(--gold2)}
+.tile b{font-family:var(--hf),Inter,sans-serif;font-size:21px}
+.tile span{color:var(--mutedD);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{border:1.5px solid var(--lineL);background:#fff;color:var(--ink);padding:9px 16px;border-radius:999px;font:inherit;font-weight:600;font-size:14px;cursor:pointer;min-height:44px}
+.chip.on{background:var(--night);color:var(--champ);border-color:var(--night)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--lineL);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px;position:relative}
+.card.top{border:2px solid var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.08)}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card .ic{width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center;color:var(--kick)}
+.card .ic svg{width:26px;height:26px}
+.card .tag{background:#EEF1F4;color:#46505B;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px}
+.card .t{font-size:13px;color:var(--mutedL);font-weight:600}
+.card h3{font-size:20px;line-height:1.2}
+.card p{font-size:14.5px;color:var(--mutedL)}
+.card ul{list-style:none;display:grid;gap:5px;font-size:14px;color:var(--mutedL);margin:2px 0 4px}
+.card li::before{content:"✓";color:var(--gold);font-weight:800;margin-right:7px}
+.card .btn{margin-top:auto;width:100%;padding:11px 12px;font-size:14px}
+.card .best{position:absolute;top:-11px;right:16px;background:var(--gold);color:var(--ongold);font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px}
+.sample{font-size:13px;color:var(--mutedL);margin-top:16px}
+.dark .sample{color:var(--mutedD)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,52px);align-items:center}
+.steps{display:grid;gap:12px;margin-top:18px;counter-reset:s}
+.steps li{list-style:none;display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--night2)}
+.steps.light li{background:#fff;border-color:var(--lineL)}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--ongold);display:grid;place-items:center;font-weight:800}
+.zonas{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.zonas span{background:#fff;border:1px solid var(--lineL);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600;color:var(--ink)}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:6px}
+.gal figure{margin:0;position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#E9E1D6}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;color:#fff;font-weight:700;font-size:15px;background:linear-gradient(180deg,rgba(30,54,48,0),rgba(30,54,48,.8))}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.facts div{background:#fff;border:1px solid var(--lineL);border-radius:18px;padding:16px 18px}
+.facts b{font-family:var(--hf),Inter,sans-serif;font-size:18px;display:block;line-height:1.2;margin-bottom:4px}
+.facts span{color:var(--mutedL);font-size:15px}
+.pic{border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.chat{background:var(--ivory);color:var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4);max-width:440px;width:100%;justify-self:center}
+.chat .top{background:var(--night2);color:var(--champ);padding:14px 18px;display:flex;align-items:center;gap:10px;font-weight:700;border-bottom:1px solid var(--line)}
+.chat .top i{width:10px;height:10px;border-radius:50%;background:#5BE38F;display:inline-block}
+.msgs{padding:16px;display:grid;gap:10px;font-size:14.5px}
+.m{max-width:85%;padding:10px 13px;border-radius:16px}
+.m.bot{background:var(--soft);border-bottom-left-radius:4px}
+.m.me{background:var(--night);color:var(--champ);justify-self:end;border-bottom-right-radius:4px}
+.chat .note{font-size:12.5px;color:var(--mutedL);padding:0 16px 16px}
+.ph{color:var(--kick);font-weight:700}
+.dark .ph{color:var(--gold2)}
+.cwrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:start}
+.info{list-style:none;display:grid;gap:10px;margin-top:18px}
+.info li{display:flex;gap:12px;align-items:baseline;font-size:15.5px}
+.info b{min-width:92px}
+.cf{background:#fff;border:1px solid var(--lineL);border-radius:22px;padding:22px;display:grid;gap:12px}
+.cf label{font-weight:600;font-size:14px;display:block}
+.cf input,.cf select,.cf textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--lineL);border-radius:12px;background:var(--ivory);color:var(--ink);margin-top:5px}
+.cf input:focus,.cf select:focus,.cf textarea:focus{border-color:var(--gold);outline:none}
+.cf select.empty{color:var(--mutedL)}
+.cf .hint{font-weight:400;color:var(--mutedL)}
+.cf .r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cf .note{font-size:13px;color:var(--mutedL)}
+.hecho{display:none;background:var(--soft);border-radius:14px;padding:12px 14px;white-space:pre-line;font-size:14px}
+.hecho.on{display:block}
+footer{background:var(--night);color:var(--mutedD);padding:34px 0;font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+footer nav a{color:var(--champ);font-weight:600}
+@media (max-width:1000px){
+ .burger{display:block}
+ .nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--night);flex-direction:column;align-items:stretch;padding:10px 18px 18px}
+ .nav.open{display:flex}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:820px){
+ .cwrap,.split{grid-template-columns:minmax(0,1fr)}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .facts{grid-template-columns:minmax(0,1fr)}
+ .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero{align-items:flex-end}
+ .hero .shade{background:var(--shadem)}
+}
+@media (max-width:600px){.trust{padding-right:76px}.hero p{font-size:16.5px}.grid{grid-template-columns:minmax(0,1fr)}.cf .r2{grid-template-columns:minmax(0,1fr)}.logo b{font-size:16.5px}.logo small{font-size:11px}.logo svg{width:38px;height:38px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+
+
+@media (max-width:820px){.hero .art{height:60%}.hero video.art{object-position:30% 50%}}
+.pic svg{width:100%;height:auto}
+.pic img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+
+.pp-hi{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:3px;max-width:560px;margin:0 0 16px;padding:11px 16px;border-radius:14px;background:rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:14.5px;transition:opacity .6s,max-height .7s,margin .7s,padding .7s;max-height:420px;text-shadow:none}
+.pp-hi b{color:var(--gold2);font-size:13.5px;padding-right:24px}
+.pp-hi .pp-x{position:absolute;top:5px;right:8px;background:none;border:0;color:#fff;font-size:20px;cursor:pointer;padding:2px 6px}
+.pp-hi .pp-cd{font-size:12px;opacity:.8}
+.pp-hi .pp-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--gold2);transform-origin:left}
+.pp-hi.pp-gone{opacity:0;max-height:0;margin:0;padding-top:0;padding-bottom:0;border-width:0}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.out{background:var(--night);color:var(--champ);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.out h3{color:var(--gold2);font-size:22px}
+.out ul{padding-left:20px;display:grid;gap:5px}
+.out .btn{margin-top:auto;align-self:flex-start}
+.rv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rv div{background:#fff;border:1.5px dashed var(--lineL);border-radius:20px;padding:18px;color:var(--mutedL)}
+.rv i{display:block;color:#C9C9CF;font-style:normal;letter-spacing:2px;font-size:19px}
+.cat{font-size:13px;color:var(--mutedL);font-weight:600}
+@media (max-width:820px){.tool,.rv{grid-template-columns:minmax(0,1fr)}}
+.hero video.art{filter:brightness(1.4) contrast(1.02) saturate(1.08)}.hero video.art{filter:brightness(1.22) contrast(1.04) saturate(1.06)}@media (max-width:820px){.hero video.art{object-position:80% 50%}}</style>
+</head>
+<body>
+<header id="header"><div class="bar">
+ <a href="#inicio" class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#D8C28E"/><path d="M14 50C14 27 29 14 50 14c0 22-12 36-36 36zM14 50l20-20" fill="none" stroke="#3A4023" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Fernando Bravo</b><small>Psicólogo clínico</small></span></a>
+ <nav class="nav" id="nav"><a href="#servicios">Atención</a><a href="#orienta">Por dónde partir</a><a href="#como">Primera sesión</a><a href="#contacto">Contacto</a><a class="btn btn-gold" href="#contacto">Pedir hora</a></nav>
+ <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">☰</button>
+</div></header>
+<main>
+<section class="hero" id="inicio">
+ <video class="art" id="heroVideo" src="psicologo_fernando_video.mp4" poster="psicologo_fernando_poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+ <div class="shade"></div>
+ <div class="hero-in">
+  <div class="pp-hi" id="hi" role="note"><button class="pp-x" type="button" aria-label="Cerrar saludo">×</button><b>Preparado para Fernando</b><span>Armamos tu muestra en verde oliva, con atención presencial y online. Tipos de atención y horarios son de ejemplo: cuéntanos cómo trabajas y los ajustamos.</span><span class="pp-cd">Este saludo se cierra en <span id="cd">20</span> s</span><span class="pp-bar" id="bar"></span></div>
+  <span class="pill"><i></i>Santiago · presencial y online</span>
+  <h1>Psicoterapia <span>a tu ritmo y sin juicios</span></h1>
+  <p>Atención psicológica clínica, presencial en Santiago u online. Pide tu hora cuando quieras: el asistente recibe tu solicitud a cualquier hora.</p>
+  <div class="cta"><a class="btn btn-gold" href="#contacto">Pedir hora →</a><a class="btn btn-line" href="#servicios">Ver atención</a></div>
+  <div class="trust"><span>Confidencialidad</span><span>Presencial u online</span><span>Agenda por WhatsApp</span></div>
+ </div>
+</section>
+<section class="band dark"><div class="wrap">
+ <div class="head"><div class="kicker">Te puedo acompañar en</div><h2>Lo que te pasa merece ser conversado</h2></div>
+ <div class="tiles"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><b>Ansiedad y estrés</b><span>Para recuperar la calma en el día a día.</span></div><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><b>Estado de ánimo</b><span>Cuando cuesta encontrar energía.</span></div><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><b>Relaciones</b><span>Pareja, familia y vínculos.</span></div><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 9 12 4 20 4c0 9-5 15-15 15zM5 19l8-8"/></svg><b>Duelos y cambios</b><span>Pérdidas y etapas nuevas.</span></div></div>
+</div></section>
+<section class="band soft" id="servicios"><div class="wrap">
+ <div class="head"><div class="kicker">Atención</div><h2>¿Qué tipo de atención buscas?</h2><p>Elige una opción y pide tu hora.</p></div>
+ <div class="grid"><article class="card top"><span class="best">Más pedido</span><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><span class="tag">Ejemplo</span></div><h3>Terapia individual adultos</h3><p>Sesiones para trabajar lo que te preocupa.</p><ul><li>50 minutos</li><li>Semanal o quincenal</li></ul><a class="btn btn-dark" href="#contacto" data-pick="Terapia individual adultos">Pedir hora</a></article><article class="card"><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="tag">Ejemplo</span></div><h3>Atención online</h3><p>Por videollamada desde donde estés.</p><ul><li>Todo Chile</li><li>Mismos horarios</li></ul><a class="btn btn-dark" href="#contacto" data-pick="Atención online">Pedir hora</a></article><article class="card"><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="tag">Ejemplo</span></div><h3>Primera entrevista</h3><p>Para conocernos y ver cómo seguir.</p><ul><li>Sin compromiso</li><li>Presencial u online</li></ul><a class="btn btn-dark" href="#contacto" data-pick="Primera entrevista">Pedir hora</a></article></div>
+ <p class="sample">Tipos de atención y duración de ejemplo: se ajustan a como trabaja Fernando.</p>
+</div></section>
+<section class="band" id="orienta"><div class="wrap">
+ <div class="head"><div class="kicker">Por dónde partir</div><h2>Encuentra tu primera sesión</h2><p>Dos preguntas. No es un diagnóstico.</p></div>
+ <div class="tool"><div class="cf"><label>¿Qué te gustaría?<select id="tA"><option>Es mi primera vez en terapia</option><option>Retomar un proceso</option><option>Atenderme a distancia</option></select></label><label>¿Cómo prefieres?<select id="tB"><option>Online</option><option>Presencial</option><option>Me da lo mismo</option></select></label></div>
+ <div class="out" aria-live="polite"><h3 id="oT"></h3><ul id="oL"></ul><p id="oP"></p><a class="btn btn-gold" id="oB" href="#contacto">Pedir hora con esto →</a></div></div>
+</div></section>
+<section class="band soft" id="como"><div class="wrap split">
+ <div class="pic"><img src="psicologia_daniela_te.jpg" alt="Manos sosteniendo una taza de té junto a una libreta" loading="lazy" width="800" height="800"></div>
+ <div><div class="kicker">Cómo funciona</div><h2 class="h2">Pedir hora es simple</h2><ul class="steps light"><li>Eliges el tipo de atención en el formulario, por WhatsApp o con el asistente.</li><li>Te confirmo día, hora y modalidad.</li><li>Conversamos en una primera sesión.</li><li>Juntos vemos cómo seguir.</li></ul>
+  <div class="cta"><a class="btn btn-dark" href="#contacto">Pedir hora →</a></div></div>
+</div></section>
+<section class="band" id="sobre"><div class="wrap">
+ <div class="head"><div class="kicker">Sobre mí</div><h2>Hola, soy Fernando</h2><p>Soy psicólogo clínico y atiendo en Santiago y online. Aquí va tu presentación: formación, enfoque y experiencia.</p></div>
+ <div class="gal"><figure><img src="psicologia_daniela_consulta.jpg" alt="Un espacio tranquilo" loading="lazy"><figcaption>Un espacio tranquilo</figcaption></figure><figure><img src="psicologia_daniela_manos.jpg" alt="Acompañamiento" loading="lazy"><figcaption>Acompañamiento</figcaption></figure><figure><img src="psicologia_daniela_te.jpg" alt="A tu ritmo" loading="lazy"><figcaption>A tu ritmo</figcaption></figure><figure><img src="psicologia_daniela_calma.jpg" alt="Tiempo para ti" loading="lazy"><figcaption>Tiempo para ti</figcaption></figure></div>
+ <div class="facts"><div><b>Formación</b><span>Título y especialización: <span class="ph">se completa con tus datos</span>.</span></div><div><b>Enfoque</b><span>Cómo trabajas: <span class="ph">se completa con tus datos</span>.</span></div><div><b>Modalidad</b><span>Presencial en Santiago y online.</span></div></div>
+</div></section>
+<section class="band soft" id="resenas"><div class="wrap">
+ <div class="head"><div class="kicker">Reseñas de Google</div><h2>Lo que dirán tus pacientes</h2><p>Sección de ejemplo: aquí van tus reseñas reales de Google cuando conectemos tu ficha.</p></div>
+ <div class="rv"><div><i>★★★★★</i>Espacio para la primera reseña real.</div><div><i>★★★★★</i>Espacio para la segunda reseña real.</div><div><i>★★★★★</i>Espacio para la tercera reseña real.</div></div>
+</div></section>
+<section class="band dark" id="asistente"><div class="wrap split">
+ <div><div class="kicker">Asistente 24/7</div><h2 class="h2">Tus pacientes piden hora aunque estés en sesión</h2><p class="lead">Responde dudas sobre la atención y toma los datos. No da diagnósticos ni consejos clínicos.</p></div>
+ <div class="chat" aria-label="Conversación de ejemplo"><div class="top"><i></i>Asistente de Fernando Bravo</div><div class="msgs"><div class="m me">Hola, ¿atiendes online?</div><div class="m bot">¡Hola! Sí, Fernando atiende online y presencial en Santiago. Déjame tu nombre y WhatsApp y te confirma una hora.</div></div>
+  <div class="note">Conversación de ejemplo. Prueba el asistente real con el botón de chat, abajo a la derecha.</div></div>
+</div></section>
+<section class="band soft" id="contacto"><div class="wrap cwrap">
+ <div><div class="kicker">Contacto</div><h2 class="h2">Pedir hora</h2><p class="lead">Elige las opciones y te respondemos por WhatsApp.</p>
+  <ul class="info"><li><b>WhatsApp</b><span class="ph">+56 9 XXXX XXXX</span></li><li><b>Atención</b><span>Santiago, presencial y online</span></li><li><b>Horario</b><span>Lunes a viernes, con reserva</span></li></ul></div>
+ <form class="cf" id="contactForm" novalidate>
+  <div class="r2"><label>Nombre *<input id="kNombre" data-l="Nombre" autocomplete="name" placeholder="Tu nombre"></label><label>WhatsApp *<input id="kTel" data-l="WhatsApp" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678"></label></div>
+  <label>Tipo de atención *<select id="kNec" data-l="Tipo de atención"><option value="">Selecciona una opción</option><option>Terapia individual adultos</option><option>Atención online</option><option>Primera entrevista</option></select></label>
+  <div class="r2"><label>Modalidad<select data-l="Modalidad"><option value="">Selecciona una opción</option><option>Presencial</option><option>Online</option></select></label><label>Horario<select data-l="Horario"><option value="">Selecciona una opción</option><option>Mañana</option><option>Tarde</option><option>Noche</option></select></label></div>
+  <button class="btn btn-dark" type="submit">Pedir hora</button>
+  <p class="note">Si estás en una emergencia, llama al 131 o a la línea de prevención del suicidio *4141.</p>
+  <div class="hecho" id="kOk" role="status" aria-live="polite"></div>
+ </form>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Fernando Bravo · Santiago · © 2026</span><nav><a href="#servicios">Atención</a><a href="#orienta">Por dónde partir</a><a href="#como">Primera sesión</a><a href="#contacto">Contacto</a></nav><span>Muestra preparada por Multidigital</span></div></footer>
+<script>
+(()=>{const hv=document.getElementById('heroVideo');
+if(hv&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){let n=1;hv.muted=true;hv.addEventListener('ended',()=>{if(n<2){n++;hv.currentTime=0;hv.play().catch(()=>{})}});hv.play().catch(()=>{});}
+const hi=document.getElementById('hi'),cd=document.getElementById('cd'),br=document.getElementById('bar');let s=20;
+const fin=()=>{hi.classList.add('pp-gone');clearInterval(t)};
+const t=setInterval(()=>{s--;cd.textContent=s;br.style.transform='scaleX('+s/20+')';if(s<=0)fin()},1000);
+hi.querySelector('.pp-x').addEventListener('click',fin);
+const h=document.getElementById('header'),nav=document.getElementById('nav'),bu=document.getElementById('burger');
+const onS=()=>h.classList.toggle('solid',window.scrollY>30);window.addEventListener('scroll',onS,{passive:true});onS();
+bu.addEventListener('click',()=>{const o=nav.classList.toggle('open');bu.setAttribute('aria-expanded',o);h.classList.add('solid')});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+const cf=document.getElementById('contactForm'),nec=document.getElementById('kNec');
+document.addEventListener('click',e=>{const p=e.target.closest('[data-pick]');if(p)nec.value=p.dataset.pick;});
+const DATA={"Es mi primera vez en terapia": {"t": "Primera entrevista", "l": ["Conversamos sobre lo que te trae", "Te explico cómo trabajo", "Decides si quieres continuar"], "b": ["Online: necesitas un lugar tranquilo y conexión estable.", "Presencial en Santiago: se confirma la dirección al agendar.", "Puedes partir online y cambiar después."], "pick": "Primera entrevista"}, "Retomar un proceso": {"t": "Terapia individual", "l": ["Revisamos lo trabajado antes", "Fijamos objetivos", "Acordamos la frecuencia"], "b": ["Online: necesitas un lugar tranquilo y conexión estable.", "Presencial en Santiago: se confirma la dirección al agendar.", "Elige lo que te sea más fácil sostener."], "pick": "Terapia individual adultos"}, "Atenderme a distancia": {"t": "Atención online", "l": ["Videollamada", "Mismo encuadre que en consulta", "Desde cualquier lugar de Chile"], "b": ["Online: necesitas un lugar tranquilo y conexión estable.", "Presencial en Santiago: se confirma la dirección al agendar.", "Si viajas, online te da continuidad."], "pick": "Atención online"}};
+const a=document.getElementById('tA'),b=document.getElementById('tB');
+const pinta=()=>{const d=DATA[a.value];oT.textContent=d.t;oL.innerHTML=d.l.map(x=>'<li>'+x+'</li>').join('');oP.textContent=d.b[b.selectedIndex];oB.dataset.pick=d.pick;};
+a.addEventListener('change',pinta);b.addEventListener('change',pinta);pinta();
+cf.addEventListener('submit',e=>{e.preventDefault();const n=kNombre.value.trim(),tel=kTel.value.trim();
+ if(!n||!tel||!nec.value){kOk.textContent='Completa tu nombre, tu WhatsApp y "Tipo de atención".';kOk.classList.add('on');return}
+ const out=[];cf.querySelectorAll('[data-l]').forEach(el=>{const v=el.value.trim();if(v)out.push(el.dataset.l+': '+v)});
+ kOk.textContent='¡Gracias, '+n+'! Así llegaría tu solicitud:\n\n'+out.join('\n')+'\n\n(Muestra: en el sitio final llega al WhatsApp del negocio.)';kOk.classList.add('on')});
+})();
+</script>
+<script src="visita.js" defer></script>
+<script src="https://agendabot-backend-bbw5.onrender.com/chat-web/widget.js" data-clave="demo-psicologofernando" defer></script>
+</body>
+</html>
