@@ -77,10 +77,11 @@ nav button.on{color:var(--ac);font-weight:700}
 .opfoto{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
 .opfoto img{width:56px;height:56px;border-radius:8px;object-fit:cover}
 .sitio .p .chips{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;padding:0;flex:none}
-.sitio .chip{display:flex;align-items:center;gap:6px;border:1.5px solid #d9c6bd;background:#fff;border-radius:99px;padding:3px 10px 3px 3px;font-size:12px;cursor:pointer;min-height:34px}
-.sitio .chip img{width:28px;height:28px;aspect-ratio:1;border-radius:50%;object-fit:cover}
-.sitio .chip.sin{padding-left:10px}
-.sitio .chip[aria-pressed=true]{border-color:var(--ac);background:var(--soft);font-weight:700}
+.sitio .op{font-size:12px;color:var(--mut);font-weight:600}
+.sitio .chip{width:38px;height:38px;border-radius:50%;border:2px solid transparent;background:#fff;padding:2px;cursor:pointer;flex:none}
+.sitio .chip img{width:100%;height:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;display:block}
+.sitio .chip.sin{width:auto;border-radius:99px;border-color:#d9c6bd;padding:0 10px;font-size:12px}
+.sitio .chip[aria-pressed=true]{border-color:var(--ac)}
 .hidden{display:none!important}
 </style>
 </head>
@@ -203,11 +204,11 @@ misitio:function(m){
       var media=vid?videoMudo(vid,p.img):h('img',{src:p.img,alt:'',loading:'lazy'}), chips=null;
       if(conFoto){var pagar=h('a',{target:'_blank',rel:'noopener',className:'hidden'});ac.insertBefore(pagar,ac.firstChild);
         var todas=[{nombre:base,img:'',link:p.link,esBase:true}].concat(vis);
-        chips=h('div',{className:'chips'},todas.map(function(o){var c=h('button',{type:'button',className:'chip'+(o.img||o.esBase?'':' sin'),'aria-pressed':'false',on:{click:function(){
+        chips=h('div',{className:'chips'},todas.map(function(o){var c=h('button',{type:'button',className:'chip'+(o.img||o.esBase?'':' sin'),'aria-pressed':'false','aria-label':o.nombre,title:o.nombre,on:{click:function(){
           [].forEach.call(chips.children,function(x){x.setAttribute('aria-pressed',String(x===c))});
           var nueva=o.img?h('img',{src:o.img,alt:p.nombre+', '+o.nombre}):vid?videoMudo(vid,p.img):h('img',{src:p.img,alt:''});media.replaceWith(nueva);media=nueva;
-          pagar.className=o.link?'':'hidden';if(o.link){pagar.href=o.link;pagar.textContent=o.esBase&&!p.nombreBase?'Pagar':'Pagar '+o.nombre.toLowerCase()}}}},o.img||o.esBase?h('img',{src:o.esBase?p.img:o.img,alt:''}):null,o.nombre);return c}));}
-      g.appendChild(h('div',{className:'p'},media,h('div',{},h('b',{text:p.nombre}),h('span',{className:'pr',text:precioTxt(p)}),chips,ac)));
+          pagar.className=o.link?'':'hidden';if(o.link){pagar.href=o.link;pagar.textContent=o.esBase&&!p.nombreBase?'Pagar':'Pagar '+o.nombre.toLowerCase()}}}},o.img||o.esBase?h('img',{src:o.esBase?p.img:o.img,alt:''}):o.nombre);return c}));}
+      g.appendChild(h('div',{className:'p'},media,h('div',{},h('b',{text:p.nombre}),h('span',{className:'pr',text:precioTxt(p)}),chips?h('span',{className:'op',text:'Opciones'}):null,chips,ac)));
       if(chips&&chips.firstChild)chips.firstChild.click()});
     m.appendChild(h('h2',{text:s.nombre}));m.appendChild(g)});
   if(S.promo.activa)setTimeout(ventana,400);
@@ -235,7 +236,7 @@ function editar(orig){
   file.addEventListener('change',function(){leerFoto(file.files[0],function(d){p.img=d;img.src=d})});
   var zonaLink=h('div',{},h('label',{text:'Link de pago'}),link,h('p',{className:'ayuda',text:'Mercado Pago, Flow, Webpay u otro. Sin link, queda solo el botón Consultar. Revisa que el monto del link sea igual al precio.'}));
   var nomBase=h('input',{type:'text',value:p.nombreBase||'',maxLength:30,placeholder:'Ej.: Negro'});
-  var zonaBase=h('div',{},h('label',{text:'Nombre del producto principal entre las opciones'}),nomBase,h('p',{className:'ayuda',text:'Así puede volver a ver la imagen principal. Si lo dejas vacío dice "Principal".'}));
+  var zonaBase=h('div',{},h('label',{text:'Nombre del producto principal (opcional)'}),nomBase,h('p',{className:'ayuda',text:'En tu sitio las opciones se ven como círculos con su imagen. El nombre aparece en el botón de pago.'}));
   var zonaOpc=h('div',{});
   function pintarOpc(){zonaOpc.textContent='';zonaBase.className=p.opciones.length?'':'hidden';
     zonaOpc.appendChild(h('label',{text:'Opciones (color, aroma, talla)'}));
