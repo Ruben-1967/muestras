@@ -74,6 +74,13 @@ nav button.on{color:var(--ac);font-weight:700}
 .sitio h2{font-family:Georgia,serif;color:#4a2c23;font-size:19px;margin:18px 0 10px}
 .sitio .p video{width:100%;aspect-ratio:1;object-fit:cover;background:#000}
 .pop video{width:100%;border-radius:10px;margin-bottom:10px;max-height:240px;background:#000}
+.opfoto{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.opfoto img{width:56px;height:56px;border-radius:8px;object-fit:cover}
+.sitio .p .chips{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;padding:0;flex:none}
+.sitio .chip{display:flex;align-items:center;gap:6px;border:1.5px solid #d9c6bd;background:#fff;border-radius:99px;padding:3px 10px 3px 3px;font-size:12px;cursor:pointer;min-height:34px}
+.sitio .chip img{width:28px;height:28px;aspect-ratio:1;border-radius:50%;object-fit:cover}
+.sitio .chip.sin{padding-left:10px}
+.sitio .chip[aria-pressed=true]{border-color:var(--ac);background:var(--soft);font-weight:700}
 .hidden{display:none!important}
 </style>
 </head>
@@ -187,11 +194,19 @@ misitio:function(m){
     var g=h('div',{className:'g'});
     prods.forEach(function(p){
       var ac=h('div',{className:'ac'});
-      if(p.opciones.length)p.opciones.filter(function(o){return o.visible&&o.link}).forEach(function(o){ac.appendChild(h('a',{href:o.link,target:'_blank',rel:'noopener',text:'Pagar '+o.nombre.toLowerCase()}))});
+      var vis=p.opciones.filter(function(o){return o.visible}), conFoto=vis.some(function(o){return o.img});
+      if(p.opciones.length){if(!conFoto)vis.filter(function(o){return o.link}).forEach(function(o){ac.appendChild(h('a',{href:o.link,target:'_blank',rel:'noopener',text:'Pagar '+o.nombre.toLowerCase()}))})}
       else if(p.link)ac.appendChild(h('a',{href:p.link,target:'_blank',rel:'noopener',text:'Pagar'}));
       ac.appendChild(h('span',{className:'c',text:'Consultar'}));
       var vid=videoDe(p.id,p.video);
-      g.appendChild(h('div',{className:'p'},vid?videoMudo(vid,p.img):h('img',{src:p.img,alt:'',loading:'lazy'}),h('div',{},h('b',{text:p.nombre}),h('span',{className:'pr',text:precioTxt(p)}),ac)))});
+      var media=vid?videoMudo(vid,p.img):h('img',{src:p.img,alt:'',loading:'lazy'}), chips=null;
+      if(conFoto){var pagar=h('a',{target:'_blank',rel:'noopener',className:'hidden'});ac.insertBefore(pagar,ac.firstChild);
+        chips=h('div',{className:'chips'},vis.map(function(o){var c=h('button',{type:'button',className:'chip'+(o.img?'':' sin'),'aria-pressed':'false',on:{click:function(){
+          [].forEach.call(chips.children,function(x){x.setAttribute('aria-pressed',String(x===c))});
+          var nueva=o.img?h('img',{src:o.img,alt:p.nombre+', '+o.nombre}):vid?videoMudo(vid,p.img):h('img',{src:p.img,alt:''});media.replaceWith(nueva);media=nueva;
+          pagar.className=o.link?'':'hidden';if(o.link){pagar.href=o.link;pagar.textContent='Pagar '+o.nombre.toLowerCase()}}}},o.img?h('img',{src:o.img,alt:''}):null,o.nombre);return c}));}
+      g.appendChild(h('div',{className:'p'},media,h('div',{},h('b',{text:p.nombre}),h('span',{className:'pr',text:precioTxt(p)}),chips,ac)));
+      if(chips&&chips.firstChild)chips.firstChild.click()});
     m.appendChild(h('h2',{text:s.nombre}));m.appendChild(g)});
   if(S.promo.activa)setTimeout(ventana,400);
 }};
@@ -223,7 +238,10 @@ function editar(orig){
     p.opciones.forEach(function(o,i){
       var n=h('input',{type:'text',value:o.nombre,placeholder:'Nombre, ej.: Lavanda',maxLength:30,on:{input:function(){o.nombre=n.value}}});
       var l=h('input',{type:'url',value:o.link,placeholder:'Link de pago de esta opción',on:{input:function(){o.link=l.value.trim()}}});
-      zonaOpc.appendChild(h('div',{className:'opc'},h('div',{className:'f'},n,interruptor(o.visible,'Mostrar opción',function(v){o.visible=v}),h('button',{type:'button',className:'x','aria-label':'Quitar opción',text:'✕',on:{click:function(){p.opciones.splice(i,1);pintarOpc()}}})),l))});
+      var fo=h('input',{type:'file',accept:'image/*',className:'hidden'});
+      fo.addEventListener('change',function(){leerFoto(fo.files[0],function(d){o.img=d;pintarOpc()})});
+      var filaFoto=h('div',{className:'opfoto'},o.img?h('img',{src:o.img,alt:''}):null,h('button',{type:'button',className:'btn sec',text:o.img?'Cambiar foto':'+ Foto de esta opción',on:{click:function(){fo.click()}}}),o.img?h('button',{type:'button',className:'btn rojo',text:'Quitar',on:{click:function(){o.img='';pintarOpc()}}}):null,fo);
+      zonaOpc.appendChild(h('div',{className:'opc'},h('div',{className:'f'},n,interruptor(o.visible,'Mostrar opción',function(v){o.visible=v}),h('button',{type:'button',className:'x','aria-label':'Quitar opción',text:'✕',on:{click:function(){p.opciones.splice(i,1);pintarOpc()}}})),l,filaFoto))});
     if(p.opciones.length<MAX_OPC)zonaOpc.appendChild(h('button',{type:'button',className:'btn sec full',text:'+ Agregar opción',on:{click:function(){p.opciones.push({nombre:'',link:'',visible:true});pintarOpc()}}}));
   }
   pintarOpc();
