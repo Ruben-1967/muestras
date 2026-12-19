@@ -118,7 +118,7 @@ function guardar(){try{localStorage.setItem(LLAVE,JSON.stringify(S))}catch(e){av
 function h(tag,at){var e=document.createElement(tag);at=at||{};for(var k in at){if(k==='on'){for(var ev in at.on)e.addEventListener(ev,at.on[ev])}else if(k==='text')e.textContent=at[k];else if(k in e&&k!=='list')e[k]=at[k];else e.setAttribute(k,at[k])}for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null||c===false)continue;(Array.isArray(c)?c:[c]).forEach(function(x){if(x)e.appendChild(typeof x==='string'?document.createTextNode(x):x)})}return e}
 function $(id){return document.getElementById(id)}
 function plata(n){return '$'+Number(n||0).toLocaleString('es-CL')}
-function precioTxt(p){return (p.precio?plata(p.precio)+(p.cu?' c/u':''):'Precio por definir')+(p.envio?' + envío':'')}
+function precioTxt(p){return "Valor por noche: a consultar"}
 function linkOk(u){return !u||/^https:\/\/[^\s]+\.[^\s]+$/i.test(u)}
 var tAviso;
 function aviso(t){var v=document.querySelector('.toast');if(v)v.remove();var d=h('div',{className:'toast',role:'status',text:t});document.body.appendChild(d);clearTimeout(tAviso);tAviso=setTimeout(function(){d.remove()},2400)}
