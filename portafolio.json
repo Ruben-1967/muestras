@@ -28,14 +28,14 @@
    "tipo": "propuesta"
   },
   {
-   "url": "maps_arriendos.html",
+   "url": "ej_maps_arriendos.html",
    "imagen": "portafolio/demo_maps.jpg",
    "nombre": "MAPS Arriendos",
    "rubro": "Arriendo vacacional",
    "tipo": "propuesta"
   },
   {
-   "url": "ubicatumovil_v3.html",
+   "url": "ej_ubicatumovil_v3.html",
    "imagen": "portafolio/demo_ubicatumovil.jpg",
    "nombre": "Ubicatumovil",
    "rubro": "Rastreo satelital GPS",
@@ -49,14 +49,14 @@
    "tipo": "propuesta"
   },
   {
-   "url": "cleven.html",
+   "url": "ej_cleven.html",
    "imagen": "portafolio/demo_cleven.jpg",
    "nombre": "CleVen",
    "rubro": "Aseo industrial y seguridad",
    "tipo": "propuesta"
   },
   {
-   "url": "natural_boost.html",
+   "url": "ej_natural_boost.html",
    "imagen": "portafolio/demo_natural_boost.jpg",
    "nombre": "Natural Boost Chile",
    "rubro": "Alimentos saludables",
@@ -175,112 +175,112 @@
    "tipo": "propuesta"
   },
   {
-   "url": "cvgourmet.html",
+   "url": "ej_cvgourmet.html",
    "imagen": "portafolio/demo_cvgourmet.jpg",
    "nombre": "Cv Gourmet & Market",
    "rubro": "Abarrotes y cátering",
    "tipo": "propuesta"
   },
   {
-   "url": "fullpack.html",
+   "url": "ej_fullpack.html",
    "imagen": "portafolio/g/fullpack.jpg",
    "nombre": "Fullpack",
    "rubro": "Distribución de packaging",
    "tipo": "propuesta"
   },
   {
-   "url": "urgencias_dentales.html",
+   "url": "ej_urgencias_dentales.html",
    "imagen": "portafolio/g/urgencias_dentales.jpg",
    "nombre": "Urgencias Dentales y Medicina Estética",
    "rubro": "Clínica dental y estética",
    "tipo": "propuesta"
   },
   {
-   "url": "materpropiedades.html",
+   "url": "ej_materpropiedades.html",
    "imagen": "portafolio/g/materpropiedades.jpg",
    "nombre": "Materpropiedades",
    "rubro": "Corretaje de propiedades",
    "tipo": "propuesta"
   },
   {
-   "url": "sublisu.html",
+   "url": "ej_sublisu.html",
    "imagen": "portafolio/g/sublisu.jpg",
    "nombre": "Sublisu",
    "rubro": "Sublimación y estampados",
    "tipo": "propuesta"
   },
   {
-   "url": "ltf.html",
+   "url": "ej_ltf.html",
    "imagen": "portafolio/g/ltf.jpg",
    "nombre": "LTF Solución Textil",
    "rubro": "Dotaciones empresariales",
    "tipo": "propuesta"
   },
   {
-   "url": "studiobauhauss.html",
+   "url": "ej_studiobauhauss.html",
    "imagen": "portafolio/g/studiobauhauss.jpg",
    "nombre": "Studio Bauhauss",
    "rubro": "Arquitectura y construcción",
    "tipo": "propuesta"
   },
   {
-   "url": "topgala.html",
+   "url": "ej_topgala.html",
    "imagen": "portafolio/g/topgala.jpg",
    "nombre": "Topgala",
    "rubro": "Alimentos sanos y gourmet",
    "tipo": "propuesta"
   },
   {
-   "url": "altoactivos.html",
+   "url": "ej_altoactivos.html",
    "imagen": "portafolio/g/altoactivos.jpg",
    "nombre": "Alto Activos",
    "rubro": "Departamentos nuevos",
    "tipo": "propuesta"
   },
   {
-   "url": "lumos.html",
+   "url": "ej_lumos.html",
    "imagen": "portafolio/g/lumos.jpg",
    "nombre": "Lumos ArtCreaciones",
    "rubro": "Velas y jabones artesanales",
    "tipo": "propuesta"
   },
   {
-   "url": "batequebate.html",
+   "url": "ej_batequebate.html",
    "imagen": "portafolio/g/batequebate.jpg",
    "nombre": "Bate que Bate",
    "rubro": "Galletas decoradas",
    "tipo": "propuesta"
   },
   {
-   "url": "jksf.html",
+   "url": "ej_jksf.html",
    "imagen": "portafolio/g/jksf.jpg",
    "nombre": "JKSF Ingeniería y Construcción",
    "rubro": "Construcción y remodelación",
    "tipo": "propuesta"
   },
   {
-   "url": "nativa_muebles.html",
+   "url": "ej_nativa_muebles.html",
    "imagen": "portafolio/g/nativa_muebles.jpg",
    "nombre": "Nativa Muebles",
    "rubro": "Muebles a medida",
    "tipo": "propuesta"
   },
   {
-   "url": "eugge_beauty.html",
+   "url": "ej_eugge_beauty.html",
    "imagen": "portafolio/g/eugge_beauty.jpg",
    "nombre": "Euggé Beauty",
    "rubro": "Carteras y accesorios",
    "tipo": "propuesta"
   },
   {
-   "url": "dmr_accesorios.html",
+   "url": "ej_dmr_accesorios.html",
    "imagen": "portafolio/g/dmr_accesorios.jpg",
    "nombre": "DMR Accesorios",
    "rubro": "Regalos personalizados",
    "tipo": "propuesta"
   },
   {
-   "url": "amar_ser.html",
+   "url": "ej_amar_ser.html",
    "imagen": "portafolio/g/amar_ser.jpg",
    "nombre": "Amar Ser",
    "rubro": "Bienestar holístico",
