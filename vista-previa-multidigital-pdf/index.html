@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Multidigital · Sitios web con IA y aplicaciones para tu negocio</title>
+<meta name="description" content="Sitios web con asistente de IA para pymes chilenas, aplicaciones a la medida y marketing digital. Desde $9.900 + IVA al mes.">
+<meta property="og:title" content="Multidigital · Sitios web con IA y aplicaciones para tu negocio">
+<meta property="og:description" content="Sitios web con asistente de IA para pymes chilenas, aplicaciones a la medida y marketing digital. Desde $9.900 + IVA al mes.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://www.multidigital.cl/assets/site.css">
+<link rel="preload" as="image" href="https://www.multidigital.cl/assets/escenas/multidigital_escenas_asesorias.jpg">
+<style>@property --acc{syntax:'<color>';inherits:true;initial-value:#E9B35F}
+/* Portada de escenas */
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#111;color:#fff}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity 1.3s ease}
+.scene.on{opacity:1}
+.scene video,.scene img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 9s ease-out}
+.scene.on video,.scene.on img{transform:scale(1)}
+.shade{position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(90deg,rgba(12,12,16,.78) 0%,rgba(12,12,16,.5) 38%,rgba(12,12,16,0) 70%),
+ linear-gradient(0deg,rgba(12,12,16,.75) 0%,rgba(12,12,16,0) 34%),
+ linear-gradient(180deg,rgba(12,12,16,.55) 0%,rgba(12,12,16,0) 20%)}
+.tint{position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 90% at 0% 100%,color-mix(in srgb,var(--acc) 38%,transparent) 0%,transparent 60%);mix-blend-mode:soft-light}
+.hero-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:132px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--acc);transition:background 1.2s}
+.tag{margin-top:26px;display:flex;align-items:center;gap:12px;font-size:.95rem;color:rgba(255,255,255,.9)}
+.tag b{font-family:Fraunces,serif;font-style:italic;font-weight:500;font-size:1.05rem;color:var(--acc);transition:color 1.2s}
+.tag .num{font-variant-numeric:tabular-nums;color:rgba(255,255,255,.6);font-size:.85rem}
+h1.title{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(2.7rem,6.4vw,6rem);line-height:.98;letter-spacing:-.025em;margin-top:12px;max-width:12ch;min-height:2em;text-wrap:balance}
+h1.title .w{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(6px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1),filter .7s ease}
+h1.title.in .w{opacity:1;transform:none;filter:none}
+h1.title.out .w{opacity:0;transform:translateY(-.2em);filter:blur(6px);transition-duration:.4s}
+h1.title em{font-style:italic;color:var(--acc);transition:color 1.2s}
+.lead{margin-top:20px;max-width:480px;font-size:1.08rem;line-height:1.55;color:rgba(255,255,255,.86);min-height:3.1em;transition:opacity .5s}
+.lead.out{opacity:0}
+.ctas{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+
+/* Asistente de ejemplo */
+.chat{position:absolute;z-index:3;right:max(24px,calc((100vw - 1180px)/2));bottom:150px;width:330px;border-radius:20px;padding:16px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 24px 60px -20px rgba(0,0,0,.5)}
+.chat-h{display:flex;align-items:center;gap:10px;font-size:.82rem;font-weight:600;color:#fff}
+.chat-h .av{width:30px;height:30px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:#14141a;font-weight:800;font-size:.75rem;transition:background 1.2s}
+.chat-h small{display:block;font-weight:500;color:rgba(255,255,255,.7);font-size:.72rem}
+.chat-h small::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#5BE38C;margin-right:5px;vertical-align:1px}
+.msgs{margin-top:12px;display:flex;flex-direction:column;gap:8px;min-height:118px}
+.m{max-width:88%;padding:9px 13px;border-radius:15px;font-size:.86rem;line-height:1.4;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}
+.m.show{opacity:1;transform:none}
+.m.q{align-self:flex-end;background:#fff;color:#14141a;border-bottom-right-radius:5px}
+.m.a{align-self:flex-start;background:rgba(20,20,26,.72);color:#fff;border-bottom-left-radius:5px}
+.dots{align-self:flex-start;display:none;gap:4px;padding:11px 14px;border-radius:15px;background:rgba(20,20,26,.6)}
+.dots.show{display:flex}
+.dots i{width:6px;height:6px;border-radius:50%;background:#fff;opacity:.4;animation:b 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+
+/* Indicadores */
+.dotsbar{position:absolute;z-index:3;left:0;right:0;bottom:34px}
+.ind{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.ind button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:10px;color:rgba(255,255,255,.6);font-size:.82rem;font-weight:500;transition:color .4s}
+.ind button.on,.ind button:hover{color:#fff}
+.ind .track{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}
+.ind .fill{display:block;height:100%;width:0;background:var(--acc);transition:background 1.2s}
+.ind button.done .fill{width:100%;background:rgba(255,255,255,.75)}
+.ind button.on .fill{animation:fill var(--dur) linear forwards}
+.paused .ind button.on .fill{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+
+.tag{margin-top:26px;display:flex;align-items:center;gap:12px;font-size:.95rem;color:rgba(255,255,255,.9)}
+body{transition:--acc 1.2s ease}
+@media (max-width:1100px){.chat{display:none}}
+@media (max-width:760px){
+ .hero{min-height:560px}
+ .shade{background:linear-gradient(0deg,rgba(12,12,16,.88) 0%,rgba(12,12,16,.55) 45%,rgba(12,12,16,.1) 70%),linear-gradient(180deg,rgba(12,12,16,.55) 0%,rgba(12,12,16,0) 22%)}
+ .hero-in{padding-bottom:96px}
+ h1.title{font-size:clamp(2.4rem,11vw,3.4rem);max-width:none}
+ .lead{font-size:1rem;margin-top:14px}
+ .tag{margin-top:18px}
+ .ctas{margin-top:22px}
+ .dotsbar{bottom:26px}
+ .ind{gap:8px}
+ .ind button span.lb{display:none}
+ .ind button{gap:0}
+}
+@media (prefers-reduced-motion:reduce){.scene video,.scene img{transform:none!important;transition:none}h1.title .w{transition:opacity .3s}}
+</style>
+<style id="md-pdf-css">
+.md-pdf{margin-top:18px;display:flex;align-items:center;gap:14px;padding:14px 18px 14px 14px;border-radius:18px;background:var(--acc);color:#14141a;text-decoration:none;box-shadow:0 12px 30px -10px var(--acc);transition:transform .2s,box-shadow .2s}
+.md-pdf:hover{transform:translateY(-2px);box-shadow:0 16px 34px -10px var(--acc)}
+.md-pdf:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.md-pdf .md-pdf-ico{flex:none;width:46px;height:46px;border-radius:12px;background:#14141a;color:var(--acc);display:grid;place-items:center}
+.md-pdf .md-pdf-ico svg{width:24px;height:24px}
+.md-pdf b{display:block;font:700 1rem/1.25 Inter,sans-serif}
+.md-pdf small{display:block;margin-top:2px;font-size:.82rem;opacity:.75}
+.md-pdf .md-pdf-go{margin-left:auto;flex:none;font-size:1.3rem;font-weight:700}
+</style>
+</head>
+<body>
+<header class="top" id="header">
+ <div class="wrap bar">
+  <a href="https://www.multidigital.cl/" class="logo" aria-label="Multidigital, inicio"><i>M</i>Multidigital</a>
+  <nav class="menu" id="nav" aria-label="Menú principal">
+   <a href="https://www.multidigital.cl/" class="on">Inicio</a>
+   <a href="https://www.multidigital.cl/sitio-web/">Sitios web</a>
+   <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">Aplicaciones</button><div class="ddm"><a href="https://www.multidigital.cl/agendabot/">Totemsystem · WhatsApp con IA<small>Agenda, atiende y vende por WhatsApp 24/7</small></a><a href="https://www.multidigital.cl/opticselector/">OpticSelector<small>Selector de cristales para tiendas online</small></a><a href="https://www.multidigital.cl/cristalview/">CristalView<small>Muestra el grosor real de los cristales</small></a><a href="https://www.multidigital.cl/normancare/">Norman Care<small>Recordatorio de medicamentos con aviso al cuidador</small></a><a href="https://www.multidigital.cl/ecommerce/">E-commerce para ópticas<small>Tu óptica vendiendo en línea</small></a></div></div>
+   <a href="https://www.multidigital.cl/planes/">Marketing</a>
+   <a href="https://www.multidigital.cl/ejemplos/">Ejemplos</a>
+   <a href="https://www.multidigital.cl/contacto/">Contacto</a>
+   <a href="https://wa.me/56966108858?text=Hola%20Multidigital%2C%20vengo%20del%20sitio%20web%20y%20quiero%20hacer%20una%20consulta" class="btn btn-acc" target="_blank" rel="noopener">Escríbenos</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+ </div>
+</header>
+<main>
+<section class="hero" id="inicio" aria-label="Portada">
+ <div id="scenes"></div>
+ <div class="shade"></div>
+ <div class="tint"></div>
+
+ <div class="wrap hero-in">
+  <span class="eyebrow">Un sitio web para cada negocio</span>
+  <div class="tag"><span class="num" id="num">01 / 06</span><b id="rubro">Asesorías</b></div>
+  <h1 class="title in" id="title" aria-live="polite"></h1>
+  <p class="lead" id="lead"></p>
+  <div class="ctas">
+   <a href="#contacto" class="btn btn-acc">Quiero mi sitio</a>
+   <a href="#valores" class="btn btn-ghost">Ver valores</a>
+  </div>
+ </div>
+
+ <aside class="chat" aria-label="Ejemplo del asistente con IA">
+  <div class="chat-h"><span class="av">IA</span><span>Asistente del sitio<small>En línea, 24/7</small></span></div>
+  <div class="msgs" id="msgs">
+   <div class="m q" id="mq"></div>
+   <div class="dots" id="typing"><i></i><i></i><i></i></div>
+   <div class="m a" id="ma"></div>
+  </div>
+ </aside>
+
+ <div class="dotsbar"><div class="wrap ind" id="ind" role="tablist" aria-label="Escenas"></div></div>
+</section>
+<section class="blk" id="servicios">
+ <div class="wrap">
+  <span class="kicker">Qué hacemos</span>
+  <h2>Tu negocio en internet, <em>listo para vender</em></h2>
+  <p class="sub">Diseñamos sitios web con asistente de IA para pymes, creamos aplicaciones a la medida para atender y vender mejor, y te ayudamos a crecer en redes sociales.</p>
+  <div class="cards">
+   <a class="card" href="https://www.multidigital.cl/sitio-web/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Sitio web + correos @tuempresa.cl</h3><p>Sitio a la medida de tu rubro, con asistente IA que responde 24/7, correos con tu dominio y ficha en Google Maps. Desde $9.900 + IVA al mes.</p><span class="more">Ver el detalle →</span></a>
+   <a class="card" href="#aplicaciones"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></div><h3>Aplicaciones a la medida</h3><p>Software para atender, vender y cuidar mejor tu negocio: WhatsApp con IA, selector de cristales, visualizador de grosor y más.</p><span class="more">Ver aplicaciones →</span></a>
+   <a class="card" href="https://www.multidigital.cl/planes/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></svg></div><h3>Marketing digital</h3><p>Creamos, preparamos y administramos tus redes sociales, con publicidad si la necesitas. Desde $29.900 + IVA al mes.</p><span class="more">Ver planes →</span></a>
+  </div>
+ </div>
+</section>
+
+<section class="blk" id="incluye" style="padding-top:0">
+ <div class="wrap">
+  <span class="kicker">Tu sitio web incluye</span>
+  <h2>Un sitio que <em>trabaja por ti</em></h2>
+  <div class="cards">
+   <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Sitio web a tu medida</h3><p>Una página moderna con tus servicios, fotos y un formulario de contacto pensado para tu rubro. Se ve perfecto en celular.</p></article>
+   <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></div><h3>Asistente con IA</h3><p>Responde las preguntas de tus clientes a toda hora, con la información de tu negocio. Incluye hasta 50 conversaciones al mes.</p></article>
+   <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><h3>Ficha en Google Maps</h3><p>Te ayudamos a dejar tu ficha de Google al día, para que te encuentren quienes buscan lo que ofreces cerca de ellos.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="blk" id="valores" style="padding-top:0">
+ <div class="wrap">
+  <div class="precios">
+   <div>
+    <span class="kicker">Valores</span>
+    <h2>Simple y <em>sin sorpresas</em></h2>
+    <p class="sub">Un valor mensual por tu sitio con asistente. Si ya tienes dominio y hosting, solo pagas el mensual.</p>
+    <div class="promo"><span>🎄</span><span><b>En diciembre</b> pagas 50% al inicio y 50% cuando publicamos tu sitio.</span></div>
+    <a class="md-pdf" href="https://muestras.multidigital.cl/vista-previa-multidigital-pdf/multidigital-tu-sitio-web.pdf" download="Multidigital - Tu sitio web.pdf" target="_blank" rel="noopener"><span class="md-pdf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></span><span><b>Descarga qué incluye tu sitio</b><small>PDF con todo lo que recibes · 2 páginas</small></span><span class="md-pdf-go" aria-hidden="true">↓</span></a>
+   </div>
+   <div>
+    <div class="precio">$9.900<small>+ IVA al mes</small></div>
+    <ul class="plist">
+     <li><span>Sitio web con asistente IA</span><span>$9.900 + IVA / mes</span></li>
+     <li><span>Dominio (primer año)</span><span>$9.990 + IVA</span></li>
+     <li><span>Hosting (primer año)</span><span>$29.900 + IVA</span></li>
+     <li><span>Pago anual del sitio (20% menos)</span><span>$95.000 + IVA / año</span></li>
+    </ul>
+    <p class="pnote">El dominio y el hosting se pagan junto con la primera cuota, solo si aún no los tienes. Tu sitio puede incluir un catálogo de hasta 10 productos con botón de pago de Mercado Pago, sin costo adicional; con más productos, la Tienda simple vale $14.900 + IVA al mes.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="blk alt">
+ <div class="wrap">
+  <span class="kicker">Para todo tipo de negocio</span>
+  <h2>Un sitio web <em>para cada rubro</em></h2>
+  <p class="sub">Diseñamos el sitio según tu rubro y tus clientes: fotos, textos, formulario y asistente pensados para lo que vendes.</p>
+  <div class="rubros"><div class="rubro"><img src="https://www.multidigital.cl/assets/escenas/multidigital_escenas_asesorias.jpg" alt="Sitio web de ejemplo para asesorías" loading="lazy" width="1280" height="720"><span>Asesorías</span></div><div class="rubro"><img src="https://www.multidigital.cl/assets/escenas/multidigital_escenas_aseo.jpg" alt="Sitio web de ejemplo para aseo y limpieza" loading="lazy" width="1280" height="720"><span>Aseo y limpieza</span></div><div class="rubro"><img src="https://www.multidigital.cl/assets/escenas/multidigital_escenas_bienestar.jpg" alt="Sitio web de ejemplo para salud y bienestar" loading="lazy" width="1280" height="720"><span>Salud y bienestar</span></div><div class="rubro"><img src="https://www.multidigital.cl/assets/escenas/multidigital_escenas_propiedades.jpg" alt="Sitio web de ejemplo para propiedades" loading="lazy" width="1280" height="720"><span>Propiedades</span></div><div class="rubro"><img src="https://www.multidigital.cl/assets/escenas/multidigital_escenas_construccion.jpg" alt="Sitio web de ejemplo para construcción" loading="lazy" width="1280" height="720"><span>Construcción</span></div><div class="rubro"><img src="https://www.multidigital.cl/assets/escenas/multidigital_escenas_turismo.jpg" alt="Sitio web de ejemplo para turismo" loading="lazy" width="1280" height="720"><span>Turismo</span></div></div>
+ </div>
+</section>
+
+<section class="blk" id="aplicaciones">
+ <div class="wrap">
+  <span class="kicker">Aplicaciones</span>
+  <h2>Aplicaciones a la medida <em>de tu negocio</em></h2>
+  <p class="sub">Software propio de Multidigital para atender clientes, vender en línea y cuidar mejor. Algunas nacen para un rubro, como las ópticas, y todas se adaptan a tu negocio.</p>
+  <div class="cards"><a class="card" href="https://www.multidigital.cl/agendabot/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></div><h3>Totemsystem: WhatsApp con IA</h3><p>Un asistente que agenda horas, responde y ofrece tu catálogo por WhatsApp las 24 horas, y avisa a tu equipo cuando hace falta una persona.</p><span class="more">Conocer más →</span></a><a class="card" href="https://www.multidigital.cl/opticselector/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="14" r="3.5"/><circle cx="17.5" cy="14" r="3.5"/><path d="M10 14h4M3 14l1.5-6M21 14l-1.5-6"/></svg></div><h3>OpticSelector</h3><p>El selector de cristales para tiendas online de ópticas: el paciente ingresa su receta y el sistema recomienda el material y los tratamientos correctos.</p><span class="more">Conocer más →</span></a><a class="card" href="https://www.multidigital.cl/cristalview/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="14" r="3.5"/><circle cx="17.5" cy="14" r="3.5"/><path d="M10 14h4M3 14l1.5-6M21 14l-1.5-6"/></svg></div><h3>CristalView</h3><p>Herramienta gratis que muestra cómo se verán los cristales según la receta, para explicar al paciente la diferencia entre índices.</p><span class="more">Conocer más →</span></a><a class="card" href="https://www.multidigital.cl/normancare/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21C7 17 3 13.5 3 9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 2.5C21 13.5 17 17 12 21z"/></svg></div><h3>Norman Care <span class="badge">Nuevo</span></h3><p>Recordatorio de medicamentos con confirmación por foto. Si no se confirma una toma, avisa al cuidador por WhatsApp. Tiene plan gratis.</p><span class="more">Conocer más →</span></a><a class="card" href="https://www.multidigital.cl/ecommerce/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>E-commerce para ópticas</h3><p>Tu óptica vendiendo en línea, con carga de receta, prueba de monturas y cotización inmediata.</p><span class="more">Conocer más →</span></a>
+   <a class="card" href="https://wa.me/56966108858?text=Hola%20Multidigital%2C%20tengo%20una%20idea%20de%20aplicaci%C3%B3n%20para%20mi%20negocio" target="_blank" rel="noopener" style="background:var(--ink);color:#fff;border-color:var(--ink)"><div class="ico">💡</div><h3>¿Tienes una idea?</h3><p style="color:rgba(255,255,255,.7)">Cuéntanos qué necesita tu negocio y vemos cómo resolverlo con una aplicación a tu medida.</p><span class="more" style="color:var(--acc)">Escríbenos por WhatsApp →</span></a>
+  </div>
+ </div>
+</section>
+
+<section class="blk" id="clientes">
+ <div class="wrap">
+  <span class="kicker">Clientes</span>
+  <h2>Algunos sitios que <em>hemos hecho</em></h2>
+  <p class="sub">Una pequeña muestra de sitios que hemos hecho para pymes chilenas. Están publicados y funcionando.</p>
+  <div class="clientes"><a class="cli" href="https://nexiaprevencion.cl" target="_blank" rel="noopener"><div class="bb"><i></i><i></i><i></i><em>nexiaprevencion.cl</em></div><img src="https://www.multidigital.cl/assets/clientes/nexia.jpg" alt="Sitio web de Nexia Prevención" loading="lazy" width="800" height="500"><span><b>Nexia Prevención</b><small>Prevención de riesgos</small><u>Ver sitio →</u></span></a><a class="cli" href="https://punatravel.com" target="_blank" rel="noopener"><div class="bb"><i></i><i></i><i></i><em>punatravel.com</em></div><img src="https://www.multidigital.cl/assets/clientes/puna.jpg" alt="Sitio web de Puna Travel" loading="lazy" width="800" height="500"><span><b>Puna Travel</b><small>Tours en San Pedro de Atacama</small><u>Ver sitio →</u></span></a><a class="cli" href="https://iace.cl" target="_blank" rel="noopener"><div class="bb"><i></i><i></i><i></i><em>iace.cl</em></div><img src="https://www.multidigital.cl/assets/clientes/iace.jpg" alt="Sitio web de IACE" loading="lazy" width="800" height="500"><span><b>IACE</b><small>Ingeniería eléctrica y energía solar</small><u>Ver sitio →</u></span></a><a class="cli" href="https://mundoverdecl.cl" target="_blank" rel="noopener"><div class="bb"><i></i><i></i><i></i><em>mundoverdecl.cl</em></div><img src="https://www.multidigital.cl/assets/clientes/mundoverde.jpg" alt="Sitio web de Mundo Verde" loading="lazy" width="800" height="500"><span><b>Mundo Verde</b><small>Reciclaje</small><u>Ver sitio →</u></span></a><a class="cli" href="https://tiendita-chorizola.com" target="_blank" rel="noopener"><div class="bb"><i></i><i></i><i></i><em>tiendita-chorizola.com</em></div><img src="https://www.multidigital.cl/assets/clientes/tiendita.jpg" alt="Sitio web de Tiendita Chorizola" loading="lazy" width="800" height="500"><span><b>Tiendita Chorizola</b><small>Tienda de perfumes</small><u>Ver sitio →</u></span></a><a class="cli" href="https://enfierraduramr.cl" target="_blank" rel="noopener"><div class="bb"><i></i><i></i><i></i><em>enfierraduramr.cl</em></div><img src="https://www.multidigital.cl/assets/clientes/enfierradura.jpg" alt="Sitio web de Enfierradura M&amp;R" loading="lazy" width="800" height="500"><span><b>Enfierradura M&amp;R</b><small>Corte y doblado de fierro</small><u>Ver sitio →</u></span></a><a class="cli" href="https://rentacarnaom2.cl" target="_blank" rel="noopener"><div class="bb"><i></i><i></i><i></i><em>rentacarnaom2.cl</em></div><img src="https://www.multidigital.cl/assets/clientes/naom.jpg" alt="Sitio web de Rent a Car Naom" loading="lazy" width="800" height="500"><span><b>Rent a Car Naom</b><small>Arriendo de vehículos y grúa</small><u>Ver sitio →</u></span></a><a class="cli" href="https://muestras.multidigital.cl/admgana.html" target="_blank" rel="noopener"><div class="bb"><i></i><i></i><i></i><em>muestras.multidigital.cl</em></div><img src="https://www.multidigital.cl/assets/clientes/gana.jpg" alt="Sitio web de Administración Gana" loading="lazy" width="800" height="500"><span><b>Administración Gana</b><small>Administración de condominios</small><u>Ver sitio →</u></span></a></div>
+  <div class="ctas"><a href="https://www.multidigital.cl/ejemplos/" class="btn btn-line">Ver más ejemplos →</a></div>
+ </div>
+</section>
+
+<section class="blk" id="contacto">
+ <div class="wrap contacto">
+  <div>
+   <span class="kicker">Contacto</span>
+   <h2>Cuéntanos de tu <em>negocio</em></h2>
+   <p class="sub">Te respondemos por WhatsApp con una propuesta y un ejemplo de cómo podría verse tu sitio.</p>
+   <ul class="datos">
+    <li>Diseño a la medida de tu rubro, en español o en varios idiomas si atiendes turistas.</li>
+    <li>Formulario que pide justo los datos que necesitas para cotizar.</li>
+    <li>Te acompañamos hasta dejar tu sitio publicado.</li>
+   </ul>
+  </div>
+  <form class="cf" novalidate>
+   <div class="r2"><label>Nombre *<input data-l="Nombre" required autocomplete="name" placeholder="Tu nombre"></label><label>Empresa<input data-l="Empresa" autocomplete="organization" placeholder="Nombre de tu negocio"></label></div>
+   <div class="r2"><label>WhatsApp *<input data-l="WhatsApp" required inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678"></label><label>Correo<input data-l="Correo" type="email" autocomplete="email" placeholder="tu@correo.cl"></label></div>
+   <div class="r2">
+    <label>Rubro *<select data-l="Rubro" required><option value="">Selecciona una opción</option><option>Asesorías y servicios profesionales</option><option>Aseo y limpieza</option><option>Salud y bienestar</option><option>Óptica</option><option>Propiedades</option><option>Construcción y remodelación</option><option>Turismo y transporte</option><option>Comercio o tienda</option><option>Gastronomía</option><option>Otro</option></select></label>
+    <label>¿Qué necesitas?<select data-l="Necesita"><option value="">Selecciona una opción</option><option>Mi primer sitio web</option><option>Renovar mi sitio actual</option><option>Asistente IA para mi sitio</option><option>WhatsApp con IA (Totemsystem)</option><option>Soluciones para mi óptica</option><option>Marketing y redes sociales</option><option>Aún no lo tengo claro</option></select></label>
+   </div>
+   <div class="r2">
+    <label>¿Tienes dominio?<select data-l="Dominio"><option value="">Selecciona una opción</option><option>Sí, ya tengo</option><option>No, necesito uno</option><option>No sé</option></select></label>
+    <label>¿Para cuándo?<select data-l="Plazo"><option value="">Selecciona una opción</option><option>Lo antes posible</option><option>Este mes</option><option>El próximo mes</option><option>Solo estoy cotizando</option></select></label>
+   </div>
+   <button class="btn btn-dark" type="submit">Enviar por WhatsApp</button>
+   <p class="note">Al enviar se abre WhatsApp con tu mensaje listo.</p>
+   <div class="aviso" role="status" aria-live="polite"></div>
+  </form>
+ </div>
+</section>
+
+</main>
+<footer class="pie">
+ <div class="wrap">
+  <div class="pcols">
+   <div><a href="https://www.multidigital.cl/" class="logo" style="margin-bottom:14px"><i>M</i>Multidigital</a>
+    <p>Multidigital SpA<br>Antonio Bellet 193, oficina 1210, Providencia, Santiago<br>
+    WhatsApp <a href="https://wa.me/56966108858" style="display:inline" target="_blank" rel="noopener">+56 9 6610 8858</a><br>
+    <a href="mailto:contacto@multidigital.cl" style="display:inline">contacto@multidigital.cl</a></p></div>
+   <div><h4>Servicios</h4><a href="https://www.multidigital.cl/sitio-web/">Sitios web + correos</a><a href="https://www.multidigital.cl/planes/">Marketing digital</a><a href="https://www.multidigital.cl/ejemplos/">Ejemplos de sitios</a><a href="https://www.multidigital.cl/contacto/">Contacto</a></div>
+   <div><h4>Aplicaciones</h4><a href="https://www.multidigital.cl/agendabot/">Totemsystem</a><a href="https://www.multidigital.cl/opticselector/">OpticSelector</a><a href="https://www.multidigital.cl/cristalview/">CristalView</a><a href="https://www.multidigital.cl/normancare/">Norman Care</a><a href="https://www.multidigital.cl/ecommerce/">E-commerce para ópticas</a></div>
+   <div><h4>Legal</h4><a href="https://www.multidigital.cl/terminos">Términos y condiciones</a><a href="https://www.multidigital.cl/privacy">Política de privacidad</a></div>
+  </div>
+  <div class="plegal"><span>© 2026 Multidigital SpA. Todos los derechos reservados.</span><span>Hecho en Chile</span></div>
+ </div>
+</footer>
+<script src="https://www.multidigital.cl/assets/site.js"></script>
+<script>
+(function(){
+const ESC=[
+ {k:'asesorias',rubro:'Asesorías',acc:'#E9B35F',t:'Tu oficina, <em>abierta</em> todo el día',l:'Clientes que te encuentran en Google y agendan sin tener que llamarte.',q:'¿Puedo agendar una asesoría para el sábado?',a:'¡Claro! Tengo 10:00 y 11:30. ¿Cuál te acomoda?'},
+ {k:'aseo',rubro:'Aseo y limpieza',acc:'#63BDEB',t:'Casas que <em>brillan</em>',l:'Muestra tus servicios y recibe cotizaciones con todos los datos que necesitas.',q:'¿Cuánto sale el aseo de un depto de 2 dormitorios?',a:'Depende de los metros. ¿Me cuentas cuántos tiene y te cotizo al tiro?'},
+ {k:'bienestar',rubro:'Salud y bienestar',acc:'#A3CC8E',t:'Un espacio para <em>respirar</em>',l:'Un sitio cálido que transmite confianza desde la primera visita.',q:'¿Atienden también en línea?',a:'Sí, presencial y en línea. ¿Te reservo una primera sesión?'},
+ {k:'propiedades',rubro:'Propiedades',acc:'#F2A3B3',t:'Arriendos <em>con vista</em>',l:'Fotos grandes, fichas claras y consultas directo a tu WhatsApp.',q:'¿El depto de 2 dormitorios sigue disponible?',a:'Sí, está disponible. ¿Quieres coordinar una visita esta semana?'},
+ {k:'construccion',rubro:'Construcción',acc:'#E8834A',t:'Del plano <em>a la llave</em>',l:'Cuenta tus proyectos y recibe solicitudes de presupuesto listas para responder.',q:'¿Hacen ampliaciones de segundo piso?',a:'Sí. Cuéntame los metros y la comuna, y te preparamos un presupuesto.'},
+ {k:'turismo',rubro:'Turismo',acc:'#B7A3F5',t:'Viajes que se <em>reservan solos</em>',l:'Tours y traslados con un asistente que responde a cada turista en su idioma.',q:'Do you have day tours to the Andes?',a:'Yes! We have full-day tours every day. Shall I book one for you?'}
+];
+const DUR=5000, N=ESC.length;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const box=document.getElementById('scenes'),ind=document.getElementById('ind'),hero=document.querySelector('.hero');
+const title=document.getElementById('title'),lead=document.getElementById('lead'),rubro=document.getElementById('rubro'),num=document.getElementById('num');
+const mq=document.getElementById('mq'),ma=document.getElementById('ma'),typing=document.getElementById('typing');
+document.documentElement.style.setProperty('--dur',DUR+'ms');
+
+const scenes=ESC.map((s,i)=>{
+ const d=document.createElement('div');d.className='scene';
+ const v=document.createElement('video');
+ v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.loop=false;
+ v.preload=i<2?'auto':'metadata';v.poster='https://www.multidigital.cl/assets/escenas/multidigital_escenas_'+s.k+'.jpg';
+ v.src='https://www.multidigital.cl/assets/escenas/multidigital_escenas_'+s.k+'.mp4';
+ v.setAttribute('aria-hidden','true');
+ d.appendChild(v);box.appendChild(d);
+ const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');
+ b.innerHTML='<span class="lb">'+s.rubro+'</span><span class="track"><span class="fill"></span></span>';
+ b.setAttribute('aria-label',s.rubro);
+ b.addEventListener('click',()=>go(i,true));ind.appendChild(b);
+ return {d,v,b};
+});
+
+function words(html){
+ // separa en palabras manteniendo <em>
+ const tmp=document.createElement('div');tmp.innerHTML=html;let out='',n=0;
+ tmp.childNodes.forEach(node=>{
+  const isEm=node.nodeType===1;const txt=node.textContent;
+  txt.split(/(\s+)/).forEach(p=>{
+   if(!p)return; if(/^\s+$/.test(p)){out+=' ';return}
+   const w='<span class="w" style="transition-delay:'+(n++*70)+'ms">'+p+'</span>';
+   out+=isEm?'<em>'+w+'</em>':w;
+  });
+ });
+ return out;
+}
+
+let cur=-1,timer=null,chatT=[];
+function chat(s){
+ chatT.forEach(clearTimeout);chatT=[];
+ mq.classList.remove('show');ma.classList.remove('show');typing.classList.remove('show');
+ chatT.push(setTimeout(()=>{mq.textContent=s.q;ma.textContent=s.a;mq.classList.add('show')},700));
+ chatT.push(setTimeout(()=>typing.classList.add('show'),1500));
+ chatT.push(setTimeout(()=>{typing.classList.remove('show');ma.classList.add('show')},2900));
+}
+function go(i,user){
+ if(i===cur)return;
+ const prev=cur;cur=i;const s=ESC[i];
+ scenes.forEach((x,j)=>{
+  x.d.classList.toggle('on',j===i);
+  x.b.classList.toggle('on',j===i);x.b.classList.toggle('done',j<i);
+  x.b.setAttribute('aria-selected',j===i);
+ });
+ // reinicia la barra de progreso
+ const f=scenes[i].b.querySelector('.fill');f.style.animation='none';void f.offsetWidth;f.style.animation='';
+ const v=scenes[i].v;
+ if(!reduce){try{v.currentTime=0;v.playbackRate=1;const p=v.play();if(p)p.catch(()=>{})}catch(e){}}
+ if(prev>=0){const pv=scenes[prev].v;setTimeout(()=>{if(cur!==prev)pv.pause()},1400)}
+ // precarga la siguiente
+ const nx=scenes[(i+1)%N].v;if(nx.preload!=='auto'){nx.preload='auto';nx.load()}
+ document.documentElement.style.setProperty('--acc',s.acc);
+ num.textContent=String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
+ rubro.textContent=s.rubro;
+ if(prev<0){title.innerHTML=words(s.t);lead.textContent=s.l;title.classList.remove('in');void title.offsetWidth;requestAnimationFrame(()=>title.classList.add('in'))}
+ else{
+  title.classList.remove('in');title.classList.add('out');lead.classList.add('out');
+  setTimeout(()=>{title.innerHTML=words(s.t);lead.textContent=s.l;title.classList.remove('out');void title.offsetWidth;title.classList.add('in');lead.classList.remove('out')},420);
+ }
+ chat(s);
+ clearTimeout(timer);timer=setTimeout(()=>go((cur+1)%N),DUR);
+}
+// pausa cuando la pestaña no está a la vista
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){clearTimeout(timer);hero.classList.add('paused');scenes[cur].v.pause()}
+ else{hero.classList.remove('paused');const c=cur;cur=-2;scenes.forEach(x=>x.b.classList.remove('on'));go(c)}
+});
+go(0);
+
+})();</script>
+<script src="https://agendabot-backend-bbw5.onrender.com/chat-web/widget.js" data-clave="multidigital" defer></script>
+</body>
+</html>
