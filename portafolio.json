@@ -1,11 +1,81 @@
 {
  "_nota": "Lista de ejemplos que muestran https://www.multidigital.cl/ejemplos/ y https://muestras.multidigital.cl/portafolio.html. Ver LEEME-portafolio.md.",
- "actualizado": "2026-12-15",
+ "actualizado": "2026-12-20",
  "opciones": {
   "propuestas": "rotular",
-  "maxRecientes": 6
+  "maxRecientes": 15
  },
  "recientes": [
+  {
+   "url": "elqui_turismo.html",
+   "imagen": "portafolio/demo_elqui.jpg",
+   "nombre": "Elqui Turismo EZR",
+   "rubro": "Agencia de viajes",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "buenallama.html",
+   "imagen": "portafolio/demo_buenallama.jpg",
+   "nombre": "Buenallama",
+   "rubro": "Estufas a pellet y aire acondicionado",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "bar_restaurant_tinti.html",
+   "imagen": "portafolio/demo_tinti.jpg",
+   "nombre": "Bar Restaurant Tinti",
+   "rubro": "Bar y restaurante",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "maps_arriendos.html",
+   "imagen": "portafolio/demo_maps.jpg",
+   "nombre": "MAPS Arriendos",
+   "rubro": "Arriendo vacacional",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "ubicatumovil_v3.html",
+   "imagen": "portafolio/demo_ubicatumovil.jpg",
+   "nombre": "Ubicatumovil",
+   "rubro": "Rastreo satelital GPS",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "natyjoyas.html",
+   "imagen": "portafolio/demo_natyjoyas.jpg",
+   "nombre": "NatyJoyas",
+   "rubro": "Joyas por mayor",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "cleven.html",
+   "imagen": "portafolio/demo_cleven.jpg",
+   "nombre": "CleVen",
+   "rubro": "Aseo industrial y seguridad",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "natural_boost.html",
+   "imagen": "portafolio/demo_natural_boost.jpg",
+   "nombre": "Natural Boost Chile",
+   "rubro": "Alimentos saludables",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "cp_abogados.html",
+   "imagen": "portafolio/demo_cp_abogados.jpg",
+   "nombre": "C&P Abogados",
+   "rubro": "Estudio jurídico",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "huevos_catavas.html",
+   "imagen": "portafolio/demo_catavas.jpg",
+   "nombre": "Huevos Catavas",
+   "rubro": "Distribuidora de huevos y abarrotes",
+   "tipo": "propuesta"
+  },
   {
    "url": "construcciones_cotrina.html",
    "imagen": "portafolio/demo_cotrina.jpg",
