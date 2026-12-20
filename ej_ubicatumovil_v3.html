@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ubicatumovil · Rastreo GPS y protección de personas mayores en Valdivia</title>
+<meta name="description" content="Rastreo satelital GPS para autos, camionetas, motos y flotas en Valdivia y la Región de Los Ríos. Propuesta de demostración.">
+<link rel="icon" href="ubicatumovil_logo_icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0}
+*,*::before,*::after{box-sizing:border-box}
+.page{--navy:#14284B;--turq:#1FB5D9;--acc:#2ED1C2;--bg:#F3F8FB;--ink:#11203A;--teal:#0B7F9C;font-family:'Sora',system-ui,sans-serif;color:var(--ink);background:var(--bg);width:100%;overflow-x:hidden;line-height:1.55;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+.page h1,.page h2,.page h3,.page p{margin:0}
+.page a{color:inherit;text-decoration:none}
+.page button,.page input,.page select{font-family:inherit}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding-inline:clamp(18px,4vw,40px)}
+section[id]{scroll-margin-top:84px}
+
+/* barra superior */
+.hdr:not(.on){text-shadow:0 1px 10px rgba(4,12,30,.55)}
+.hdr{position:fixed;top:0;left:0;right:0;z-index:50;height:72px;color:#fff;transition:background .25s,box-shadow .25s,color .25s}
+.hdr .in{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.hdr.on{background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);color:var(--navy);box-shadow:0 6px 24px rgba(20,40,75,.10)}
+.hdr.open:not(.on){background:rgba(14,28,56,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.3rem;letter-spacing:-.02em;min-height:48px}
+.brand img{height:44px;width:auto;display:block}
+.hdr.on .ico-w{display:none}
+.hdr:not(.on) .ico-c{display:none}
+.brand .b1{color:#fff}.brand .b2{color:#7fe3f7}
+.hdr.on .brand .b1{color:var(--navy)}.hdr.on .brand .b2{color:var(--teal)}
+.navlinks{display:flex;align-items:center;gap:6px}
+.navlinks a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;font-weight:500;font-size:.92rem;color:#fff;transition:background .2s}
+.navlinks a:hover{background:rgba(255,255,255,.16)}
+.hdr.on .navlinks a{color:var(--navy)}
+.hdr.on .navlinks a:hover{background:rgba(31,181,217,.14)}
+.navlinks a.cta{background:var(--turq);color:var(--navy);font-weight:700;margin-left:6px}
+.hdr.on .navlinks a.cta{background:var(--turq);color:var(--navy)}
+.burger{display:none;width:48px;height:48px;border:0;border-radius:14px;background:rgba(255,255,255,.14);color:inherit;cursor:pointer;align-items:center;justify-content:center}
+.hdr.on .burger{background:rgba(20,40,75,.08)}
+
+/* portada */
+.hero{position:relative;min-height:max(680px,100vh);display:flex;align-items:center;padding:104px 0 56px;overflow:hidden;color:#fff;background:#0d1b33}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.25) contrast(1.12)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,18,38,.30) 0,rgba(8,18,38,0) 190px),linear-gradient(90deg,rgba(8,18,38,.22) 0%,rgba(8,18,38,.12) 60%,rgba(8,18,38,.05) 100%)}
+.hero .wrap{position:relative;z-index:2}
+.hcard{width:50%;max-width:640px;padding:32px;border-radius:28px;background:transparent;text-shadow:0 1px 3px rgba(4,12,30,.55),0 2px 22px rgba(4,12,30,.6)}
+.greet{position:relative;padding:12px 52px 12px 16px;border-radius:16px;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);margin-bottom:20px;overflow:hidden}
+.greet b{display:block;font-size:.95rem;font-weight:700}
+.greet p{font-size:.82rem;line-height:1.45;color:rgba(255,255,255,.88);margin-top:2px}
+.greet a{display:inline-flex;align-items:center;min-height:32px;font-size:.82rem;font-weight:600;color:#8cecf9;text-decoration:underline;text-underline-offset:3px}
+.greet small{display:block;font-size:.72rem;color:rgba(255,255,255,.78);margin-top:2px}
+.greet .x{position:absolute;top:2px;right:2px;width:44px;height:44px;border:0;background:transparent;color:#fff;font-size:1.4rem;cursor:pointer;border-radius:12px}
+.greet .x:hover{background:rgba(255,255,255,.12)}
+.greet .bar{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#1FB5D9,#2ED1C2);transition:width 1s linear}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;letter-spacing:.02em;color:#c9f4fb;margin-bottom:12px}
+.hcard h1{font-size:clamp(2.1rem,5.2vw,3.4rem);line-height:1.08;font-weight:800;letter-spacing:-.03em}
+.grad{background:linear-gradient(90deg,#1FB5D9,#2ED1C2);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}
+.hcard p.lead{margin-top:14px;font-size:1.05rem;color:rgba(255,255,255,.92);max-width:46ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:999px;border:0;font-weight:700;font-size:.98rem;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s;text-shadow:none}
+.btn.pri{background:var(--turq);color:var(--navy);box-shadow:0 10px 26px rgba(31,181,217,.38)}
+.btn.pri:hover{transform:translateY(-1px);box-shadow:0 14px 32px rgba(31,181,217,.48)}
+.btn.gho{background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn.gho:hover{background:rgba(255,255,255,.2)}
+.btn.lin{background:#fff;color:var(--navy);border:1px solid rgba(20,40,75,.16);box-shadow:0 6px 18px rgba(20,40,75,.08)}
+.btn.lin:hover{border-color:var(--turq)}
+.btn.full{width:100%}
+
+/* bloques */
+.sec{position:relative;padding:clamp(56px,8vw,96px) 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.badge{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:999px;background:rgba(31,181,217,.14);color:#0B6F8A;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:none}
+.h2{font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.15;font-weight:800;letter-spacing:-.025em;margin-top:10px}
+.sub{margin-top:12px;max-width:60ch;color:#3b4d6b;font-size:1.02rem}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:.5}
+.glass{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.95);border-radius:24px;box-shadow:0 12px 34px rgba(20,40,75,.09)}
+.img-r{display:block;width:100%;object-fit:cover;border-radius:18px}
+
+/* servicios */
+.sgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;margin-top:36px}
+.svc{display:flex;flex-direction:column;gap:14px;padding:14px 14px 22px}
+.svc .txt{padding:0 8px;display:flex;flex-direction:column;gap:8px;flex:1}
+.svc h3{font-size:1.15rem;font-weight:700;letter-spacing:-.01em}
+.svc p{color:#3b4d6b;font-size:.95rem}
+.svc .btn{align-self:flex-start;margin:6px 8px 0;min-height:44px;padding:0 20px}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s2{grid-column:span 2}
+.svc .ph{aspect-ratio:16/10;height:auto}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo .img-r{aspect-ratio:16/11}
+
+/* simulador */
+.simbox{position:relative;margin-top:36px;padding:clamp(18px,3vw,32px);border-radius:32px;background:linear-gradient(150deg,#14284B 0%,#10213f 60%,#0c4a63 130%);color:#fff;overflow:hidden;box-shadow:0 26px 60px rgba(20,40,75,.28)}
+.simbox::before{content:'';position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(46,209,194,.28);box-shadow:0 0 0 60px rgba(31,181,217,.05),0 0 0 120px rgba(31,181,217,.04);pointer-events:none}
+.simgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start}
+.dk{background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:22px}
+.dk h3{font-size:.92rem;font-weight:700;letter-spacing:.02em;color:#bdeefa;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:46px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;font-weight:600;font-size:.9rem;cursor:pointer;transition:background .15s,border-color .15s}
+.chip:hover{border-color:#7fe3f7}
+.chip.is-on{background:var(--turq);border-color:var(--turq);color:var(--navy)}
+.qtyrow{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.qtyrow output{font-size:2rem;font-weight:800;color:#7fe3f7;letter-spacing:-.02em}
+.page input[type=range]{width:100%;height:44px;accent-color:#1FB5D9;cursor:pointer;margin:0}
+.scale{display:flex;justify-content:space-between;font-size:.74rem;color:rgba(255,255,255,.75)}
+.tgl{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:50px;padding:6px 8px 6px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#fff;font-weight:500;font-size:.92rem;cursor:pointer;text-align:left}
+.tgl .sw{position:relative;flex:none;width:48px;height:28px;border-radius:999px;background:rgba(255,255,255,.22);transition:background .2s}
+.tgl .sw::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .2s}
+.tgl.is-on{border-color:rgba(46,209,194,.6);background:rgba(31,181,217,.14)}
+.tgl.is-on .sw{background:var(--turq)}
+.tgl.is-on .sw::after{transform:translateX(20px)}
+.tgls{display:grid;gap:10px}
+.stack{display:flex;flex-direction:column;gap:18px}
+.mapcard{padding:10px}
+.mapcard svg{display:block;width:100%;height:auto;border-radius:16px}
+.maplbl{display:flex;justify-content:space-between;gap:8px;font-size:.74rem;color:rgba(255,255,255,.78);padding:8px 6px 0}
+.sumhead{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pill{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.12);font-size:.82rem;font-weight:600}
+.fl{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.fl li{display:flex;gap:10px;align-items:center;font-size:.92rem}
+.fl svg{flex:none;color:var(--acc)}
+.rec{margin-top:16px;padding:16px;border-radius:18px;background:linear-gradient(135deg,rgba(31,181,217,.28),rgba(46,209,194,.2));border:1px solid rgba(127,227,247,.4)}
+.rec small{display:block;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:#bdeefa;font-weight:700}
+.rec strong{display:block;font-size:1.45rem;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+.rec span{font-size:.9rem;color:rgba(255,255,255,.9)}
+.note{margin-top:12px;font-size:.8rem;color:rgba(255,255,255,.82)}
+
+/* consulta */
+.consulta{margin-top:28px;padding:clamp(20px,3vw,34px)}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font-size:.82rem;font-weight:600;color:#26385a}
+.fld input,.fld select{min-height:50px;padding:0 14px;border-radius:14px;border:1px solid rgba(20,40,75,.18);background:rgba(255,255,255,.9);font-size:.95rem;color:var(--ink);width:100%}
+.fld input:focus,.fld select:focus{outline:2px solid var(--turq);outline-offset:1px}
+.fmeta{margin-top:16px;font-size:.88rem;color:#3b4d6b}
+.err{margin-top:12px;font-size:.88rem;font-weight:600;color:#14284B;background:rgba(31,181,217,.16);padding:10px 14px;border-radius:12px}
+.fact{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:20px}
+
+/* planes */
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px;align-items:stretch}
+.plan{display:flex;flex-direction:column;gap:14px;padding:28px 26px}
+.plan.hi{background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(220,246,251,.92));border-color:rgba(31,181,217,.55);box-shadow:0 18px 44px rgba(31,181,217,.2)}
+.plan .ic{width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:rgba(31,181,217,.15);color:var(--teal)}
+.plan h3{font-size:1.3rem;font-weight:800;letter-spacing:-.02em}
+.plan .for{color:#3b4d6b;font-size:.94rem}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;flex:1}
+.plan li{display:flex;gap:10px;font-size:.94rem;align-items:flex-start}
+.plan li svg{flex:none;margin-top:3px;color:var(--teal)}
+
+/* beneficios */
+.benef{position:relative;border-radius:32px;overflow:hidden;color:#fff;background-image:linear-gradient(180deg,rgba(10,24,52,.42),rgba(10,24,52,.72)),url(ubicatumovil_satelite.jpg);background-size:cover;background-position:center;padding:clamp(32px,6vw,72px);box-shadow:0 24px 56px rgba(20,40,75,.22)}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.bit{padding:22px;border-radius:22px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.22);text-shadow:0 2px 12px rgba(4,12,30,.4)}
+.bit .ic{width:46px;height:46px;border-radius:15px;background:rgba(31,181,217,.28);display:flex;align-items:center;justify-content:center;color:#a5f0fb;margin-bottom:12px}
+.bit h3{font-size:1.1rem;font-weight:700}
+.bit p{margin-top:6px;font-size:.92rem;color:rgba(255,255,255,.92)}
+
+/* nosotros */
+.ngrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.nimg{position:relative;padding-bottom:36px}
+.nimg .main{aspect-ratio:4/3;border-radius:28px;box-shadow:0 22px 50px rgba(20,40,75,.18)}
+.nimg .sec2{position:absolute;right:-8px;bottom:0;width:46%;aspect-ratio:4/3;border-radius:22px;border:6px solid var(--bg);box-shadow:0 16px 36px rgba(20,40,75,.22);object-fit:cover}
+.ntxt p{margin-top:14px;color:#3b4d6b}
+.ntxt .ex{margin-top:16px;font-size:.84rem;color:#4b5e7c;padding:12px 14px;border-radius:14px;background:rgba(31,181,217,.1)}
+
+/* resenas */
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.rev{padding:24px;display:flex;flex-direction:column;gap:12px;border:1px dashed rgba(20,40,75,.28);background:rgba(255,255,255,.55)}
+.stars{display:flex;gap:3px;color:#9fb4c8}
+.sk{height:10px;border-radius:6px;background:rgba(20,40,75,.1)}
+.rev small{font-size:.8rem;color:#4b5e7c}
+
+/* contacto */
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:32px;align-items:stretch}
+.ci{padding:24px;display:grid;gap:16px;align-content:start}
+.crow{display:flex;gap:14px;align-items:flex-start}
+.crow .ic{flex:none;width:44px;height:44px;border-radius:14px;background:rgba(31,181,217,.15);color:var(--teal);display:flex;align-items:center;justify-content:center}
+.crow b{display:block;font-size:.92rem}
+.crow span{display:block;font-size:.92rem;color:#3b4d6b}
+.cmap{padding:10px}
+.cmap svg{display:block;width:100%;height:100%;min-height:260px;border-radius:16px}
+
+/* pie */
+.foot{background:var(--navy);color:#dbe6f5;padding:44px 0 30px}
+.foot .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.foot .lg{display:inline-flex;background:#fff;border-radius:16px;padding:8px 14px}
+.foot .lg img{height:56px;width:auto;display:block}
+.foot nav{display:flex;flex-wrap:wrap;gap:4px}
+.foot nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;font-size:.92rem}
+.foot nav a:hover{background:rgba(255,255,255,.1)}
+.foot .cp{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:.85rem;color:#a8bad6}
+
+@media (max-width:960px){
+  .burger{display:inline-flex}
+  .navlinks{display:none;position:absolute;top:76px;left:12px;right:12px;flex-direction:column;align-items:stretch;gap:2px;padding:10px;border-radius:22px;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 18px 44px rgba(20,40,75,.28)}
+  .navlinks.open{display:flex}
+  .hdr .navlinks a,.hdr.on .navlinks a{color:var(--navy);min-height:50px;font-size:1rem;padding:0 16px}
+  .hdr .navlinks a:hover{background:rgba(31,181,217,.12)}
+  .hdr .navlinks a.cta,.hdr.on .navlinks a.cta{margin:6px 0 0;justify-content:center;background:var(--turq)}
+  .hcard{width:70%}
+  .simgrid{grid-template-columns:1fr}
+  .s3,.s4,.s2{grid-column:span 6}
+  .pgrid,.bgrid,.rgrid{grid-template-columns:1fr}
+  .ngrid,.cgrid{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .hcard{width:100%;max-width:none;padding:28px}
+  .hero{align-items:flex-end;padding-bottom:28px}
+  .fgrid{grid-template-columns:1fr}
+  .duo{grid-template-columns:1fr 1fr}
+  .btns .btn{flex:1 1 100%}
+  .nimg .sec2{right:0}
+}
+@media (max-width:420px){
+  .brand{font-size:1.15rem}
+  .hcard{padding:28px 22px}
+}
+@media (prefers-reduced-motion:reduce){
+  .page{scroll-behavior:auto}
+  .btn,.hdr,.greet .bar,.tgl .sw,.tgl .sw::after{transition:none}
+}
+
+.err[hidden]{display:none}
+
+.s6{grid-column:span 6}.svmay{flex-direction:row;align-items:center;gap:22px}.svmay .img-r{width:min(260px,34%);aspect-ratio:4/3;flex:none}.svmay .btn{margin:6px 8px 0 0;flex:none}
+@media (max-width:760px){.svmay{flex-direction:column;align-items:stretch}.svmay .img-r{width:100%}}
+
+/* v3: elegir servicio */
+.vista[hidden]{display:none}
+.choose{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
+.opt{display:flex;flex-direction:column;gap:14px;padding:14px 14px 20px;text-align:left;cursor:pointer;font:inherit;color:inherit;border:2px solid transparent;transition:transform .15s,border-color .2s,box-shadow .2s}
+.opt:hover{transform:translateY(-3px)}
+.opt.on{border-color:var(--turq);box-shadow:0 16px 40px rgba(31,181,217,.28)}
+.opt .img-r{aspect-ratio:16/9;height:auto}
+.opt .ot{display:flex;flex-direction:column;gap:6px;padding:0 8px}
+.opt .ot b{font-size:1.2rem;letter-spacing:-.01em}
+.opt .ot span{color:#3b4d6b;font-size:.96rem}
+.opt .go{margin:2px 8px 0;font-weight:700;color:var(--teal);display:inline-flex;gap:8px}
+.opt.on .go i{transform:rotate(180deg);display:inline-block}
+@media (max-width:760px){.choose{grid-template-columns:1fr}}
+/* personas mayores */
+.mgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.mimgs{display:grid;gap:14px}
+.mimgs .img-r{aspect-ratio:16/10;height:auto;box-shadow:0 14px 36px rgba(20,40,75,.16)}
+.mtxt p{margin-top:14px;color:#3b4d6b}
+.mtxt .btns{margin-top:22px}
+.mcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.mc{padding:22px;display:flex;flex-direction:column;gap:10px}
+.mc h3{font-size:1.08rem;font-weight:700;letter-spacing:-.01em}
+.mc p{color:#3b4d6b;font-size:.95rem}
+.mic{width:48px;height:48px;border-radius:14px;background:rgba(31,181,217,.14);color:var(--teal);display:grid;place-items:center}
+.mcase{margin-top:22px;padding:clamp(18px,3vw,28px);border-radius:24px;background:linear-gradient(150deg,#14284B,#0c4a63);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.mcase h3{font-size:1.05rem;font-weight:700;color:#bdeefa}
+.mcase p{margin-top:6px;font-size:.95rem;color:#e6f6fb}
+@media (max-width:960px){.mgrid{grid-template-columns:1fr}.mcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.mcards,.mcase{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+
+<div class="page">
+
+<!-- 1 · barra superior -->
+<header class="hdr" id="hdr">
+  <div class="wrap in">
+    <a class="brand" href="#inicio" aria-label="Ubicatumovil, ir al inicio">
+      <img class="ico-w" src="ubicatumovil_logo_icono_blanco.png" alt="">
+      <img class="ico-c" src="ubicatumovil_logo_icono.png" alt="">
+      <span><span class="b1">ubica</span><span class="b2">tumovil</span></span>
+    </a>
+    <nav class="navlinks" id="nav" aria-label="Menú principal">
+      <a href="#servicios">Rastreo vehicular</a>
+      <a href="#simulador">Elige tu plan</a>
+      <a href="#mayores">Personas mayores</a>
+      <a href="ubicatumovil_admin.html">Admin</a>
+      <a class="cta" href="#contacto">Cotiza</a>
+    </nav>
+    <button class="burger" type="button" aria-label="Abrir o cerrar el menú" id="burger" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </button>
+  </div>
+</header>
+
+<main id="inicio">
+<!-- 2 · portada -->
+<section class="hero" aria-labelledby="t-hero">
+  <video id="hero-video" src="ubicatumovil_video1.mp4" poster="ubicatumovil_hero.jpg" muted autoplay playsinline preload="auto" aria-hidden="true"></video>
+  <div class="shade"></div>
+  <div class="wrap">
+    <div class="hcard">
+      <!-- 3 · saludo -->
+      <div class="greet" id="greet" role="status">
+        <b>Preparado para Carlos, Ubicatumovil</b>
+        <p>Armamos esta muestra pensando en Ubicatumovil: rastreo satelital GPS para autos y flotas, y protección para personas mayores.</p>
+        <a href="#elige">Elige un servicio ↓</a>
+        <small>Este mensaje se cierra en <span id="secs">20</span> s</small>
+        <button class="x" id="gx" type="button" aria-label="Cerrar mensaje">×</button>
+        <div class="bar" id="bar" style="width:100%"></div>
+      </div>
+      <div class="tag">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.6"></circle></svg>
+        Valdivia y la Región de Los Ríos
+      </div>
+      <h1 id="t-hero">Siempre sabrás <span class="grad">dónde están</span> los tuyos</h1>
+      <p class="lead">Rastreo satelital GPS para tu auto, tu moto o tu flota, y protección para las personas mayores de tu familia. Elige lo que necesitas.</p>
+      <div class="btns">
+        <a class="btn pri" href="#servicios">Rastreo para vehículos</a>
+        <a class="btn gho" href="#mayores">Personas mayores</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2b · elige un servicio -->
+<section class="sec" id="elige" aria-labelledby="t-elige" style="padding-bottom:clamp(24px,4vw,40px)">
+  <div class="wrap">
+    <span class="eyebrow">Nuestros servicios <span class="badge">Ejemplo</span></span>
+    <h2 class="h2" id="t-elige">¿Qué quieres cuidar?</h2>
+    <p class="sub">Toca una opción para ver el detalle. Servicios de ejemplo, sin precios: los ajustamos a lo que Ubicatumovil ofrece realmente.</p>
+    <div class="choose">
+      <button type="button" class="glass opt" data-vista="gps" aria-expanded="false" aria-controls="vista-gps">
+        <img class="img-r" src="ubicatumovil_rastreo_autos.jpg" alt="SUV azul con un pin de ubicación sobre el vehículo" style="object-position:center 55%">
+        <span class="ot"><b>Rastreo para vehículos</b><span>Autos, camionetas, motos y flotas: mira dónde están, con app y panel web.</span></span>
+        <span class="go">Ver servicio <i aria-hidden="true">↓</i></span>
+      </button>
+      <button type="button" class="glass opt" data-vista="mayores" aria-expanded="false" aria-controls="vista-mayores">
+        <img class="img-r" src="ubicatumovil_mayores_1.jpg" alt="Una mujer mayor mira su celular acompañada de su hija" style="object-position:center 30%">
+        <span class="ot"><b>Protección para personas mayores</b><span>Autonomía para ellos, tranquilidad para su familia: llamadas, botón de ayuda y aviso a la familia.</span></span>
+        <span class="go">Ver servicio <i aria-hidden="true">↓</i></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="vista" id="vista-gps" hidden>
+<!-- 4 · servicios -->
+<section class="sec" id="servicios" aria-labelledby="t-serv">
+  <div class="blob" style="width:380px;height:380px;background:#BDEBF6;left:-140px;top:40px"></div>
+  <div class="wrap" style="position:relative">
+    <span class="eyebrow">Servicios <span class="badge">Ejemplo</span></span>
+    <h2 class="h2" id="t-serv">Rastreo para cada tipo de vehículo</h2>
+    <p class="sub">Servicios de ejemplo, sin precios: los ajustamos a lo que Ubicatumovil ofrece realmente.</p>
+    <div class="sgrid">
+      <article class="glass svc s3">
+        <img class="img-r ph" src="ubicatumovil_rastreo_autos.jpg" alt="SUV azul con un pin de ubicación sobre el vehículo" style="object-position:center 55%">
+        <div class="txt"><h3>Rastreo para autos y camionetas</h3><p>Mira dónde está tu vehículo en cualquier momento y recibe aviso si algo no cuadra.</p></div>
+        <a class="btn pri" href="#simulador">Cotizar</a>
+      </article>
+      <article class="glass svc s3">
+        <img class="img-r ph" src="ubicatumovil_flotas.jpg" alt="Flota de autos y camionetas estacionados, cada uno con su pin de ubicación">
+        <div class="txt"><h3>Flotas y empresas</h3><p>Todos tus vehículos en un solo panel, con reportes de recorridos para ordenar la operación.</p></div>
+        <a class="btn pri" href="#simulador">Cotizar</a>
+      </article>
+      <article class="glass svc s4">
+        <div class="duo">
+          <img class="img-r" src="ubicatumovil_app.jpg" alt="Mano sosteniendo un celular que muestra un mapa con la ubicación de un auto" style="object-position:35% center">
+          <img class="img-r" src="ubicatumovil_panel.jpg" alt="Computador portátil y celular mostrando el panel de mapa de rastreo">
+        </div>
+        <div class="txt"><h3>App en tu celular y panel web</h3><p>Revisa tus vehículos desde el celular cuando andas en la calle, o desde el computador cuando necesitas ver el detalle.</p></div>
+        <a class="btn pri" href="#simulador">Cotizar</a>
+      </article>
+      <article class="glass svc s2">
+        <img class="img-r ph" src="ubicatumovil_central.jpg" alt="Sala de monitoreo con pantallas de mapas" style="object-position:60% center">
+        <div class="txt"><h3>Alertas y monitoreo</h3><p>Avisos de movimiento y velocidad para que no estés pendiente todo el día.</p></div>
+        <a class="btn pri" href="#simulador">Cotizar</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<!-- 7 · herramienta: simulador + consulta -->
+<section class="sec" id="rescate" aria-labelledby="t-resc" style="padding-top:clamp(24px,4vw,40px);padding-bottom:clamp(24px,4vw,40px)">
+  <div class="wrap">
+    <div style="border-radius:32px;padding:clamp(24px,4vw,44px);color:#fff;background:linear-gradient(135deg,#14284B 0%,#10213f 55%,#0c4a63 130%);box-shadow:0 26px 60px rgba(20,40,75,.22)">
+      <span class="eyebrow" style="color:#2ED1C2">Kit de rescate de equipos</span>
+      <h2 id="t-resc" style="margin:10px 0 12px;color:#fff;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.15">No botes tu inversión</h2>
+      <p style="max-width:62ch;margin:0 0 10px">¿Tienes equipos GPS de tu flota instalados y sin servicio? Los homologamos y los conectamos a nuestra plataforma, para que tengas el mejor servicio que hayas imaginado.</p>
+      <p style="max-width:62ch;margin:0 0 22px;font-weight:700">Sin comprar equipos nuevos y sin contratos forzosos.</p>
+      <a class="btn pri" href="#contacto">Quiero rescatar mis equipos</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="simulador" aria-labelledby="t-sim" style="padding-top:clamp(24px,4vw,40px)">
+  <div class="wrap">
+    <span class="eyebrow">Herramienta <span class="badge">Ejemplo</span></span>
+    <h2 class="h2" id="t-sim">Elige tu plan de rastreo</h2>
+    <p class="sub">Cuéntanos qué vehículos quieres proteger y qué funciones te importan. Te mostramos qué plan encaja mejor.</p>
+
+    <div class="simbox">
+      <div class="simgrid">
+        <div class="stack">
+          <div class="dk">
+            <h3 id="l-tipo">1 · Tipo de vehículo</h3>
+            <div class="chips" id="chips" role="group" aria-labelledby="l-tipo"></div>
+          </div>
+          <div class="dk">
+            <h3>2 · Cantidad de vehículos</h3>
+            <div class="qtyrow"><label for="qty" style="font-size:.9rem;color:#dff6fb">Desliza para elegir</label><output for="qty" id="qtyout">3</output></div>
+            <input id="qty" type="range" min="1" max="50" step="1" value="3">
+            <div class="scale"><span>1</span><span>25</span><span>50</span></div>
+          </div>
+          <div class="dk">
+            <h3 id="l-feat">3 · Funciones que te importan</h3>
+            <div class="tgls" id="tgls" role="group" aria-labelledby="l-feat"></div>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="dk mapcard">
+            <svg id="mapsim" viewBox="0 0 480 330" role="img" aria-label="Mapa estilizado de Valdivia con un pin que se mueve por una ruta junto al río">
+              <rect width="480" height="330" fill="#E6F1F7"></rect>
+              <g fill="#D4F0E8"><ellipse cx="70" cy="70" rx="48" ry="30"></ellipse><ellipse cx="410" cy="250" rx="52" ry="34"></ellipse><ellipse cx="190" cy="40" rx="34" ry="20"></ellipse></g>
+              <g fill="#DAE8F0"><rect x="20" y="130" width="52" height="34" rx="6"></rect><rect x="84" y="140" width="42" height="26" rx="6"></rect><rect x="120" y="226" width="60" height="38" rx="6"></rect><rect x="200" y="262" width="52" height="34" rx="6"></rect><rect x="300" y="250" width="56" height="36" rx="6"></rect><rect x="360" y="170" width="46" height="34" rx="6"></rect><rect x="330" y="30" width="60" height="30" rx="6"></rect><rect x="230" y="60" width="50" height="26" rx="6"></rect><rect x="30" y="230" width="60" height="40" rx="6"></rect></g>
+              <path d="M-20 235 C90 240 150 160 260 135 S420 85 500 25" fill="none" stroke="#BFE6F2" stroke-width="52" stroke-linecap="round"></path>
+              <path d="M-20 235 C90 240 150 160 260 135 S420 85 500 25" fill="none" stroke="#A6DBEC" stroke-width="2" stroke-dasharray="4 10" opacity=".7"></path>
+              <g stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"><path d="M0 120 L130 90 L250 50"></path><path d="M60 330 L120 250"></path><path d="M160 330 L230 240 L300 210"></path><path d="M360 330 L400 220 L480 170"></path><path d="M290 70 L330 188" stroke-width="9" stroke="#fff"></path></g>
+              <path id="route-sim" d="M20 298 C110 292 175 222 272 195 S410 140 470 100" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"></path>
+              <path d="M20 298 C110 292 175 222 272 195 S410 140 470 100" fill="none" stroke="#1FB5D9" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"></path>
+              <text x="40" y="320" font-size="10" fill="#4b6a85" font-family="Sora,sans-serif" font-weight="600">Costanera</text>
+              <text x="190" y="150" font-size="10" fill="#4d8aa3" font-family="Sora,sans-serif" font-weight="600" transform="rotate(-22 190 150)">Río Calle-Calle</text>
+              <g>
+                <animateMotion dur="14s" repeatCount="indefinite" path="M20 298 C110 292 175 222 272 195 S410 140 470 100" rotate="0"></animateMotion>
+                <circle r="10" fill="#1FB5D9" opacity=".35"><animate attributeName="r" values="10;26;10" dur="2s" repeatCount="indefinite"></animate><animate attributeName="opacity" values=".45;0;.45" dur="2s" repeatCount="indefinite"></animate></circle>
+                <circle r="9" fill="#14284B" stroke="#fff" stroke-width="3"></circle>
+                <circle r="3.5" fill="#2ED1C2"></circle>
+              </g>
+            </svg>
+            <div class="maplbl"><span>Mapa estilizado de Valdivia · referencial</span><span>Ubicación en tiempo real</span></div>
+          </div>
+
+          <div class="dk">
+            <h3>Tu resumen</h3>
+            <div class="sumhead"><span class="pill" id="pill-tipo"></span><span class="pill" id="pill-qty"></span></div>
+            <ul class="fl" id="fl"></ul>
+            <div id="nofeat"><p style="font-size:.92rem;color:rgba(255,255,255,.85)">Aún no elegiste funciones. Activa las que te importan.</p></div>
+            <div class="rec">
+              <small>Plan recomendado</small>
+              <strong id="planName"></strong>
+              <span id="planDesc"></span>
+            </div>
+            <p class="note">Recomendación referencial: se confirma al conversar contigo</p>
+            <div class="btns"><a class="btn pri full" href="#consulta" id="simcta">Pedir cotización con estos datos</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass consulta" id="consulta" role="form" aria-labelledby="t-cons">
+      <span class="eyebrow">Tu consulta</span>
+      <h3 class="h2" id="t-cons" style="font-size:clamp(1.4rem,2.6vw,1.9rem)">Cuéntanos qué necesitas</h3>
+      <div class="fgrid">
+        <div class="fld"><label for="f-nombre">Tu nombre</label><input id="f-nombre" type="text" autocomplete="name" placeholder="Ej.: Camila Soto"></div>
+        <div class="fld"><label for="f-empresa">Empresa o rubro</label><input id="f-empresa" type="text" placeholder="Ej.: transporte de carga"></div>
+        <div class="fld"><label for="f-comuna">Comuna</label><input id="f-comuna" type="text" placeholder="Ej.: Valdivia"></div>
+        <div class="fld"><label for="f-tipo">Tipo de vehículo</label>
+          <select id="f-tipo">
+            <option value="auto">Auto o camioneta</option><option value="moto">Moto</option><option value="camion">Camión</option><option value="maquinaria">Maquinaria</option>
+          </select></div>
+        <div class="fld"><label for="f-cant">Cantidad de vehículos</label>
+          <select id="f-cant">
+            <option value="1">1</option><option value="2 a 5">2 a 5</option><option value="6 a 20">6 a 20</option><option value="Más de 20">Más de 20</option>
+          </select></div>
+        <div class="fld"><label for="f-cuando">Cuándo lo necesitas</label>
+          <select id="f-cuando">
+            <option value="Esta semana">Esta semana</option><option value="Este mes">Este mes</option><option value="Sin apuro">Sin apuro</option>
+          </select></div>
+      </div>
+      <p class="fmeta" id="meta"></p>
+      <p class="err" id="err" role="alert" hidden></p>
+      <div class="fact">
+        <button class="btn pri" id="send" type="button">Enviar consulta por WhatsApp</button>
+        <span style="font-size:.85rem;color:#4b5e7c">Se abre WhatsApp con el detalle ya escrito.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · planes -->
+<section class="sec" id="planes" aria-labelledby="t-planes" style="padding-top:clamp(24px,4vw,40px)">
+  <div class="wrap">
+    <span class="eyebrow">Planes <span class="badge">Ejemplo</span></span>
+    <h2 class="h2" id="t-planes">Un plan para cada necesidad</h2>
+    <p class="sub">Sin precios por ahora: se definen al conversar contigo.</p>
+    <div class="pgrid">
+      <article class="glass plan">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16l1.5-5.2A2 2 0 0 1 8.4 9.4h7.2a2 2 0 0 1 1.9 1.4L19 16"></path><rect x="3.5" y="16" width="17" height="4" rx="1.5"></rect><circle cx="7.5" cy="18" r=".6"></circle><circle cx="16.5" cy="18" r=".6"></circle><path d="M12 3v3"></path></svg></div>
+        <h3>Plan Personal</h3>
+        <p class="for">Para un vehículo.</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"></path></svg>Ubicación en tiempo real desde el celular</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"></path></svg>Aviso de movimiento</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"></path></svg>Historial de recorridos</li>
+        </ul>
+        <a class="btn lin" href="#consulta" data-plan="Plan Personal" data-cant="1">Cotizar este plan</a>
+      </article>
+      <article class="glass plan hi">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="9" width="8" height="6" rx="1.5"></rect><rect x="13.5" y="9" width="8" height="6" rx="1.5"></rect><path d="M6.5 5.5h0M17.5 5.5h0M6.5 18.5h0M17.5 18.5h0" stroke-width="3"></path></svg></div>
+        <h3>Plan Flota</h3>
+        <p class="for">Varios vehículos con reportes.</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"></path></svg>Todos tus vehículos en un panel web</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"></path></svg>Reportes de recorridos</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"></path></svg>Alertas de velocidad y zonas seguras</li>
+        </ul>
+        <a class="btn pri" href="#consulta" data-plan="Plan Flota" data-cant="2 a 5">Cotizar este plan</a>
+      </article>
+      <article class="glass plan">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v5.5c0 4.4-3.2 8-8 9.5-4.8-1.5-8-5.1-8-9.5V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></div>
+        <h3>Plan Empresa</h3>
+        <p class="for">Flota grande con monitoreo.</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"></path></svg>Monitoreo de tu flota</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"></path></svg>Soporte prioritario</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"></path></svg>Reportes y alertas a la medida</li>
+        </ul>
+        <a class="btn lin" href="#consulta" data-plan="Plan Empresa" data-cant="Más de 20">Cotizar este plan</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · beneficios -->
+<section style="padding:0 0 clamp(56px,8vw,96px)" aria-labelledby="t-ben">
+  <div class="wrap">
+    <div class="benef">
+      <span class="eyebrow" style="color:#a5f0fb">Tranquilidad satelital</span>
+      <h2 class="h2" id="t-ben" style="color:#fff;text-shadow:0 2px 14px rgba(4,12,30,.4)">Tu vehículo a la vista, estés donde estés</h2>
+      <div class="bgrid">
+        <div class="bit"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.6"></circle></svg></div><h3>Ubicación en tiempo real</h3><p>Mira en el mapa dónde está tu vehículo ahora mismo, desde el celular o el panel web.</p></div>
+        <div class="bit"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20.5a2 2 0 0 0 4 0"></path></svg></div><h3>Alertas de movimiento y velocidad</h3><p>Recibe un aviso cuando el vehículo se mueve o supera la velocidad que definiste.</p></div>
+        <div class="bit"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.2"></circle><circle cx="18" cy="6" r="2.2"></circle><path d="M8 18h6.5a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7H16"></path></svg></div><h3>Historial de recorridos</h3><p>Revisa por dónde anduvo, a qué hora y cuánto tiempo estuvo detenido.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- 8 · nosotros -->
+<section class="sec" id="nosotros" aria-labelledby="t-nos" style="padding-top:0">
+  <div class="wrap">
+    <div class="ngrid">
+      <div class="nimg">
+        <img class="img-r main" src="ubicatumovil_cliente.jpg" alt="Hombre sonriente hablando por celular junto a su auto">
+        <img class="sec2" src="ubicatumovil_conductor.jpg" alt="Manos en el volante mirando la costanera de Valdivia">
+      </div>
+      <div class="ntxt">
+        <span class="eyebrow">Nosotros <span class="badge">Ejemplo</span></span>
+        <h2 class="h2" id="t-nos">Somos Ubicatumovil: rastreo satelital GPS desde Valdivia</h2>
+        <p>Ayudamos a personas y empresas de Valdivia y la Región de Los Ríos a saber dónde están sus vehículos, con tecnología satelital y atención cercana.</p>
+        <p>Nos importa que andes tranquilo: que puedas mirar tu auto, tu moto o tu flota desde el celular y que, si algo pasa, te enteres a tiempo.</p>
+        <p class="ex">Texto de ejemplo: lo ajustamos con tu historia, años de experiencia y cobertura reales.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 10 · contacto -->
+<section class="sec" id="contacto" aria-labelledby="t-con" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">Contacto <span class="badge">Ejemplo</span></span>
+    <h2 class="h2" id="t-con">Hablemos de tu vehículo</h2>
+    <div class="cgrid">
+      <div class="glass ci">
+        <div class="crow"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M4 7l8 6 8-6"></path></svg></div><div><b>Correo</b><span>contacto@ejemplo.cl · Ejemplo: se reemplaza por el correo real de Ubicatumovil</span></div></div>
+        <div class="crow"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></div><div><b>Horario · Ejemplo</b><span>Lunes a viernes de 9:00 a 18:00. Monitoreo y alertas las 24 horas.</span></div></div>
+        <div class="crow"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.6"></circle></svg></div><div><b>Dónde estamos</b><span>Valdivia, Región de Los Ríos.</span></div></div>
+        <div class="crow"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"></path></svg></div><div><b>Redes</b><span>Sin redes publicadas por ahora.</span></div></div>
+      </div>
+      <div class="glass cmap">
+        <svg viewBox="0 0 480 330" role="img" aria-label="Mapa estilizado de Valdivia con un pin de ubicación junto al río" preserveAspectRatio="xMidYMid slice">
+          <rect width="480" height="330" fill="#E6F1F7"></rect>
+          <g fill="#D4F0E8"><ellipse cx="70" cy="70" rx="48" ry="30"></ellipse><ellipse cx="410" cy="250" rx="52" ry="34"></ellipse><ellipse cx="190" cy="40" rx="34" ry="20"></ellipse></g>
+          <g fill="#DAE8F0"><rect x="20" y="130" width="52" height="34" rx="6"></rect><rect x="84" y="140" width="42" height="26" rx="6"></rect><rect x="120" y="226" width="60" height="38" rx="6"></rect><rect x="200" y="262" width="52" height="34" rx="6"></rect><rect x="300" y="250" width="56" height="36" rx="6"></rect><rect x="360" y="170" width="46" height="34" rx="6"></rect><rect x="330" y="30" width="60" height="30" rx="6"></rect><rect x="230" y="60" width="50" height="26" rx="6"></rect></g>
+          <path d="M-20 235 C90 240 150 160 260 135 S420 85 500 25" fill="none" stroke="#BFE6F2" stroke-width="52" stroke-linecap="round"></path>
+          <g stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"><path d="M0 120 L130 90 L250 50"></path><path d="M60 330 L120 250"></path><path d="M160 330 L230 240 L300 210"></path><path d="M360 330 L400 220 L480 170"></path><path d="M290 70 L330 188" stroke-width="9"></path></g>
+          <path d="M20 298 C110 292 175 222 272 195 S410 140 470 100" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"></path>
+          <g transform="translate(250 188)"><circle r="26" fill="#1FB5D9" opacity=".25"></circle><circle r="15" fill="#1FB5D9" opacity=".3"></circle><path d="M0 -30c-11 0-19 8-19 18 0 13 19 30 19 30s19-17 19-30c0-10-8-18-19-18z" fill="#14284B"></path><circle cy="-12" r="7" fill="#2ED1C2"></circle></g>
+          <text x="20" y="318" font-size="11" fill="#4b6a85" font-family="Sora,sans-serif" font-weight="600">Valdivia · Región de Los Ríos</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="vista" id="vista-mayores" hidden>
+<!-- 4b · personas mayores -->
+<section class="sec" id="mayores" aria-labelledby="t-may" style="padding-top:clamp(24px,4vw,40px)">
+  <div class="wrap">
+    <div class="mgrid">
+      <div class="mtxt">
+        <span class="eyebrow">Personas mayores <span class="badge">Ejemplo</span></span>
+        <h2 class="h2" id="t-may">Autonomía para ellos, tranquilidad para su familia</h2>
+        <p>Cuidado, contención y acompañamiento las 24 horas, todos los días. Más que emergencias: alguien que llama, escucha y acompaña.</p>
+        <p class="sub" style="margin-top:10px">Servicio de ejemplo, sin precios: lo ajustamos a lo que Ubicatumovil ofrece realmente.</p>
+        <div class="btns"><a class="btn pri" href="#cuidado">Armar mi plan de cuidado</a></div>
+      </div>
+      <div class="mimgs">
+        <img class="img-r" src="ubicatumovil_mayores_1.jpg" alt="Una mujer mayor mira su celular acompañada de su hija, en la mesa de su casa" style="object-position:center 30%">
+        <img class="img-r" src="ubicatumovil_mayores_2.jpg" alt="Una mujer mayor y su hija sonríen mirando un celular" style="object-position:center 35%">
+      </div>
+    </div>
+    <div class="simbox" id="cuidado" style="margin-top:clamp(28px,4vw,44px)">
+      <span class="eyebrow" style="color:#a5f0fb">Herramienta <span class="badge" style="background:rgba(255,255,255,.16);color:#fff">Ejemplo</span></span>
+      <h3 style="font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;letter-spacing:-.02em;margin-top:8px">Arma el plan de cuidado</h3>
+      <p style="margin-top:8px;color:#dff6fb;max-width:60ch">Cuéntanos cómo es el día a día de tu familiar y te mostramos qué combinación de servicios encaja mejor.</p>
+      <div class="simgrid" style="margin-top:22px">
+        <div class="stack">
+          <div class="dk"><h3 id="l-vive">1 · ¿Con quién vive?</h3><div class="chips" id="c-vive" role="group" aria-labelledby="l-vive"></div></div>
+          <div class="dk"><h3 id="l-cel">2 · ¿Usa celular?</h3><div class="chips" id="c-cel" role="group" aria-labelledby="l-cel"></div></div>
+          <div class="dk"><h3 id="l-pre">3 · ¿Qué les preocupa?</h3><div class="chips" id="c-pre" role="group" aria-labelledby="l-pre"></div></div>
+        </div>
+        <div class="stack">
+          <div class="dk">
+            <h3>Su plan de cuidado</h3>
+            <div class="rec" style="margin-top:0"><small>Plan sugerido</small><strong id="cu-nombre"></strong><span id="cu-desc"></span></div>
+            <ul class="fl" id="cu-lista" style="margin:16px 0 14px"></ul>
+            <p class="note">Recomendación referencial: se confirma al conversar contigo</p>
+            <div class="fld" style="margin-top:14px"><label for="cu-nom" style="color:#dff6fb">Tu nombre*</label><input id="cu-nom" autocomplete="name" placeholder="Cómo te llamas"></div>
+            <p id="cu-err" role="alert" hidden style="margin-top:8px;color:#ffd7d7;font-size:.88rem"></p>
+            <div class="btns"><button type="button" class="btn pri full" id="cu-send">Pedir cotización de este plan</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mcards">
+        <article class="glass mc"><div class="mic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div><h3>Llamadas de acompañamiento</h3><p>Llamadas programadas cada semana, o con la frecuencia que elija la familia. Cada llamada queda en su historial y, si algo preocupa, avisamos a los familiares.</p></article>
+        <article class="glass mc"><div class="mic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3z M12 8v5 M12 16.5v.01"/></svg></div><h3>App con botones grandes</h3><p>Solo los botones que cada persona necesita: Pánico, Ambulancia y En camino. Un toque y la central recibe la alerta con su ubicación exacta.</p></article>
+        <article class="glass mc"><div class="mic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><h3>Ayuda sin abrir la app</h3><p>Sacudir el celular, usar un botón Bluetooth de bolsillo o tocar un widget en la pantalla de inicio. Pedir ayuda en un segundo.</p></article>
+        <article class="glass mc"><div class="mic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M22 21v-2a4 4 0 0 0-3-3.9 M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><h3>Familia conectada</h3><p>Hijos y nietos se suman al grupo, ven dónde está cuando quieren y reciben un aviso cuando llega o sale de la casa, el club o la casa de una hija.</p></article>
+        <article class="glass mc"><div class="mic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6l1 4H8l1-4z M8 18h8l-1 4H9l-1-4z M7 6h10v12H7z M12 10v3l2 1"/></svg></div><h3>Pulsera de teleasistencia</h3><p>Detecta caídas y avisa sola, permite hablar y escuchar por la misma pulsera y marca dónde está. Funciona sin celular.</p></article>
+        <article class="glass mc"><div class="mic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6 M3 18h18 M5 18v2 M19 18v2 M7 9V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/></svg></div><h3>Equipo de mesa de noche</h3><p>Un botón grande junto a la cama o el sillón, con altavoz y micrófono para conversar con la central. Trabaja junto a la pulsera.</p></article>
+    </div>
+    <div class="mcase">
+      <div><h3>Si se cae en la calle</h3><p>La pulsera detecta la caída y envía dónde está. La central le habla y manda ayuda a ese lugar.</p></div>
+      <div><h3>Si se cae en el baño</h3><p>No necesita llegar a un teléfono: la pulsera avisa sola, la central le habla por la pulsera y avisa a la familia.</p></div>
+    </div>
+  </div>
+</section>
+
+
+</div>
+
+<!-- 9 · reseñas -->
+<section class="sec" aria-labelledby="t-res" style="padding-top:0">
+  <div class="wrap" style="text-align:center">
+    <span class="eyebrow">Reseñas <span class="badge">Ejemplo</span></span>
+    <h2 class="h2" id="t-res">Aquí se mostrarán tus reseñas de Google</h2>
+    <div class="rgrid" style="text-align:left">
+      <article class="glass rev"><div class="stars" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z"></path></svg></div><div class="sk" style="width:92%"></div><div class="sk" style="width:78%"></div><div class="sk" style="width:60%"></div><small>Reseña de ejemplo · se reemplaza por una real</small></article>
+      <article class="glass rev"><div class="stars" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z"></path></svg></div><div class="sk" style="width:88%"></div><div class="sk" style="width:70%"></div><div class="sk" style="width:54%"></div><small>Reseña de ejemplo · se reemplaza por una real</small></article>
+      <article class="glass rev"><div class="stars" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z"></path></svg></div><div class="sk" style="width:90%"></div><div class="sk" style="width:74%"></div><div class="sk" style="width:58%"></div><small>Reseña de ejemplo · se reemplaza por una real</small></article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 11 · pie -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="row">
+      <a class="lg" href="#inicio" aria-label="Ubicatumovil, volver arriba"><img src="ubicatumovil_logo.png" alt="Ubicatumovil"></a>
+      <nav aria-label="Menú del pie">
+        <a href="#servicios">Rastreo vehicular</a><a href="#simulador">Elige tu plan</a><a href="#mayores">Personas mayores</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a><a href="ubicatumovil_admin.html">Admin</a>
+      </nav>
+    </div>
+    <p class="cp">Propuesta de demostración creada por Multidigital</p>
+  </div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var S={scrolled:false,menuOpen:false,greetOpen:true,secs:20,tipo:'auto',qty:3,feats:{speed:true,geo:false,hist:true,move:false,cut:false},plan:''};
+var TIPOS=[['auto','Auto o camioneta'],['moto','Moto'],['camion','Camión'],['maquinaria','Maquinaria']];
+var FEATS=[['speed','Alertas de velocidad'],['geo','Geocercas o zonas seguras'],['hist','Historial de recorridos'],['move','Aviso de movimiento'],['cut','Corte remoto de motor']];
+var CHECK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+var reduce=false;try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function bucket(q){return q===1?'1':q<=5?'2 a 5':q<=20?'6 a 20':'Más de 20'}
+function planFor(q){
+  if(q<=1)return{n:'Plan Personal',d:'Para un vehículo: ubicación en tiempo real y avisos desde tu celular.'};
+  if(q<=20)return{n:'Plan Flota',d:'Varios vehículos en un panel, con reportes de recorridos.'};
+  return{n:'Plan Empresa',d:'Flota grande con monitoreo y soporte prioritario.'};
+}
+function selFeats(){return FEATS.filter(function(f){return S.feats[f[0]]}).map(function(f){return f[1]})}
+function tipoLabel(){return TIPOS.filter(function(t){return t[0]===S.tipo})[0][1]}
+function qtyText(){return S.qty+(S.qty===1?' vehículo':' vehículos')}
+
+function renderHeader(){
+  $('hdr').classList.toggle('on',S.scrolled);
+  $('hdr').classList.toggle('open',S.menuOpen);
+  $('nav').classList.toggle('open',S.menuOpen);
+  $('burger').setAttribute('aria-expanded',String(S.menuOpen));
+}
+function renderGreet(){
+  var g=$('greet');if(!g)return;
+  g.style.display=S.greetOpen?'':'none';
+  $('secs').textContent=S.secs;
+  $('bar').style.width=(S.secs/20*100)+'%';
+}
+function renderChips(){
+  var h='';
+  TIPOS.forEach(function(t){var on=S.tipo===t[0];h+='<button class="chip'+(on?' is-on':'')+'" type="button" aria-pressed="'+on+'" data-tipo="'+t[0]+'">'+t[1]+'</button>'});
+  $('chips').innerHTML=h;
+}
+function renderFeats(){
+  var h='';
+  FEATS.forEach(function(f){var on=!!S.feats[f[0]];h+='<button class="tgl'+(on?' is-on':'')+'" type="button" role="switch" aria-checked="'+on+'" data-feat="'+f[0]+'"><span>'+f[1]+'</span><span class="sw" aria-hidden="true"></span></button>'});
+  $('tgls').innerHTML=h;
+}
+function renderSummary(){
+  var sel=selFeats(),pf=planFor(S.qty);
+  $('qtyout').textContent=S.qty;
+  $('qty').setAttribute('aria-valuetext',qtyText());
+  $('pill-tipo').textContent=tipoLabel();
+  $('pill-qty').textContent=qtyText();
+  $('fl').innerHTML=sel.map(function(x){return '<li>'+CHECK+x+'</li>'}).join('');
+  $('fl').style.display=sel.length?'':'none';
+  $('nofeat').style.display=sel.length?'none':'';
+  $('planName').textContent=pf.n;
+  $('planDesc').textContent=pf.d;
+  $('meta').textContent=sel.length?'Funciones elegidas: '+sel.join(', ')+'.':'Puedes elegir funciones en el simulador de arriba.';
+}
+function renderAll(){renderHeader();renderGreet();renderChips();renderFeats();renderSummary()}
+
+function onScroll(){
+  var de=document.documentElement,b=document.body;
+  var y=Math.max(window.scrollY||0,de?de.scrollTop:0,b?b.scrollTop:0);
+  var s=y>40;
+  if(s!==S.scrolled){S.scrolled=s;renderHeader()}
+}
+document.addEventListener('scroll',onScroll,true);
+
+setInterval(function(){
+  if(document.hidden||!S.greetOpen)return;
+  S.secs-=1;
+  if(S.secs<=0){S.secs=0;S.greetOpen=false}
+  renderGreet();
+},1000);
+$('gx').addEventListener('click',function(){S.greetOpen=false;renderGreet()});
+
+$('burger').addEventListener('click',function(){S.menuOpen=!S.menuOpen;renderHeader()});
+$('nav').addEventListener('click',function(e){if(e.target.closest('a')){S.menuOpen=false;renderHeader()}});
+
+$('chips').addEventListener('click',function(e){var b=e.target.closest('[data-tipo]');if(!b)return;S.tipo=b.getAttribute('data-tipo');$('f-tipo').value=S.tipo;renderChips();renderSummary()});
+$('tgls').addEventListener('click',function(e){var b=e.target.closest('[data-feat]');if(!b)return;var k=b.getAttribute('data-feat');S.feats[k]=!S.feats[k];renderFeats();renderSummary()});
+$('qty').addEventListener('input',function(){S.qty=parseInt(this.value,10)||1;renderSummary()});
+$('f-tipo').addEventListener('change',function(){S.tipo=this.value;renderChips();renderSummary()});
+
+$('simcta').addEventListener('click',function(){S.plan=planFor(S.qty).n;$('f-cant').value=bucket(S.qty);$('f-tipo').value=S.tipo});
+Array.prototype.forEach.call(document.querySelectorAll('[data-plan]'),function(a){
+  a.addEventListener('click',function(){S.plan=a.getAttribute('data-plan');$('f-cant').value=a.getAttribute('data-cant')});
+});
+
+$('send').addEventListener('click',function(){
+  var nombre=$('f-nombre').value.trim(),err=$('err');
+  if(!nombre){err.textContent='Cuéntanos tu nombre para que te podamos responder.';err.hidden=false;return}
+  err.hidden=true;
+  var tipos={auto:'Auto o camioneta',moto:'Moto',camion:'Camión',maquinaria:'Maquinaria'};
+  var sel=selFeats(),empresa=$('f-empresa').value.trim(),comuna=$('f-comuna').value.trim();
+  var lines=['Hola, quiero cotizar rastreo satelital GPS con Ubicatumovil.','Nombre: '+nombre,
+    empresa?'Empresa o rubro: '+empresa:'',comuna?'Comuna: '+comuna:'',
+    'Tipo de vehículo: '+tipos[$('f-tipo').value],'Cantidad de vehículos: '+$('f-cant').value,
+    'Cuándo lo necesito: '+$('f-cuando').value,
+    sel.length?'Funciones que me importan: '+sel.join(', '):'',
+    S.plan?'Plan de interés (referencial): '+S.plan:''].filter(Boolean);
+  window.open('https://wa.me/?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+});
+
+var v=$('hero-video');
+if(v){
+  v.muted=true;var plays=1;
+  v.addEventListener('ended',function(){if(plays<2){plays++;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){})}});
+  if(reduce){v.pause()}else{var p=v.play();if(p&&p.catch)p.catch(function(){})}
+}
+if(reduce){var m=$('mapsim');if(m&&m.pauseAnimations)m.pauseAnimations()}
+
+$('f-tipo').value=S.tipo;$('f-cant').value='2 a 5';$('f-cuando').value='Esta semana';
+renderAll();
+})();
+
+</script>
+<script src="https://agendabot-backend-bbw5.onrender.com/chat-web/widget.js" data-clave="demo-ubicatumovil" defer></script>
+<script>
+(function(){
+  var V={gps:document.getElementById('vista-gps'),mayores:document.getElementById('vista-mayores')};
+  var B=[].slice.call(document.querySelectorAll('[data-vista]'));
+  function abrir(k){Object.keys(V).forEach(function(x){V[x].hidden=(x!==k)});B.forEach(function(b){var on=b.getAttribute('data-vista')===k;b.classList.toggle('on',on);b.setAttribute('aria-expanded',on?'true':'false')})}
+  function ir(el){var h=document.querySelector('header');var y=el.getBoundingClientRect().top+window.pageYOffset-(h?h.offsetHeight:0)-12;window.scrollTo({top:y,behavior:'smooth'})}
+  B.forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-vista');abrir(k);setTimeout(function(){ir(V[k])},60)})});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.getAttribute('href').length<2)return;if(a.classList.contains('cta')){e.preventDefault();var k0=!V.mayores.hidden?'mayores':!V.gps.hidden?'gps':null;var dest=document.getElementById(k0==='mayores'?'cuidado':k0==='gps'?'contacto':'elige');ir(dest);return}
+    var el=document.querySelector(a.getAttribute('href'));if(!el)return;
+    var v=el.closest('.vista');if(!v)return;
+    e.preventDefault();var k=v.id.replace('vista-','');if(v.hidden)abrir(k);
+    setTimeout(function(){ir(a.getAttribute('href')==='#mayores'?V.mayores:el)},60);
+  });
+})();
+</script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var S={vive:'Sola o solo',cel:'Un poco',pre:{'Caídas':1}};
+  var VIVE=['Sola o solo','Con su pareja','Con la familia'],CEL=['Sí, sin problema','Un poco','No usa celular'],PRE=['Caídas','Que salga y se pierda','Emergencias de salud','Que se sienta sola o solo','Estar al tanto sin llamar a cada rato'];
+  function chips(id,list,multi,key){
+    var box=$(id);box.innerHTML='';
+    list.forEach(function(x){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=x;
+      function on(){return multi?!!S.pre[x]:S[key]===x}
+      function paint(){b.classList.toggle('is-on',on());b.setAttribute('aria-pressed',on()?'true':'false')}
+      b.addEventListener('click',function(){if(multi){if(S.pre[x])delete S.pre[x];else S.pre[x]=1}else S[key]=x;[].forEach.call(box.children,function(c){c._p&&c._p()});render()});
+      b._p=paint;paint();box.appendChild(b)})
+  }
+  function plan(){
+    var L=[],add=function(n,d){if(!L.some(function(x){return x[0]===n}))L.push([n,d])};
+    var cel=S.cel,pre=S.pre,sinCel=cel==='No usa celular';
+    if(sinCel){add('Pulsera de teleasistencia','Botón en la muñeca que funciona sin celular, con audio y GPS.');add('Equipo de mesa de noche','Botón grande junto a la cama, con altavoz y micrófono.')}
+    else{add('App con botones grandes','Pánico, Ambulancia y En camino, con su ubicación exacta.');if(cel==='Sí, sin problema')add('Ayuda sin abrir la app','Sacudir el celular, botón Bluetooth o widget.');else add('Pulsera de teleasistencia','Botón en la muñeca, por si el celular no está a mano.')}
+    if(pre['Caídas'])add('Pulsera con detección de caídas','Avisa sola a la central si se cae, en la calle o en el baño.');
+    if(pre['Que salga y se pierda']){add('Familia conectada','Ubicación cuando quieran y aviso al entrar o salir de la casa o el club.');add('Pulsera de teleasistencia','Botón en la muñeca, con GPS en cada alerta.')}
+    if(pre['Emergencias de salud'])add(sinCel?'Equipo de mesa de noche':'App con botones grandes',sinCel?'Botón grande junto a la cama, con altavoz y micrófono.':'Pánico, Ambulancia y En camino, con su ubicación exacta.');
+    if(pre['Que se sienta sola o solo']||S.vive==='Sola o solo')add('Llamadas de acompañamiento','Llamadas programadas que quedan en un historial y avisan a la familia.');
+    if(pre['Estar al tanto sin llamar a cada rato'])add('Familia conectada','Hijos y nietos ven dónde está y reciben avisos de la central.');
+    return {L:L,n:sinCel?'Cuidado sin celular':cel==='Un poco'?'Cuidado acompañado':'Cuidado con app',d:sinCel?'Pensado para quien no usa celular: todo con botones simples y un equipo en casa.':cel==='Un poco'?'Botones simples en la app, con una pulsera de respaldo.':'La app y los atajos para pedir ayuda en un segundo.'}
+  }
+  var ck='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"></path></svg>';
+  var P;
+  function render(){P=plan();$('cu-nombre').textContent=P.n;$('cu-desc').textContent=P.d;$('cu-lista').innerHTML=P.L.map(function(x){return '<li>'+ck+'<span><b>'+x[0]+'</b><br><small style="color:rgba(255,255,255,.8)">'+x[1]+'</small></span></li>'}).join('')}
+  chips('c-vive',VIVE,false,'vive');chips('c-cel',CEL,false,'cel');chips('c-pre',PRE,true);render();
+  $('cu-send').addEventListener('click',function(){
+    var n=$('cu-nom').value.trim(),e=$('cu-err');
+    if(!n){e.textContent='Cuéntanos tu nombre para que te podamos responder.';e.hidden=false;return}
+    e.hidden=true;var pre=Object.keys(S.pre);
+    var lines=['Hola, quiero cotizar protección para una persona mayor con Ubicatumovil.','Nombre: '+n,'Vive: '+S.vive,'Celular: '+S.cel,pre.length?'Nos preocupa: '+pre.join(', '):'','Plan sugerido (referencial): '+P.n+' ('+P.L.map(function(x){return x[0]}).join(', ')+')'].filter(Boolean);
+    window.open('https://wa.me/?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+  });
+})();
+</script></body>
+</html>
