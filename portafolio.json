@@ -3,7 +3,7 @@
  "actualizado": "2026-12-20",
  "opciones": {
   "propuestas": "rotular",
-  "maxRecientes": 15
+  "maxRecientes": 40
  },
  "recientes": [
   {
@@ -110,6 +110,181 @@
    "nombre": "KREAIMAGEN",
    "rubro": "Estampados y personalizados",
    "tipo": "propuesta"
+  },
+  {
+   "url": "villatours.html",
+   "imagen": "portafolio/demo_villatours.jpg",
+   "nombre": "Villatours",
+   "rubro": "Transporte privado de pasajeros",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "centro_esoterico_dr_faraon.html",
+   "imagen": "portafolio/demo_centro_esoterico_dr_faraon.jpg",
+   "nombre": "Centro Esotérico Dr Faraón",
+   "rubro": "Tarot y sanación energética",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "alpha_omega.html",
+   "imagen": "portafolio/demo_alpha_omega.jpg",
+   "nombre": "Alpha & Omega",
+   "rubro": "Gestión de trámites",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "casa_impeke.html",
+   "imagen": "portafolio/demo_casa_impeke.jpg",
+   "nombre": "Casa Impeke",
+   "rubro": "Aseo y limpieza",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "servicios_hogar_directv.html",
+   "imagen": "portafolio/demo_servicios_hogar_directv.jpg",
+   "nombre": "Servicios hogar Directv",
+   "rubro": "Televisión e internet para el hogar",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "aconcagua_luz_sol.html",
+   "imagen": "portafolio/demo_aconcagua_luz_sol.jpg",
+   "nombre": "Aconcagua de Luz y Sol",
+   "rubro": "Tours y artesanías",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "comunova.html",
+   "imagen": "portafolio/demo_comunova.jpg",
+   "nombre": "COMUNOVA",
+   "rubro": "Software para comunidades",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "fundacion_sananda.html",
+   "imagen": "portafolio/demo_fundacion_sananda.jpg",
+   "nombre": "Fundación Sananda",
+   "rubro": "Terapias y talleres",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "lobo_dorado.html",
+   "imagen": "portafolio/demo_lobo_dorado.jpg",
+   "nombre": "Lobo Dorado",
+   "rubro": "Joyas",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "cvgourmet.html",
+   "imagen": "portafolio/demo_cvgourmet.jpg",
+   "nombre": "Cv Gourmet & Market",
+   "rubro": "Abarrotes y cátering",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "fullpack.html",
+   "imagen": "portafolio/g/fullpack.jpg",
+   "nombre": "Fullpack",
+   "rubro": "Distribución de packaging",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "urgencias_dentales.html",
+   "imagen": "portafolio/g/urgencias_dentales.jpg",
+   "nombre": "Urgencias Dentales y Medicina Estética",
+   "rubro": "Clínica dental y estética",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "materpropiedades.html",
+   "imagen": "portafolio/g/materpropiedades.jpg",
+   "nombre": "Materpropiedades",
+   "rubro": "Corretaje de propiedades",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "sublisu.html",
+   "imagen": "portafolio/g/sublisu.jpg",
+   "nombre": "Sublisu",
+   "rubro": "Sublimación y estampados",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "ltf.html",
+   "imagen": "portafolio/g/ltf.jpg",
+   "nombre": "LTF Solución Textil",
+   "rubro": "Dotaciones empresariales",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "studiobauhauss.html",
+   "imagen": "portafolio/g/studiobauhauss.jpg",
+   "nombre": "Studio Bauhauss",
+   "rubro": "Arquitectura y construcción",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "topgala.html",
+   "imagen": "portafolio/g/topgala.jpg",
+   "nombre": "Topgala",
+   "rubro": "Alimentos sanos y gourmet",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "altoactivos.html",
+   "imagen": "portafolio/g/altoactivos.jpg",
+   "nombre": "Alto Activos",
+   "rubro": "Departamentos nuevos",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "lumos.html",
+   "imagen": "portafolio/g/lumos.jpg",
+   "nombre": "Lumos ArtCreaciones",
+   "rubro": "Velas y jabones artesanales",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "batequebate.html",
+   "imagen": "portafolio/g/batequebate.jpg",
+   "nombre": "Bate que Bate",
+   "rubro": "Galletas decoradas",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "jksf.html",
+   "imagen": "portafolio/g/jksf.jpg",
+   "nombre": "JKSF Ingeniería y Construcción",
+   "rubro": "Construcción y remodelación",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "nativa_muebles.html",
+   "imagen": "portafolio/g/nativa_muebles.jpg",
+   "nombre": "Nativa Muebles",
+   "rubro": "Muebles a medida",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "eugge_beauty.html",
+   "imagen": "portafolio/g/eugge_beauty.jpg",
+   "nombre": "Euggé Beauty",
+   "rubro": "Carteras y accesorios",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "dmr_accesorios.html",
+   "imagen": "portafolio/g/dmr_accesorios.jpg",
+   "nombre": "DMR Accesorios",
+   "rubro": "Regalos personalizados",
+   "tipo": "propuesta"
+  },
+  {
+   "url": "amar_ser.html",
+   "imagen": "portafolio/g/amar_ser.jpg",
+   "nombre": "Amar Ser",
+   "rubro": "Bienestar holístico",
+   "tipo": "propuesta"
   }
  ],
  "clientes": [
@@ -210,14 +385,6 @@
      "imagen": "portafolio/g/carlos_pacha.jpg"
     },
     {
-     "texto": "Ingeniería y construcción",
-     "imagen": "portafolio/g/jksf.jpg"
-    },
-    {
-     "texto": "Arquitectura y diseño",
-     "imagen": "portafolio/g/studiobauhauss.jpg"
-    },
-    {
      "texto": "Climatización y gasfitería",
      "imagen": "portafolio/g/construclima.jpg"
     },
@@ -258,10 +425,6 @@
      "imagen": "portafolio/g/servimaster360.jpg"
     },
     {
-     "texto": "Muebles a medida",
-     "imagen": "portafolio/g/nativa_muebles.jpg"
-    },
-    {
      "texto": "Maderas",
      "imagen": "portafolio/g/maderas_torrealba.jpg"
     }
@@ -279,24 +442,12 @@
      "imagen": "portafolio/g/ventas_mauni.jpg"
     },
     {
-     "texto": "Envases y embalaje",
-     "imagen": "portafolio/g/fullpack.jpg"
-    },
-    {
      "texto": "Insumos agrícolas",
      "imagen": "portafolio/g/agroinsumos_sb.jpg"
     },
     {
      "texto": "Artículos para bebé",
      "imagen": "portafolio/g/wawas.jpg"
-    },
-    {
-     "texto": "Carteras y accesorios",
-     "imagen": "portafolio/g/eugge_beauty.jpg"
-    },
-    {
-     "texto": "Regalos personalizados",
-     "imagen": "portafolio/g/dmr_accesorios.jpg"
     },
     {
      "texto": "Manualidades",
@@ -307,32 +458,16 @@
      "imagen": "portafolio/g/lifche.jpg"
     },
     {
-     "texto": "Velas y jabones",
-     "imagen": "portafolio/g/lumos.jpg"
-    },
-    {
      "texto": "Miel y mermeladas",
      "imagen": "portafolio/g/mielmaga.jpg"
-    },
-    {
-     "texto": "Alimentos gourmet",
-     "imagen": "portafolio/g/topgala.jpg"
     },
     {
      "texto": "Moldes e insumos",
      "imagen": "portafolio/g/elrincondeleden.jpg"
     },
     {
-     "texto": "Sublimación y estampados",
-     "imagen": "portafolio/g/sublisu.jpg"
-    },
-    {
      "texto": "Ropa corporativa",
      "imagen": "portafolio/g/textil_pacific.jpg"
-    },
-    {
-     "texto": "Dotación empresarial",
-     "imagen": "portafolio/g/ltf.jpg"
     },
     {
      "texto": "Productos de aviación",
@@ -350,14 +485,6 @@
     {
      "texto": "Corretaje de propiedades",
      "imagen": "portafolio/g/navarro_spa.jpg"
-    },
-    {
-     "texto": "Venta y arriendo",
-     "imagen": "portafolio/g/materpropiedades.jpg"
-    },
-    {
-     "texto": "Departamentos nuevos",
-     "imagen": "portafolio/g/altoactivos.jpg"
     },
     {
      "texto": "Contabilidad para pymes",
@@ -389,14 +516,6 @@
      "imagen": "portafolio/g/dolor_espalda.jpg"
     },
     {
-     "texto": "Clínica dental",
-     "imagen": "portafolio/g/urgencias_dentales.jpg"
-    },
-    {
-     "texto": "Bienestar holístico",
-     "imagen": "portafolio/g/amar_ser.jpg"
-    },
-    {
      "texto": "Funeraria",
      "imagen": "portafolio/g/funeraria_lopez.jpg"
     },
@@ -412,10 +531,6 @@
     {
      "texto": "Restaurante",
      "imagen": "portafolio/g/serranos.jpg"
-    },
-    {
-     "texto": "Galletas decoradas",
-     "imagen": "portafolio/g/batequebate.jpg"
     },
     {
      "texto": "Hotel",

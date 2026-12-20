@@ -65,7 +65,7 @@
         var con = modo === 'rotular';
         return tarjeta({ url: r.url, imagen: r.imagen, titulo: con ? r.nombre : r.rubro, sub: con ? r.rubro : 'Propuesta para un negocio de este rubro', tag: con ? 'Propuesta' : '', alt: 'Propuesta de sitio web: ' + (con ? r.nombre : r.rubro), accion: 'Recorrer →' });
       });
-      html += seccion('Propuestas recientes', 'Ejemplos que preparamos <em>esta semana</em>', 'Sitios de ejemplo que armamos para negocios que nos pidieron uno, con video, formulario a la medida y asistente 24/7. Todavía no son sus sitios publicados.', '<div class="mdp-g">' + t.join('') + '</div>');
+      html += seccion('Propuestas', 'Ejemplos que preparamos <em>para negocios</em>', 'Sitios de ejemplo que armamos para negocios que nos pidieron uno, con video, formulario a la medida y asistente 24/7. Todavía no son sus sitios publicados.', '<div class="mdp-g">' + t.join('') + '</div>');
     }
 
     var rub = (d.rubros || []).map(function (r) { return tarjeta({ url: r.url, imagen: r.imagen, titulo: r.nombre, sub: 'Ejemplo con nombre inventado', accion: 'Recorrer →' }); });
