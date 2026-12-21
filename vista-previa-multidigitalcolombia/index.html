@@ -90,6 +90,16 @@ body{transition:--acc 1.2s ease}
 }
 @media (prefers-reduced-motion:reduce){.scene video,.scene img{transform:none!important;transition:none}h1.title .w{transition:opacity .3s}}
 </style>
+<style id="md-pdf-css">
+.md-pdf{margin-top:18px;display:flex;align-items:center;gap:14px;padding:14px 18px 14px 14px;border-radius:18px;background:var(--acc);color:#14141a;text-decoration:none;box-shadow:0 12px 30px -10px var(--acc);transition:transform .2s,box-shadow .2s}
+.md-pdf:hover{transform:translateY(-2px);box-shadow:0 16px 34px -10px var(--acc)}
+.md-pdf:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.md-pdf .md-pdf-ico{flex:none;width:46px;height:46px;border-radius:12px;background:#14141a;color:var(--acc);display:grid;place-items:center}
+.md-pdf .md-pdf-ico svg{width:24px;height:24px}
+.md-pdf b{display:block;font:700 1rem/1.25 Inter,sans-serif}
+.md-pdf small{display:block;margin-top:2px;font-size:.82rem;opacity:.75}
+.md-pdf .md-pdf-go{margin-left:auto;flex:none;font-size:1.3rem;font-weight:700}
+</style>
 <style id="col-css">
 .logo .pais{font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-left:2px;transition:color 1.2s}
 .scene img.ph{width:100%;height:100%;object-fit:cover}
@@ -105,6 +115,9 @@ a.rubro:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 textarea{font:400 .98rem Inter,sans-serif;color:var(--ink);border:1px solid var(--line);background:#fbfaf8;border-radius:12px;padding:13px 14px;width:100%;resize:vertical}
 textarea:focus{outline:2px solid color-mix(in srgb,var(--acc) 70%,#14141a);outline-offset:1px}
 .note a{text-decoration:underline}
+.clientes.c3{grid-template-columns:repeat(3,1fr)}
+.cli i.prop{display:inline-block;margin-top:8px;font-style:normal;font-size:.72rem;font-weight:600;padding:2px 9px;border-radius:999px;background:#f3f0ea;color:#2a2a33}
+@media (max-width:640px){.clientes.c3{grid-template-columns:1fr}}
 .datos a{font-weight:600}
 </style>
 </head>
@@ -116,6 +129,7 @@ textarea:focus{outline:2px solid color-mix(in srgb,var(--acc) 70%,#14141a);outli
    <a href="#inicio" class="on">Inicio</a>
    <a href="#incluye">Qué incluye</a>
    <a href="#precio">Precio</a>
+   <a href="#ejemplos">Ejemplos</a>
    <a href="#como">Cómo trabajamos</a>
    <a href="#preguntas">Preguntas</a>
    <a href="#contacto">Contacto</a>
@@ -187,6 +201,7 @@ textarea:focus{outline:2px solid color-mix(in srgb,var(--acc) 70%,#14141a);outli
      <li>Asistente de ventas con IA 24/7, gratis por 3 meses</li>
      <li>Soporte por WhatsApp o correo</li>
     </ul>
+    <a class="md-pdf" href="assets/pdf/multidigital-colombia-tu-sitio-web.pdf" download="Multidigital Colombia - Tu sitio web.pdf" target="_blank" rel="noopener"><span class="md-pdf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></span><span><b>Descarga qué incluye tu sitio</b><small>PDF con todo lo que recibes · 2 páginas</small></span><span class="md-pdf-go" aria-hidden="true">↓</span></a>
    </div>
    <div>
     <div class="precio">$39.900<small>COP al mes + IVA</small></div>
@@ -213,7 +228,16 @@ textarea:focus{outline:2px solid color-mix(in srgb,var(--acc) 70%,#14141a);outli
  </div>
 </section>
 
-<section class="blk" id="como">
+<section class="blk" id="ejemplos">
+ <div class="wrap">
+  <span class="kicker">Ejemplos</span>
+  <h2>Ejemplos que preparamos <em>para negocios en Colombia</em></h2>
+  <p class="sub">Una pequeña muestra de las propuestas que hemos preparado. Así trabajamos: primero te mostramos cómo se vería tu sitio, y tú decides.</p>
+  <div class="clientes c3"><a class="cli" href="ejemplos/glak.html" target="_blank" rel="noopener"><div class="bb"><i></i><i></i><i></i><em>multidigitalcolombia.com</em></div><img src="assets/ejemplos/glak.jpg" alt="Ejemplo de sitio web para GLAK Construcción y Mantenimiento" loading="lazy" width="800" height="500"><span><b>GLAK Construcción y Mantenimiento</b><small>Construcción y mantenimiento · Pereira</small><i class="prop">Propuesta</i><u>Ver ejemplo →</u></span></a><a class="cli" href="ejemplos/myv.html" target="_blank" rel="noopener"><div class="bb"><i></i><i></i><i></i><em>multidigitalcolombia.com</em></div><img src="assets/ejemplos/myv.jpg" alt="Ejemplo de sitio web para M&amp;V Construcciones y Acabados" loading="lazy" width="800" height="500"><span><b>M&amp;V Construcciones y Acabados</b><small>Construcción y acabados · Medellín</small><i class="prop">Propuesta</i><u>Ver ejemplo →</u></span></a><a class="cli" href="ejemplos/ltf.html" target="_blank" rel="noopener"><div class="bb"><i></i><i></i><i></i><em>multidigitalcolombia.com</em></div><img src="assets/ejemplos/ltf.jpg" alt="Ejemplo de sitio web para LTF Solución Textil" loading="lazy" width="800" height="500"><span><b>LTF Solución Textil</b><small>Dotaciones empresariales · Medellín</small><i class="prop">Propuesta</i><u>Ver ejemplo →</u></span></a></div>
+ </div>
+</section>
+
+<section class="blk alt" id="como">
  <div class="wrap">
   <span class="kicker">Cómo trabajamos</span>
   <h2>Tu sitio en <em>cuatro pasos</em></h2>
@@ -226,7 +250,7 @@ textarea:focus{outline:2px solid color-mix(in srgb,var(--acc) 70%,#14141a);outli
  </div>
 </section>
 
-<section class="blk alt" id="preguntas">
+<section class="blk" id="preguntas">
  <div class="wrap">
   <span class="kicker">Preguntas frecuentes</span>
   <h2>Lo que más nos <em>preguntan</em></h2>
@@ -269,7 +293,7 @@ textarea:focus{outline:2px solid color-mix(in srgb,var(--acc) 70%,#14141a);outli
     <p>Sitios web y correos para pymes y emprendedores.<br>Atendemos en toda Colombia, 100% en línea.<br>
     WhatsApp <a href="https://wa.me/573182116622" style="display:inline" target="_blank" rel="noopener">+57 318 211 6622</a><br>
     <a href="mailto:contacto@multidigitalcolombia.com" style="display:inline">contacto@multidigitalcolombia.com</a></p></div>
-   <div><h4>Sitio web</h4><a href="#incluye">Qué incluye</a><a href="#precio">Precio</a><a href="#como">Cómo trabajamos</a><a href="#preguntas">Preguntas</a></div>
+   <div><h4>Sitio web</h4><a href="#incluye">Qué incluye</a><a href="#precio">Precio</a><a href="#ejemplos">Ejemplos</a><a href="#como">Cómo trabajamos</a><a href="#preguntas">Preguntas</a></div>
    <div><h4>Hablemos</h4><a href="#contacto">Contacto</a><a href="https://wa.me/573182116622?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20sitio%20web%20y%20los%202%20correos." target="_blank" rel="noopener">WhatsApp</a></div>
    <div><h4>Legal</h4><a href="https://multidigitalcolombia.com/terminos.html">Términos del servicio</a><a href="https://multidigitalcolombia.com/politica-de-datos.html">Política de datos</a></div>
   </div>
