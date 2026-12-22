@@ -27,7 +27,7 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:10px 0 12px}
 .ico{font-size:30px;line-height:1}
 .chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#fff;border:1.5px solid #bfe5dc;padding:8px 12px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;color:var(--t)}.chip.active{background:var(--vd);color:#fff;border-color:var(--vd)}
 .det{display:grid;grid-template-columns:1fr 1fr;gap:18px}.det h3{margin:6px 0 10px}.det .chips{margin-bottom:16px}
-.pie{display:flex;justify-content:center;margin:4px 0 14px}.pie svg{max-width:220px;width:100%}.pie .z{fill:#E6F6F2;stroke:var(--v);stroke-width:2;cursor:pointer;transition:.2s}.pie .z:hover{fill:#c9ece3}.pie .z.on{fill:var(--c);stroke:var(--cd)}
+.pie{display:flex;justify-content:center;margin:4px 0 14px}.pie svg{max-width:220px;width:100%}.pie .z{fill:#E6F6F2;stroke:var(--v);stroke-width:2;cursor:pointer;transition:.2s}.pie .z:hover{fill:#c9ece3}.pie .z.on{fill:var(--c);stroke:var(--cd)}.pie svg,.pie .z{-webkit-tap-highlight-color:transparent;outline:none}.pie .lado{font-size:10px;fill:#4f6b65;font-weight:700;pointer-events:none}.zona-elegida{text-align:center;font-weight:800;color:var(--vd);margin:0 0 14px;min-height:1.4em}
 .res{background:var(--vd);color:#fff;border:0}.res ul{padding-left:18px}.medidor{height:12px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}.medidor i{display:block;height:100%;transition:.5s}
 .steps{display:grid;gap:14px}.step{background:#fff;border-radius:20px;padding:18px 20px;border:1px solid #d9eee8;display:flex;gap:14px;align-items:flex-start}.num{flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:var(--v);color:#fff;display:grid;place-items:center;font-weight:900}
 .foto{border-radius:24px;width:100%;height:420px;object-fit:cover}
@@ -53,14 +53,20 @@ footer{background:var(--vd);color:#d8f0ea;padding:40px 0}footer a{text-decoratio
 <div class="card serv"><img src="https://images.unsplash.com/photo-1545463913-5083aa7359a6?fm=jpg&q=65&w=800&auto=format&fit=crop" alt="Masaje de pies (imagen referencial)" loading="lazy"><div class="in"><span class="pill co">Ejemplo</span><h3>Reflexología y masaje podal</h3><p class="muted">Un momento de descanso para pies cansados después de la semana.</p><button class="btn btn-dark" onclick="elegir('Reflexología y masaje podal')">Reservar</button></div></div>
 </div><p class="caption">Servicios referenciales: se reemplazan por los que ofrece Pie Seguro. Valores y duración se confirman al reservar.</p></div></section>
 
-<section id="revisa"><div class="wrap"><span class="pill">Revisa tu pie</span><h2>¿Dónde te molesta? Te orientamos</h2><p class="muted">Toca la zona del pie y marca lo que notas. En segundos tienes una primera orientación y tu reserva lista.</p>
+<section id="revisa"><div class="wrap"><span class="pill">Revisa tu pie</span><h2>¿Dónde te molesta? Te orientamos</h2><p class="muted">Toca la parte exacta del pie donde te molesta y marca lo que notas. En segundos tienes una primera orientación y tu reserva lista.</p>
 <div class="det"><div class="card"><h3>1. Toca la zona</h3>
-<div class="pie"><svg viewBox="0 0 200 330" aria-label="Pie para elegir la zona">
-<ellipse class="z" data-z="Uñas" cx="60" cy="40" rx="20" ry="24"/><ellipse class="z" data-z="Uñas" cx="102" cy="28" rx="14" ry="18"/><ellipse class="z" data-z="Uñas" cx="134" cy="36" rx="12" ry="15"/><ellipse class="z" data-z="Uñas" cx="160" cy="52" rx="10" ry="13"/><ellipse class="z" data-z="Uñas" cx="180" cy="74" rx="9" ry="11"/>
-<path class="z" data-z="Dedos y almohadilla" d="M34 80 Q100 58 184 98 Q186 132 170 150 L40 150 Q26 120 34 80Z"/>
-<path class="z" data-z="Planta y arco" d="M40 156 L170 156 Q160 210 150 240 L58 240 Q44 200 40 156Z"/>
-<path class="z" data-z="Talón" d="M58 246 L150 246 Q154 300 104 318 Q56 304 58 246Z"/>
-</svg></div><div class="chips" id="zonas"></div><h3>2. ¿Qué notas?</h3><div class="chips" id="senales"></div></div>
+<div class="pie"><svg viewBox="0 0 200 350" role="group" aria-label="Planta del pie derecho para elegir la zona">
+<ellipse class="z" data-z="un" cx="60" cy="40" rx="20" ry="24"/><ellipse class="z" data-z="un" cx="102" cy="28" rx="14" ry="18"/><ellipse class="z" data-z="un" cx="134" cy="36" rx="12" ry="15"/><ellipse class="z" data-z="un" cx="160" cy="52" rx="10" ry="13"/><ellipse class="z" data-z="un" cx="180" cy="74" rx="9" ry="11"/>
+<path class="z" data-z="ai" d="M34 80 Q70 66 104 66 L104 150 L40 150 Q26 120 34 80Z"/>
+<path class="z" data-z="ae" d="M104 66 Q150 72 184 98 Q186 132 170 150 L104 150Z"/>
+<path class="z" data-z="pi" d="M40 156 L100 156 L100 240 L58 240 Q44 200 40 156Z"/>
+<path class="z" data-z="pe" d="M100 156 L170 156 Q160 210 150 240 L100 240Z"/>
+<path class="z" data-z="ti" d="M58 246 L104 246 L104 296 L64 296 Q57 280 58 246Z"/>
+<path class="z" data-z="te" d="M104 246 L150 246 Q151 280 145 296 L104 296Z"/>
+<path class="z" data-z="ta" d="M64 296 L145 296 Q130 314 104 320 Q78 314 64 296Z"/>
+<ellipse class="z" data-z="tc" cx="104" cy="271" rx="24" ry="16"/>
+<text x="6" y="342" class="lado">◀ lado interno</text><text x="194" y="342" class="lado" text-anchor="end">lado externo ▶</text>
+</svg></div><p class="zona-elegida" id="zonaElegida">Toca una zona del dibujo</p><h3>2. ¿Qué notas?</h3><div class="chips" id="senales"></div></div>
 <div class="card res" id="resultado" aria-live="polite"></div></div><p class="caption">Orientación referencial, no es un diagnóstico: Susana evalúa cada caso en la atención.</p></div></section>
 
 <section id="como-funciona" style="background:#fff"><div class="wrap"><div class="grid2"><div><img class="foto" src="https://images.unsplash.com/photo-1675159364615-38e1f6b62282?fm=jpg&q=65&w=1000&auto=format&fit=crop" alt="Cuidado de pies (imagen referencial)" loading="lazy"><p class="caption">Imagen referencial</p></div><div><span class="pill">Cómo funciona</span><h2>Reservar tu hora es simple</h2><div class="steps">
@@ -115,33 +121,42 @@ document.querySelectorAll('.faq > div').forEach(function(i){i.querySelector('but
 (function(){var d=document.getElementById('fDia'),dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],m=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],f=new Date(),n=0;
  var o=document.createElement('option');o.textContent='Lo antes posible';d.appendChild(o);
  while(n<10){f.setDate(f.getDate()+1);var md=(f.getMonth()+1)+'-'+f.getDate();if(f.getDay()===0||md==='12-25'||md==='1-1')continue;o=document.createElement('option');o.textContent=dias[f.getDay()]+' '+f.getDate()+' '+m[f.getMonth()];d.appendChild(o);n++;}})();
-var ZONAS={'Uñas':'💅','Dedos y almohadilla':'🦶','Planta y arco':'👣','Talón':'🦴'};
+var ZONAS={un:['Uñas y dedos','U'],ai:['Almohadilla, lado interno (bajo el dedo gordo)','A'],ae:['Almohadilla, lado externo','A'],pi:['Arco, lado interno','P'],pe:['Borde externo del pie','P'],ti:['Talón, lado interno','T'],te:['Talón, lado externo','T'],tc:['Centro del talón (donde apoyas)','T'],ta:['Parte de atrás del talón','T']};
 var SEN={
- 'Uña que se entierra o duele al lado':['Uña encarnada',3,['Uñas','Dedos y almohadilla']],
- 'Uña amarilla, gruesa o quebradiza':['Hongos en las uñas',2,['Uñas']],
- 'Dureza o callo que molesta al caminar':['Callosidades y grietas',2,['Dedos y almohadilla','Planta y arco','Talón']],
- 'Talones secos o agrietados':['Callosidades y grietas',1,['Talón']],
- 'Punto duro con puntitos negros':['Verrugas plantares',2,['Planta y arco','Dedos y almohadilla','Talón']],
- 'Dolor en el talón al levantarme':['Podología clínica',2,['Talón','Planta y arco']],
- 'Tengo diabetes':['Pie diabético',3,null],
- 'Herida, pus o enrojecimiento':['Pie diabético',4,null],
- 'Pies cansados o hinchados':['Reflexología y masaje podal',1,null]
+ 'Uña que se entierra o duele al lado':['Uña encarnada',3,'U'],
+ 'Uña amarilla, gruesa o quebradiza':['Hongos en las uñas',2,'U'],
+ 'Dolor al apoyar o en los primeros pasos':['Podología clínica',2,'TP'],
+ 'Dureza o callo que molesta al caminar':['Callosidades y grietas',2,'APT'],
+ 'Roce o dolor con el zapato':['Podología clínica',1,'APTU'],
+ 'Talones secos o agrietados':['Callosidades y grietas',1,'T'],
+ 'Punto duro con puntitos negros':['Verrugas plantares',2,'APT'],
+ 'Tengo diabetes':['Pie diabético',3,''],
+ 'Herida, pus o enrojecimiento':['Pie diabético',4,''],
+ 'Pies cansados o hinchados':['Reflexología y masaje podal',1,'']
 };
 var CONSEJOS={'Uña encarnada':['No te cortes la uña en curva ni la arranques.','Usa zapatos con espacio en la punta.'],'Hongos en las uñas':['Seca bien entre los dedos después de la ducha.','No compartas cortaúñas ni toallas.'],'Callosidades y grietas':['Hidrata tus pies cada noche.','No cortes los callos con tijeras ni navajas.'],'Verrugas plantares':['Usa chalas en duchas y piscinas públicas.','No la raspes ni la cortes en casa.'],'Podología clínica':['Elige calzado cómodo y con buen soporte.','Estira la planta del pie antes de levantarte.'],'Pie diabético':['Revisa tus pies todos los días con buena luz.','Si hay una herida que no cierra, consulta pronto con un profesional de salud.'],'Reflexología y masaje podal':['Descansa con los pies en alto un rato.','Toma agua y camina a ratos si estás mucho tiempo de pie.']};
+function posible(z){var d=sel.indexOf('Dolor al apoyar o en los primeros pasos')>=0,c=sel.indexOf('Dureza o callo que molesta al caminar')>=0,r=sel.indexOf('Roce o dolor con el zapato')>=0;
+ if((z==='tc'||z==='ti')&&d)return 'Podría ser una inflamación de la fascia plantar (fascitis plantar), una causa común de dolor en esa zona.';
+ if(z==='ta'&&(d||r))return 'Podría ser una molestia en la unión del tendón de Aquiles o un roce del calzado.';
+ if(z==='te'&&(d||r))return 'Podría ser una sobrecarga por la forma de pisar o por el calzado.';
+ if(z==='ai'&&(c||d||r))return 'Podría ser una callosidad o un juanete bajo el dedo gordo.';
+ if(z==='ae'&&(c||d))return 'Podría ser una callosidad por apoyo en los dedos pequeños.';
+ if(z==='pi'&&d)return 'Podría relacionarse con el arco del pie, por ejemplo un arco cansado o pie plano.';
+ if(z==='pe'&&(r||d))return 'Podría ser un roce del calzado o una sobrecarga en el borde del pie.';
+ return '';}
 var zona='',sel=[];
-var R=document.getElementById('resultado'),zc=document.getElementById('zonas');
-function marcarZona(x){zona=x;zc.querySelectorAll('.chip').forEach(function(y){y.classList.toggle('active',y.dataset.z===x);});document.querySelectorAll('.pie .z').forEach(function(p){p.classList.toggle('on',p.dataset.z===x);});pintar();}
-Object.keys(ZONAS).forEach(function(x){var b=document.createElement('button');b.type='button';b.className='chip';b.dataset.z=x;b.textContent=ZONAS[x]+' '+x;b.addEventListener('click',function(){marcarZona(x);});zc.appendChild(b);});
-document.querySelectorAll('.pie .z').forEach(function(p){p.addEventListener('click',function(){marcarZona(p.dataset.z);});});
+var R=document.getElementById('resultado'),ze=document.getElementById('zonaElegida');
+function marcarZona(x){zona=x;ze.textContent='Zona: '+ZONAS[x][0];document.querySelectorAll('.pie .z').forEach(function(p){p.classList.toggle('on',p.dataset.z===x);});pintar();}
+document.querySelectorAll('.pie .z').forEach(function(p){p.setAttribute('tabindex','0');p.setAttribute('role','button');p.setAttribute('aria-label',ZONAS[p.dataset.z][0]);p.addEventListener('click',function(){marcarZona(p.dataset.z);});p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();marcarZona(p.dataset.z);}});});
 var sc=document.getElementById('senales');Object.keys(SEN).forEach(function(x){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=x;b.addEventListener('click',function(){var i=sel.indexOf(x);if(i<0)sel.push(x);else sel.splice(i,1);b.classList.toggle('active');pintar();});sc.appendChild(b);});
 function pintar(){
  if(!zona||!sel.length){R.innerHTML='<h3>Tu orientación aparece aquí</h3><p>Toca una zona del pie y marca al menos una señal.</p>';return;}
- var p={},max=0;sel.forEach(function(x){var s=SEN[x],pts=s[1]+(s[2]&&s[2].indexOf(zona)>=0?1:0);p[s[0]]=(p[s[0]]||0)+pts;max=Math.max(max,s[1]);});
- var orden=Object.keys(p).sort(function(a,b){return p[b]-p[a];}),princ=orden[0];
+ var g=ZONAS[zona][1],p={},max=0;sel.forEach(function(x){var s=SEN[x],pts=s[1]+(s[2].indexOf(g)>=0?1:0);p[s[0]]=(p[s[0]]||0)+pts;max=Math.max(max,s[1]);});
+ var orden=Object.keys(p).sort(function(a,b){return p[b]-p[a];}),princ=orden[0],pos=posible(zona);
  var nivel=Math.min(100,max*22+(sel.length-1)*10);var alerta=sel.indexOf('Herida, pus o enrojecimiento')>=0;
  var txt=alerta||nivel>=75?'Conviene atenderte pronto':nivel>=45?'Agenda una hora esta semana':'Estás a tiempo de prevenir';
- R.innerHTML='<p>Tratamiento sugerido</p><h2 style="color:#FFB3A6">'+princ+'</h2>'+(orden.length>1?'<p>También revisaríamos: '+orden.slice(1).join(', ')+'</p>':'')+'<p><b>'+txt+'</b></p><div class="medidor"><i style="width:'+nivel+'%;background:'+(alerta||nivel>=75?'#FF7F6B':nivel>=45?'#F5C451':'#5fd3b5')+'"></i></div>'+(alerta?'<p style="background:rgba(255,127,107,.25);padding:10px;border-radius:12px">Si hay pus, fiebre o una herida que no cierra, sobre todo con diabetes, consulta pronto con un profesional de salud.</p>':'')+'<h3>Mientras tanto</h3><ul>'+CONSEJOS[princ].map(function(c){return '<li>'+c+'</li>';}).join('')+'</ul><button type="button" class="btn" id="usar">Reservar con este resultado →</button>';
- document.getElementById('usar').addEventListener('click',function(){document.getElementById('fMsg').value='Revisa tu pie: '+zona+' ('+sel.join(', ')+')';if(sel.indexOf('Tengo diabetes')>=0)document.getElementById('fSalud').value='Diabetes';elegir(princ);});
+ R.innerHTML='<p>'+ZONAS[zona][0]+'</p><p style="margin-top:-6px">Tratamiento sugerido</p><h2 style="color:#FFB3A6">'+princ+'</h2>'+(pos?'<p>'+pos+'</p>':'')+(orden.length>1?'<p>También revisaríamos: '+orden.slice(1).join(', ')+'</p>':'')+'<p><b>'+txt+'</b></p><div class="medidor"><i style="width:'+nivel+'%;background:'+(alerta||nivel>=75?'#FF7F6B':nivel>=45?'#F5C451':'#5fd3b5')+'"></i></div>'+(alerta?'<p style="background:rgba(255,127,107,.25);padding:10px;border-radius:12px">Si hay pus, fiebre o una herida que no cierra, sobre todo con diabetes, consulta pronto con un profesional de salud.</p>':'')+'<h3>Mientras tanto</h3><ul>'+CONSEJOS[princ].map(function(c){return '<li>'+c+'</li>';}).join('')+'</ul><button type="button" class="btn" id="usar">Reservar con este resultado →</button>';
+ document.getElementById('usar').addEventListener('click',function(){document.getElementById('fMsg').value='Revisa tu pie: '+ZONAS[zona][0]+' ('+sel.join(', ')+')';if(sel.indexOf('Tengo diabetes')>=0)document.getElementById('fSalud').value='Diabetes';elegir(princ);});
 }
 pintar();
 document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('fNombre').value.trim();if(!n)return;var g=function(i){return document.getElementById(i).value;};
