@@ -12,7 +12,7 @@ nav.links{display:flex;gap:16px;align-items:center}nav.links a{text-decoration:n
 @media(max-width:1000px){nav.links{display:none;position:absolute;top:68px;left:0;right:0;background:var(--vd);flex-direction:column;padding:18px}.nav.open nav.links{display:flex}.burger{display:block}}
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:var(--vd)}
 .hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0E5E52}
-.hero .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,94,82,.45),rgba(31,163,138,.22) 45%,rgba(14,94,82,.6))}
+.hero .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.08) 45%,rgba(0,0,0,.32))}
 .hero .content{position:relative;z-index:1;color:#fff;padding:96px 0 40px;max-width:760px}
 .vidrio{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:28px;padding:22px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
 .saludo{position:relative;border:1px solid rgba(255,255,255,.3);border-radius:18px;padding:14px 40px 12px 16px;margin-bottom:14px}.saludo p{font-size:14px;margin:4px 0}.saludo a{color:#FFC9BF;font-weight:800}.saludo button{position:absolute;top:6px;right:10px;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
@@ -43,12 +43,6 @@ footer{background:var(--vd);color:#d8f0ea;padding:40px 0}footer a{text-decoratio
 <section class="hero" id="inicio"><video id="heroVideo" class="bg" autoplay muted playsinline preload="auto" poster="podologia_pie_seguro_poster.jpg" aria-label="Podóloga atendiendo el pie de una paciente (video referencial)"><source src="podologia_pie_seguro_video.mp4" type="video/mp4"></video><div class="overlay"></div><div class="wrap"><div class="content"><div class="vidrio">
 <div class="saludo" id="saludo" role="status"><button id="cerrarSaludo" aria-label="Cerrar mensaje">×</button><b>Preparado para Susana, Podología Pie Seguro</b><p>Armamos esta muestra en el verde coral que te gusta: tus pacientes cuentan qué les molesta en el pie y reservan su hora con el caso ya descrito.</p><a href="#revisa">Probar "Revisa tu pie" ↓</a><div class="barra"><i id="barraSaludo"></i></div><small>Este mensaje se cierra en <span id="seg">20</span> s</small></div>
 <span class="eyebrow">Santiago · Podología clínica</span><h1>Pies sanos,<br>pasos seguros.</h1><p class="lead">Uña encarnada, hongos, callosidades, pie diabético y cuidado del adulto mayor. Atención cuidadosa, con instrumental esterilizado y explicaciones claras.</p><div class="cta-row"><a class="btn" href="#reserva">Reservar mi hora 🦶</a><a class="btn btn-ghost" href="#revisa">¿Qué le pasa a mi pie?</a></div></div></div></div></section>
-
-<section><div class="wrap"><div class="grid3">
-<div class="card"><div class="ico">🧼</div><h3>Instrumental esterilizado</h3><p class="muted">Cada atención con material limpio y esterilizado, para que vengas tranquila o tranquilo.</p></div>
-<div class="card"><div class="ico">🩺</div><h3>Pie diabético y adulto mayor</h3><p class="muted">Cuidado delicado para pies que necesitan más atención y seguimiento.</p></div>
-<div class="card"><div class="ico">🏠</div><h3>En consulta o a domicilio</h3><p class="muted">Atendemos en Santiago y también vamos a tu casa en algunas comunas.</p></div>
-</div><p class="caption">Beneficios de ejemplo: se ajustan a cómo trabaja Pie Seguro.</p></div></section>
 
 <section id="servicios" style="background:#fff"><div class="wrap"><span class="pill">Servicios</span><h2>¿Qué te gustaría atender?</h2><p class="muted">Toca un servicio y te dejamos la reserva lista para ese tratamiento.</p><div class="grid3" style="margin-top:16px">
 <div class="card serv"><img src="https://images.unsplash.com/photo-1768508236664-3f294aaf7d41?fm=jpg&q=65&w=800&auto=format&fit=crop" alt="Tratamiento en el talón (imagen referencial)" loading="lazy"><div class="in"><span class="pill co">Ejemplo</span><h3>Podología clínica</h3><p class="muted">Corte y limado de uñas, retiro de durezas y revisión completa del pie.</p><button class="btn btn-dark" onclick="elegir('Podología clínica')">Reservar</button></div></div>
