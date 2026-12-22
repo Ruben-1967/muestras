@@ -125,14 +125,14 @@ var ZONAS={un:['Uñas y dedos','U'],ai:['Almohadilla, lado interno (bajo el dedo
 var SEN={
  'Uña que se entierra o duele al lado':['Uña encarnada',3,'U'],
  'Uña amarilla, gruesa o quebradiza':['Hongos en las uñas',2,'U'],
- 'Dolor al apoyar o en los primeros pasos':['Podología clínica',2,'TP'],
- 'Dureza o callo que molesta al caminar':['Callosidades y grietas',2,'APT'],
+ 'Dolor al apoyar o en los primeros pasos':['Podología clínica',2,'TPA'],
+ 'Dureza o callo que molesta al caminar':['Callosidades y grietas',2,'UAPT'],
  'Roce o dolor con el zapato':['Podología clínica',1,'APTU'],
  'Talones secos o agrietados':['Callosidades y grietas',1,'T'],
  'Punto duro con puntitos negros':['Verrugas plantares',2,'APT'],
- 'Tengo diabetes':['Pie diabético',3,''],
- 'Herida, pus o enrojecimiento':['Pie diabético',4,''],
- 'Pies cansados o hinchados':['Reflexología y masaje podal',1,'']
+ 'Tengo diabetes':['Pie diabético',3,'UAPT'],
+ 'Herida, pus o enrojecimiento':['Pie diabético',4,'UAPT'],
+ 'Pies cansados o hinchados':['Reflexología y masaje podal',1,'APT']
 };
 var CONSEJOS={'Uña encarnada':['No te cortes la uña en curva ni la arranques.','Usa zapatos con espacio en la punta.'],'Hongos en las uñas':['Seca bien entre los dedos después de la ducha.','No compartas cortaúñas ni toallas.'],'Callosidades y grietas':['Hidrata tus pies cada noche.','No cortes los callos con tijeras ni navajas.'],'Verrugas plantares':['Usa chalas en duchas y piscinas públicas.','No la raspes ni la cortes en casa.'],'Podología clínica':['Elige calzado cómodo y con buen soporte.','Estira la planta del pie antes de levantarte.'],'Pie diabético':['Revisa tus pies todos los días con buena luz.','Si hay una herida que no cierra, consulta pronto con un profesional de salud.'],'Reflexología y masaje podal':['Descansa con los pies en alto un rato.','Toma agua y camina a ratos si estás mucho tiempo de pie.']};
 function posible(z){var d=sel.indexOf('Dolor al apoyar o en los primeros pasos')>=0,c=sel.indexOf('Dureza o callo que molesta al caminar')>=0,r=sel.indexOf('Roce o dolor con el zapato')>=0;
@@ -146,9 +146,9 @@ function posible(z){var d=sel.indexOf('Dolor al apoyar o en los primeros pasos')
  return '';}
 var zona='',sel=[];
 var R=document.getElementById('resultado'),ze=document.getElementById('zonaElegida');
-function marcarZona(x){zona=x;ze.textContent='Zona: '+ZONAS[x][0];document.querySelectorAll('.pie .z').forEach(function(p){p.classList.toggle('on',p.dataset.z===x);});pintar();}
+function marcarZona(x){zona=x;ze.textContent='Zona: '+ZONAS[x][0];document.querySelectorAll('.pie .z').forEach(function(p){p.classList.toggle('on',p.dataset.z===x);});var g=ZONAS[x][1];sel=sel.filter(function(k){return SEN[k][2].indexOf(g)>=0;});chipsSenales();pintar();}
 document.querySelectorAll('.pie .z').forEach(function(p){p.setAttribute('tabindex','0');p.setAttribute('role','button');p.setAttribute('aria-label',ZONAS[p.dataset.z][0]);p.addEventListener('click',function(){marcarZona(p.dataset.z);});p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();marcarZona(p.dataset.z);}});});
-var sc=document.getElementById('senales');Object.keys(SEN).forEach(function(x){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=x;b.addEventListener('click',function(){var i=sel.indexOf(x);if(i<0)sel.push(x);else sel.splice(i,1);b.classList.toggle('active');pintar();});sc.appendChild(b);});
+var sc=document.getElementById('senales');function chipsSenales(){sc.innerHTML='';if(!zona){sc.innerHTML='<p class="muted" style="margin:0">Primero toca una zona del pie y aquí verás lo que suele molestar en esa parte.</p>';return;}var g=ZONAS[zona][1];Object.keys(SEN).filter(function(x){return SEN[x][2].indexOf(g)>=0;}).forEach(function(x){var b=document.createElement('button');b.type='button';b.className='chip'+(sel.indexOf(x)>=0?' active':'');b.textContent=x;b.addEventListener('click',function(){var i=sel.indexOf(x);if(i<0)sel.push(x);else sel.splice(i,1);b.classList.toggle('active');pintar();});sc.appendChild(b);});}chipsSenales();
 function pintar(){
  if(!zona||!sel.length){R.innerHTML='<h3>Tu orientación aparece aquí</h3><p>Toca una zona del pie y marca al menos una señal.</p>';return;}
  var g=ZONAS[zona][1],p={},max=0;sel.forEach(function(x){var s=SEN[x],pts=s[1]+(s[2].indexOf(g)>=0?1:0);p[s[0]]=(p[s[0]]||0)+pts;max=Math.max(max,s[1]);});
