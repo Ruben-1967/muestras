@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Admin · Apolo Letreros (ejemplo)</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,"Segoe UI",sans-serif;background:#f3f4f6;color:#1c232b;display:flex;min-height:100vh}
+aside{width:220px;background:#1c232b;color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:6px;flex:none}
+aside h1{font-size:19px;padding:0 10px 14px;letter-spacing:.5px}aside h1 span{color:#e2592c}aside h1 small{display:block;font-weight:400;opacity:.7;font-size:12px;letter-spacing:0;margin-top:4px}
+aside button,aside a{border:0;background:transparent;color:#fff;text-align:left;font:inherit;padding:11px 12px;border-radius:10px;cursor:pointer;text-decoration:none}
+aside button[aria-current=true]{background:#e2592c;font-weight:700}
+aside a{margin-top:auto;color:#f4b183;font-weight:700}
+main{flex:1;padding:24px;min-width:0;max-width:1000px}
+h2{font-size:24px;margin-bottom:6px}.sub{color:#5b6470;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:18px}
+.kpi,.tarj{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(28,35,43,.07)}
+.kpi b{display:block;font-size:30px}.kpi span{color:#5b6470;font-size:14px}
+.lista{display:grid;gap:12px}
+label{font-size:12px;font-weight:700;color:#5b6470;display:grid;gap:4px}
+input,select{font:inherit;font-size:15px;padding:9px 11px;border:1.5px solid #d5d9df;border-radius:10px;width:100%;color:#1c232b;background:#fff}
+.precios{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:11px 20px;background:#e2592c;color:#fff;cursor:pointer;margin-top:14px}
+.tabla{overflow-x:auto;background:#fff;border-radius:16px;box-shadow:0 4px 14px rgba(28,35,43,.07)}
+table{width:100%;border-collapse:collapse;min-width:760px}th,td{padding:12px;text-align:left;border-bottom:1px solid #eee;font-size:14px;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:#5b6470;letter-spacing:.4px}
+td:first-child{white-space:nowrap}td small{display:block;color:#5b6470;font-size:12px;margin-top:3px}
+td select{min-width:130px;padding:6px 8px;font-size:14px}
+.chip{font-size:11px;font-weight:800;background:#fde3d8;color:#9a3a18;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.chip.ej{background:#e5e7eb;color:#4b5563}
+.nota{background:#fde9df;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:18px}
+#aviso-ok{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1f7a45;color:#fff;padding:11px 20px;border-radius:999px;font-weight:700;display:none;white-space:nowrap}
+@media(max-width:720px){body{display:block}aside{width:auto;flex-direction:row;overflow-x:auto;position:sticky;top:0;z-index:2;padding:10px;white-space:nowrap}aside h1{display:none}aside a{margin-top:0}main{padding:16px}}
+</style></head><body>
+<aside><h1>APOLO <span>Letreros</span><small>Panel de administración</small></h1>
+<button data-s="resumen">Resumen</button><button data-s="cotizaciones">Cotizaciones</button><button data-s="precios">Precios de referencia</button>
+<a href="apolo_letreros.html">← Ver el sitio</a></aside>
+<main id="v"></main><div id="aviso-ok"></div>
+<script>
+var CLAVE='apolo-demo';
+var ESTADOS=['Nueva','Cotizada','Aceptada','En fabricación','Instalada','Perdida'];
+var MATS=[['acero','Acero inoxidable'],['acrilico','Acrílico de color'],['mixto','Acrílico y acero'],['pvc','PVC']];
+var EJEMPLOS=[
+{n:'AL-0998',ej:1,nombre:'Carolina (ejemplo)',empresa:'Clínica dental',tipo:'Señalética interior',material:'Acrílico',tamano:'Menos de 1 m',instalacion:'Sí',comuna:'Las Condes',para:'15-ene',diseno:'Logo en recepción + 6 placas de box',estado:'Cotizada'},
+{n:'AL-0997',ej:1,nombre:'Felipe (ejemplo)',empresa:'Oficina de abogados',tipo:'Letrero corporativo 3D',material:'Acero inoxidable',tamano:'1 a 2 m',instalacion:'Sí',comuna:'Providencia',para:'Sin fecha',diseno:'"MUÑOZ & ASOCIADOS", acero inoxidable, 160 cm, relieve 3D',estado:'Aceptada'},
+{n:'AL-0996',ej:1,nombre:'Javiera (ejemplo)',empresa:'Hotel boutique',tipo:'Letrero de fachada',material:'Acrílico y acero',tamano:'Más de 2 m',instalacion:'Sí',comuna:'Santiago Centro',para:'30-ene',diseno:'Letras de fachada con luz LED',estado:'Instalada'}
+];
+function leer(){try{return JSON.parse(localStorage.getItem(CLAVE))||{}}catch(e){return{}}}
+function guardar(d){try{localStorage.setItem(CLAVE,JSON.stringify(d));return true}catch(e){return false}}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var t;function dice(x){var a=document.getElementById('aviso-ok');a.textContent=x;a.style.display='block';clearTimeout(t);t=setTimeout(function(){a.style.display='none'},2500)}
+function cotizaciones(){var d=leer(),e=d.estados||{};return (d.cotizaciones||[]).slice().reverse().concat(EJEMPLOS).map(function(c){return Object.assign({},c,{estado:e[c.n]||c.estado})})}
+function pesos(n){return '$'+Number(n).toLocaleString('es-CL')}
+var S={
+resumen:function(){var l=cotizaciones(),cuenta=function(x){return l.filter(function(c){return c.estado===x}).length};
+var nuevas=l.filter(function(c){return !c.ej});
+return '<h2>Hola, Manuel</h2><p class="sub">Así se ve tu panel. Aquí llegan las cotizaciones que piden en tu sitio.</p>'+
+'<div class="nota">Esto es una muestra. Pide una cotización en el sitio (o usa “Diseña tu letrero”) y vuelve aquí: aparece en Cotizaciones. Las que dicen “ejemplo” son de muestra.</div>'+
+'<div class="kpis"><div class="kpi"><b>'+cuenta('Nueva')+'</b><span>Nuevas por responder</span></div><div class="kpi"><b>'+cuenta('Cotizada')+'</b><span>Cotizadas, esperando respuesta</span></div><div class="kpi"><b>'+(cuenta('Aceptada')+cuenta('En fabricación'))+'</b><span>Aceptadas o en fabricación</span></div><div class="kpi"><b>'+cuenta('Instalada')+'</b><span>Instaladas</span></div></div>'+
+'<div class="tarj"><h3 style="margin-bottom:10px">Desde tu sitio</h3>'+(nuevas.length?'<div class="lista">'+nuevas.slice(0,5).map(function(c){return '<div><b>'+esc(c.n)+' · '+esc(c.nombre)+'</b> <span class="chip">'+esc(c.estado)+'</span><br><small style="color:#5b6470">'+esc(c.diseno||c.tipo)+' · '+esc(c.comuna)+'</small></div>'}).join('')+'</div>':'<p class="sub" style="margin:0">Todavía no hay cotizaciones desde el sitio. Prueba pedir una.</p>')+'</div>'},
+cotizaciones:function(){var l=cotizaciones();
+return '<h2>Cotizaciones</h2><p class="sub">Cambia el estado a medida que avanzas con cada cliente.</p><div class="tabla"><table><thead><tr><th>N°</th><th>Cliente</th><th>Letrero</th><th>Comuna</th><th>Para</th><th>Estado</th></tr></thead><tbody>'+
+l.map(function(c){return '<tr><td><b>'+esc(c.n)+'</b>'+(c.ej?'<small><span class="chip ej">ejemplo</span></small>':'')+'</td><td>'+esc(c.nombre)+(c.empresa?'<small>'+esc(c.empresa)+'</small>':'')+'</td><td>'+esc(c.tipo)+'<small>'+esc([c.material,c.tamano,c.instalacion==='Sí'?'con instalación':(c.instalacion==='No'?'sin instalación':'')].filter(function(x){return x&&x!=='—'}).join(' · '))+'</small>'+(c.diseno?'<small>'+esc(c.diseno)+'</small>':'')+'</td><td>'+esc(c.comuna)+'</td><td>'+esc(c.para)+'</td><td><select data-n="'+esc(c.n)+'">'+ESTADOS.map(function(e){return '<option'+(e===c.estado?' selected':'')+'>'+e+'</option>'}).join('')+'</select></td></tr>'}).join('')+'</tbody></table></div>'},
+precios:function(){var p=leer().precios||{};
+return '<h2>Precios de referencia</h2><p class="sub">Si pones un valor “desde” por material, aparece en “Diseña tu letrero” del sitio. Déjalo vacío para no mostrar precio.</p>'+
+'<div class="tarj"><div class="precios">'+MATS.map(function(m){return '<label>'+m[1]+' (desde, + IVA)<input type="number" min="0" step="1000" inputmode="numeric" data-m="'+m[0]+'" value="'+esc(p[m[0]]||'')+'" placeholder="Ej.: 120000"></label>'}).join('')+'</div><button class="btn" id="g-precios">Guardar precios</button></div>'}
+};
+var v=document.getElementById('v'),sec='resumen';
+function ver(x){sec=S[x]?x:'resumen';document.querySelectorAll('aside button').forEach(function(b){b.setAttribute('aria-current',b.dataset.s===sec)});v.innerHTML=S[sec]();}
+document.querySelector('aside').addEventListener('click',function(e){var b=e.target.closest('button');if(b)ver(b.dataset.s)});
+v.addEventListener('change',function(e){var s=e.target;if(s.matches('select[data-n]')){var d=leer();d.estados=d.estados||{};d.estados[s.dataset.n]=s.value;if(guardar(d))dice('Estado guardado')}});
+v.addEventListener('click',function(e){if(e.target.id==='g-precios'){var d=leer(),p={};v.querySelectorAll('input[data-m]').forEach(function(i){var n=parseInt(i.value,10);if(n>0)p[i.dataset.m]=n});d.precios=p;if(guardar(d))dice('Precios guardados. Mira “Diseña tu letrero” en el sitio.');else dice('No se pudo guardar en este navegador')}});
+window.addEventListener('storage',function(){ver(sec)});
+ver(location.hash.replace('#','').split('#')[0]||'resumen');
+</script>
+</body></html>
