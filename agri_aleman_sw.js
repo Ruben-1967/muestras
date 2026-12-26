@@ -1,4 +1,4 @@
-const C='agri-aleman-v2';
+const C='agri-aleman-v3';
 const F=['agri_aleman_app.html','agri_aleman_app.webmanifest','agri_aleman_icon_192.png','agri_aleman_icon_512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
