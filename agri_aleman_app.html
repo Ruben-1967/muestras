@@ -155,7 +155,13 @@ let prompt_=null;
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if(standalone)$('inst').hidden=true;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e});
-addEventListener('appinstalled',()=>$('inst').hidden=true);
+addEventListener('appinstalled',()=>{$('inst').hidden=true;contar('instalacion')});
+function contar(evento){
+  if(location.hostname!=='muestras.multidigital.cl')return;
+  const u=navigator.userAgent,plataforma=/android/i.test(u)?'android':/iphone|ipad|ipod/i.test(u)?'ios':'otro';
+  fetch('https://kgggqkjvypnhhxoeqmcr.supabase.co/rest/v1/muestras_app_eventos',{method:'POST',keepalive:true,headers:{apikey:'sb_publishable_z3wKdWxZeORgzIIWUaWfcg_bQOZMMwA','Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({app:'agri_aleman',evento,plataforma})}).catch(()=>{});
+}
+if(standalone){try{if(!localStorage.getItem('agri_abierta')){localStorage.setItem('agri_abierta','1');contar('primera_apertura')}}catch(e){}}
 $('ibtn').onclick=async()=>{
   if(prompt_){prompt_.prompt();await prompt_.userChoice;prompt_=null;return}
   $('itxt').textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)?'En Safari toca Compartir y luego "Agregar a inicio".':'En el menú del navegador elige "Instalar app" o "Agregar a pantalla de inicio".';

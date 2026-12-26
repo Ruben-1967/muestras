@@ -10,6 +10,14 @@
       This page requires JavaScript to display.
     </div>
   </noscript>
+<script>
+function contar(evento){
+  if(location.hostname!=='muestras.multidigital.cl')return;
+  const u=navigator.userAgent,plataforma=/android/i.test(u)?'android':/iphone|ipad|ipod/i.test(u)?'ios':'otro';
+  fetch('https://kgggqkjvypnhhxoeqmcr.supabase.co/rest/v1/muestras_app_eventos',{method:'POST',keepalive:true,headers:{apikey:'sb_publishable_z3wKdWxZeORgzIIWUaWfcg_bQOZMMwA','Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({app:'agri_aleman',evento,plataforma})}).catch(()=>{});
+}
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="agri_aleman_app.html"]');if(a)contar('toque_descargar')},true);
+</script>
 </head>
 <body>
   <div id="__bundler_placeholder">Loading Agri Alemán · Reparación de maquinaria en Rancagua...</div>
