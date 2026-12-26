@@ -1,0 +1,25 @@
+{
+ "name": "Siatenf Home Care",
+ "short_name": "Siatenf",
+ "lang": "es-CL",
+ "start_url": "siatenf_homecare_app.html",
+ "scope": "siatenf_homecare_app",
+ "id": "siatenf_homecare_app.html",
+ "display": "standalone",
+ "background_color": "#f4f9fa",
+ "theme_color": "#14325C",
+ "icons": [
+  {
+   "src": "siatenf_homecare_icon_192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "siatenf_homecare_icon_512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
