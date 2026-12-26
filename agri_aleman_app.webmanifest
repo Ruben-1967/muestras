@@ -1,0 +1,25 @@
+{
+ "name": "Agri Alemán · Diagnóstico",
+ "short_name": "Agri Alemán",
+ "lang": "es-CL",
+ "start_url": "agri_aleman_app.html",
+ "scope": "agri_aleman_app",
+ "id": "agri_aleman_app.html",
+ "display": "standalone",
+ "background_color": "#F2F3F5",
+ "theme_color": "#C62828",
+ "icons": [
+  {
+   "src": "agri_aleman_icon_192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "agri_aleman_icon_512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
