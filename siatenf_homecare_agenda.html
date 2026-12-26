@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Agenda TotemSystem de Siatenf Home Care · Ejemplo</title>
+<style>
+:root{--ac:#0F7C8C;--ac2:#14325C;--soft:#e6f4f6;--line:#dde6ea;--tx:#1d2733;--mu:#647382}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f5f8f9;color:var(--tx);line-height:1.45}
+header{background:var(--ac2);color:#fff;padding:16px}
+header h1{font-size:19px}
+.aviso{font-size:13px;opacity:.9;margin-top:4px}
+.aviso a{color:#9fe3ee}
+nav{display:flex;gap:6px;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+nav button{flex:1;border:0;background:transparent;padding:11px 6px;border-radius:12px;font:600 15px inherit;font-family:inherit;color:var(--mu);cursor:pointer}
+nav button.on{background:var(--soft);color:var(--ac2)}
+main{max-width:760px;margin:0 auto;padding:14px}
+section{display:none}section.on{display:block}
+.resumen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.caja{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.caja b{display:block;font-size:24px;color:var(--ac)}
+.caja span{font-size:12px;color:var(--mu)}
+.dias{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.dias button{flex:none;border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;font:600 14px inherit;font-family:inherit;color:var(--tx);cursor:pointer;text-transform:capitalize}
+.dias button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.cita,.fila,form{background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:10px}
+.cita summary{display:flex;gap:12px;align-items:center;padding:13px;cursor:pointer;list-style:none}
+.cita summary::-webkit-details-marker{display:none}
+.hora{font-weight:700;color:var(--ac2);min-width:48px}
+.quien{flex:1;min-width:0}
+.quien b{display:block}
+.quien span{font-size:13px;color:var(--mu)}
+.estado{font-size:12px;font-weight:700;border-radius:20px;padding:4px 10px;white-space:nowrap}
+.Confirmada{background:#e2f5e6;color:#1d7a35}
+.Pendiente{background:#fff2d8;color:#8a5a00}
+.Cancelada{background:#fde5e5;color:#a12626}
+.ficha{padding:0 13px 13px;border-top:1px solid var(--line)}
+.ficha h3{font-size:13px;color:var(--mu);margin:11px 0 6px}
+.ficha dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:14px}
+.ficha dt{color:var(--mu)}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1px solid var(--ac);background:var(--ac);color:#fff;border-radius:10px;padding:10px 16px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.btn.sec{background:#fff;color:var(--ac2);border-color:var(--line)}
+.vacio{padding:22px;text-align:center;color:var(--mu)}
+form{padding:14px}
+label{display:block;font-size:13px;color:var(--mu);margin-top:10px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font:15px inherit;font-family:inherit;background:#fff;margin-top:4px}
+form .btn{width:100%;margin-top:14px}
+.fila{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 13px}
+.fila input{width:auto;margin:0;transform:scale(1.4)}
+h2{font-size:16px;margin:16px 0 2px}
+.nota{font-size:13px;color:var(--mu);margin-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>TotemSystem · Agenda de Siatenf Home Care</h1>
+  <div class="aviso"><a href="siatenf_homecare.html">Volver al sitio</a> · Ejemplo para probar: los pacientes son inventados y nada se guarda para otras personas.</div>
+</header>
+<nav>
+  <button data-v="agenda" class="on">Agenda</button>
+  <button data-v="nueva">Nueva hora</button>
+  <button data-v="ajustes">Servicios y horario</button>
+</nav>
+<main>
+  <section id="agenda" class="on">
+    <div class="resumen">
+      <div class="caja"><b id="nHoy">0</b><span>visitas hoy</span></div>
+      <div class="caja"><b id="nSemana">0</b><span>en 7 días</span></div>
+      <div class="caja"><b id="nPend">0</b><span>por confirmar</span></div>
+    </div>
+    <div class="dias" id="dias"></div>
+    <div id="lista"></div>
+    <p class="nota">24 horas antes de cada visita se envía el recordatorio por WhatsApp. Si la persona no puede, responde "No" y la hora queda libre.</p>
+  </section>
+  <section id="nueva">
+    <form id="form">
+      <label>Nombre de quien agenda<input name="nombre" required></label>
+      <label>Servicio<select name="servicio" id="selServicio"></select></label>
+      <label>Día<select name="dia" id="selDia"></select></label>
+      <label>Hora<select name="hora" id="selHora"></select></label>
+      <label>Edad del paciente<input name="edad"></label>
+      <label>Comuna<select name="comuna" id="selComuna"></select></label>
+      <label>Enfermedad de base<input name="enfermedad"></label>
+      <label>Tratamiento o indicación médica<textarea name="tratamiento" rows="2"></textarea></label>
+      <button class="btn">Agendar</button>
+    </form>
+  </section>
+  <section id="ajustes">
+    <h2>Servicios que ofreces</h2>
+    <div id="servicios"></div>
+    <h2>Días de atención</h2>
+    <div id="horario"></div>
+    <p class="nota">Atención de 08:00 a 20:00, visitas de una hora.</p>
+  </section>
+</main>
+<script>
+(function(){
+var LLAVE='panel-agenda-siatenf-v1';
+var SERV=['Curaciones','Inyectables y sueros','Toma de muestras','Cuidado adulto mayor','Cuidado pediátrico','Sondas y aspiración','Cuidados paliativos','Vacuna influenza'];
+var COMUNAS=['Providencia','Ñuñoa','Las Condes','La Reina','Macul','Peñalolén','Lo Barnechea','Buin','Padre Hurtado'];
+var SEMANA=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+var HORAS=[];for(var h=8;h<20;h++)HORAS.push((h<10?'0':'')+h+':00');
+function $(id){return document.getElementById(id)}
+function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n}
+function fecha(i){var d=new Date();d.setDate(d.getDate()+i);return d}
+function clave(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function corto(i){return i===0?'Hoy':i===1?'Mañana':fecha(i).toLocaleDateString('es-CL',{weekday:'short',day:'numeric'})}
+
+function ejemplo(){
+  function c(i,hora,nombre,servicio,edad,comuna,enfermedad,tratamiento,estado,herida){
+    return{dia:clave(fecha(i)),hora:hora,nombre:nombre,servicio:servicio,edad:edad,comuna:comuna,enfermedad:enfermedad,tratamiento:tratamiento,herida:herida||'',estado:estado}}
+  return[
+    c(0,'09:00','Rosa M. (ejemplo)','Curaciones','78 años','Ñuñoa','Diabetes','Metformina; indicación de curación día por medio','Confirmada','Talón derecho, hace 3 semanas'),
+    c(0,'12:00','Carla P. (ejemplo)','Cuidado pediátrico','8 años','Providencia','Ninguna','Nebulización indicada por su pediatra','Confirmada'),
+    c(0,'17:00','Jorge S. (ejemplo)','Inyectables y sueros','54 años','La Reina','Hipertensión','Tratamiento inyectable con receta','Pendiente'),
+    c(1,'10:00','Elena V. (ejemplo)','Toma de muestras','69 años','Las Condes','Hipotiroidismo','Orden de exámenes en ayunas','Pendiente'),
+    c(1,'15:00','Marta R. (ejemplo)','Cuidado adulto mayor','86 años','Macul','Alzheimer','Control de medicamentos','Confirmada'),
+    c(3,'11:00','Luis A. (ejemplo)','Sondas y aspiración','72 años','Peñalolén','Secuela de ACV','Cambio de sonda indicado','Pendiente')
+  ];
+}
+var D;
+try{D=JSON.parse(localStorage.getItem(LLAVE))}catch(e){}
+if(!D||D.creado!==clave(new Date()))D={creado:clave(new Date()),citas:ejemplo(),apagados:[],dias:[0,1,2,3,4,5,6]};
+function guardar(){try{localStorage.setItem(LLAVE,JSON.stringify(D))}catch(e){}}
+var sel=0;
+
+function pintar(){
+  var claves=[];for(var i=0;i<7;i++)claves.push(clave(fecha(i)));
+  var activas=D.citas.filter(function(c){return c.estado!=='Cancelada'&&claves.indexOf(c.dia)>=0});
+  $('nHoy').textContent=activas.filter(function(c){return c.dia===claves[0]}).length;
+  $('nSemana').textContent=activas.length;
+  $('nPend').textContent=activas.filter(function(c){return c.estado==='Pendiente'}).length;
+  var dias=$('dias');dias.textContent='';
+  claves.forEach(function(k,i){
+    var b=el('button',i===sel?'on':'',corto(i));b.type='button';
+    b.onclick=function(){sel=i;pintar()};dias.appendChild(b)});
+  var lista=$('lista');lista.textContent='';
+  var del=D.citas.filter(function(c){return c.dia===claves[sel]}).sort(function(a,b){return a.hora<b.hora?-1:1});
+  if(!del.length)lista.appendChild(el('div','vacio','Sin visitas este día.'));
+  del.forEach(function(c){
+    var d=el('details','cita'),s=el('summary'),q=el('div','quien');
+    q.appendChild(el('b',null,c.nombre));q.appendChild(el('span',null,c.servicio+' · '+c.comuna));
+    s.appendChild(el('span','hora',c.hora));s.appendChild(q);s.appendChild(el('span','estado '+c.estado,c.estado));
+    var f=el('div','ficha');f.appendChild(el('h3',null,'Antecedentes del paciente'));
+    var dl=el('dl');
+    [['Edad',c.edad],['Comuna',c.comuna],['Enfermedad de base',c.enfermedad],['Tratamiento',c.tratamiento],['Herida',c.herida]].forEach(function(p){
+      if(!p[1])return;dl.appendChild(el('dt',null,p[0]));dl.appendChild(el('dd',null,p[1]))});
+    f.appendChild(dl);
+    var a=el('div','acciones');
+    [['Confirmada','Confirmar','btn'],['Cancelada','Cancelar hora','btn sec']].forEach(function(x){
+      if(c.estado===x[0])return;
+      var b=el('button',x[2],x[1]);b.type='button';b.onclick=function(){c.estado=x[0];guardar();pintar()};a.appendChild(b)});
+    f.appendChild(a);d.appendChild(s);d.appendChild(f);lista.appendChild(d)});
+}
+
+function opciones(s,lista,valores){s.textContent='';lista.forEach(function(t,i){var o=el('option',null,t);o.value=valores?valores[i]:t;s.appendChild(o)})}
+function llenarHoras(){
+  var k=clave(fecha(+$('selDia').value));
+  var ocupadas=D.citas.filter(function(c){return c.dia===k&&c.estado!=='Cancelada'}).map(function(c){return c.hora});
+  opciones($('selHora'),HORAS.filter(function(h){return ocupadas.indexOf(h)<0}));
+}
+function llenarForm(){
+  opciones($('selServicio'),SERV.filter(function(s){return D.apagados.indexOf(s)<0}));
+  var t=[],v=[];
+  for(var i=0;i<7;i++)if(D.dias.indexOf((fecha(i).getDay()+6)%7)>=0){t.push(corto(i));v.push(i)}
+  opciones($('selDia'),t,v);
+  opciones($('selComuna'),COMUNAS);
+  llenarHoras();
+}
+function interruptor(caja,texto,marcado,cambio){
+  var f=el('label','fila'),i=document.createElement('input');i.type='checkbox';i.checked=marcado;
+  i.onchange=function(){cambio(i.checked);guardar();llenarForm()};
+  f.appendChild(el('span',null,texto));f.appendChild(i);caja.appendChild(f);
+}
+SERV.forEach(function(s){interruptor($('servicios'),s,D.apagados.indexOf(s)<0,function(si){
+  D.apagados=D.apagados.filter(function(x){return x!==s});if(!si)D.apagados.push(s)})});
+SEMANA.forEach(function(n,i){interruptor($('horario'),n,D.dias.indexOf(i)>=0,function(si){
+  D.dias=D.dias.filter(function(x){return x!==i});if(si)D.dias.push(i)})});
+
+function ver(v){
+  [].forEach.call(document.querySelectorAll('section'),function(s){s.classList.toggle('on',s.id===v)});
+  [].forEach.call(document.querySelectorAll('nav button'),function(b){b.classList.toggle('on',b.getAttribute('data-v')===v)});
+}
+[].forEach.call(document.querySelectorAll('nav button'),function(b){b.onclick=function(){ver(b.getAttribute('data-v'))}});
+$('selDia').onchange=llenarHoras;
+$('form').onsubmit=function(e){
+  e.preventDefault();
+  var f=e.target.elements,i=+f.dia.value;
+  if(!f.servicio.value||!f.hora.value||f.dia.value==='')return;
+  D.citas.push({dia:clave(fecha(i)),hora:f.hora.value,nombre:f.nombre.value.trim(),servicio:f.servicio.value,edad:f.edad.value.trim(),comuna:f.comuna.value,enfermedad:f.enfermedad.value.trim(),tratamiento:f.tratamiento.value.trim(),herida:'',estado:'Pendiente'});
+  guardar();e.target.reset();llenarForm();sel=i;pintar();ver('agenda');
+};
+llenarForm();pintar();
+})();
+</script>
+<script src="visita.js" defer></script></body>
+</html>
