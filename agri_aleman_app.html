@@ -46,6 +46,16 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .shr{min-height:44px;padding:0 14px;border:2px solid #C62828;border-radius:4px;background:#fff;color:#C62828;font:700 15px Barlow,sans-serif;cursor:pointer;flex:none}
 .qr{background:#fff;border-radius:6px;padding:8px;flex:none}.qr svg{display:block;width:100%;max-width:280px;height:auto;margin:0 auto}
 .solo-papel{display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}.grid .opt{min-width:0;font-size:15px;padding:8px 10px}
+.foot{box-shadow:0 -6px 10px rgba(0,0,0,.07);flex:none}.top,.inst{flex:none}.foot .btn{padding-left:8px;padding-right:8px;min-width:0}
+.qr svg{max-width:min(280px,40vh)}
+@media screen and (max-height:760px){
+.top{padding:6px 12px;border-bottom-width:3px}.lmark{width:38px;height:30px}.ltxt strong{font-size:18px}.ltxt small{font-size:8px}.shr{min-height:36px}
+.inst{padding:4px 12px;font-size:13px}.inst button{min-height:34px}
+.body{padding:10px 12px;gap:8px}.ap h1{font-size:26px}.ap h2{font-size:22px}
+.opt{min-height:46px;padding:6px 12px;font-size:16px}.fl{gap:2px;font-size:14px}.fl input,.fl select{min-height:42px;font-size:16px}
+.foot{padding:8px 12px 10px;gap:8px}.btn{min-height:46px;font-size:16px}.note{font-size:13px}
+}
 @media print{.inst,.foot,.shr,.no-papel{display:none!important}.ap{height:auto;overflow:visible;background:#fff}.body{overflow:visible;text-align:center}.solo-papel{display:block;font-size:20px}.qr svg{max-width:420px}}
 </style>
 </head>
@@ -126,6 +136,7 @@ const flip=(l,x)=>{const i=l.indexOf(x);i<0?l.push(x):l.splice(i,1)};
 function field(k,label,opts){const l=el('label','fl',label),c=el(opts?'select':'input');
   if(opts)['',...opts].forEach(o=>{const n=el('option','',o||'Elige una opción');n.value=o;c.append(n)});else c.type='text';
   c.value=data[k]||'';c.oninput=c.onchange=()=>{data[k]=c.value.trim();const w=$('wa');if(w)w.href=wa(eq,data,sym,done)};l.append(c);return l}
+const grid=(...n)=>{const g=el('div','grid');g.append(...n);return g};
 const resumen=()=>[eq,data.marca,data.modelo,data.anio].filter(Boolean).join(' ');
 function draw(){
   const b=$('body'),f=$('foot');b.textContent='';f.textContent='';
@@ -134,12 +145,13 @@ function draw(){
     b.append(el('h1','','¿Qué equipo está fallando?'),el('p','','Te ayudamos a revisarlo paso a paso.'));
     EQ.forEach(e=>b.append(btn('opt',e,()=>{if(e!==eq)data={};eq=e;sym=[];done=[];go('data')})));
   }else if(step==='data'){
-    b.append(el('h2','','Identifica tu equipo'),el('p','note',eq+' · si no sabes un dato, déjalo en blanco'),field('marca','Marca',MARCAS[eq]),field('modelo','Modelo'),field('anio','Año'),field('comb','Combustible',COMB));
+    b.append(el('h2','','Identifica tu equipo'),el('p','note',eq+' · si no sabes un dato, déjalo en blanco'),grid(field('marca','Marca',MARCAS[eq]),field('modelo','Modelo'),field('anio','Año'),field('comb','Combustible',COMB)));
     f.append(btn('btn sec','Atrás',home),btn('btn','Siguiente',()=>go('sym')));
   }else if(step==='sym'){
     b.append(el('h2','','¿Qué le pasa?'),el('p','note',resumen()+' · puedes marcar varias'));
     const next=btn('btn','Ver cómo revisarlo',()=>go('guide'));next.disabled=!sym.length;
-    Object.keys(G).forEach(n=>{const o=btn('opt',n,()=>{flip(sym,n);done=[];o.setAttribute('aria-pressed',sym.includes(n));next.disabled=!sym.length});o.setAttribute('aria-pressed',sym.includes(n));b.append(o)});
+    const g=grid();b.append(g);
+    Object.keys(G).forEach(n=>{const o=btn('opt',n,()=>{flip(sym,n);done=[];o.setAttribute('aria-pressed',sym.includes(n));next.disabled=!sym.length});o.setAttribute('aria-pressed',sym.includes(n));g.append(o)});
     f.append(btn('btn sec','Atrás',()=>go('data')),next);
   }else if(step==='guide'){
     b.append(el('h2','','Intenta resolverlo'),el('p','note',resumen()+' · marca lo que ya revisaste'));
@@ -151,10 +163,10 @@ function draw(){
     b.append(el('h2','','Comparte la app'),el('p','no-papel','Que la escaneen con la cámara del celular, o envía el enlace.'),el('p','solo-papel','¿Falla tu máquina? Escanea y revísala paso a paso.'));
     const q=el('div','qr');q.innerHTML=QR;b.append(q,el('p','solo-papel','Agri Alemán · +56 9 9390 4858'));
     const msg=el('p','note no-papel');
-    b.append(btn('btn wide no-papel','Enviar el enlace',async()=>{const d={title:'Agri Alemán',text:'App para revisar fallas de tu máquina',url:APP_URL};
+    f.append(btn('btn sec','Volver',()=>go(antes)),btn('btn','Enviar enlace',async()=>{const d={title:'Agri Alemán',text:'App para revisar fallas de tu máquina',url:APP_URL};
       try{if(navigator.share){await navigator.share(d);return}await navigator.clipboard.writeText(APP_URL);msg.textContent='Enlace copiado.'}catch(e){if(e.name!=='AbortError')msg.textContent=APP_URL}}),
-      btn('btn wide no-papel','Imprimir el QR',()=>window.print()),msg);
-    f.append(btn('btn sec','Volver',()=>go(antes)));
+      btn('btn','Imprimir QR',()=>window.print()));
+    b.append(msg);
   }else if(step==='ok'){
     b.append(el('h1','','¡Qué bueno!'),el('p','','Si la falla vuelve, Agri Alemán puede revisar tu equipo.'));
     f.append(btn('btn','Otra falla',home));
