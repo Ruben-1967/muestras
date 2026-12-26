@@ -1,0 +1,25 @@
+{
+ "name": "Puna Travel · Mi viaje",
+ "short_name": "Puna Travel",
+ "lang": "es-CL",
+ "start_url": "puna_travel_app.html",
+ "scope": "puna_travel_app",
+ "id": "puna_travel_app.html",
+ "display": "standalone",
+ "background_color": "#faf6f1",
+ "theme_color": "#042F57",
+ "icons": [
+  {
+   "src": "puna_travel_icon_192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "puna_travel_icon_512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
