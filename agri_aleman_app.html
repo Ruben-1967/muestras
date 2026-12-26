@@ -98,11 +98,11 @@ const G = {
   ['Engrase','Lubrica los puntos de articulación.'],
   ['Rodado','Revisa neumáticos u orugas y busca fugas.']]}
 };
-const URG = ['Puede esperar','Esta semana','Detenido hoy'];
-const LUG = ['En el taller','En terreno'];
+const URG = ['En las próximas 24 horas','En la semana','Puede esperar'];
+const LUG = ['En casa','En terreno','En la carretera'];
 function wa(eq,d,sym,done){
   const l=['Hola Agri Alemán, necesito ayuda con mi equipo.','Equipo: '+eq];
-  [['marca','Marca'],['modelo','Modelo'],['anio','Año'],['comb','Combustible'],['uso',eq==='Camión o camioneta'?'Kilometraje':'Horas de uso']].forEach(([k,n])=>{if(d[k])l.push(n+': '+d[k])});
+  [['marca','Marca'],['modelo','Modelo'],['anio','Año'],['comb','Combustible']].forEach(([k,n])=>{if(d[k])l.push(n+': '+d[k])});
   l.push('Falla: '+sym.join(', '));
   if(done.length)l.push('Ya revisé: '+done.join(', '));
   [['lugar','Dónde está'],['comuna','Comuna'],['urg','Urgencia']].forEach(([k,n])=>{if(d[k])l.push(n+': '+d[k])});
@@ -143,7 +143,7 @@ function draw(){
     b.append(el('h1','','¡Qué bueno!'),el('p','','Si la falla vuelve, Agri Alemán puede revisar tu equipo.'));
     f.append(btn('btn','Otra falla',home));
   }else{
-    b.append(el('h2','','Agri Alemán te ayuda'),el('p','note','Cuéntanos dónde está y cuándo lo necesitas.'),field('lugar','¿Dónde está?',LUG),field('comuna','Comuna'),field('urg','Urgencia',URG),field('uso',eq==='Camión o camioneta'?'Kilometraje':'Horas de uso'));
+    b.append(el('h2','','Agri Alemán te ayuda'),el('p','note','Cuéntanos dónde está y cuándo lo necesitas.'),field('lugar','¿Dónde está?',LUG),field('comuna','Comuna'),field('urg','Urgencia',URG));
     const t=el('a','btn','Llamar');t.href='tel:+56993904858';
     const w=el('a','btn','WhatsApp');w.id='wa';w.target='_blank';w.rel='noopener';w.href=wa(eq,data,sym,done);
     f.append(btn('btn sec','Atrás',()=>go('guide')),t,w);
