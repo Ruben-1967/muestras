@@ -42,11 +42,16 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .wide{flex:none;width:100%}
 a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
 [hidden]{display:none!important}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.shr{min-height:44px;padding:0 14px;border:2px solid #C62828;border-radius:4px;background:#fff;color:#C62828;font:700 15px Barlow,sans-serif;cursor:pointer;flex:none}
+.qr{background:#fff;border-radius:6px;padding:8px;flex:none}.qr svg{display:block;width:100%;max-width:280px;height:auto;margin:0 auto}
+.solo-papel{display:none}
+@media print{.inst,.foot,.shr,.no-papel{display:none!important}.ap{height:auto;overflow:visible;background:#fff}.body{overflow:visible;text-align:center}.solo-papel{display:block;font-size:20px}.qr svg{max-width:420px}}
 </style>
 </head>
 <body>
 <div class="ap">
-<header class="top"><span class="logo"><svg aria-hidden="true" class="lmark" viewBox="0 0 66 50"><polygon points="7,45 27,4 38,4 19,45" fill="#1F2328"></polygon><polygon points="27,4 38,4 52,32 41,32" fill="#C62828"></polygon><polygon points="43,35 53,35 59,45 48,45" fill="#1F2328"></polygon><path d="M20 24C8 27 1 32 3 37c4 10 42 3 61-20C46 33 17 41 11 35c-3-3 1-8 9-11z" fill="#C62828"></path></svg><span class="ltxt"><strong>AGRI ALEMÁN</strong><small>Reparaciones agroindustriales</small></span></span></header>
+<header class="top"><span class="logo"><svg aria-hidden="true" class="lmark" viewBox="0 0 66 50"><polygon points="7,45 27,4 38,4 19,45" fill="#1F2328"></polygon><polygon points="27,4 38,4 52,32 41,32" fill="#C62828"></polygon><polygon points="43,35 53,35 59,45 48,45" fill="#1F2328"></polygon><path d="M20 24C8 27 1 32 3 37c4 10 42 3 61-20C46 33 17 41 11 35c-3-3 1-8 9-11z" fill="#C62828"></path></svg><span class="ltxt"><strong>AGRI ALEMÁN</strong><small>Reparaciones agroindustriales</small></span></span><button type="button" class="shr" id="shr">Compartir</button></header>
 <div class="inst" id="inst"><span id="itxt">Instala la app en tu celular</span><button type="button" id="ibtn">Instalar</button></div>
 <main class="body" id="body"></main>
 <div class="foot" id="foot" hidden></div>
@@ -108,6 +113,9 @@ function wa(eq,d,sym,done){
   [['lugar','Dónde está'],['comuna','Comuna'],['urg','Urgencia']].forEach(([k,n])=>{if(d[k])l.push(n+': '+d[k])});
   return 'https://wa.me/56993904858?text='+encodeURIComponent(l.join('\n'));
 }
+const APP_URL='https://muestras.multidigital.cl/agri_aleman_app.html';
+const QR='<svg viewBox="0 0 41 41" class="segno"><path fill="#fff" d="M0 0h41v41h-41z"/><path class="qrline" stroke="#1f2328" d="M4 4.5h7m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m7 0h7m-33 1h1m5 0h1m1 0h1m1 0h1m1 0h3m6 0h2m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h3m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h1m2 0h1m1 0h2m4 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m5 0h2m1 0h1m1 0h5m4 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m5 0h3m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m3 0h1m7 0h1m2 0h1m-24 1h1m5 0h1m1 0h2m1 0h5m1 0h1m1 0h2m1 0h2m1 0h2m2 0h3m-32 1h4m3 0h2m3 0h1m1 0h2m2 0h2m2 0h2m4 0h3m-30 1h1m3 0h4m2 0h2m2 0h2m1 0h1m2 0h1m6 0h1m1 0h2m-32 1h1m1 0h1m1 0h1m2 0h2m3 0h1m1 0h1m3 0h1m1 0h1m1 0h4m1 0h6m-32 1h3m2 0h1m2 0h1m1 0h8m1 0h1m2 0h2m1 0h2m-28 1h3m2 0h1m1 0h2m2 0h4m1 0h1m1 0h3m1 0h2m2 0h2m2 0h3m-32 1h1m1 0h4m5 0h1m1 0h1m6 0h1m3 0h2m1 0h4m-31 1h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m2 0h1m5 0h2m1 0h1m1 0h2m1 0h1m-33 1h1m1 0h1m1 0h4m2 0h1m1 0h1m4 0h1m4 0h1m2 0h1m1 0h2m3 0h1m-33 1h2m2 0h1m4 0h1m2 0h2m1 0h6m1 0h2m2 0h1m2 0h2m1 0h1m-32 1h3m1 0h2m1 0h1m2 0h2m1 0h3m2 0h1m1 0h3m3 0h1m1 0h4m-30 1h2m4 0h4m3 0h3m1 0h1m7 0h3m-29 1h2m1 0h4m1 0h7m3 0h1m1 0h1m1 0h2m3 0h1m1 0h2m-33 1h1m1 0h4m1 0h1m2 0h2m4 0h4m3 0h1m3 0h4m-31 1h1m1 0h1m1 0h1m1 0h1m1 0h2m3 0h1m1 0h2m1 0h1m6 0h2m2 0h1m1 0h1m-32 1h1m6 0h3m3 0h2m7 0h1m2 0h1m2 0h4m-32 1h3m3 0h1m1 0h1m3 0h1m1 0h2m6 0h1m1 0h5m3 0h1m-25 1h3m4 0h2m1 0h3m3 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m4 0h2m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m3 0h4m2 0h1m5 0h3m3 0h4m-32 1h1m1 0h3m1 0h1m5 0h2m4 0h2m4 0h6m-30 1h1m1 0h3m1 0h1m2 0h2m1 0h3m1 0h1m2 0h3m1 0h3m1 0h2m1 0h3m-33 1h1m1 0h3m1 0h1m2 0h1m4 0h1m1 0h1m2 0h2m3 0h1m2 0h3m1 0h2m-33 1h1m5 0h1m2 0h3m1 0h1m1 0h2m2 0h2m4 0h1m1 0h4m-31 1h7m1 0h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h4m1 0h1m3 0h1"/></svg>';
+let antes='home';
 let step='home',eq='',sym=[],data={},done=[];
 const $=id=>document.getElementById(id);
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
@@ -139,6 +147,14 @@ function draw(){
       G[n].pasos.forEach(([t,d])=>{const l=el('label','card step'),c=el('input'),x=el('span');c.type='checkbox';c.checked=done.includes(t);c.onchange=()=>flip(done,t);x.append(el('strong','',t),el('br'),document.createTextNode(d));l.append(c,x);b.append(l)})});
     const h=el('div','card');h.append(el('strong','','¿No te sientes seguro?'),el('p','','Llama a un experto: Agri Alemán te ayuda.'),btn('btn wide','Pedir ayuda',()=>go('agenda')));b.append(h);
     if(!solo)f.append(btn('btn sec','Sigue igual',()=>go('agenda')),btn('btn','Se solucionó',()=>go('ok')));
+  }else if(step==='share'){
+    b.append(el('h2','','Comparte la app'),el('p','no-papel','Que la escaneen con la cámara del celular, o envía el enlace.'),el('p','solo-papel','¿Falla tu máquina? Escanea y revísala paso a paso.'));
+    const q=el('div','qr');q.innerHTML=QR;b.append(q,el('p','solo-papel','Agri Alemán · +56 9 9390 4858'));
+    const msg=el('p','note no-papel');
+    b.append(btn('btn wide no-papel','Enviar el enlace',async()=>{const d={title:'Agri Alemán',text:'App para revisar fallas de tu máquina',url:APP_URL};
+      try{if(navigator.share){await navigator.share(d);return}await navigator.clipboard.writeText(APP_URL);msg.textContent='Enlace copiado.'}catch(e){if(e.name!=='AbortError')msg.textContent=APP_URL}}),
+      btn('btn wide no-papel','Imprimir el QR',()=>window.print()),msg);
+    f.append(btn('btn sec','Volver',()=>go(antes)));
   }else if(step==='ok'){
     b.append(el('h1','','¡Qué bueno!'),el('p','','Si la falla vuelve, Agri Alemán puede revisar tu equipo.'));
     f.append(btn('btn','Otra falla',home));
@@ -150,6 +166,7 @@ function draw(){
   }
   f.hidden=!f.children.length;b.scrollTop=0;
 }
+$('shr').onclick=()=>{if(step!=='share'){antes=step;go('share')}};
 draw();
 let prompt_=null;
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
