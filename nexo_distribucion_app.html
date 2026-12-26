@@ -21,6 +21,9 @@ button{font:inherit;cursor:pointer}
 .btn.claro{background:#fff;color:var(--verde2);border:1px solid var(--linea)}
 .btn:disabled{opacity:.45;cursor:default}
 #instalar{padding:9px 14px}
+#instalar{animation:titila 2s ease-in-out infinite}
+@keyframes titila{0%,100%{background:#fff;color:var(--verde2);box-shadow:0 0 0 0 rgba(255,255,255,.7)}50%{background:#FFE27A;color:#14523a;box-shadow:0 0 0 7px rgba(255,255,255,0)}}
+@media (prefers-reduced-motion:reduce){#instalar{animation:none;background:#FFE27A}}
 main{padding:12px}
 section{display:none}section.on{display:block}
 .aviso{font-size:13px;color:var(--gris);margin-bottom:10px}

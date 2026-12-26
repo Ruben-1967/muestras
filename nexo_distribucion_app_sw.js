@@ -1,4 +1,4 @@
-const C='nexo-app-v1';
+const C='nexo-app-v2';
 const F=['nexo_distribucion_app.html','nexo_distribucion_app.webmanifest','nexo_distribucion_icon_192.png','nexo_distribucion_icon_512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
