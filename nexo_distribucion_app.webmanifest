@@ -1,0 +1,25 @@
+{
+ "name": "Nexo Distribución · Pedidos",
+ "short_name": "Nexo Pedidos",
+ "lang": "es-CL",
+ "start_url": "nexo_distribucion_app.html",
+ "scope": "nexo_distribucion_app",
+ "id": "nexo_distribucion_app.html",
+ "display": "standalone",
+ "background_color": "#EEF8FC",
+ "theme_color": "#1E8F5E",
+ "icons": [
+  {
+   "src": "nexo_distribucion_icon_192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "nexo_distribucion_icon_512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
