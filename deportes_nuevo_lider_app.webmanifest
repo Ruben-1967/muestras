@@ -1,0 +1,25 @@
+{
+ "name": "Deportes Nuevo Líder",
+ "short_name": "Nuevo Líder",
+ "lang": "es-CL",
+ "start_url": "deportes_nuevo_lider_app.html",
+ "scope": "deportes_nuevo_lider_app",
+ "id": "deportes_nuevo_lider_app.html",
+ "display": "standalone",
+ "background_color": "#f2f5fc",
+ "theme_color": "#0A1630",
+ "icons": [
+  {
+   "src": "deportes_nuevo_lider_icon_192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "deportes_nuevo_lider_icon_512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
