@@ -1,4 +1,4 @@
-const C='siatenf-app-v1';
+const C='siatenf-app-v2';
 const F=['siatenf_homecare_app.html','siatenf_homecare_app.webmanifest','siatenf_homecare_icon_192.png','siatenf_homecare_icon_512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));

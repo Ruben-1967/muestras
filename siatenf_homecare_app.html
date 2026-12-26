@@ -31,6 +31,7 @@ section{display:none}section.on{display:block}
 .caja,.serv{background:#fff;border:1px solid var(--line);border-radius:14px}
 .caja{padding:14px;margin-bottom:12px}
 h2{font-size:16px;margin-bottom:8px}
+#arriba{border:0;background:var(--soft);color:var(--ac2);font-weight:700;font-size:14px;border-radius:20px;padding:10px 14px;margin-bottom:12px}
 .serv{display:block;width:100%;text-align:left;padding:15px 14px;margin-bottom:8px;font-weight:600;color:var(--tx)}
 .serv::after{content:"›";float:right;color:var(--ac);font-size:22px;line-height:1}
 label{display:block;font-size:13px;color:var(--mu);margin-top:10px}
@@ -57,6 +58,7 @@ nav button.on{background:var(--soft);color:var(--ac2)}
   <section id="pedir" class="on">
     <div id="servicios"><h2>¿Qué atención necesitas?</h2></div>
     <form id="form" class="caja" hidden>
+      <button type="button" id="arriba">‹ Ver otras atenciones</button>
       <h2 id="titulo"></h2>
       <label>Tu nombre<input name="nombre" required></label>
       <div class="dos">
@@ -110,10 +112,13 @@ function formulario(s,previa){
   ['nombre','edad','comuna','direccion','enfermedad','tratamiento','herida'].forEach(function(k){
     var v=base[k]||D.datos[k];if(v)campos[k].value=v;else if(k!=='comuna')campos[k].value=''});
   ver('pedir');
+  if(history.state!=='form')history.pushState('form','');
 }
 function inicio(){f.hidden=true;$('servicios').hidden=false;$('listo').textContent='';scrollTo(0,0)}
 SERV.forEach(function(s){$('servicios').appendChild(boton('serv',s,function(){formulario(s)}))});
-$('volver').onclick=inicio;
+function atras(){if(history.state==='form')history.back();else inicio()}
+$('volver').onclick=$('arriba').onclick=atras;
+addEventListener('popstate',function(){inicio();ver('pedir')});
 
 f.onsubmit=function(e){
   e.preventDefault();
