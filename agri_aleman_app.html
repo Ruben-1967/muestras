@@ -35,6 +35,12 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .inst{background:#1F2328;color:#fff;padding:8px 18px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:14px}
 .inst button{min-height:44px;padding:0 14px;border:0;border-radius:4px;background:#C62828;color:#fff;font:700 15px Barlow,sans-serif;cursor:pointer;flex:none}
 a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.fl{display:flex;flex-direction:column;gap:4px;font-weight:600;flex:none}
+.warn{background:#1F2328;color:#fff}
+.card.step{flex-direction:row;display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.step input{width:24px;height:24px;flex:none;accent-color:#C62828;margin:2px 0 0}
+.wide{flex:none;width:100%}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -47,54 +53,102 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 </div>
 <script>
 const EQ = ['Tractor','Retroexcavadora','Miniexcavadora o minicargadora','Camión o camioneta'];
-const SYM = [
-  ['No parte','Posible revisión de batería, motor de partida o combustible.'],
-  ['Pierde aceite o líquido','Posible revisión de mangueras, sellos o acoples.'],
-  ['Pierde fuerza','Posible revisión de filtros, combustible o bomba.'],
-  ['Ruido extraño','Posible revisión de motor, transmisión o rodamientos.'],
-  ['Recalienta','Posible revisión de radiador, correas o termostato.'],
-  ['Falla eléctrica','Posible revisión de batería, alternador, fusibles o cableado.'],
-  ['Frenos fallan','Los frenos necesitan revisión antes de volver a moverlo.'],
-  ['Mantención programada','Revisión según las horas o kilómetros de tu equipo.']
-];
-let step=0,eq='',sym=[],data={};
-const AGRO=['New Holland','John Deere','Massey Ferguson','Case','Kubota','Otra'];
-const MARCAS={'Tractor':AGRO,'Retroexcavadora':['JCB','Caterpillar','Case','New Holland','John Deere','Otra'],'Miniexcavadora o minicargadora':['Bobcat','Caterpillar','Kubota','Komatsu','JCB','Otra'],'Camión o camioneta':['Chevrolet','Hyundai','Toyota','Mitsubishi','Ford','Nissan','Otra']};
-function fields(){return [['marca','Marca',MARCAS[eq]],['modelo','Modelo'],['anio','Año',null,'numeric'],['uso',eq==='Camión o camioneta'?'Kilometraje':'Horas de uso',null,'numeric'],['lugar','¿Dónde está?',['En el taller','En terreno']],['comuna','Comuna'],['urg','Urgencia',['Detenido hoy','Esta semana','Puedo programar']]]}
-function resumen(){return [eq,data.marca,data.modelo,data.anio].filter(Boolean).join(' ')}
+const AGRO = ['New Holland','John Deere','Massey Ferguson','Case','Kubota','Otra'];
+const MARCAS = {'Tractor':AGRO,'Retroexcavadora':['JCB','Caterpillar','Case','New Holland','John Deere','Otra'],'Miniexcavadora o minicargadora':['Bobcat','Caterpillar','Kubota','Komatsu','JCB','Otra'],'Camión o camioneta':['Chevrolet','Hyundai','Toyota','Mitsubishi','Ford','Nissan','Otra']};
+const COMB = ['Diésel','Bencina','No sé'];
+const G = {
+ 'No parte':{cuidado:'Freno de estacionamiento puesto y nadie cerca de ruedas, orugas o implementos. No hagas puente en el motor de partida.',pasos:[
+  ['Condiciones de arranque','Deja la palanca en neutro y la toma de fuerza o los implementos desconectados. Siéntate en el asiento y pisa embrague o freno si el equipo lo pide.'],
+  ['Batería','Si las luces del tablero están débiles o solo suena un "clic", revisa que los bornes estén firmes y sin sulfato. Límpialos con el contacto apagado.'],
+  ['Combustible','Comprueba que haya combustible y que la llave de paso esté abierta.'],
+  ['Agua en el filtro (diésel)','Si tu equipo tiene un vaso separador, mira si hay agua o suciedad y purga según el manual.'],
+  ['Fusibles','Revisa la caja de fusibles. Cambia un fusible quemado solo por otro del mismo amperaje.']]},
+ 'Pierde aceite o líquido':{cuidado:'Motor apagado y frío, implementos apoyados en el suelo. Nunca busques una fuga hidráulica con la mano: el aceite a presión atraviesa la piel. Si te pasa, ve a urgencias de inmediato.',pasos:[
+  ['Identifica el líquido','Aceite de motor: oscuro. Hidráulico: ámbar. Refrigerante: verde, rojo o azul. Combustible: olor fuerte.'],
+  ['Revisa niveles','Con el equipo en terreno plano, mide aceite, hidráulico y refrigerante. Rellena solo con el tipo que indica el manual.'],
+  ['Ubica el origen','Limpia la zona, pon un cartón debajo y mira después de un rato de dónde cae.'],
+  ['Tapones y drenajes','Comprueba que tapas y tapones de drenaje estén bien puestos. No aprietes mangueras ni acoples hidráulicos con presión.']]},
+ 'Pierde fuerza':{cuidado:'Revisa con el motor apagado y sin la llave puesta.',pasos:[
+  ['Freno de estacionamiento','Confirma que esté completamente suelto.'],
+  ['Filtro de aire','Si está tapado de polvo o paja, límpialo o cámbialo según el manual.'],
+  ['Combustible','Revisa el nivel, el separador de agua y cuándo se cambió el filtro de combustible.'],
+  ['Aceite hidráulico','Si pierde fuerza el brazo o el levante, mide el nivel del hidráulico.'],
+  ['Luces y humo','Anota si aparece alguna luz de aviso o humo negro, blanco o azul.']]},
+ 'Ruido extraño':{cuidado:'Para tocar cualquier pieza, motor apagado y sin la llave puesta. Si es un golpeteo metálico fuerte, no lo vuelvas a encender.',pasos:[
+  ['Identifica cuándo suena','¿Al partir, al acelerar, al usar el hidráulico o al avanzar?'],
+  ['Piezas sueltas','Busca tapas, protecciones o pernos flojos.'],
+  ['Correas','Mira si están cortadas, sueltas o gastadas.'],
+  ['Objetos atrapados','Revisa ventilador, ruedas u orugas por piedras, ramas o alambres.'],
+  ['Lubricación','Mide el aceite y engrasa los puntos que indica el manual.']]},
+ 'Recalienta':{cuidado:'Detén el trabajo y apaga el motor. No abras la tapa del radiador en caliente: puede quemarte.',pasos:[
+  ['Espera que enfríe','Deja pasar al menos 30 minutos antes de revisar.'],
+  ['Refrigerante','Con el motor frío, revisa el nivel en el depósito. Busca goteras.'],
+  ['Radiador limpio','Saca paja, barro y polvo del radiador y las rejillas, sin doblar las aletas.'],
+  ['Correa del ventilador','Comprueba que esté completa y tensa.'],
+  ['Aceite de motor','Un nivel bajo también hace subir la temperatura.']]},
+ 'Falla eléctrica':{cuidado:'Si hay humo u olor a quemado, apaga todo, no lo uses y pide ayuda. Para tocar la batería, retira primero el borne negativo.',pasos:[
+  ['Bornes y tierra','Revisa que estén firmes y sin sulfato, incluido el cable que va al chasis.'],
+  ['Fusibles','Cambia los quemados por el mismo amperaje. Si vuelve a quemarse, no insistas.'],
+  ['Cables a la vista','Busca cables cortados, pelados o enchufes sueltos.'],
+  ['Carga','Si queda encendida la luz de batería, revisa la correa del alternador.']]},
+ 'Frenos fallan':{soloExperto:true,cuidado:'No muevas el vehículo. Déjalo en plano, con freno de estacionamiento y cuñas. Los frenos no conviene repararlos por cuenta propia.',pasos:[]},
+ 'Mantención programada':{cuidado:'Equipo en plano, motor apagado y frío.',pasos:[
+  ['Niveles','Aceite de motor, hidráulico y refrigerante.'],
+  ['Filtros','Aire y combustible según las horas o kilómetros del manual.'],
+  ['Engrase','Lubrica los puntos de articulación.'],
+  ['Rodado','Revisa neumáticos u orugas y busca fugas.']]}
+};
+const URG = ['Puede esperar','Esta semana','Detenido hoy'];
+const LUG = ['En el taller','En terreno'];
+function wa(eq,d,sym,done){
+  const l=['Hola Agri Alemán, necesito ayuda con mi equipo.','Equipo: '+eq];
+  [['marca','Marca'],['modelo','Modelo'],['anio','Año'],['comb','Combustible'],['uso',eq==='Camión o camioneta'?'Kilometraje':'Horas de uso']].forEach(([k,n])=>{if(d[k])l.push(n+': '+d[k])});
+  l.push('Falla: '+sym.join(', '));
+  if(done.length)l.push('Ya revisé: '+done.join(', '));
+  [['lugar','Dónde está'],['comuna','Comuna'],['urg','Urgencia']].forEach(([k,n])=>{if(d[k])l.push(n+': '+d[k])});
+  return 'https://wa.me/56993904858?text='+encodeURIComponent(l.join('\n'));
+}
+let step='home',eq='',sym=[],data={},done=[];
 const $=id=>document.getElementById(id);
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
 function btn(cls,text,fn){const b=el('button',cls,text);b.type='button';b.onclick=fn;return b}
-function card(text,cls){const c=el('div','card'+(cls?' '+cls:''));c.append(el('p','',text));return c}
 function go(n){step=n;draw()}
+function home(){eq='';data={};sym=[];done=[];go('home')}
+const flip=(l,x)=>{const i=l.indexOf(x);i<0?l.push(x):l.splice(i,1)};
+function field(k,label,opts){const l=el('label','fl',label),c=el(opts?'select':'input');
+  if(opts)['',...opts].forEach(o=>{const n=el('option','',o||'Elige una opción');n.value=o;c.append(n)});else c.type='text';
+  c.value=data[k]||'';c.oninput=c.onchange=()=>{data[k]=c.value.trim();const w=$('wa');if(w)w.href=wa(eq,data,sym,done)};l.append(c);return l}
+const resumen=()=>[eq,data.marca,data.modelo,data.anio].filter(Boolean).join(' ');
 function draw(){
-  const b=$('body'),f=$('foot');b.textContent='';f.textContent='';f.hidden=step===0;
-  if(step===0){
-    b.append(el('h1','','¿Qué equipo está fallando?'),el('p','','Responde unas preguntas y recibe una orientación al instante.'));
-    EQ.forEach(e=>b.append(btn('opt',e,()=>{if(e!==eq)data={};eq=e;sym=[];go('d')})));
-  }else if(step==='d'){
-    b.append(el('h2','','Datos del equipo'),el('p','note',eq+' · si no sabes un dato, déjalo en blanco'));
-    fields().forEach(([k,label,opts,mode])=>{const l=el('label','fl',label),c=el(opts?'select':'input');
-      if(opts)['',...opts].forEach(o=>{const n=el('option','',o||'Elige una opción');n.value=o;c.append(n)});else{c.type='text';if(mode)c.inputMode=mode}
-      c.value=data[k]||'';c.oninput=c.onchange=()=>data[k]=c.value.trim();l.append(c);b.append(l)});
-    f.append(btn('btn sec','Atrás',()=>go(0)),btn('btn','Siguiente',()=>go(1)));
-  }else if(step===1){
-    b.append(el('h2','','¿Qué le pasa?'),el('p','note',eq+' · puedes marcar varias'));
-    const next=btn('btn','Ver orientación',()=>go(2));next.disabled=!sym.length;
-    SYM.forEach(s=>{const o=btn('opt',s[0],()=>{const i=sym.indexOf(s[0]);i<0?sym.push(s[0]):sym.splice(i,1);o.setAttribute('aria-pressed',i<0);next.disabled=!sym.length});o.setAttribute('aria-pressed',sym.includes(s[0]));b.append(o)});
-    f.append(btn('btn sec','Atrás',()=>go('d')),next);
+  const b=$('body'),f=$('foot');b.textContent='';f.textContent='';
+  const solo=sym.some(n=>G[n].soloExperto);
+  if(step==='home'){
+    b.append(el('h1','','¿Qué equipo está fallando?'),el('p','','Te ayudamos a revisarlo paso a paso.'));
+    EQ.forEach(e=>b.append(btn('opt',e,()=>{if(e!==eq)data={};eq=e;sym=[];done=[];go('data')})));
+  }else if(step==='data'){
+    b.append(el('h2','','Identifica tu equipo'),el('p','note',eq+' · si no sabes un dato, déjalo en blanco'),field('marca','Marca',MARCAS[eq]),field('modelo','Modelo'),field('anio','Año'),field('comb','Combustible',COMB));
+    f.append(btn('btn sec','Atrás',home),btn('btn','Siguiente',()=>go('sym')));
+  }else if(step==='sym'){
+    b.append(el('h2','','¿Qué le pasa?'),el('p','note',resumen()+' · puedes marcar varias'));
+    const next=btn('btn','Ver cómo revisarlo',()=>go('guide'));next.disabled=!sym.length;
+    Object.keys(G).forEach(n=>{const o=btn('opt',n,()=>{flip(sym,n);done=[];o.setAttribute('aria-pressed',sym.includes(n));next.disabled=!sym.length});o.setAttribute('aria-pressed',sym.includes(n));b.append(o)});
+    f.append(btn('btn sec','Atrás',()=>go('data')),next);
+  }else if(step==='guide'){
+    b.append(el('h2','','Intenta resolverlo'),el('p','note',resumen()+' · marca lo que ya revisaste'));
+    sym.forEach(n=>{const w=el('div','card warn');w.append(el('strong','','Antes de empezar'),el('p','',G[n].cuidado));b.append(el('h2','',n),w);
+      G[n].pasos.forEach(([t,d])=>{const l=el('label','card step'),c=el('input'),x=el('span');c.type='checkbox';c.checked=done.includes(t);c.onchange=()=>flip(done,t);x.append(el('strong','',t),el('br'),document.createTextNode(d));l.append(c,x);b.append(l)})});
+    const h=el('div','card');h.append(el('strong','','¿No te sientes seguro?'),el('p','','Llama a un experto: Agri Alemán te ayuda.'),btn('btn wide','Pedir ayuda',()=>go('agenda')));b.append(h);
+    if(!solo)f.append(btn('btn sec','Sigue igual',()=>go('agenda')),btn('btn','Se solucionó',()=>go('ok')));
+  }else if(step==='ok'){
+    b.append(el('h1','','¡Qué bueno!'),el('p','','Si la falla vuelve, Agri Alemán puede revisar tu equipo.'));
+    f.append(btn('btn','Otra falla',home));
   }else{
-    b.append(el('h2','','Orientación'),el('p','note',resumen()+' · '+sym.join(', ')));
-    if(['Recalienta','Frenos fallan','Pierde aceite o líquido'].some(x=>sym.includes(x))){const a=card('Seguir usándolo puede ser peligroso o agravar el daño.','alert');a.prepend(el('strong','','Detén el equipo'));b.append(a)}
-    SYM.filter(s=>sym.includes(s[0])).forEach(s=>b.append(card(s[1])));
-    const c=card('Luis revisa tu caso, en el taller o en terreno.');c.style.borderTop='4px solid #C62828';c.prepend(el('h2','','Contacta a Agri Alemán'));
-    b.append(c,el('p','note','Orientación referencial, no reemplaza la revisión de un mecánico.'));
+    b.append(el('h2','','Agri Alemán te ayuda'),el('p','note','Cuéntanos dónde está y cuándo lo necesitas.'),field('lugar','¿Dónde está?',LUG),field('comuna','Comuna'),field('urg','Urgencia',URG),field('uso',eq==='Camión o camioneta'?'Kilometraje':'Horas de uso'));
     const t=el('a','btn','Llamar');t.href='tel:+56993904858';
-    const w=el('a','btn','WhatsApp');w.target='_blank';w.rel='noopener';
-    w.href='https://wa.me/56993904858?text='+encodeURIComponent(['Hola Agri Alemán, tengo un problema con mi equipo.','Equipo: '+eq,...fields().filter(([k])=>data[k]).map(([k,label])=>label.replace(/[¿?]/g,'')+': '+data[k]),'Falla: '+sym.join(', ')].join('\n'));
-    f.append(btn('btn sec','Otra falla',()=>{eq='';data={};sym=[];go(0)}),t,w);
+    const w=el('a','btn','WhatsApp');w.id='wa';w.target='_blank';w.rel='noopener';w.href=wa(eq,data,sym,done);
+    f.append(btn('btn sec','Atrás',()=>go('guide')),t,w);
   }
-  b.scrollTop=0;
+  f.hidden=!f.children.length;b.scrollTop=0;
 }
 draw();
 let prompt_=null;
