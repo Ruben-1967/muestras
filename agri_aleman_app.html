@@ -28,6 +28,7 @@
 .btn:disabled{background:#d5d9de;border-color:#d5d9de;color:#4a515a;cursor:default}
 .card{background:#fff;border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;flex:none}
 .alert{background:#1F2328;color:#fff}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
 .note{font-size:14px;color:#4a515a}
 .inst{background:#1F2328;color:#fff;padding:8px 18px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:14px}
 .inst button{min-height:44px;padding:0 14px;border:0;border-radius:4px;background:#C62828;color:#fff;font:700 15px Barlow,sans-serif;cursor:pointer;flex:none}
@@ -76,8 +77,10 @@ function draw(){
     SYM.filter(s=>sym.includes(s[0])).forEach(s=>b.append(card(s[1])));
     const c=card('Luis revisa tu caso, en el taller o en terreno.');c.style.borderTop='4px solid #C62828';c.prepend(el('h2','','Contacta a Agri Alemán'));
     b.append(c,el('p','note','Orientación referencial, no reemplaza la revisión de un mecánico.'));
-    const q=el('a','btn','Solicitar cotización');q.href='agri_aleman.html#cotizar';
-    f.append(btn('btn sec','Otra falla',()=>go(0)),q);
+    const t=el('a','btn','Llamar');t.href='tel:+56993904858';
+    const w=el('a','btn','WhatsApp');w.target='_blank';w.rel='noopener';
+    w.href='https://wa.me/56993904858?text='+encodeURIComponent('Hola Agri Alemán, tengo un problema con mi equipo: '+eq+'. Falla: '+sym.join(', ')+'.');
+    f.append(btn('btn sec','Otra falla',()=>go(0)),t,w);
   }
   b.scrollTop=0;
 }
