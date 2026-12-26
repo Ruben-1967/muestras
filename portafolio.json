@@ -1,11 +1,18 @@
 {
  "_nota": "Lista de ejemplos que muestran https://www.multidigital.cl/ejemplos/ y https://muestras.multidigital.cl/portafolio.html. Ver LEEME-portafolio.md.",
- "actualizado": "2026-12-20",
+ "actualizado": "2026-12-26",
  "opciones": {
   "propuestas": "rotular",
   "maxRecientes": 40
  },
  "recientes": [
+  {
+   "url": "emporio_abstracto.html",
+   "imagen": "portafolio/demo_emporio_abstracto.jpg",
+   "nombre": "Emporio Abstracto",
+   "rubro": "Esculturas en madera",
+   "tipo": "propuesta"
+  },
   {
    "url": "elqui_turismo.html",
    "imagen": "portafolio/demo_elqui.jpg",
