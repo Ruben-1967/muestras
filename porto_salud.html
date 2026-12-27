@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porto Salud · Urgencia dental 24 horas en Providencia</title>
+<meta name="description" content="Urgencia dental 24 horas en Providencia y también a domicilio. Muestra de sitio web preparada por Multidigital.">
+<meta property="og:title" content="Porto Salud · Urgencia dental 24 horas">
+<meta property="og:description" content="Urgencias dentales las 24 horas, en la consulta o a domicilio, en Providencia.">
+<meta property="og:image" content="https://muestras.multidigital.cl/porto_salud_dentista.jpg">
+<meta name="robots" content="noindex">
+<link rel="icon" href="porto_salud_logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#1F2A37;background:#fff}
+a{color:#044682}a:hover{color:#2E8A2A}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;color:#044682;margin:0}
+@keyframes late{0%{box-shadow:0 0 0 0 rgba(57,170,52,.7)}70%{box-shadow:0 0 0 9px rgba(57,170,52,0)}100%{box-shadow:0 0 0 0 rgba(57,170,52,0)}}
+.punto{animation:late 1.8s infinite}
+.menu-movil{display:none}
+@media (max-width:860px){.menu-pc{display:none!important}.menu-movil{display:flex}}
+@media (prefers-reduced-motion:reduce){.punto{animation:none}}
+select,input{font:inherit}
+</style>
+<style>
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+section,footer{scroll-margin-top:100px}
+.sint{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;padding:18px;border-radius:18px;cursor:pointer;font:inherit;font-weight:700;font-size:16px;min-height:96px;color:#044682;background:#fff;border:2px solid #DCE8DC}
+.sint.on{background:#E8F6E7;border-color:#39AA34}
+:focus-visible{outline:3px solid #39AA34;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<!-- drive-usados: 1hAnL_IlNzupCGrCYJKaIsIzObte188TV,1NyvJPJ4OF1oi_r9PvQT3BMulR_BYJa8n,10h4wAcn_WE7uUSOX-C8HFfCbXlD6GzNa,11xFjiGHhTQUqoVuYRHhJM7POENdunoG5,1wsxoku6Drx3jnj6D8VxFf5kbr7D0ucvH,1vtsPkMd0LctvAZINq2WUtIh1OSzrijpt -->
+<div style="min-height: 100vh; background: #fff">
+
+<!-- 1. Franja 24 h -->
+<div style="background: #044682; color: #fff; font-size: 14px; font-weight: 600; padding: 8px 20px; display: flex; justify-content: center; align-items: center; gap: 10px; text-align: center; position: sticky; top: 0; z-index: 30">
+<span class="punto" style="width: 9px; height: 9px; border-radius: 50%; background: #39AA34; display: inline-block; flex: none"></span>
+<span>Urgencia dental 24 horas · También a domicilio</span>
+</div>
+
+<!-- 2. Barra -->
+<header style="position: sticky; top: 36px; z-index: 25; background: rgba(255,255,255,.96); border-bottom: 1px solid #E3ECE3">
+<div style="max-width: 1200px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#inicio" style="display: flex; align-items: center"><img src="porto_salud_logo.png" alt="Portosalud" style="height: 44px; width: auto; display: block"></a>
+<nav class="menu-pc" style="display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 15px">
+<a href="#urgencias" style="text-decoration: none; padding: 10px 12px">Urgencias</a>
+<a href="#especialidades" style="text-decoration: none; padding: 10px 12px">Especialidades</a>
+<a href="#domicilio" style="text-decoration: none; padding: 10px 12px">A domicilio</a>
+<a href="#nosotros" style="text-decoration: none; padding: 10px 12px">Nosotros</a>
+<a href="#contacto" style="text-decoration: none; padding: 10px 12px">Contacto</a>
+<a href="porto_salud_admin.html" style="text-decoration: none; padding: 10px 12px">Admin</a>
+<a href="#formulario" style="text-decoration: none; background: #39AA34; color: #fff; padding: 12px 20px; border-radius: 12px; margin-left: 8px">Pide tu hora</a>
+</nav>
+<button class="menu-movil" type="button" aria-label="Abrir menú" aria-expanded="false" id="btnMenu" style="width: 48px; height: 48px; border: 0; border-radius: 12px; background: #39AA34; color: #fff; align-items: center; justify-content: center; cursor: pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
+</div>
+
+<nav id="menuMovil" hidden style="display: flex; flex-direction: column; padding: 4px 20px 16px; font-weight: 600">
+<a href="#urgencias" data-cierra style="text-decoration: none; padding: 12px 0; border-bottom: 1px solid #E3ECE3">Urgencias</a>
+<a href="#especialidades" data-cierra style="text-decoration: none; padding: 12px 0; border-bottom: 1px solid #E3ECE3">Especialidades</a>
+<a href="#domicilio" data-cierra style="text-decoration: none; padding: 12px 0; border-bottom: 1px solid #E3ECE3">A domicilio</a>
+<a href="#nosotros" data-cierra style="text-decoration: none; padding: 12px 0; border-bottom: 1px solid #E3ECE3">Nosotros</a>
+<a href="#contacto" data-cierra style="text-decoration: none; padding: 12px 0; border-bottom: 1px solid #E3ECE3">Contacto</a>
+<a href="porto_salud_admin.html" style="text-decoration: none; padding: 12px 0">Admin</a>
+<a href="#formulario" data-cierra style="text-decoration: none; background: #39AA34; color: #fff; padding: 14px; border-radius: 12px; text-align: center; margin-top: 8px">Pide tu hora</a>
+</nav>
+
+</header>
+
+<!-- 3. Portada dividida -->
+<section id="inicio" style="background: linear-gradient(180deg,#F2F7F2,#fff); padding: 48px 20px 64px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+<div role="status" id="saludo" style="background: #fff; border: 1px solid #CFE3CF; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 8px 24px rgba(4,70,130,.08)">
+<div style="display: flex; justify-content: space-between; align-items: start; gap: 12px">
+<strong style="color: #044682; font-size: 16px">Preparado para Porto Salud</strong>
+<button type="button" aria-label="Cerrar saludo" id="cerrarSaludo" style="width: 32px; height: 32px; border: 0; background: #F2F7F2; border-radius: 8px; cursor: pointer; font-size: 18px; line-height: 1; color: #044682">×</button>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #394656">Armamos esta muestra para que quien tenga una urgencia dental te cuente qué le pasa y te deje la consulta lista, de día o de noche.</p>
+<a href="#urgencias" style="font-weight: 600; font-size: 15px; color: #2E8A2A">Tengo una urgencia ↓</a>
+<div style="height: 4px; background: #E3ECE3; border-radius: 4px; overflow: hidden"><div style="height: 4px; background: #39AA34; width: 100%" id="barra"></div></div>
+<span style="font-size: 12px; color: #5B6675">Este mensaje se cierra en <span id="seg">20</span> s</span>
+</div>
+
+<span style="font-size: 14px; font-weight: 700; color: #2E8A2A; letter-spacing: .04em; text-transform: uppercase">Urgencia dental · Providencia</span>
+<h1 style="font-size: clamp(2.2rem, 4.6vw, 3.6rem); line-height: 1.08; font-weight: 800">¿Te duele una muela? Te atendemos hoy, a cualquier hora</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #394656; max-width: 34rem">Disfruta de una boca sana y una sonrisa perfecta con Portosalud. Urgencias en la consulta y también en tu casa.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#urgencias" style="text-decoration: none; background: #39AA34; color: #fff; font-weight: 700; padding: 16px 26px; border-radius: 14px; font-size: 16px">Tengo una urgencia</a>
+<a href="#especialidades" style="text-decoration: none; background: #fff; color: #044682; font-weight: 700; padding: 16px 26px; border-radius: 14px; font-size: 16px; border: 2px solid #044682">Ver especialidades</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 8px">
+<div style="display: flex; gap: 10px; align-items: center; font-size: 14px; font-weight: 600; color: #044682"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#39AA34" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>24 horas, todos los días</div>
+<div style="display: flex; gap: 10px; align-items: center; font-size: 14px; font-weight: 600; color: #044682"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#39AA34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Atención a domicilio</div>
+<div style="display: flex; gap: 10px; align-items: center; font-size: 14px; font-weight: 600; color: #044682"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#39AA34" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Av. Providencia 1208, a pasos del metro</div>
+</div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; position: relative; display: flex; justify-content: center">
+<svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; width: 78%; max-width: 420px; top: -6%; right: 2%; opacity: .9"><path d="M36 0h28v36h36v28H64v36H36V64H0V36h36z" fill="#39AA34"/></svg>
+<div style="position: relative; width: 100%; max-width: 520px">
+<img src="porto_salud_dentista.jpg" alt="Dentista atendiendo a una paciente en el sillón" style="width: 100%; aspect-ratio: 4 / 3.2; object-fit: cover; border-radius: 32px; display: block; box-shadow: 0 24px 48px rgba(4,70,130,.18)">
+<span style="position: absolute; left: 16px; bottom: 16px; background: rgba(255,255,255,.92); color: #394656; font-size: 12px; padding: 4px 10px; border-radius: 999px">Foto de ejemplo</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 4. ¿Qué te pasa? -->
+<section id="urgencias" style="padding: 72px 20px; background: #fff">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 44rem">
+<span style="font-size: 14px; font-weight: 700; color: #2E8A2A; text-transform: uppercase; letter-spacing: .04em">Urgencias</span>
+<h2 style="font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 800">¿Qué te pasa?</h2>
+<p style="margin: 0; font-size: 17px; color: #394656">Elige tu molestia y te decimos qué hacer mientras llegas y quién te atiende.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<div style="flex: 1 1 480px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<button type="button" class="sint" data-id="dolor" aria-pressed="false"><span style="font-size: 26px; line-height: 1; color: #39AA34" aria-hidden="true">✚</span><span>Dolor de muela</span></button>
+<button type="button" class="sint" data-id="roto" aria-pressed="false"><span style="font-size: 26px; line-height: 1; color: #39AA34" aria-hidden="true">✚</span><span>Diente roto o quebrado</span></button>
+<button type="button" class="sint" data-id="hinchado" aria-pressed="false"><span style="font-size: 26px; line-height: 1; color: #39AA34" aria-hidden="true">✚</span><span>Encía o cara hinchada</span></button>
+<button type="button" class="sint" data-id="implante" aria-pressed="false"><span style="font-size: 26px; line-height: 1; color: #39AA34" aria-hidden="true">✚</span><span>Se soltó un implante o tapadura</span></button>
+<button type="button" class="sint" data-id="golpe" aria-pressed="false"><span style="font-size: 26px; line-height: 1; color: #39AA34" aria-hidden="true">✚</span><span>Golpe en un diente</span></button>
+<button type="button" class="sint" data-id="nino" aria-pressed="false"><span style="font-size: 26px; line-height: 1; color: #39AA34" aria-hidden="true">✚</span><span>Molestia en un niño</span></button>
+
+</div>
+<div style="flex: 1 1 360px; min-width: 0; background: #044682; color: #fff; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+
+<div id="conSintoma" hidden style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 13px; font-weight: 700; color: #9ED89B; text-transform: uppercase; letter-spacing: .04em">Elegiste: <span id="sNombre"></span></span>
+<h3 style="color: #fff; font-size: 22px; line-height: 1.3"><span id="sConsejo"></span></h3>
+<p style="margin: 0; font-size: 15px; color: #D6E4F2">Te atiende: <strong style="color: #fff"><span id="sEsp"></span></strong></p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" data-lugar="consulta" aria-pressed="true" style="min-height: 44px; padding: 10px 14px; border-radius: 12px; cursor: pointer; font: inherit; font-weight: 600; font-size: 14px; background: #fff; color: #044682; border: 2px solid #fff">Voy a la consulta</button>
+<button type="button" data-lugar="domicilio" aria-pressed="false" style="min-height: 44px; padding: 10px 14px; border-radius: 12px; cursor: pointer; font: inherit; font-weight: 600; font-size: 14px; background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.5)">Necesito atención a domicilio</button>
+</div>
+<a href="#formulario" id="llevar" style="text-decoration: none; background: #39AA34; color: #fff; font-weight: 700; padding: 15px 20px; border-radius: 14px; text-align: center">Quiero que me atiendan</a>
+</div>
+
+
+<div id="sinSintoma" style="display: flex; flex-direction: column; gap: 12px">
+<h3 style="color: #fff; font-size: 22px">Toca la molestia que tienes</h3>
+<p style="margin: 0; font-size: 15px; color: #D6E4F2; line-height: 1.55">Aquí verás un consejo para mientras llegas y qué especialidad te atiende. Luego eliges si vienes a la consulta o te atendemos en casa.</p>
+</div>
+
+<p style="margin: auto 0 0; font-size: 13px; color: #B9CCE0">Orientación referencial, no reemplaza la evaluación de un dentista.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 5. Especialidades -->
+<section id="especialidades" style="padding: 72px 20px; background: #F2F7F2">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 14px; font-weight: 700; color: #2E8A2A; text-transform: uppercase; letter-spacing: .04em">Especialidades</span>
+<h2 style="font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 800">Todo para tu salud dental, en un solo lugar</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px">
+<button type="button" class="esp" aria-expanded="false" style="text-align: left; background: #fff; border: 1px solid #DCE8DC; border-radius: 18px; padding: 20px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; font: inherit; color: #1F2A37; min-height: 44px">
+<span style="display: flex; align-items: center; gap: 10px; font-family: 'Plus Jakarta Sans',Inter,sans-serif; font-weight: 700; font-size: 17px; color: #044682"><span style="width: 30px; height: 30px; border-radius: 9px; background: #39AA34; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; flex: none" aria-hidden="true">✚</span>Extracciones dentales</span>
+<span style="font-size: 14px; color: #394656">Cuando un diente ya no se puede recuperar.</span>
+<span class="det" hidden style="font-size: 14px; color: #5B6675; line-height: 1.5; border-top: 1px solid #E3ECE3; padding-top: 8px">Se realizan cuando un diente es irrecuperable o su posición daña al resto de la boca.</span>
+</button>
+<button type="button" class="esp" aria-expanded="false" style="text-align: left; background: #fff; border: 1px solid #DCE8DC; border-radius: 18px; padding: 20px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; font: inherit; color: #1F2A37; min-height: 44px">
+<span style="display: flex; align-items: center; gap: 10px; font-family: 'Plus Jakarta Sans',Inter,sans-serif; font-weight: 700; font-size: 17px; color: #044682"><span style="width: 30px; height: 30px; border-radius: 9px; background: #39AA34; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; flex: none" aria-hidden="true">✚</span>Implantes dentales</span>
+<span style="font-size: 14px; color: #394656">Raíces artificiales que reemplazan dientes perdidos.</span>
+<span class="det" hidden style="font-size: 14px; color: #5B6675; line-height: 1.5; border-top: 1px solid #E3ECE3; padding-top: 8px">Se integran a los tejidos de la boca; la oseointegración suele tomar unas 12 semanas.</span>
+</button>
+<button type="button" class="esp" aria-expanded="false" style="text-align: left; background: #fff; border: 1px solid #DCE8DC; border-radius: 18px; padding: 20px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; font: inherit; color: #1F2A37; min-height: 44px">
+<span style="display: flex; align-items: center; gap: 10px; font-family: 'Plus Jakarta Sans',Inter,sans-serif; font-weight: 700; font-size: 17px; color: #044682"><span style="width: 30px; height: 30px; border-radius: 9px; background: #39AA34; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; flex: none" aria-hidden="true">✚</span>Endodoncia</span>
+<span style="font-size: 14px; color: #394656">Elimina la infección de la pulpa dental.</span>
+<span class="det" hidden style="font-size: 14px; color: #5B6675; line-height: 1.5; border-top: 1px solid #E3ECE3; padding-top: 8px">Trata el interior del diente para salvarlo y quitar el dolor.</span>
+</button>
+<button type="button" class="esp" aria-expanded="false" style="text-align: left; background: #fff; border: 1px solid #DCE8DC; border-radius: 18px; padding: 20px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; font: inherit; color: #1F2A37; min-height: 44px">
+<span style="display: flex; align-items: center; gap: 10px; font-family: 'Plus Jakarta Sans',Inter,sans-serif; font-weight: 700; font-size: 17px; color: #044682"><span style="width: 30px; height: 30px; border-radius: 9px; background: #39AA34; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; flex: none" aria-hidden="true">✚</span>Periodoncia</span>
+<span style="font-size: 14px; color: #394656">Cuida las encías y lo que sostiene al diente.</span>
+<span class="det" hidden style="font-size: 14px; color: #5B6675; line-height: 1.5; border-top: 1px solid #E3ECE3; padding-top: 8px">Corrige y previene la destrucción de los tejidos que sujetan los dientes.</span>
+</button>
+<button type="button" class="esp" aria-expanded="false" style="text-align: left; background: #fff; border: 1px solid #DCE8DC; border-radius: 18px; padding: 20px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; font: inherit; color: #1F2A37; min-height: 44px">
+<span style="display: flex; align-items: center; gap: 10px; font-family: 'Plus Jakarta Sans',Inter,sans-serif; font-weight: 700; font-size: 17px; color: #044682"><span style="width: 30px; height: 30px; border-radius: 9px; background: #39AA34; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; flex: none" aria-hidden="true">✚</span>Ortodoncia</span>
+<span style="font-size: 14px; color: #394656">Corrige la posición de dientes y mordida.</span>
+<span class="det" hidden style="font-size: 14px; color: #5B6675; line-height: 1.5; border-top: 1px solid #E3ECE3; padding-top: 8px">Corrige, intercepta y previene anomalías de los dientes y su soporte.</span>
+</button>
+<button type="button" class="esp" aria-expanded="false" style="text-align: left; background: #fff; border: 1px solid #DCE8DC; border-radius: 18px; padding: 20px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; font: inherit; color: #1F2A37; min-height: 44px">
+<span style="display: flex; align-items: center; gap: 10px; font-family: 'Plus Jakarta Sans',Inter,sans-serif; font-weight: 700; font-size: 17px; color: #044682"><span style="width: 30px; height: 30px; border-radius: 9px; background: #39AA34; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; flex: none" aria-hidden="true">✚</span>Rehabilitación oral</span>
+<span style="font-size: 14px; color: #394656">Devuelve estética y función a tu sonrisa.</span>
+<span class="det" hidden style="font-size: 14px; color: #5B6675; line-height: 1.5; border-top: 1px solid #E3ECE3; padding-top: 8px">Con prótesis removibles, fijas y sobre implantes.</span>
+</button>
+<button type="button" class="esp" aria-expanded="false" style="text-align: left; background: #fff; border: 1px solid #DCE8DC; border-radius: 18px; padding: 20px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; font: inherit; color: #1F2A37; min-height: 44px">
+<span style="display: flex; align-items: center; gap: 10px; font-family: 'Plus Jakarta Sans',Inter,sans-serif; font-weight: 700; font-size: 17px; color: #044682"><span style="width: 30px; height: 30px; border-radius: 9px; background: #39AA34; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; flex: none" aria-hidden="true">✚</span>Odontopediatría</span>
+<span style="font-size: 14px; color: #394656">Atención dental para niños.</span>
+<span class="det" hidden style="font-size: 14px; color: #5B6675; line-height: 1.5; border-top: 1px solid #E3ECE3; padding-top: 8px">Con enfoque preventivo, para que los niños crezcan con dientes sanos.</span>
+</button>
+<button type="button" class="esp" aria-expanded="false" style="text-align: left; background: #fff; border: 1px solid #DCE8DC; border-radius: 18px; padding: 20px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; font: inherit; color: #1F2A37; min-height: 44px">
+<span style="display: flex; align-items: center; gap: 10px; font-family: 'Plus Jakarta Sans',Inter,sans-serif; font-weight: 700; font-size: 17px; color: #044682"><span style="width: 30px; height: 30px; border-radius: 9px; background: #39AA34; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; flex: none" aria-hidden="true">✚</span>Cirugías</span>
+<span style="font-size: 14px; color: #394656">Procedimientos correctivos de la boca.</span>
+<span class="det" hidden style="font-size: 14px; color: #5B6675; line-height: 1.5; border-top: 1px solid #E3ECE3; padding-top: 8px">Realizados en pabellones quirúrgicos equipados.</span>
+</button>
+<button type="button" class="esp" aria-expanded="false" style="text-align: left; background: #fff; border: 1px solid #DCE8DC; border-radius: 18px; padding: 20px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; font: inherit; color: #1F2A37; min-height: 44px">
+<span style="display: flex; align-items: center; gap: 10px; font-family: 'Plus Jakarta Sans',Inter,sans-serif; font-weight: 700; font-size: 17px; color: #044682"><span style="width: 30px; height: 30px; border-radius: 9px; background: #39AA34; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; flex: none" aria-hidden="true">✚</span>Rejuvenecimiento facial</span>
+<span style="font-size: 14px; color: #394656">Tratamientos estéticos para el rostro.</span>
+<span class="det" hidden style="font-size: 14px; color: #5B6675; line-height: 1.5; border-top: 1px solid #E3ECE3; padding-top: 8px">Rellenos, toxina botulínica y plasma rico en plaquetas, entre otros.</span>
+</button>
+
+</div>
+</div>
+</section>
+
+<!-- 6. A domicilio -->
+<section id="domicilio" style="padding: 72px 20px; background: #fff">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0; position: relative">
+<img src="porto_salud_telefono.jpg" alt="Dentista coordinando una atención por teléfono" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 28px; display: block">
+<span style="position: absolute; left: 14px; bottom: 14px; background: rgba(255,255,255,.92); font-size: 12px; padding: 4px 10px; border-radius: 999px; color: #394656">Foto de ejemplo</span>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 14px; font-weight: 700; color: #2E8A2A; text-transform: uppercase; letter-spacing: .04em">Atención a domicilio</span>
+<h2 style="font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 800">Si no puedes moverte, vamos a ti</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; color: #394656">
+<li style="display: flex; gap: 10px"><span style="color: #39AA34; font-weight: 800" aria-hidden="true">✚</span>Adultos mayores que no pueden salir de casa</li>
+<li style="display: flex; gap: 10px"><span style="color: #39AA34; font-weight: 800" aria-hidden="true">✚</span>Personas con movilidad reducida</li>
+<li style="display: flex; gap: 10px"><span style="color: #39AA34; font-weight: 800" aria-hidden="true">✚</span>Urgencias de noche o fin de semana</li>
+</ul>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; color: #044682; max-width: 360px">¿En qué comuna estás?
+<select style="min-height: 48px; border: 1px solid #CFDCCF; border-radius: 12px; padding: 0 12px; background: #fff; color: #1F2A37">
+<option>Providencia</option><option>Ñuñoa</option><option>Las Condes</option><option>Santiago Centro</option><option>Vitacura</option><option>La Reina</option>
+</select>
+</label>
+<span style="font-size: 13px; color: #5B6675">Comunas de ejemplo: confirmar con la clínica.</span>
+</div>
+</div>
+</section>
+
+<!-- 7. Por qué elegirnos -->
+<section id="nosotros" style="padding: 72px 20px; background: #F2F7F2">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 46rem">
+<span style="font-size: 14px; font-weight: 700; color: #2E8A2A; text-transform: uppercase; letter-spacing: .04em">Nosotros</span>
+<h2 style="font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 800">¿Por qué elegir Porto Salud?</h2>
+<p style="margin: 0; font-size: 17px; color: #394656; line-height: 1.55">Urgencia Dental PortoSalud responde a tus necesidades de salud dental, entendiendo a cada paciente como un todo, con calidad y experiencia.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="background: #fff; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column">
+<img src="porto_salud_sillon.jpg" alt="Equipo atendiendo en el sillón dental" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block">
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 8px"><h3 style="font-size: 19px">Profesionales</h3><p style="margin: 0; font-size: 15px; color: #394656; line-height: 1.5">Un equipo de dentistas capacitados y con años de experiencia en diversas áreas de la odontología.</p></div>
+</div>
+<div style="background: #fff; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column">
+<img src="porto_salud_familia.jpg" alt="Familia sonriendo" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block">
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 8px"><h3 style="font-size: 19px">Atención integral</h3><p style="margin: 0; font-size: 15px; color: #394656; line-height: 1.5">Especialidades para todas las edades, desde niños hasta adultos mayores.</p></div>
+</div>
+<div style="background: #fff; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column">
+<img src="porto_salud_recepcion.jpg" alt="Recepción de la clínica" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block">
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 8px"><h3 style="font-size: 19px">Calidad en el servicio</h3><p style="margin: 0; font-size: 15px; color: #394656; line-height: 1.5">Tu satisfacción es nuestra prioridad: una experiencia cómoda y agradable en cada visita.</p></div>
+</div>
+</div>
+<span style="font-size: 12px; color: #5B6675">Fotos de ejemplo</span>
+</div>
+</section>
+
+<!-- 8. Asistente 24/7 -->
+<section style="padding: 72px 20px; background: #fff">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 14px; font-weight: 700; color: #2E8A2A; text-transform: uppercase; letter-spacing: .04em">Asistente 24/7</span>
+<h2 style="font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 800">Te responde incluso de madrugada</h2>
+<p style="margin: 0; font-size: 16px; color: #394656">Preguntas frecuentes de ejemplo:</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="border: 1px solid #DCE8DC; border-radius: 14px; padding: 14px 16px; font-weight: 600; color: #044682">¿Atienden de madrugada?</div>
+<div style="border: 1px solid #DCE8DC; border-radius: 14px; padding: 14px 16px; font-weight: 600; color: #044682">¿Cuánto se demora la visita a domicilio?</div>
+<div style="border: 1px solid #DCE8DC; border-radius: 14px; padding: 14px 16px; font-weight: 600; color: #044682">¿Atienden niños?</div>
+</div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; background: #F2F7F2; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 700; background: #fff; color: #2E8A2A; padding: 4px 10px; border-radius: 999px">Ejemplo</span>
+<div style="align-self: flex-end; max-width: 80%; background: #39AA34; color: #fff; padding: 12px 14px; border-radius: 16px 16px 4px 16px; font-size: 15px">Hola, me duele mucho una muela y son las 2 de la mañana</div>
+<div style="align-self: flex-start; max-width: 85%; background: #fff; padding: 12px 14px; border-radius: 16px 16px 16px 4px; font-size: 15px; color: #1F2A37">Hola, lamento que estés con dolor. Atendemos urgencias las 24 horas, en la consulta o en tu casa. ¿Me dices tu nombre y tu comuna para avisar al equipo?</div>
+<div style="align-self: flex-end; max-width: 80%; background: #39AA34; color: #fff; padding: 12px 14px; border-radius: 16px 16px 4px 16px; font-size: 15px">Camila, Ñuñoa. Prefiero que vengan a la casa</div>
+<div style="align-self: flex-start; max-width: 85%; background: #fff; padding: 12px 14px; border-radius: 16px 16px 16px 4px; font-size: 15px; color: #1F2A37">Perfecto, Camila. Dejé tu consulta lista y el equipo te contacta por WhatsApp en unos minutos.</div>
+</div>
+</div>
+</section>
+
+<!-- 9. Formulario -->
+<section id="formulario" style="padding: 72px 20px; background: #044682">
+<div style="max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px; color: #fff">
+<h2 style="color: #fff; font-size: clamp(1.8rem, 3.4vw, 2.4rem); font-weight: 800">Pide tu hora o tu urgencia</h2>
+<p style="margin: 0; color: #D6E4F2; font-size: 16px">Cuéntanos qué te pasa y te contactamos al tiro.</p>
+</div>
+<div style="background: #fff; border-radius: 24px; padding: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; color: #044682; font-size: 15px">¿Qué te pasa?
+<select id="fSintoma" style="min-height: 48px; border: 1px solid #CFDCCF; border-radius: 12px; padding: 0 12px; background: #fff; color: #1F2A37">
+<option value="">Elige una opción</option><option value="dolor">Dolor de muela</option><option value="roto">Diente roto o quebrado</option><option value="hinchado">Encía o cara hinchada</option><option value="implante">Se soltó un implante o tapadura</option><option value="golpe">Golpe en un diente</option><option value="nino">Molestia en un niño</option><option value="control">Control o tratamiento</option>
+</select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; color: #044682; font-size: 15px">¿Para quién es?
+<select id="fPara" style="min-height: 48px; border: 1px solid #CFDCCF; border-radius: 12px; padding: 0 12px; background: #fff; color: #1F2A37">
+<option>Para mí</option><option>Para mi hijo o hija</option><option>Para un adulto mayor</option>
+</select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; color: #044682; font-size: 15px">¿Dónde te atendemos?
+<select id="fLugar" style="min-height: 48px; border: 1px solid #CFDCCF; border-radius: 12px; padding: 0 12px; background: #fff; color: #1F2A37">
+<option>En la consulta</option><option>A domicilio</option>
+</select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; color: #044682; font-size: 15px">¿Cuándo?
+<select id="fCuando" style="min-height: 48px; border: 1px solid #CFDCCF; border-radius: 12px; padding: 0 12px; background: #fff; color: #1F2A37">
+<option>Ahora</option><option>Hoy más tarde</option><option>Otro día</option>
+</select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; color: #044682; font-size: 15px">Tu nombre
+<input type="text" id="fNombre" autocomplete="name" placeholder="Ej: Camila" style="min-height: 48px; border: 1px solid #CFDCCF; border-radius: 12px; padding: 0 12px; color: #1F2A37"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; color: #044682; font-size: 15px">Comuna
+<select id="fComuna" style="min-height: 48px; border: 1px solid #CFDCCF; border-radius: 12px; padding: 0 12px; background: #fff; color: #1F2A37">
+<option>Providencia</option><option>Ñuñoa</option><option>Las Condes</option><option>Santiago Centro</option><option>Vitacura</option><option>La Reina</option><option>Otra</option>
+</select></label>
+<button type="button" id="enviar" style="grid-column: 1 / -1; min-height: 52px; border: 0; border-radius: 14px; background: #39AA34; color: #fff; font-weight: 700; font-size: 17px; cursor: pointer">Enviar consulta</button>
+
+<div role="status" id="listo" hidden style="grid-column: 1 / -1; background: #F2F7F2; border: 1px solid #B9DDB7; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: #1F2A37">
+<strong style="color: #2E8A2A; font-size: 17px">¡Listo, <span id="rNombre"></span>! Recibimos tu consulta</strong>
+<span>Motivo: <span id="rSintoma"></span></span>
+<span>Para: <span id="rPara"></span> · <span id="rLugar"></span> · <span id="rCuando"></span></span>
+<span>Comuna: <span id="rComuna"></span></span>
+<span>N° de consulta: <strong id="rNum"></strong></span><span style="font-size: 13px; color: #5B6675; margin-top: 4px">Muestra: en el sitio final, la consulta llega al WhatsApp de la clínica.</span>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- 10. Reseñas -->
+<section style="padding: 72px 20px; background: #fff">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<h2 style="font-size: clamp(1.8rem, 3.4vw, 2.4rem); font-weight: 800">Lo que dicen nuestros pacientes</h2>
+<span style="font-size: 12px; font-weight: 700; background: #FFF4D6; color: #7A5600; padding: 4px 10px; border-radius: 999px">Ejemplo</span>
+</div>
+<p style="margin: 0; color: #394656">Aquí se mostrarán tus reseñas de Google.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="border: 1px dashed #B9DDB7; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 10px"><span style="color: #E0A100; letter-spacing: 2px" aria-label="5 estrellas">★★★★★</span><p style="margin: 0; color: #394656; font-size: 15px">Reseña de ejemplo: me atendieron de noche y salí sin dolor.</p><span style="font-size: 13px; color: #5B6675">Nombre de ejemplo</span></div>
+<div style="border: 1px dashed #B9DDB7; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 10px"><span style="color: #E0A100; letter-spacing: 2px" aria-label="5 estrellas">★★★★★</span><p style="margin: 0; color: #394656; font-size: 15px">Reseña de ejemplo: vinieron a la casa a ver a mi mamá.</p><span style="font-size: 13px; color: #5B6675">Nombre de ejemplo</span></div>
+<div style="border: 1px dashed #B9DDB7; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 10px"><span style="color: #E0A100; letter-spacing: 2px" aria-label="5 estrellas">★★★★★</span><p style="margin: 0; color: #394656; font-size: 15px">Reseña de ejemplo: muy buena atención con mi hijo.</p><span style="font-size: 13px; color: #5B6675">Nombre de ejemplo</span></div>
+</div>
+</div>
+</section>
+
+<!-- 11. Contacto -->
+<section id="contacto" style="padding: 64px 20px; background: #F2F7F2">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h2 style="font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800">Contacto</h2>
+<p style="margin: 0; color: #394656; font-size: 16px; line-height: 1.6">Av. Providencia 1208, piso 3, oficina 305, Providencia<br>Urgencias 24 horas</p>
+<p style="margin: 0; color: #394656; font-size: 16px">Asistente 24/7: botón de chat, abajo a la derecha.</p>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; min-height: 240px; border: 2px dashed #9CCB99; border-radius: 22px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #2E8A2A; background: #fff">MAPA (se agrega después)</div>
+</div>
+</section>
+
+<!-- 12. Pie -->
+<footer style="background: #044682; color: #D6E4F2; padding: 40px 20px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px">
+<span style="background: #fff; border-radius: 12px; padding: 8px 12px; display: inline-flex"><img src="porto_salud_logo.png" alt="Portosalud" style="height: 34px; width: auto; display: block"></span>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 15px">
+<a href="#urgencias" style="color: #fff; text-decoration: none; padding: 8px 0">Urgencias</a>
+<a href="#especialidades" style="color: #fff; text-decoration: none; padding: 8px 0">Especialidades</a>
+<a href="#domicilio" style="color: #fff; text-decoration: none; padding: 8px 0">A domicilio</a>
+<a href="#nosotros" style="color: #fff; text-decoration: none; padding: 8px 0">Nosotros</a>
+<a href="#contacto" style="color: #fff; text-decoration: none; padding: 8px 0">Contacto</a>
+<a href="porto_salud_admin.html" style="color: #fff; text-decoration: none; padding: 8px 0">Admin</a>
+</nav>
+<span style="font-size: 13px; width: 100%; text-align: center; border-top: 1px solid rgba(255,255,255,.18); padding-top: 16px">Propuesta de demostración creada por Multidigital</span>
+</div>
+</footer>
+</div>
+<script>
+(function(){
+var S=[["dolor", "Dolor de muela", "Enjuaga con agua tibia y evita masticar de ese lado.", "Endodoncia"], ["roto", "Diente roto o quebrado", "Guarda el trozo en leche o agua y evita alimentos duros.", "Rehabilitación oral"], ["hinchado", "Encía o cara hinchada", "Aplica frío por fuera de la cara y consulta pronto.", "Periodoncia o cirugía"], ["implante", "Se soltó un implante o tapadura", "Guarda la pieza y evita masticar de ese lado.", "Implantes y rehabilitación oral"], ["golpe", "Golpe en un diente", "Si el diente se salió, tómalo por la corona y tráelo en leche.", "Cirugía"], ["nino", "Molestia en un niño", "Mantén la calma y anota desde cuándo empezó la molestia.", "Odontopediatría"]];
+var $=function(id){return document.getElementById(id)};
+// Menú
+var bm=$('btnMenu'),mm=$('menuMovil');
+bm.addEventListener('click',function(){var a=mm.hidden;mm.hidden=!a;bm.setAttribute('aria-expanded',a)});
+mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.hidden=true;bm.setAttribute('aria-expanded','false')})});
+// Saludo 20 s (se pausa en segundo plano)
+var q=20,sal=$('saludo'),t=setInterval(function(){if(document.hidden)return;q--;$('seg').textContent=q;$('barra').style.width=(q/20*100)+'%';if(q<=0){sal.hidden=true;clearInterval(t)}},1000);
+$('cerrarSaludo').addEventListener('click',function(){sal.hidden=true;clearInterval(t)});
+// ¿Qué te pasa?
+var elegido=null,lugar='consulta';
+document.querySelectorAll('.sint').forEach(function(b){b.addEventListener('click',function(){
+ elegido=b.dataset.id;var s=S.filter(function(x){return x[0]===elegido})[0];
+ document.querySelectorAll('.sint').forEach(function(o){var on=o===b;o.setAttribute('aria-pressed',on);o.classList.toggle('on',on)});
+ $('sNombre').textContent=s[1];$('sConsejo').textContent=s[2];$('sEsp').textContent=s[3];
+ $('conSintoma').hidden=false;$('sinSintoma').hidden=true;})});
+document.querySelectorAll('[data-lugar]').forEach(function(b){b.addEventListener('click',function(){
+ lugar=b.dataset.lugar;document.querySelectorAll('[data-lugar]').forEach(function(o){var on=o===b;o.setAttribute('aria-pressed',on);
+ o.style.background=on?'#fff':'transparent';o.style.color=on?'#044682':'#fff';o.style.borderColor=on?'#fff':'rgba(255,255,255,.5)'})})});
+$('llevar').addEventListener('click',function(){if(elegido)$('fSintoma').value=elegido;$('fLugar').value=lugar==='domicilio'?'A domicilio':'En la consulta'});
+// Especialidades
+document.querySelectorAll('.esp').forEach(function(b){b.addEventListener('click',function(){var d=b.querySelector('.det'),a=d.hidden;
+ document.querySelectorAll('.esp').forEach(function(o){o.querySelector('.det').hidden=true;o.setAttribute('aria-expanded','false')});
+ d.hidden=!a;b.setAttribute('aria-expanded',a)})});
+// Formulario: queda en el Admin de la muestra
+var CLAVE='portosalud-demo';
+$('enviar').addEventListener('click',function(){
+ var fs=$('fSintoma'),txt=fs.value?fs.options[fs.selectedIndex].text:'Sin indicar';
+ var db;try{db=JSON.parse(localStorage.getItem(CLAVE))||{}}catch(e){db={}}
+ db.consultas=db.consultas||[];var n=1001+db.consultas.length;
+ var c={num:'PS-'+n,fecha:new Date().toISOString(),nombre:$('fNombre').value.trim()||'Paciente',motivo:txt,para:$('fPara').value,lugar:$('fLugar').value,cuando:$('fCuando').value,comuna:$('fComuna').value,estado:'Nueva'};
+ db.consultas.unshift(c);try{localStorage.setItem(CLAVE,JSON.stringify(db))}catch(e){}
+ $('rNombre').textContent=c.nombre;$('rSintoma').textContent=c.motivo;$('rPara').textContent=c.para;$('rLugar').textContent=c.lugar;$('rCuando').textContent=c.cuando;$('rComuna').textContent=c.comuna;$('rNum').textContent=c.num;
+ $('listo').hidden=false;$('listo').scrollIntoView({block:'center',behavior:'smooth'});});
+})();
+</script>
+<script src="visita.js" defer></script>
+<script src="https://agendabot-backend-bbw5.onrender.com/chat-web/widget.js" data-clave="demo-portosalud" defer></script>
+</body>
+</html>

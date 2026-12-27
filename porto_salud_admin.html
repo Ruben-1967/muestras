@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · Porto Salud (muestra)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="porto_salud_logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#1F2A37;background:#F2F7F2}
+h1,h2{font-family:"Plus Jakarta Sans",Inter,sans-serif;color:#044682;margin:0}
+a{color:#044682}
+[hidden]{display:none!important}
+.top{background:#044682;color:#fff;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top a{color:#fff;font-weight:600;text-decoration:none;padding:10px 0}
+.logo{background:#fff;border-radius:10px;padding:6px 10px;display:inline-flex}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 20px 64px;display:flex;flex-direction:column;gap:24px}
+.aviso{background:#FFF4D6;color:#5E4300;border-radius:12px;padding:12px 16px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.kpi{background:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:4px}
+.kpi strong{font:800 32px "Plus Jakarta Sans",sans-serif;color:#044682}
+.kpi span{color:#394656;font-size:14px}
+.tabla{background:#fff;border-radius:18px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:760px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #E3ECE3;vertical-align:top}
+th{background:#F7FBF7;color:#044682;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
+select{min-height:40px;border:1px solid #CFDCCF;border-radius:10px;padding:0 8px;font:inherit;background:#fff}
+.vacio{padding:28px;text-align:center;color:#5B6675}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.Nueva{background:#E8F6E7;color:#2E7D2A}.Contactada{background:#E5EEF8;color:#044682}.Atendida{background:#EEE;color:#444}
+button.sec{min-height:44px;border:2px solid #044682;background:#fff;color:#044682;border-radius:12px;padding:0 16px;font:600 15px Inter,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="top">
+<span class="logo"><img src="porto_salud_logo.png" alt="Portosalud" style="height:32px;display:block"></span>
+<strong>Admin de tu sitio</strong>
+<a href="porto_salud.html">← Volver al sitio</a>
+</header>
+<main class="wrap">
+<div class="aviso">Muestra: aquí ves las consultas que llegan desde el formulario de tu sitio. En esta demo quedan guardadas solo en este navegador.</div>
+<section style="display:flex;flex-direction:column;gap:14px">
+<h1 style="font-size:26px">Resumen</h1>
+<div class="kpis">
+<div class="kpi"><strong id="kTotal">0</strong><span>Consultas recibidas</span></div>
+<div class="kpi"><strong id="kNuevas">0</strong><span>Sin contactar</span></div>
+<div class="kpi"><strong id="kDomicilio">0</strong><span>Piden atención a domicilio</span></div>
+<div class="kpi"><strong id="kAhora">0</strong><span>Urgencias para ahora</span></div>
+</div>
+</section>
+<section style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+<h2 style="font-size:22px">Consultas</h2>
+<button type="button" class="sec" id="ejemplo">Agregar consulta de ejemplo</button>
+</div>
+<div class="tabla">
+<table>
+<thead><tr><th>N°</th><th>Fecha</th><th>Paciente</th><th>Motivo</th><th>Dónde y cuándo</th><th>Comuna</th><th>Estado</th></tr></thead>
+<tbody id="filas"></tbody>
+</table>
+<div class="vacio" id="vacio">Todavía no hay consultas. Envía una desde el formulario del sitio o agrega una de ejemplo.</div>
+</div>
+</section>
+</main>
+<script>
+(function(){
+var CLAVE='portosalud-demo';
+function leer(){try{return JSON.parse(localStorage.getItem(CLAVE))||{}}catch(e){return{}}}
+function guardar(db){try{localStorage.setItem(CLAVE,JSON.stringify(db))}catch(e){}}
+function esc(t){var d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML}
+function pintar(){
+ var db=leer(),cs=db.consultas||[],tb=document.getElementById('filas');tb.innerHTML='';
+ document.getElementById('vacio').hidden=cs.length>0;
+ document.getElementById('kTotal').textContent=cs.length;
+ document.getElementById('kNuevas').textContent=cs.filter(function(c){return c.estado==='Nueva'}).length;
+ document.getElementById('kDomicilio').textContent=cs.filter(function(c){return c.lugar==='A domicilio'}).length;
+ document.getElementById('kAhora').textContent=cs.filter(function(c){return c.cuando==='Ahora'}).length;
+ cs.forEach(function(c,i){
+  var tr=document.createElement('tr');var f=new Date(c.fecha);
+  tr.innerHTML='<td><strong>'+esc(c.num)+'</strong></td><td>'+esc(f.toLocaleDateString('es-CL'))+' '+esc(f.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'}))+'</td><td>'+esc(c.nombre)+'<br><small style="color:#5B6675">'+esc(c.para)+'</small></td><td>'+esc(c.motivo)+'</td><td>'+esc(c.lugar)+'<br><small style="color:#5B6675">'+esc(c.cuando)+'</small></td><td>'+esc(c.comuna)+'</td>';
+  var td=document.createElement('td');var s=document.createElement('select');s.setAttribute('aria-label','Estado de '+c.num);
+  ['Nueva','Contactada','Atendida'].forEach(function(o){var op=document.createElement('option');op.textContent=o;if(o===c.estado)op.selected=true;s.appendChild(op)});
+  s.addEventListener('change',function(){var d=leer();d.consultas[i].estado=s.value;guardar(d);pintar()});
+  var ch=document.createElement('div');ch.innerHTML='<span class="chip '+esc(c.estado)+'">'+esc(c.estado)+'</span>';ch.style.marginBottom='6px';
+  td.appendChild(ch);td.appendChild(s);tr.appendChild(td);tb.appendChild(tr);
+ });
+}
+document.getElementById('ejemplo').addEventListener('click',function(){
+ var db=leer();db.consultas=db.consultas||[];var n=1001+db.consultas.length;
+ var ej=[['Camila (ejemplo)','Dolor de muela','Para mí','A domicilio','Ahora','Ñuñoa'],['Jorge (ejemplo)','Diente roto o quebrado','Para un adulto mayor','En la consulta','Hoy más tarde','Providencia'],['Valentina (ejemplo)','Molestia en un niño','Para mi hijo o hija','En la consulta','Otro día','Las Condes']][db.consultas.length%3];
+ db.consultas.unshift({num:'PS-'+n,fecha:new Date().toISOString(),nombre:ej[0],motivo:ej[1],para:ej[2],lugar:ej[3],cuando:ej[4],comuna:ej[5],estado:'Nueva'});
+ guardar(db);pintar();
+});
+pintar();
+})();
+</script>
+<script src="visita.js" defer></script>
+</body>
+</html>
