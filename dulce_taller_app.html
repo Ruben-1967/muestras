@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#B8325B">
+<title>Dulce Taller · Tortas a pedido</title>
+<link rel="manifest" href="dulce_taller_app.webmanifest">
+<link rel="apple-touch-icon" href="dulce_taller_icon_192.png">
+<style>
+:root{--fucsia:#B8325B;--fucsia2:#8f2245;--rosa:#F2A7BE;--suave:#FFF6F0;--tinta:#3A1E28;--gris:#6d5a61;--linea:#f0dcd6;--crema:#FFF4E8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--suave);color:var(--tinta);line-height:1.45;padding-bottom:84px}
+.marco{max-width:560px;margin:0 auto}
+header{background:linear-gradient(120deg,var(--fucsia),#e0708f);color:#fff;padding:16px;display:flex;align-items:center;gap:12px}
+header img{width:42px;height:42px;border-radius:12px}
+header h1{font-size:19px;flex:1}
+header small{display:block;font-weight:400;font-size:12.5px;opacity:.92}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:12px;background:var(--fucsia);color:#fff;font-weight:700;padding:13px 18px}
+.btn.claro{background:#fff;color:var(--fucsia2);border:1px solid var(--linea)}
+.btn:disabled{opacity:.45;cursor:default}
+#instalar{padding:9px 14px;animation:titila 2s ease-in-out infinite}
+@keyframes titila{0%,100%{background:#fff;color:var(--fucsia2);box-shadow:0 0 0 0 rgba(255,255,255,.7)}50%{background:#FFE27A;color:#6b1a35;box-shadow:0 0 0 7px rgba(255,255,255,0)}}
+@media (prefers-reduced-motion:reduce){#instalar{animation:none;background:#FFE27A}}
+.demo{background:#3A1E28;color:#fff;font-size:12.5px;text-align:center;padding:7px 12px}
+main{padding:12px}
+section{display:none}section.on{display:block}
+.aviso{font-size:13px;color:var(--gris);margin-bottom:10px}
+h2{font-size:16px;margin:16px 0 8px}
+.caja{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--gris);margin-top:12px}
+select,input,textarea{width:100%;margin-top:4px;border:1px solid var(--linea);border-radius:12px;padding:12px;font:15px inherit;font-family:inherit;background:#fff;color:var(--tinta)}
+textarea{min-height:70px;resize:vertical}
+.vista{display:flex;align-items:center;gap:14px}
+.torta{width:120px;height:120px;flex:none}
+.resumen{font-size:14px}
+.resumen b{display:block;font-size:15px;margin-bottom:2px}
+.caja .btn{width:100%;margin-top:14px}
+.vitrina{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.item .emo{font-size:34px;line-height:1}
+.item b{font-size:14.5px}
+.item p{font-size:12.5px;color:var(--gris);flex:1}
+.item button{border:1px solid var(--linea);background:var(--crema);color:var(--fucsia2);border-radius:10px;padding:8px;font-weight:700;font-size:13px}
+.ped{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:12px;margin-bottom:10px;font-size:14px}
+.ped small{color:var(--gris);display:block}
+.ped .acc{display:flex;gap:8px;margin-top:8px}
+.ped .acc button{flex:1;border:1px solid var(--linea);background:#fff;border-radius:10px;padding:8px;font-weight:700;color:var(--fucsia2)}
+.vacio{text-align:center;color:var(--gris);padding:30px 10px}
+pre{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;background:#fdeef3;border-radius:12px;padding:12px;margin-top:10px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--linea);display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+nav button{flex:1;border:0;background:none;padding:10px 4px;border-radius:12px;font-weight:700;font-size:14px;color:var(--gris)}
+nav button.on{background:var(--suave);color:var(--fucsia2)}
+</style>
+</head>
+<body>
+<div class="marco">
+<header>
+  <img src="dulce_taller_icon_192.png" alt="">
+  <h1>Dulce Taller<small>Tu torta a pedido, a tu manera</small></h1>
+  <button class="btn claro" id="instalar" type="button">Instalar</button>
+</header>
+<div class="demo">App de demostración de Multidigital: el nombre, los productos y los datos son de ejemplo.</div>
+<main>
+  <p class="aviso" id="como" hidden></p>
+
+  <section id="s-arma" class="on">
+    <h2>Arma tu torta</h2>
+    <div class="caja">
+      <div class="vista">
+        <svg class="torta" id="torta" viewBox="0 0 120 120" aria-hidden="true"></svg>
+        <div class="resumen" id="resumen"></div>
+      </div>
+      <label>¿Qué celebras?<select id="ocasion"><option>Cumpleaños</option><option>Matrimonio</option><option>Bautizo</option><option>Baby shower</option><option>Aniversario</option><option>Graduación</option><option>Sin ocasión especial</option></select></label>
+      <label>¿Para cuántas personas?<select id="personas"><option value="10">10 personas</option><option value="15" selected>15 personas</option><option value="20">20 personas</option><option value="30">30 personas</option><option value="40">40 personas</option><option value="60">60 personas</option></select></label>
+      <label>Bizcocho<select id="bizcocho"><option>Vainilla</option><option>Chocolate</option><option>Red velvet</option><option>Zanahoria</option><option>Nuez</option></select></label>
+      <label>Relleno<select id="relleno"><option>Manjar</option><option>Crema chantilly y frutillas</option><option>Lúcuma</option><option>Chocolate</option><option>Frambuesa</option><option>Mixto: manjar y nuez</option></select></label>
+      <label>Cobertura<select id="cobertura"><option value="#FFF4E8">Crema</option><option value="#5B3A29">Chocolate</option><option value="#F2A7BE">Rosada</option><option value="#BFE3F2">Celeste</option><option value="#FFFFFF">Fondant blanco</option></select></label>
+      <label>Mensaje en la torta (opcional)<input id="mensaje" maxlength="40" placeholder="Ej.: Feliz cumple, Sofi"></label>
+      <label>¿Cuándo la retiras?<input id="fecha" type="date"></label>
+      <label>¿Retiro o despacho?<select id="entrega"><option>Retiro en el local</option><option>Despacho a domicilio</option></select></label>
+      <label>Algo más que debamos saber (opcional)<textarea id="nota" placeholder="Ej.: sin nueces, diseño con flores, foto de referencia por WhatsApp"></textarea></label>
+      <button class="btn" id="pedir" type="button">Pedir cotización</button>
+      <p class="aviso" style="margin-top:8px">Se abre WhatsApp con tu pedido listo. Te respondemos con el valor y la confirmación.</p>
+    </div>
+  </section>
+
+  <section id="s-vitrina">
+    <h2>Vitrina del día</h2>
+    <p class="aviso">Productos listos para retirar. Toca «Lo quiero» y te lo reservamos.</p>
+    <div class="vitrina" id="vitrina"></div>
+  </section>
+
+  <section id="s-pedidos">
+    <h2>Mis pedidos</h2>
+    <div id="pedidos"></div>
+  </section>
+</main>
+<nav>
+  <button type="button" data-s="arma" class="on">Arma tu torta</button>
+  <button type="button" data-s="vitrina">Vitrina</button>
+  <button type="button" data-s="pedidos">Mis pedidos</button>
+</nav>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const VITRINA=[
+ {e:'🍰',n:'Torta tres leches',d:'Para 8 personas, lista hoy.'},
+ {e:'🥧',n:'Kuchen de frambuesa',d:'Porción familiar, horneado en la mañana.'},
+ {e:'🍪',n:'Caja de alfajores',d:'12 unidades de manjar.'},
+ {e:'🧁',n:'Cupcakes surtidos',d:'Caja de 6, con decoración del día.'},
+ {e:'🍫',n:'Brownie con nuez',d:'Bandeja de 9 cuadrados.'},
+ {e:'🥐',n:'Medialunas',d:'Docena, recién salidas del horno.'}
+];
+const K='dulce_taller_pedidos';
+function leer(){try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return []}}
+function guardar(l){try{localStorage.setItem(K,JSON.stringify(l.slice(0,20)))}catch(e){}}
+function pisos(p){return p>=40?3:p>=20?2:1}
+function dibujar(){
+  const p=+$('personas').value,c=$('cobertura').value,n=pisos(p),osc=c==='#5B3A29';
+  let s='<ellipse cx="60" cy="108" rx="52" ry="7" fill="#f3d7df"/>';
+  const anchos=[92,70,50];let y=104;
+  for(let i=0;i<n;i++){const w=anchos[i],h=26,x=60-w/2;y-=h;
+    s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${c}" stroke="#e8c9d2"/>`;
+    s+=`<rect x="${x}" y="${y+h/2-2}" width="${w}" height="4" fill="${osc?'#3b2418':'#F2A7BE'}"/>`;}
+  s+=`<rect x="58" y="${y-16}" width="4" height="16" fill="#FFD166"/><ellipse cx="60" cy="${y-19}" rx="3.5" ry="5" fill="#FF9F1C"/>`;
+  $('torta').innerHTML=s;
+  const m=$('mensaje').value.trim();
+  $('resumen').innerHTML=`<b>${$('ocasion').value}</b>${p} personas · ${n} ${n>1?'pisos':'piso'}<br>${$('bizcocho').value} con ${$('relleno').value.toLowerCase()}<br>Cobertura ${$('cobertura').selectedOptions[0].text.toLowerCase()}${m?'<br>«'+m.replace(/[<>&]/g,'')+'»':''}`;
+}
+['ocasion','personas','bizcocho','relleno','cobertura','mensaje','fecha','entrega'].forEach(i=>$(i).addEventListener('input',dibujar));
+(function(){const d=new Date();d.setDate(d.getDate()+3);$('fecha').min=new Date().toISOString().slice(0,10);$('fecha').value=d.toISOString().slice(0,10)})();
+function abrirWhatsapp(lineas){window.open('https://wa.me/?text='+encodeURIComponent(lineas.join('\n')),'_blank','noopener')}
+$('pedir').onclick=()=>{
+  const f=$('fecha').value?new Date($('fecha').value+'T12:00').toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'}):'por definir';
+  const l=['Hola Dulce Taller, quiero cotizar una torta:',
+   'Ocasión: '+$('ocasion').value,'Personas: '+$('personas').value,'Bizcocho: '+$('bizcocho').value,'Relleno: '+$('relleno').value,
+   'Cobertura: '+$('cobertura').selectedOptions[0].text];
+  if($('mensaje').value.trim())l.push('Mensaje: '+$('mensaje').value.trim());
+  l.push('Para el: '+f,'Entrega: '+$('entrega').value);
+  if($('nota').value.trim())l.push('Nota: '+$('nota').value.trim());
+  const lista=leer();lista.unshift({t:'Torta de '+$('ocasion').value.toLowerCase()+' para '+$('personas').value,f,l,c:Date.now()});guardar(lista);
+  abrirWhatsapp(l);pedidos();
+};
+function vitrina(){
+  $('vitrina').innerHTML='';
+  VITRINA.forEach(v=>{const d=document.createElement('div');d.className='item';
+    d.innerHTML=`<span class="emo">${v.e}</span><b>${v.n}</b><p>${v.d}</p>`;
+    const b=document.createElement('button');b.type='button';b.textContent='Lo quiero';
+    b.onclick=()=>{const l=['Hola Dulce Taller, quiero reservar de la vitrina:',v.n+' ('+v.d+')'];
+      const lista=leer();lista.unshift({t:v.n,f:'hoy',l,c:Date.now()});guardar(lista);abrirWhatsapp(l);pedidos()};
+    d.append(b);$('vitrina').append(d)});
+}
+function pedidos(){
+  const lista=leer(),box=$('pedidos');box.innerHTML='';
+  if(!lista.length){box.innerHTML='<p class="vacio">Aún no tienes pedidos. Arma tu torta o elige algo de la vitrina.</p>';return}
+  lista.forEach(p=>{const d=document.createElement('div');d.className='ped';
+    d.innerHTML=`<b></b><small></small>`;d.querySelector('b').textContent=p.t;d.querySelector('small').textContent='Para '+p.f;
+    const a=document.createElement('div');a.className='acc';
+    const r=document.createElement('button');r.type='button';r.textContent='Repetir';r.onclick=()=>abrirWhatsapp(p.l);
+    a.append(r);d.append(a);box.append(d)});
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='s-'+b.dataset.s));scrollTo(0,0)});
+dibujar();vitrina();pedidos();
+let prompt_=null;
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone)$('instalar').hidden=true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e});
+addEventListener('appinstalled',()=>{$('instalar').hidden=true});
+$('instalar').onclick=async()=>{
+  if(prompt_){prompt_.prompt();await prompt_.userChoice;prompt_=null;return}
+  $('como').hidden=false;
+  $('como').textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)?'En Safari toca Compartir y luego «Agregar a inicio».':'En el menú del navegador elige «Instalar app» o «Agregar a pantalla de inicio».';
+};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('dulce_taller_app_sw.js',{scope:'./dulce_taller_app'});
+</script>
+</body>
+</html>
