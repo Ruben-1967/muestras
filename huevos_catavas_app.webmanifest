@@ -1,0 +1,25 @@
+{
+ "name": "Huevos Catavas · Pedidos",
+ "short_name": "Catavas Pedidos",
+ "lang": "es-CL",
+ "start_url": "huevos_catavas_app.html",
+ "scope": "huevos_catavas_app",
+ "id": "huevos_catavas_app.html",
+ "display": "standalone",
+ "background_color": "#FBF5EC",
+ "theme_color": "#9B2F1C",
+ "icons": [
+  {
+   "src": "huevos_catavas_icon_192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "huevos_catavas_icon_512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#9B2F1C">
+<title>Huevos Catavas · Pedidos</title>
+<link rel="manifest" href="huevos_catavas_app.webmanifest">
+<link rel="apple-touch-icon" href="huevos_catavas_icon_192.png">
+<style>
+:root{--rojo:#9B2F1C;--rojo2:#7A2414;--mostaza:#F2C14E;--miel:#C98A2B;--suave:#FBF5EC;--tinta:#2B1A12;--gris:#6B5547;--linea:#EDE0CF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--suave);color:var(--tinta);line-height:1.45;padding-bottom:84px}
+.marco{max-width:560px;margin:0 auto}
+header{background:linear-gradient(120deg,var(--rojo2),var(--rojo) 55%,var(--miel));color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+header img{width:46px;height:46px;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+header h1{font-size:19px;flex:1}
+header small{display:block;font-weight:400;font-size:12.5px;opacity:.92}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:12px;background:var(--rojo);color:#fff;font-weight:700;padding:13px 18px}
+.btn.claro{background:#fff;color:var(--rojo2);border:1px solid var(--linea)}
+.btn.wsp{background:#1F9D55}
+#instalar{padding:9px 14px;animation:titila 2s ease-in-out infinite}
+@keyframes titila{0%,100%{background:#fff;color:var(--rojo2);box-shadow:0 0 0 0 rgba(255,255,255,.7)}50%{background:var(--mostaza);color:var(--tinta);box-shadow:0 0 0 7px rgba(255,255,255,0)}}
+@media (prefers-reduced-motion:reduce){#instalar{animation:none;background:var(--mostaza)}}
+main{padding:12px}
+section{display:none}section.on{display:block}
+.aviso{font-size:13px;color:var(--gris);margin-bottom:10px}
+.aviso a{color:var(--rojo)}
+input,textarea,select{width:100%;border:1px solid var(--linea);border-radius:12px;padding:12px;font-size:15px;font-family:inherit;background:#fff;color:var(--tinta)}
+select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%232B1A12' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:38px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--linea);background:#fff;border-radius:20px;padding:7px 13px;font-size:13.5px;font-weight:600;color:var(--gris)}
+.chips button.on{background:var(--tinta);border-color:var(--tinta);color:#fff}
+h2{font-size:15px;margin:18px 0 8px;display:flex;align-items:center;gap:10px}
+h2 img,h2 .ic{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none}
+h2 .ic{background:linear-gradient(135deg,var(--mostaza),var(--miel));display:grid;place-items:center}
+h2 .ic svg{width:24px;height:24px;fill:none;stroke:var(--tinta);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.prod,.caja{background:#fff;border:1px solid var(--linea);border-radius:14px}
+.prod{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:8px}
+.prod span{flex:1}
+.prod small{display:block;color:var(--gris);font-size:12.5px}
+.prod.si{border-color:var(--miel);background:#FFF8E6}
+.cant{display:flex;align-items:center;gap:4px}
+.cant button{width:36px;height:36px;border-radius:10px;border:1px solid var(--linea);background:#fff;font-size:20px;color:var(--rojo2)}
+.cant b{min-width:28px;text-align:center}
+.precio{font-size:12.5px;color:var(--gris);text-align:center;margin:14px 0 4px}
+.caja{padding:14px;margin-bottom:12px}
+.linea{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--linea)}
+label{display:block;font-size:13px;color:var(--gris);margin-top:10px}
+label input,label textarea,label select{margin-top:4px}
+.caja .btn{width:100%;margin-top:12px}
+pre{white-space:pre-wrap;font-size:14px;line-height:1.5;font-family:inherit;background:#e5f7d8;border-radius:12px;padding:12px}
+.vacio{text-align:center;color:var(--gris);padding:30px 10px}
+.local{display:flex;gap:12px;align-items:flex-start}
+.local img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}
+.local h3{font-size:15.5px}
+.local p{font-size:14px;color:var(--gris)}
+.local a{display:inline-block;margin-top:8px;color:var(--rojo);font-weight:700;text-decoration:none}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--linea);display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+nav button{flex:1;border:0;background:none;padding:10px 2px;border-radius:12px;font-weight:700;font-size:13.5px;color:var(--gris)}
+nav button.on{background:var(--suave);color:var(--rojo2)}
+nav i{font-style:normal;background:var(--rojo);color:#fff;border-radius:20px;padding:0 7px;margin-left:4px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="marco">
+<header>
+  <img src="huevos_catavas_icon_192.png" alt="">
+  <h1>Huevos Catavas<small>Tu pedido listo en un minuto</small></h1>
+  <button class="btn claro" id="instalar" type="button">Instalar</button>
+</header>
+<main>
+  <p class="aviso" id="como" hidden></p>
+  <p class="aviso">App de ejemplo: los productos son de muestra y el pedido no se envía a nadie. <a href="huevos_catavas.html">Ver el sitio</a></p>
+  <section id="pedir" class="on">
+    <input id="buscar" type="search" placeholder="Buscar producto" aria-label="Buscar producto">
+    <div class="chips" id="chips"></div>
+    <div id="catalogo"></div>
+    <p class="precio">Los precios cambian según la semana: te confirmamos el precio del día por WhatsApp.</p>
+  </section>
+  <section id="pedido"></section>
+  <section id="anteriores"></section>
+  <section id="locales">
+    <div class="caja local"><img src="huevos_catavas_icon_192.png" alt=""><div><h3>Independencia</h3><p>Calle Gamero 1664, Independencia</p><p>Lunes a miércoles de 10:00 a 19:00 y sábado de 10:00 a 17:00 (horario por confirmar)</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Huevos+Catavas+Calle+Gamero+1664+Independencia" target="_blank" rel="noopener">Cómo llegar</a></div></div>
+    <div class="caja local"><img src="huevos_catavas_icon_192.png" alt=""><div><h3>Renca</h3><p>Av. Domingo Santa María 4442, Renca</p><p>Horario por confirmar</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Domingo+Santa+Mar%C3%ADa+4442+Renca" target="_blank" rel="noopener">Cómo llegar</a></div></div>
+    <div class="caja"><b>Despacho a domicilio</b><p class="aviso" style="margin:6px 0 0">Elige "Despacho a domicilio" en tu pedido y te confirmamos el día y el costo por WhatsApp. Comunas de ejemplo.</p></div>
+  </section>
+</main>
+</div>
+<nav>
+  <button type="button" data-v="pedir" class="on">Productos</button>
+  <button type="button" data-v="pedido">Mi pedido<i id="n" hidden></i></button>
+  <button type="button" data-v="anteriores">Repetir</button>
+  <button type="button" data-v="locales">Locales</button>
+</nav>
+<script>
+var CATALOGO=[{"nombre": "Huevos", "foto": "data:image/jpeg;base64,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", "productos": [{"n": "Huevo de campo extra", "u": "bandeja de 30"}, {"n": "Huevo de primera", "u": "bandeja de 30"}, {"n": "Huevo de segunda", "u": "bandeja de 30"}]}, {"nombre": "Cecinas y embutidos", "icono": "sausage", "productos": [{"n": "Jamón", "u": "kilo o unidad"}, {"n": "Salame", "u": "kilo o unidad"}, {"n": "Longaniza", "u": "kilo o unidad"}, {"n": "Vienesas", "u": "paquete"}]}, {"nombre": "Quesos", "icono": "cheese", "productos": [{"n": "Queso gauda", "u": "trozo o laminado"}, {"n": "Queso mantecoso", "u": "trozo o laminado"}]}, {"nombre": "Congelados", "icono": "snow", "productos": [{"n": "Congelados", "u": "cuéntanos cuáles en las notas"}]}, {"nombre": "Harinas y arrobas", "icono": "sack", "productos": [{"n": "Harina por kilo", "u": "kilo"}, {"n": "Harina por arroba", "u": "arroba"}]}, {"nombre": "Cajas navideñas", "icono": "gift", "productos": [{"n": "Caja navideña", "u": "caja"}]}];
+var ICONOS={"sausage": "<path d=\"M5 17c-2-2-1-6 3-9s8-4 10-2-1 6-4 9-7 4-9 2z\"/><path d=\"M4 18l-1 2M19 5l2-1\"/>", "cheese": "<path d=\"M3 18V11l12-6 6 6v7z\"/><path d=\"M3 11h18\"/><circle cx=\"9\" cy=\"15\" r=\"1.2\"/><circle cx=\"15\" cy=\"14\" r=\"1\"/>", "snow": "<path d=\"M12 2v20M4 7l16 10M20 7 4 17M9 4l3 2 3-2M9 20l3-2 3 2\"/>", "sack": "<path d=\"M8 4h8l-2 3c4 2 6 6 6 9a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5c0-3 2-7 6-9z\"/>", "gift": "<rect x=\"3\" y=\"8\" width=\"18\" height=\"4\" rx=\"1\"/><path d=\"M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5\"/>"};
+(function(){
+var LLAVE='app-catavas-v1';
+var COMUNAS=['Independencia','Renca','Recoleta','Conchalí','Quinta Normal','Santiago centro','Cerro Navia','Quilicura','Huechuraba','Otra comuna'];
+var CAMPOS=[
+  ['compra','¿Para quién es?','select',['Para mi casa (detalle)','Para mi negocio (por mayor)']],
+  ['entrega','Entrega','select',['Retiro en Independencia','Retiro en Renca','Despacho a domicilio']],
+  ['comuna','Comuna de despacho','select',COMUNAS,'despacho'],
+  ['direccion','Dirección de despacho','input',null,'despacho'],
+  ['dia','¿Para cuándo?','select',['Hoy','Mañana','Esta semana','Para Navidad','A coordinar']],
+  ['nombre','Tu nombre o el de tu negocio','input'],
+  ['nota','Notas (marca, tamaño, cantidad en kilos...)','textarea']
+];
+function $(id){return document.getElementById(id)}
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+function boton(c,x,f){var b=el('button',c,x);b.type='button';b.onclick=f;return b}
+function icono(k){var d=el('span','ic');d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONOS[k]+'</svg>';return d}
+var unidad={};CATALOGO.forEach(function(c){c.productos.forEach(function(p){unidad[p.n]=p.u})});
+var D;try{D=JSON.parse(localStorage.getItem(LLAVE))}catch(e){}
+if(!D){D={carro:{},datos:{compra:'Para mi negocio (por mayor)',entrega:'Retiro en Independencia',dia:'Mañana'},historial:[{fecha:'Pedido de la semana pasada (ejemplo)',items:{'Huevo de campo extra':5,'Huevo de segunda':3,'Harina por arroba':1}}]}}
+function guardar(){try{localStorage.setItem(LLAVE,JSON.stringify(D))}catch(e){}}
+function cuenta(){return Object.keys(D.carro).length}
+function sumar(p,d){var n=(D.carro[p]||0)+d;if(n>0)D.carro[p]=n;else delete D.carro[p];guardar();contador()}
+function contador(){$('n').hidden=!cuenta();$('n').textContent=cuenta()}
+function cantidad(p,n){var u=unidad[p]||'';return n+' x '+p+(u==='bandeja de 30'?(n>1?' (bandejas de 30)':' (bandeja de 30)'):'')}
+
+var filtro='Todos';
+function chips(){
+  var c=$('chips');c.textContent='';
+  ['Todos'].concat(CATALOGO.map(function(x){return x.nombre})).forEach(function(n){
+    var b=boton(n===filtro?'on':'',n,function(){filtro=n;chips();catalogo()});c.appendChild(b)});
+}
+function catalogo(){
+  var caja=$('catalogo'),q=$('buscar').value.trim().toLowerCase();caja.textContent='';
+  CATALOGO.forEach(function(c){
+    if(filtro!=='Todos'&&c.nombre!==filtro)return;
+    var lista=c.productos.filter(function(p){return (p.n+' '+c.nombre).toLowerCase().indexOf(q)>=0});
+    if(!lista.length)return;
+    var h=el('h2');
+    if(c.foto){var i=el('img');i.src=c.foto;i.alt='';h.appendChild(i)}else h.appendChild(icono(c.icono));
+    h.appendChild(document.createTextNode(c.nombre));caja.appendChild(h);
+    lista.forEach(function(p){
+      var f=el('div','prod'+(D.carro[p.n]?' si':'')),m=el('div','cant'),b=el('b',null,D.carro[p.n]||0),s=el('span',null,p.n);
+      s.appendChild(el('small',null,p.u));
+      function cambia(d){sumar(p.n,d);b.textContent=D.carro[p.n]||0;f.classList.toggle('si',!!D.carro[p.n])}
+      var menos=boton(null,'−',function(){cambia(-1)}),mas=boton(null,'+',function(){cambia(1)});
+      menos.setAttribute('aria-label','Quitar '+p.n);mas.setAttribute('aria-label','Agregar '+p.n);
+      f.appendChild(s);m.appendChild(menos);m.appendChild(b);m.appendChild(mas);f.appendChild(m);caja.appendChild(f)})});
+  if(!caja.firstChild)caja.appendChild(el('div','vacio','No encontramos ese producto. Escríbelo en las notas del pedido.'));
+}
+function esDespacho(){return D.datos.entrega==='Despacho a domicilio'}
+function texto(){
+  var t='Pedido para Huevos Catavas\n';
+  if(D.datos.nombre)t+='Nombre: '+D.datos.nombre+'\n';
+  if(D.datos.compra)t+=D.datos.compra+'\n';
+  t+='Entrega: '+(D.datos.entrega||'A coordinar');
+  if(esDespacho()){if(D.datos.comuna)t+=', '+D.datos.comuna;if(D.datos.direccion)t+=' ('+D.datos.direccion+')'}
+  t+='\nPara: '+(D.datos.dia||'A coordinar')+'\n\n';
+  t+=Object.keys(D.carro).map(function(p){return cantidad(p,D.carro[p])}).join('\n');
+  if(D.datos.nota)t+='\n\nNotas: '+D.datos.nota;
+  t+='\n\n¿Me confirman el precio del día'+(esDespacho()?' y el costo del despacho':'')+'?';
+  return t;
+}
+function pedido(){
+  var s=$('pedido');s.textContent='';
+  if(!cuenta()){s.appendChild(el('div','vacio','Tu pedido está vacío. Agrega bandejas o productos, o repite uno anterior.'));s.appendChild(boton('btn','Ver productos',function(){ver('pedir')}));return}
+  var c=el('div','caja');
+  Object.keys(D.carro).forEach(function(p){var l=el('div','linea'),a=el('span',null,p);a.appendChild(el('small',null,' · '+unidad[p]));l.appendChild(a);l.appendChild(el('b',null,D.carro[p]));c.appendChild(l)});
+  CAMPOS.forEach(function(x){
+    if(x[4]==='despacho'&&!esDespacho())return;
+    var l=el('label',null,x[1]),i=el(x[2]);
+    if(x[2]==='select'){var o0=el('option',null,'Selecciona');o0.value='';i.appendChild(o0);x[3].forEach(function(v){var o=el('option',null,v);o.value=v;i.appendChild(o)})}
+    i.value=D.datos[x[0]]||'';
+    i.oninput=i.onchange=function(){D.datos[x[0]]=i.value;guardar();if(x[0]==='entrega')pedido()};
+    l.appendChild(i);c.appendChild(l)});
+  c.appendChild(boton('btn wsp','Enviar pedido por WhatsApp',enviar));
+  c.appendChild(boton('btn claro','Vaciar',function(){D.carro={};guardar();contador();catalogo();pedido()}));
+  s.appendChild(c);
+}
+function enviar(){
+  var t=texto(),s=$('pedido');
+  D.historial.unshift({fecha:'Pedido del '+new Date().toLocaleDateString('es-CL',{day:'numeric',month:'long'}),items:JSON.parse(JSON.stringify(D.carro))});
+  D.historial=D.historial.slice(0,5);D.carro={};guardar();contador();catalogo();
+  s.textContent='';var c=el('div','caja');
+  c.appendChild(el('p',null,'En tu app, este mensaje llega al WhatsApp de Huevos Catavas, que te confirma el precio del día y la hora:'));
+  c.appendChild(el('pre',null,t));
+  c.appendChild(boton('btn','Hacer otro pedido',function(){ver('pedir')}));
+  s.appendChild(c);scrollTo(0,0);
+}
+function anteriores(){
+  var s=$('anteriores');s.textContent='';
+  D.historial.forEach(function(h){
+    var c=el('div','caja');c.appendChild(el('b',null,h.fecha));
+    Object.keys(h.items).forEach(function(p){var l=el('div','linea');l.appendChild(el('span',null,p));l.appendChild(el('b',null,h.items[p]));c.appendChild(l)});
+    c.appendChild(boton('btn','Repetir este pedido',function(){D.carro=JSON.parse(JSON.stringify(h.items));guardar();contador();catalogo();ver('pedido')}));
+    s.appendChild(c)});
+}
+function ver(v){
+  if(v==='pedido')pedido();if(v==='anteriores')anteriores();
+  [].forEach.call(document.querySelectorAll('section'),function(s){s.classList.toggle('on',s.id===v)});
+  [].forEach.call(document.querySelectorAll('nav button'),function(b){b.classList.toggle('on',b.getAttribute('data-v')===v)});
+  scrollTo(0,0);
+}
+[].forEach.call(document.querySelectorAll('nav button'),function(b){b.onclick=function(){ver(b.getAttribute('data-v'))}});
+$('buscar').oninput=catalogo;
+
+var aviso=null;
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();aviso=e});
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('instalar').hidden=true;
+$('instalar').onclick=function(){
+  if(aviso){aviso.prompt();aviso=null;return}
+  var c=$('como');c.hidden=false;
+  c.textContent=/iphone|ipad/i.test(navigator.userAgent)?'En iPhone: abre este enlace en Safari, toca Compartir y luego "Agregar a inicio".':'Abre el menú del navegador (⋮) y toca "Instalar aplicación" o "Agregar a la pantalla principal".';
+};
+addEventListener('appinstalled',function(){$('instalar').hidden=true});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('huevos_catavas_app_sw.js',{scope:'./huevos_catavas_app'});
+chips();catalogo();contador();
+})();
+</script>
+</body>
+</html>
