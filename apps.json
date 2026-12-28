@@ -1,0 +1,11 @@
+{
+  "_leeme": "Lista de apps que muestra multidigital.cl/apps (y la vista previa). Para sumar una app: agrega una entrada aquí y súbela a main; la página se actualiza sola, sin subir nada a Bluehosting. etiqueta: Cliente (publicada), Propuesta (demo enviada a un prospecto) o Demostración (hecha solo para mostrar). Si la app tiene el teléfono o el correo real de un prospecto, enlaza una copia ej_<archivo> sin esos datos.",
+  "apps": [
+    { "archivo": "huevos_catavas_app.html", "icono": "huevos_catavas_icon_192.png", "color": "#9B2F1C", "nombre": "Huevos Catavas", "rubro": "Huevos, cecinas y abarrotes", "descripcion": "Tus clientes arman su pedido en un minuto, eligen el local y lo repiten con un toque.", "etiqueta": "Propuesta" },
+    { "archivo": "nexo_distribucion_app.html", "icono": "nexo_distribucion_icon_192.png", "color": "#1E8F5E", "nombre": "Nexo Distribución", "rubro": "Distribuidora mayorista", "descripcion": "Los almacenes hacen su pedido en un minuto y repiten el último sin volver a escribirlo.", "etiqueta": "Propuesta" },
+    { "archivo": "deportes_nuevo_lider_app.html", "icono": "deportes_nuevo_lider_icon_192.png", "color": "#0A1630", "nombre": "Deportes Nuevo Líder", "rubro": "Camisetas deportivas", "descripcion": "Cada equipo elige el modelo, diseña su camiseta, suma a sus jugadores y pide cotización.", "etiqueta": "Propuesta" },
+    { "archivo": "siatenf_homecare_app.html", "icono": "siatenf_homecare_icon_192.png", "color": "#14325C", "nombre": "Siatenf Home Care", "rubro": "Enfermería a domicilio", "descripcion": "El paciente o su familia elige la atención que necesita, pide la visita y sigue sus visitas.", "etiqueta": "Propuesta" },
+    { "archivo": "ej_agri_aleman_app.html", "icono": "agri_aleman_icon_192.png", "color": "#C62828", "nombre": "Agri Alemán", "rubro": "Taller de maquinaria agrícola", "descripcion": "El agricultor identifica la falla de su tractor o máquina, recibe una orientación y pide ayuda al taller.", "etiqueta": "Propuesta" },
+    { "archivo": "puna_travel_app.html", "icono": "puna_travel_icon_192.png", "color": "#042F57", "nombre": "Puna Travel", "rubro": "Tours en San Pedro de Atacama", "descripcion": "El viajero arma sus días con los tours, revisa qué llevar y pide su viaje.", "etiqueta": "Cliente" }
+  ]
+}

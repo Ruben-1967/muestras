@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Agri Alemán · Diagnóstico</title>
+<meta name="theme-color" content="#C62828">
+<link rel="manifest" href="ej_agri_aleman_app.webmanifest">
+<link rel="apple-touch-icon" href="agri_aleman_icon_192.png">
+<meta name="apple-mobile-web-app-title" content="Agri Alemán">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}
+.ap{max-width:480px;margin:0 auto;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;background:#F2F3F5;color:#1F2328;font:400 16px/1.45 Barlow,system-ui,sans-serif}
+.ap *{box-sizing:border-box}
+.ap h1,.ap h2{font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.ap h1{font-size:34px}.ap h2{font-size:28px}.ap p{margin:0}
+.top{background:#fff;padding:14px 18px;border-bottom:4px solid #C62828}
+.logo{display:inline-flex;align-items:center;gap:8px}.lmark{width:52px;height:40px;flex:none}
+.ltxt{display:flex;flex-direction:column;line-height:1.1}
+.ltxt strong{font:800 22px/1 'Barlow Condensed',sans-serif;white-space:nowrap}
+.ltxt small{font-size:9px;font-weight:700;text-transform:uppercase;color:#3b4047;border-top:2px solid #C62828;margin-top:3px;padding-top:2px;white-space:nowrap}
+.body{flex:1;overflow-y:auto;padding:20px 18px;display:flex;flex-direction:column;gap:12px}
+.fl{display:flex;flex-direction:column;gap:4px;font-weight:600;flex:none}
+.fl input,.fl select{min-height:48px;width:100%;padding:8px 12px;border:2px solid #d5d9de;border-radius:6px;background:#fff;font:400 17px Barlow,sans-serif;color:#1F2328}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;border:2px solid #d5d9de;border-radius:6px;background:#fff;font:600 17px/1.25 Barlow,sans-serif;color:#1F2328;text-align:left;cursor:pointer;flex:none}
+.opt[aria-pressed=true]{border-color:#C62828;background:#fdf0f0}
+.foot{display:flex;gap:10px;padding:12px 18px 18px;background:#fff;border-top:1px solid #e1e4e8}
+.btn{flex:1;min-height:52px;border-radius:4px;border:2px solid #C62828;background:#C62828;color:#fff;font:700 17px Barlow,sans-serif;cursor:pointer}
+.btn.sec{flex:none;padding:0 18px;background:#fff;color:#1F2328;border-color:#8b929b}
+.btn:disabled{background:#d5d9de;border-color:#d5d9de;color:#4a515a;cursor:default}
+.card{background:#fff;border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;flex:none}
+.alert{background:#1F2328;color:#fff}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.note{font-size:14px;color:#4a515a}
+.inst{background:#1F2328;color:#fff;padding:8px 18px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:14px}
+.inst button{min-height:44px;padding:0 14px;border:0;border-radius:4px;background:#C62828;color:#fff;font:700 15px Barlow,sans-serif;cursor:pointer;flex:none}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.fl{display:flex;flex-direction:column;gap:4px;font-weight:600;flex:none}
+.warn{background:#1F2328;color:#fff}
+.card.step{flex-direction:row;display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.step input{width:24px;height:24px;flex:none;accent-color:#C62828;margin:2px 0 0}
+.wide{flex:none;width:100%}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+[hidden]{display:none!important}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.shr{min-height:44px;padding:0 14px;border:2px solid #C62828;border-radius:4px;background:#fff;color:#C62828;font:700 15px Barlow,sans-serif;cursor:pointer;flex:none}
+.qr{background:#fff;border-radius:6px;padding:8px;flex:none}.qr svg{display:block;width:100%;max-width:280px;height:auto;margin:0 auto}
+.solo-papel{display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}.grid .opt{min-width:0;font-size:15px;padding:8px 10px}
+.foot{box-shadow:0 -6px 10px rgba(0,0,0,.07);flex:none}.top,.inst{flex:none}.foot .btn{padding-left:8px;padding-right:8px;min-width:0}
+.qr svg{max-width:min(280px,40vh)}
+@media screen and (max-height:760px){
+.top{padding:6px 12px;border-bottom-width:3px}.lmark{width:38px;height:30px}.ltxt strong{font-size:18px}.ltxt small{font-size:8px}.shr{min-height:36px}
+.inst{padding:4px 12px;font-size:13px}.inst button{min-height:34px}
+.body{padding:10px 12px;gap:8px}.ap h1{font-size:26px}.ap h2{font-size:22px}
+.opt{min-height:46px;padding:6px 12px;font-size:16px}.fl{gap:2px;font-size:14px}.fl input,.fl select{min-height:42px;font-size:16px}
+.foot{padding:8px 12px 10px;gap:8px}.btn{min-height:46px;font-size:16px}.note{font-size:13px}
+}
+@media print{.inst,.foot,.shr,.no-papel{display:none!important}.ap{height:auto;overflow:visible;background:#fff}.body{overflow:visible;text-align:center}.solo-papel{display:block;font-size:20px}.qr svg{max-width:420px}}
+</style>
+</head>
+<body>
+<div class="ap">
+<header class="top"><span class="logo"><svg aria-hidden="true" class="lmark" viewBox="0 0 66 50"><polygon points="7,45 27,4 38,4 19,45" fill="#1F2328"></polygon><polygon points="27,4 38,4 52,32 41,32" fill="#C62828"></polygon><polygon points="43,35 53,35 59,45 48,45" fill="#1F2328"></polygon><path d="M20 24C8 27 1 32 3 37c4 10 42 3 61-20C46 33 17 41 11 35c-3-3 1-8 9-11z" fill="#C62828"></path></svg><span class="ltxt"><strong>AGRI ALEMÁN</strong><small>Reparaciones agroindustriales</small></span></span><button type="button" class="shr" id="shr">Compartir</button></header>
+<div class="inst" id="inst"><span id="itxt">Instala la app en tu celular</span><button type="button" id="ibtn">Instalar</button></div>
+<main class="body" id="body"></main>
+<div class="foot" id="foot" hidden></div>
+</div>
+<script>
+const EQ = ['Tractor','Retroexcavadora','Miniexcavadora o minicargadora','Camión o camioneta'];
+const AGRO = ['New Holland','John Deere','Massey Ferguson','Case','Kubota','Otra'];
+const MARCAS = {'Tractor':AGRO,'Retroexcavadora':['JCB','Caterpillar','Case','New Holland','John Deere','Otra'],'Miniexcavadora o minicargadora':['Bobcat','Caterpillar','Kubota','Komatsu','JCB','Otra'],'Camión o camioneta':['Chevrolet','Hyundai','Toyota','Mitsubishi','Ford','Nissan','Otra']};
+const COMB = ['Diésel','Bencina','No sé'];
+const G = {
+ 'No parte':{cuidado:'Freno de estacionamiento puesto y nadie cerca de ruedas, orugas o implementos. No hagas puente en el motor de partida.',pasos:[
+  ['Condiciones de arranque','Deja la palanca en neutro y la toma de fuerza o los implementos desconectados. Siéntate en el asiento y pisa embrague o freno si el equipo lo pide.'],
+  ['Batería','Si las luces del tablero están débiles o solo suena un "clic", revisa que los bornes estén firmes y sin sulfato. Límpialos con el contacto apagado.'],
+  ['Combustible','Comprueba que haya combustible y que la llave de paso esté abierta.'],
+  ['Agua en el filtro (diésel)','Si tu equipo tiene un vaso separador, mira si hay agua o suciedad y purga según el manual.'],
+  ['Fusibles','Revisa la caja de fusibles. Cambia un fusible quemado solo por otro del mismo amperaje.']]},
+ 'Pierde aceite o líquido':{cuidado:'Motor apagado y frío, implementos apoyados en el suelo. Nunca busques una fuga hidráulica con la mano: el aceite a presión atraviesa la piel. Si te pasa, ve a urgencias de inmediato.',pasos:[
+  ['Identifica el líquido','Aceite de motor: oscuro. Hidráulico: ámbar. Refrigerante: verde, rojo o azul. Combustible: olor fuerte.'],
+  ['Revisa niveles','Con el equipo en terreno plano, mide aceite, hidráulico y refrigerante. Rellena solo con el tipo que indica el manual.'],
+  ['Ubica el origen','Limpia la zona, pon un cartón debajo y mira después de un rato de dónde cae.'],
+  ['Tapones y drenajes','Comprueba que tapas y tapones de drenaje estén bien puestos. No aprietes mangueras ni acoples hidráulicos con presión.']]},
+ 'Pierde fuerza':{cuidado:'Revisa con el motor apagado y sin la llave puesta.',pasos:[
+  ['Freno de estacionamiento','Confirma que esté completamente suelto.'],
+  ['Filtro de aire','Si está tapado de polvo o paja, límpialo o cámbialo según el manual.'],
+  ['Combustible','Revisa el nivel, el separador de agua y cuándo se cambió el filtro de combustible.'],
+  ['Aceite hidráulico','Si pierde fuerza el brazo o el levante, mide el nivel del hidráulico.'],
+  ['Luces y humo','Anota si aparece alguna luz de aviso o humo negro, blanco o azul.']]},
+ 'Ruido extraño':{cuidado:'Para tocar cualquier pieza, motor apagado y sin la llave puesta. Si es un golpeteo metálico fuerte, no lo vuelvas a encender.',pasos:[
+  ['Identifica cuándo suena','¿Al partir, al acelerar, al usar el hidráulico o al avanzar?'],
+  ['Piezas sueltas','Busca tapas, protecciones o pernos flojos.'],
+  ['Correas','Mira si están cortadas, sueltas o gastadas.'],
+  ['Objetos atrapados','Revisa ventilador, ruedas u orugas por piedras, ramas o alambres.'],
+  ['Lubricación','Mide el aceite y engrasa los puntos que indica el manual.']]},
+ 'Recalienta':{cuidado:'Detén el trabajo y apaga el motor. No abras la tapa del radiador en caliente: puede quemarte.',pasos:[
+  ['Espera que enfríe','Deja pasar al menos 30 minutos antes de revisar.'],
+  ['Refrigerante','Con el motor frío, revisa el nivel en el depósito. Busca goteras.'],
+  ['Radiador limpio','Saca paja, barro y polvo del radiador y las rejillas, sin doblar las aletas.'],
+  ['Correa del ventilador','Comprueba que esté completa y tensa.'],
+  ['Aceite de motor','Un nivel bajo también hace subir la temperatura.']]},
+ 'Falla eléctrica':{cuidado:'Si hay humo u olor a quemado, apaga todo, no lo uses y pide ayuda. Para tocar la batería, retira primero el borne negativo.',pasos:[
+  ['Bornes y tierra','Revisa que estén firmes y sin sulfato, incluido el cable que va al chasis.'],
+  ['Fusibles','Cambia los quemados por el mismo amperaje. Si vuelve a quemarse, no insistas.'],
+  ['Cables a la vista','Busca cables cortados, pelados o enchufes sueltos.'],
+  ['Carga','Si queda encendida la luz de batería, revisa la correa del alternador.']]},
+ 'Frenos fallan':{soloExperto:true,cuidado:'No muevas el vehículo. Déjalo en plano, con freno de estacionamiento y cuñas. Los frenos no conviene repararlos por cuenta propia.',pasos:[]},
+ 'Mantención programada':{cuidado:'Equipo en plano, motor apagado y frío.',pasos:[
+  ['Niveles','Aceite de motor, hidráulico y refrigerante.'],
+  ['Filtros','Aire y combustible según las horas o kilómetros del manual.'],
+  ['Engrase','Lubrica los puntos de articulación.'],
+  ['Rodado','Revisa neumáticos u orugas y busca fugas.']]}
+};
+const URG = ['En las próximas 24 horas','En la semana','Puede esperar'];
+const LUG = ['En casa','En terreno','En la carretera'];
+function wa(eq,d,sym,done){
+  const l=['Hola Agri Alemán, necesito ayuda con mi equipo.','Equipo: '+eq];
+  [['marca','Marca'],['modelo','Modelo'],['anio','Año'],['comb','Combustible']].forEach(([k,n])=>{if(d[k])l.push(n+': '+d[k])});
+  l.push('Falla: '+sym.join(', '));
+  if(done.length)l.push('Ya revisé: '+done.join(', '));
+  [['lugar','Dónde está'],['comuna','Comuna'],['urg','Urgencia']].forEach(([k,n])=>{if(d[k])l.push(n+': '+d[k])});
+  return 'https://wa.me/?text='+encodeURIComponent(l.join('\n'));
+}
+const APP_URL='https://muestras.multidigital.cl/agri_aleman_app.html';
+const QR='<svg viewBox="0 0 41 41" class="segno"><path fill="#fff" d="M0 0h41v41h-41z"/><path class="qrline" stroke="#1f2328" d="M4 4.5h7m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m7 0h7m-33 1h1m5 0h1m1 0h1m1 0h1m1 0h3m6 0h2m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h3m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h1m2 0h1m1 0h2m4 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m5 0h2m1 0h1m1 0h5m4 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m5 0h3m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m3 0h1m7 0h1m2 0h1m-24 1h1m5 0h1m1 0h2m1 0h5m1 0h1m1 0h2m1 0h2m1 0h2m2 0h3m-32 1h4m3 0h2m3 0h1m1 0h2m2 0h2m2 0h2m4 0h3m-30 1h1m3 0h4m2 0h2m2 0h2m1 0h1m2 0h1m6 0h1m1 0h2m-32 1h1m1 0h1m1 0h1m2 0h2m3 0h1m1 0h1m3 0h1m1 0h1m1 0h4m1 0h6m-32 1h3m2 0h1m2 0h1m1 0h8m1 0h1m2 0h2m1 0h2m-28 1h3m2 0h1m1 0h2m2 0h4m1 0h1m1 0h3m1 0h2m2 0h2m2 0h3m-32 1h1m1 0h4m5 0h1m1 0h1m6 0h1m3 0h2m1 0h4m-31 1h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m2 0h1m5 0h2m1 0h1m1 0h2m1 0h1m-33 1h1m1 0h1m1 0h4m2 0h1m1 0h1m4 0h1m4 0h1m2 0h1m1 0h2m3 0h1m-33 1h2m2 0h1m4 0h1m2 0h2m1 0h6m1 0h2m2 0h1m2 0h2m1 0h1m-32 1h3m1 0h2m1 0h1m2 0h2m1 0h3m2 0h1m1 0h3m3 0h1m1 0h4m-30 1h2m4 0h4m3 0h3m1 0h1m7 0h3m-29 1h2m1 0h4m1 0h7m3 0h1m1 0h1m1 0h2m3 0h1m1 0h2m-33 1h1m1 0h4m1 0h1m2 0h2m4 0h4m3 0h1m3 0h4m-31 1h1m1 0h1m1 0h1m1 0h1m1 0h2m3 0h1m1 0h2m1 0h1m6 0h2m2 0h1m1 0h1m-32 1h1m6 0h3m3 0h2m7 0h1m2 0h1m2 0h4m-32 1h3m3 0h1m1 0h1m3 0h1m1 0h2m6 0h1m1 0h5m3 0h1m-25 1h3m4 0h2m1 0h3m3 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m4 0h2m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m3 0h4m2 0h1m5 0h3m3 0h4m-32 1h1m1 0h3m1 0h1m5 0h2m4 0h2m4 0h6m-30 1h1m1 0h3m1 0h1m2 0h2m1 0h3m1 0h1m2 0h3m1 0h3m1 0h2m1 0h3m-33 1h1m1 0h3m1 0h1m2 0h1m4 0h1m1 0h1m2 0h2m3 0h1m2 0h3m1 0h2m-33 1h1m5 0h1m2 0h3m1 0h1m1 0h2m2 0h2m4 0h1m1 0h4m-31 1h7m1 0h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h4m1 0h1m3 0h1"/></svg>';
+let antes='home';
+let step='home',eq='',sym=[],data={},done=[];
+const $=id=>document.getElementById(id);
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+function btn(cls,text,fn){const b=el('button',cls,text);b.type='button';b.onclick=fn;return b}
+function go(n){step=n;draw()}
+function home(){eq='';data={};sym=[];done=[];go('home')}
+const flip=(l,x)=>{const i=l.indexOf(x);i<0?l.push(x):l.splice(i,1)};
+function field(k,label,opts){const l=el('label','fl',label),c=el(opts?'select':'input');
+  if(opts)['',...opts].forEach(o=>{const n=el('option','',o||'Elige una opción');n.value=o;c.append(n)});else c.type='text';
+  c.value=data[k]||'';c.oninput=c.onchange=()=>{data[k]=c.value.trim();const w=$('wa');if(w)w.href=wa(eq,data,sym,done)};l.append(c);return l}
+const grid=(...n)=>{const g=el('div','grid');g.append(...n);return g};
+const resumen=()=>[eq,data.marca,data.modelo,data.anio].filter(Boolean).join(' ');
+function draw(){
+  const b=$('body'),f=$('foot');b.textContent='';f.textContent='';
+  const solo=sym.some(n=>G[n].soloExperto);
+  if(step==='home'){
+    b.append(el('h1','','¿Qué equipo está fallando?'),el('p','','Te ayudamos a revisarlo paso a paso.'));
+    EQ.forEach(e=>b.append(btn('opt',e,()=>{if(e!==eq)data={};eq=e;sym=[];done=[];go('data')})));
+  }else if(step==='data'){
+    b.append(el('h2','','Identifica tu equipo'),el('p','note',eq+' · si no sabes un dato, déjalo en blanco'),grid(field('marca','Marca',MARCAS[eq]),field('modelo','Modelo'),field('anio','Año'),field('comb','Combustible',COMB)));
+    f.append(btn('btn sec','Atrás',home),btn('btn','Siguiente',()=>go('sym')));
+  }else if(step==='sym'){
+    b.append(el('h2','','¿Qué le pasa?'),el('p','note',resumen()+' · puedes marcar varias'));
+    const next=btn('btn','Ver cómo revisarlo',()=>go('guide'));next.disabled=!sym.length;
+    const g=grid();b.append(g);
+    Object.keys(G).forEach(n=>{const o=btn('opt',n,()=>{flip(sym,n);done=[];o.setAttribute('aria-pressed',sym.includes(n));next.disabled=!sym.length});o.setAttribute('aria-pressed',sym.includes(n));g.append(o)});
+    f.append(btn('btn sec','Atrás',()=>go('data')),next);
+  }else if(step==='guide'){
+    b.append(el('h2','','Intenta resolverlo'),el('p','note',resumen()+' · marca lo que ya revisaste'));
+    sym.forEach(n=>{const w=el('div','card warn');w.append(el('strong','','Antes de empezar'),el('p','',G[n].cuidado));b.append(el('h2','',n),w);
+      G[n].pasos.forEach(([t,d])=>{const l=el('label','card step'),c=el('input'),x=el('span');c.type='checkbox';c.checked=done.includes(t);c.onchange=()=>flip(done,t);x.append(el('strong','',t),el('br'),document.createTextNode(d));l.append(c,x);b.append(l)})});
+    const h=el('div','card');h.append(el('strong','','¿No te sientes seguro?'),el('p','','Llama a un experto: Agri Alemán te ayuda.'),btn('btn wide','Pedir ayuda',()=>go('agenda')));b.append(h);
+    if(!solo)f.append(btn('btn sec','Sigue igual',()=>go('agenda')),btn('btn','Se solucionó',()=>go('ok')));
+  }else if(step==='share'){
+    b.append(el('h2','','Comparte la app'),el('p','no-papel','Que la escaneen con la cámara del celular, o envía el enlace.'),el('p','solo-papel','¿Falla tu máquina? Escanea y revísala paso a paso.'));
+    const q=el('div','qr');q.innerHTML=QR;b.append(q,el('p','solo-papel','Agri Alemán · +56 9 9390 4858'));
+    const msg=el('p','note no-papel');
+    f.append(btn('btn sec','Volver',()=>go(antes)),btn('btn','Enviar enlace',async()=>{const d={title:'Agri Alemán',text:'App para revisar fallas de tu máquina',url:APP_URL};
+      try{if(navigator.share){await navigator.share(d);return}await navigator.clipboard.writeText(APP_URL);msg.textContent='Enlace copiado.'}catch(e){if(e.name!=='AbortError')msg.textContent=APP_URL}}),
+      btn('btn','Imprimir QR',()=>window.print()));
+    b.append(msg);
+  }else if(step==='ok'){
+    b.append(el('h1','','¡Qué bueno!'),el('p','','Si la falla vuelve, Agri Alemán puede revisar tu equipo.'));
+    f.append(btn('btn','Otra falla',home));
+  }else{
+    b.append(el('h2','','Agri Alemán te ayuda'),el('p','note','Cuéntanos dónde está y cuándo lo necesitas.'),field('lugar','¿Dónde está?',LUG),field('comuna','Comuna'),field('urg','Urgencia',URG));
+    const t=document.createDocumentFragment();
+    const w=el('a','btn','WhatsApp');w.id='wa';w.target='_blank';w.rel='noopener';w.href=wa(eq,data,sym,done);
+    f.append(btn('btn sec','Atrás',()=>go('guide')),t,w);
+  }
+  f.hidden=!f.children.length;b.scrollTop=0;
+}
+$('shr').onclick=()=>{if(step!=='share'){antes=step;go('share')}};
+draw();
+let prompt_=null;
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone)$('inst').hidden=true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e});
+addEventListener('appinstalled',()=>{$('inst').hidden=true;contar('instalacion')});
+function contar(evento){return;
+  if(location.hostname!=='muestras.multidigital.cl')return;
+  const u=navigator.userAgent,plataforma=/android/i.test(u)?'android':/iphone|ipad|ipod/i.test(u)?'ios':'otro';
+  fetch('https://kgggqkjvypnhhxoeqmcr.supabase.co/rest/v1/muestras_app_eventos',{method:'POST',keepalive:true,headers:{apikey:'sb_publishable_z3wKdWxZeORgzIIWUaWfcg_bQOZMMwA','Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({app:'agri_aleman',evento,plataforma})}).catch(()=>{});
+}
+if(standalone){try{if(!localStorage.getItem('agri_abierta')){localStorage.setItem('agri_abierta','1');contar('primera_apertura')}}catch(e){}}
+$('ibtn').onclick=async()=>{
+  if(prompt_){prompt_.prompt();await prompt_.userChoice;prompt_=null;return}
+  $('itxt').textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)?'En Safari toca Compartir y luego "Agregar a inicio".':'En el menú del navegador elige "Instalar app" o "Agregar a pantalla de inicio".';
+};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('agri_aleman_sw.js',{scope:'./ej_agri_aleman_app'});
+</script>
+</body>
+</html>
