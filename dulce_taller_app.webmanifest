@@ -1,0 +1,25 @@
+{
+ "name": "Dulce Taller · Tortas a pedido",
+ "short_name": "Dulce Taller",
+ "lang": "es-CL",
+ "start_url": "dulce_taller_app.html",
+ "scope": "dulce_taller_app",
+ "id": "dulce_taller_app.html",
+ "display": "standalone",
+ "background_color": "#FFF6F0",
+ "theme_color": "#B8325B",
+ "icons": [
+  {
+   "src": "dulce_taller_icon_192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "dulce_taller_icon_512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
