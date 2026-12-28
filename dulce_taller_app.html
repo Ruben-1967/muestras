@@ -61,6 +61,9 @@ pre{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;background:#f
 nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--linea);display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
 nav button{flex:1;border:0;background:none;padding:10px 4px;border-radius:12px;font-weight:700;font-size:14px;color:var(--gris)}
 nav button.on{background:var(--suave);color:var(--fucsia2)}
+
+/* Cabecera angosta (28-dic): en celulares y en la vista de multidigital.cl/apps, los botones pasan a una segunda fila */
+@media (max-width:440px){header{flex-wrap:wrap;row-gap:10px}header h1{flex:1 1 calc(100% - 64px);min-width:0}header #compartir-btn,header #instalar{flex:1 1 0;padding:9px 10px;text-align:center;justify-content:center}}
 </style>
 </head>
 <body>
