@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#404729">
+<title>MR Vita · Guía del huésped</title>
+<link rel="manifest" href="mrvita_app.webmanifest">
+<link rel="apple-touch-icon" href="mrvita_icon_192.png">
+<link rel="icon" href="mrvita_icon_192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--crema:#f7f3ea;--beige:#ece4d3;--oro:#b39256;--oro2:#8a6d37;--oliva:#5d6640;--oliva2:#404729;--tinta:#2f3027;--suave:#6c6a5c;--linea:#e2d8c3;--blanco:#fffdf8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:300 16px/1.5 Jost,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--crema);color:var(--tinta);padding-bottom:88px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.15}
+.marco{max-width:560px;margin:0 auto}
+header{background:var(--blanco);border-bottom:1px solid var(--linea);padding:12px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20}
+header img{width:118px;height:auto}
+header h1{flex:1;font-size:15px;font-family:Jost,sans-serif;font-weight:400;color:var(--suave);letter-spacing:.04em;text-transform:uppercase}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:999px;background:var(--oliva);color:#fff;font-weight:500;padding:12px 18px;text-align:center;text-decoration:none;display:inline-block}
+.btn.claro{background:#fff;color:var(--oliva2);border:1px solid var(--linea)}
+.btn.wsp{background:#1f9d55}
+#compartir-btn,#instalar{padding:8px 13px;font-size:14px}
+#instalar{animation:titila 2s ease-in-out infinite}
+@keyframes titila{0%,100%{background:#fff;color:var(--oliva2);box-shadow:0 0 0 0 rgba(179,146,86,.6)}50%{background:#f1dfb4;color:var(--oliva2);box-shadow:0 0 0 7px rgba(179,146,86,0)}}
+@media (prefers-reduced-motion:reduce){#instalar{animation:none;background:#f1dfb4}}
+.demo{background:var(--oliva2);color:#f7f3ea;font-size:12.5px;text-align:center;padding:7px 12px}
+main{padding:12px}
+.depto{background:var(--blanco);border-radius:18px;overflow:hidden;border:1px solid var(--linea);margin-bottom:12px}
+.depto img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.depto .txt{padding:12px 14px 14px}
+.depto .ante{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--oro2);font-weight:500}
+.depto h2{font-size:27px;color:var(--oliva2);margin:2px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid rgba(179,146,86,.6);border-radius:999px;padding:3px 11px;font-size:13px}
+.elegir{display:block;font-size:13px;color:var(--suave);margin-top:10px}
+.elegir select{display:block;width:100%;margin-top:4px}
+section{display:none}section.on{display:block}
+h2.tit{font-size:26px;color:var(--oliva2);margin:14px 2px 8px}
+.caja{background:var(--blanco);border:1px solid var(--linea);border-radius:16px;padding:14px;margin-bottom:12px}
+.caja h3{font-size:21px;color:var(--oliva2);margin-bottom:6px}
+.fila{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--linea);font-size:15px}
+.fila:last-child{border-bottom:0}
+.fila b{font-weight:500}
+.fila .v{text-align:right}
+.pend{display:inline-block;border:1px dashed var(--oro);color:var(--oro2);background:#fbf5e8;border-radius:999px;padding:1px 10px;font-size:12.5px;white-space:nowrap}
+ol.pasos{list-style:none;counter-reset:p}
+ol.pasos li{counter-increment:p;position:relative;padding:10px 0 10px 40px;border-bottom:1px solid var(--linea)}
+ol.pasos li:last-child{border-bottom:0}
+ol.pasos li:before{content:counter(p);position:absolute;left:0;top:9px;width:28px;height:28px;border-radius:50%;background:var(--oliva);color:#fff;font-weight:500;font-size:14px;display:flex;align-items:center;justify-content:center}
+ol.pasos b{display:block;font-weight:500}
+ol.pasos p{font-size:14.5px;color:var(--suave)}
+.acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.acc .btn{flex:1 1 160px}
+.wifi{display:flex;align-items:center;gap:12px}
+.wifi svg{flex:none}
+.lugar{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--linea)}
+.lugar:last-child{border-bottom:0}
+.lugar .emo{font-size:26px;line-height:1.2;flex:none;width:34px;text-align:center}
+.lugar b{display:block;font-weight:500}
+.lugar p{font-size:14.5px;color:var(--suave)}
+.lugar a{font-size:14px;color:var(--oliva2);font-weight:500;text-decoration:none}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--linea);font-size:15px;cursor:pointer}
+.check label:last-child{border-bottom:0}
+.check input{width:20px;height:20px;accent-color:var(--oliva);margin-top:2px;flex:none}
+.check input:checked+span{text-decoration:line-through;color:var(--suave)}
+.banner{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:16px;margin-bottom:12px;display:block}
+.nota{font-size:13px;color:var(--suave);margin-top:8px}
+.qr{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:12px;margin:12px auto;max-width:300px}
+.qr svg,.qr img{display:block;width:100%;height:auto}
+.enlace{display:block;word-break:break-all;background:#fff;border:1px dashed var(--oro);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--oliva2);text-decoration:none;text-align:center}
+.compartir .btn{width:100%;margin-top:10px}
+.solo-papel{display:none}
+.flotante{position:fixed;right:14px;bottom:84px;z-index:30;display:flex;align-items:center;gap:8px;background:#1f9d55;color:#fff;border-radius:999px;padding:11px 16px 11px 13px;text-decoration:none;font-weight:500;font-size:14.5px;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+@media (min-width:600px){.flotante{right:calc(50% - 266px)}}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--blanco);border-top:1px solid var(--linea);display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;z-index:25}
+nav button{flex:1;border:0;background:none;padding:9px 2px;border-radius:12px;font-weight:500;font-size:13.5px;color:var(--suave)}
+nav button.on{background:var(--crema);color:var(--oliva2)}
+@media print{header,nav,.demo,.flotante,.no-papel,.depto{display:none!important}body{background:#fff;padding:0}section{display:none!important}#s-compartir{display:block!important;text-align:center}.solo-papel{display:block;font-size:20px;margin:8px 0}.qr{border:0;max-width:420px}.caja{border:0}}
+/* Cabecera angosta: en celulares y en la vista de multidigital.cl/apps, los botones pasan a una segunda fila */
+@media (max-width:440px){header{flex-wrap:wrap;row-gap:10px}header h1{flex:1 1 calc(100% - 140px);min-width:0;text-align:right}header #compartir-btn,header #instalar{flex:1 1 0;padding:9px 10px;text-align:center;justify-content:center}}
+</style>
+</head>
+<body>
+<div class="marco">
+<header>
+  <img src="mrvita_app_logo.png" alt="MR Vita Mundo Inmobiliario">
+  <h1>Guía del huésped</h1>
+  <button class="btn claro" id="compartir-btn" type="button">Compartir</button>
+  <button class="btn claro" id="instalar" type="button">Instalar</button>
+</header>
+<div class="demo" id="demo">Propuesta de Multidigital para MR Vita. Lo marcado «Por completar» lo agrega MR Vita.</div>
+<main>
+  <p class="nota" id="como" hidden></p>
+  <div class="depto">
+    <img id="d-foto" src="mrvita_app_holanda.jpg" alt="">
+    <div class="txt">
+      <span class="ante">Bienvenido a tu estadía</span>
+      <h2 id="d-nombre"></h2>
+      <div class="chips" id="d-chips"></div>
+      <label class="elegir" id="d-elegir" hidden>¿Dónde te alojas?<select id="d-select" class="btn claro"></select></label>
+    </div>
+  </div>
+
+  <section id="s-llegada" class="on">
+    <h2 class="tit">Tu llegada</h2>
+    <div class="caja">
+      <div class="fila"><b>Check-in</b><span class="v" id="ll-hora"></span></div>
+      <div class="fila"><b>Dirección</b><span class="v" id="ll-dir"></span></div>
+      <div class="fila"><b>Departamento</b><span class="v" id="ll-depto"></span></div>
+    </div>
+    <div class="caja">
+      <h3>Paso a paso</h3>
+      <ol class="pasos" id="ll-pasos"></ol>
+      <div class="acc">
+        <a class="btn claro" id="ll-mapa" target="_blank" rel="noopener">Cómo llegar</a>
+        <button class="btn wsp" type="button" id="ll-llegue">Avisar que llegué</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-estadia">
+    <h2 class="tit">Tu estadía</h2>
+    <div class="caja">
+      <div class="wifi">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#5d6640" stroke-width="1.8" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="#5d6640"/></svg>
+        <h3>WiFi</h3>
+      </div>
+      <div class="fila"><b>Red</b><span class="v" id="es-red"></span></div>
+      <div class="fila"><b>Clave</b><span class="v" id="es-clave"></span></div>
+      <button class="btn claro" type="button" id="es-copiar" hidden style="width:100%;margin-top:10px">Copiar la clave</button>
+    </div>
+    <div class="caja">
+      <h3>Reglas de la casa</h3>
+      <div id="es-reglas"></div>
+    </div>
+    <div class="caja">
+      <h3>Cómo usar el departamento</h3>
+      <div id="es-uso"></div>
+    </div>
+    <div class="caja">
+      <h3>¿Necesitas algo?</h3>
+      <p>Escríbenos a cualquier hora: te respondemos por WhatsApp.</p>
+      <div class="acc"><button class="btn wsp" type="button" data-wa="Hola MR Vita, estoy en el departamento {depto} y necesito ayuda con:">Pedir ayuda por WhatsApp</button></div>
+    </div>
+  </section>
+
+  <section id="s-barrio">
+    <h2 class="tit">Tu barrio</h2>
+    <div class="caja" id="ba-lugares"></div>
+    <div class="caja">
+      <h3>Emergencias</h3>
+      <div class="fila"><b>Ambulancia (SAMU)</b><a class="v" href="tel:131">131</a></div>
+      <div class="fila"><b>Bomberos</b><a class="v" href="tel:132">132</a></div>
+      <div class="fila"><b>Carabineros</b><a class="v" href="tel:133">133</a></div>
+    </div>
+  </section>
+
+  <section id="s-salida">
+    <h2 class="tit">Tu salida</h2>
+    <img class="banner" src="mrvita_app_salida.jpg" alt="">
+    <div class="caja">
+      <div class="fila"><b>Check-out</b><span class="v" id="sa-hora"></span></div>
+      <div class="fila"><b>Las llaves</b><span class="v" id="sa-llaves"></span></div>
+    </div>
+    <div class="caja">
+      <h3>Antes de salir</h3>
+      <div class="check" id="sa-lista"></div>
+      <p class="nota" id="sa-sug"></p>
+      <div class="acc"><button class="btn wsp" type="button" data-wa="Hola MR Vita, ya dejé el departamento {depto}. ¡Gracias por todo!">Avisar que salí</button></div>
+    </div>
+    <div class="caja">
+      <h3>¿Cómo estuvo tu estadía?</h3>
+      <p>Tu reseña nos ayuda mucho. Gracias por elegirnos.</p>
+      <div class="acc" id="sa-resena"></div>
+    </div>
+  </section>
+
+  <section id="s-compartir">
+    <div class="caja compartir" style="text-align:center">
+      <h2 class="tit" style="margin-top:0">Comparte la guía</h2>
+      <p class="nota no-papel">Imprime el QR y déjalo en el departamento, o envía el enlace al huésped antes de su llegada.</p>
+      <p class="solo-papel"><b>MR Vita</b> · Guía del huésped<br><span id="papel-depto"></span></p>
+      <div class="qr" id="qr"></div>
+      <p class="solo-papel">Escanea con la cámara del celular</p>
+      <a class="enlace" id="enlace"></a>
+      <p class="nota no-papel" id="msg"></p>
+      <button class="btn wsp no-papel" type="button" id="enviar-enlace">Enviar el enlace</button>
+      <button class="btn claro no-papel" type="button" id="copiar">Copiar el enlace</button>
+      <button class="btn claro no-papel" type="button" id="imprimir">Imprimir el QR</button>
+    </div>
+  </section>
+</main>
+<a class="flotante" id="flotante" target="_blank" rel="noopener" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>WhatsApp 24/7</a>
+<nav>
+  <button type="button" data-s="llegada" class="on">Llegada</button>
+  <button type="button" data-s="estadia">Estadía</button>
+  <button type="button" data-s="barrio">Barrio</button>
+  <button type="button" data-s="salida">Salida</button>
+</nav>
+</div>
+<script>
+/* ======================================================================
+   DATOS DE MR VITA
+   - Para sumar un departamento: copia el bloque de "holanda", cambia el id
+     (sin espacios ni tildes) y sus datos. Su enlace queda como
+     mrvita_app.html?depto=<id> y el QR se arma solo.
+   - Un dato en null se muestra como «Por completar».
+   ====================================================================== */
+const CONTACTO={whatsapp:'56975663398',nombre:'MR Vita'};
+const PROPIEDADES=[
+ {
+  id:'holanda',
+  nombre:'Departamento Holanda',
+  comuna:'Providencia',
+  direccion:'Holanda 067, Providencia',
+  foto:'mrvita_app_holanda.jpg',
+  detalle:['3 dormitorios','2 baños','5 huéspedes'],
+  checkin:null,            /* ej.: 'Desde las 15:00' */
+  checkout:null,           /* ej.: 'Hasta las 11:00' */
+  numero:null,             /* piso y número del departamento */
+  pasos:[
+   {t:'Llega a Holanda 067',d:'En Providencia, a pasos de Cenco Costanera (ex Costanera Center).'},
+   {t:'Conserjería y acceso al edificio',d:null},
+   {t:'Llaves o cerradura del departamento',d:null},
+   {t:'Estacionamiento',d:null}
+  ],
+  wifi:{red:null,clave:null},
+  reglas:[
+   {t:'Horario de silencio',v:null},
+   {t:'Fumar',v:null},
+   {t:'Mascotas',v:null},
+   {t:'Visitas',v:null},
+   {t:'Basura y reciclaje',v:null}
+  ],
+  uso:[
+   {t:'Agua caliente',v:null},
+   {t:'Calefacción',v:null},
+   {t:'Televisión',v:null},
+   {t:'Cocina',v:'Equipada con lo necesario para cocinar'}
+  ],
+  llaves:null,             /* dónde se dejan al salir */
+  salida:['Lava o deja en el lavaplatos la loza usada','Saca la basura','Cierra las ventanas y apaga las luces','Revisa que no se te quede nada'],
+  salidaSugerida:true,     /* false cuando MR Vita confirme su propia lista */
+  resena:null,             /* enlace al anuncio en Airbnb para dejar la reseña */
+  barrio:[
+   {e:'🛍️',t:'Cenco Costanera (ex Costanera Center)',d:'Mall con supermercado Jumbo, tiendas y restoranes, y el mirador Sky Costanera a 300 metros de altura.',q:'Cenco Costanera Providencia'},
+   {e:'🚇',t:'Metro Los Leones (líneas 1 y 6)',d:'También tienes cerca la estación Tobalaba (líneas 1 y 4).',q:'Metro Los Leones Santiago'},
+   {e:'🍽️',t:'MUT, Mercado Urbano Tobalaba',d:'Comida para todos los gustos, terrazas, tiendas de diseño y jardines. Se conecta con el metro Tobalaba.',q:'MUT Mercado Urbano Tobalaba'},
+   {e:'🚡',t:'Cerro San Cristóbal',d:'Sube en el teleférico desde la estación Pedro de Valdivia y mira Santiago desde arriba.',q:'Teleférico estación Pedro de Valdivia'},
+   {e:'🎭',t:'Barrio Lastarria y Bellas Artes',d:'Cafés, restoranes con terraza, el Palacio de Bellas Artes y el Parque Forestal. Metro Universidad Católica (línea 1).',q:'Barrio Lastarria Santiago'}
+  ]
+ }
+];
+/* ====================================================================== */
+const QR_FIJO={holanda:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" class="segno"><path fill="#fff" d="M0 0h41v41h-41z"/><path class="qrline" stroke="#404729" d="M4 4.5h7m2 0h3m6 0h3m1 0h2m2 0h7m-33 1h1m5 0h1m3 0h2m2 0h2m5 0h1m2 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h2m1 0h1m1 0h2m4 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m1 0h2m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h8m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h3m2 0h3m2 0h1m5 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h3m1 0h1m3 0h1m4 0h1m1 0h1m-24 1h1m1 0h5m2 0h6m2 0h1m2 0h1m1 0h2m2 0h5m-30 1h1m1 0h1m3 0h2m1 0h1m5 0h6m1 0h1m2 0h2m1 0h2m1 0h1m-30 1h1m2 0h1m4 0h1m3 0h3m3 0h2m5 0h1m1 0h2m-32 1h2m1 0h3m1 0h1m2 0h3m1 0h2m4 0h2m1 0h3m2 0h5m-32 1h4m1 0h1m1 0h2m1 0h1m3 0h1m1 0h4m1 0h1m1 0h2m1 0h3m1 0h2m-30 1h1m1 0h1m2 0h6m2 0h1m2 0h3m1 0h3m3 0h1m1 0h2m-33 1h3m1 0h1m1 0h1m4 0h1m3 0h2m3 0h2m2 0h4m1 0h3m-32 1h4m1 0h1m2 0h1m1 0h2m3 0h1m2 0h1m1 0h3m1 0h3m2 0h2m-30 1h1m1 0h2m1 0h1m1 0h1m2 0h1m3 0h1m1 0h1m4 0h1m2 0h1m1 0h3m2 0h1m-33 1h1m2 0h1m1 0h1m4 0h5m1 0h5m1 0h2m2 0h2m1 0h2m1 0h1m-33 1h1m2 0h1m2 0h1m1 0h1m3 0h1m1 0h2m4 0h3m2 0h4m1 0h1m-30 1h2m1 0h1m2 0h7m1 0h2m3 0h3m2 0h6m-28 1h7m3 0h1m1 0h1m1 0h1m4 0h1m2 0h1m2 0h2m1 0h2m-33 1h1m6 0h1m6 0h1m1 0h6m1 0h1m2 0h1m3 0h1m1 0h1m-33 1h1m3 0h3m1 0h1m1 0h1m2 0h3m2 0h1m5 0h3m4 0h1m-32 1h1m2 0h1m1 0h1m1 0h2m3 0h2m1 0h2m3 0h3m1 0h2m1 0h4m1 0h1m-33 1h1m1 0h1m3 0h1m1 0h2m2 0h1m3 0h2m2 0h1m3 0h6m1 0h2m-25 1h2m1 0h2m1 0h1m1 0h5m3 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m3 0h3m2 0h2m1 0h1m1 0h5m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h2m1 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m1 0h1m5 0h1m2 0h1m1 0h1m4 0h6m-30 1h1m1 0h3m1 0h1m1 0h5m1 0h1m1 0h1m1 0h3m1 0h4m2 0h5m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h3m2 0h1m1 0h6m-28 1h1m5 0h1m2 0h2m1 0h1m1 0h1m1 0h1m2 0h3m1 0h1m4 0h3m-31 1h7m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m2 0h4m1 0h1m3 0h1"/></svg>'};
+const BASE='https://muestras.multidigital.cl/mrvita_app.html';
+const $=id=>document.getElementById(id);
+const K='mrvita_depto';
+let P=PROPIEDADES[0];
+function elegir(){
+  const q=new URLSearchParams(location.search).get('depto');
+  let id=q;try{if(!id)id=localStorage.getItem(K)}catch(e){}
+  P=PROPIEDADES.find(p=>p.id===id)||PROPIEDADES[0];
+  try{localStorage.setItem(K,P.id)}catch(e){}
+}
+function pend(){const s=document.createElement('span');s.className='pend';s.textContent='Por completar';return s}
+function valor(el,v){el.textContent='';if(v==null||v==='')el.append(pend());else el.textContent=v}
+function filas(box,lista){box.textContent='';lista.forEach(r=>{const f=document.createElement('div');f.className='fila';const b=document.createElement('b');b.textContent=r.t;const s=document.createElement('span');s.className='v';valor(s,r.v);f.append(b,s);box.append(f)})}
+function wa(texto){return 'https://wa.me/'+CONTACTO.whatsapp+'?text='+encodeURIComponent(texto.replace('{depto}',P.nombre.replace(/^Departamento /,'')))}
+function enlace(){return BASE+'?depto='+encodeURIComponent(P.id)}
+function pintar(){
+  document.title=P.nombre+' · MR Vita';
+  $('d-foto').src=P.foto;$('d-foto').alt=P.nombre;
+  $('d-nombre').textContent=P.nombre+' · '+P.comuna;
+  $('d-chips').textContent='';P.detalle.forEach(x=>{const s=document.createElement('span');s.textContent=x;$('d-chips').append(s)});
+  valor($('ll-hora'),P.checkin);valor($('ll-dir'),P.direccion);valor($('ll-depto'),P.numero);
+  $('ll-pasos').textContent='';
+  P.pasos.forEach(x=>{const li=document.createElement('li');const b=document.createElement('b');b.textContent=x.t;const p=document.createElement('p');valor(p,x.d);li.append(b,p);$('ll-pasos').append(li)});
+  $('ll-mapa').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(P.direccion);
+  valor($('es-red'),P.wifi.red);valor($('es-clave'),P.wifi.clave);$('es-copiar').hidden=!P.wifi.clave;
+  filas($('es-reglas'),P.reglas);filas($('es-uso'),P.uso);
+  const lb=$('ba-lugares');lb.textContent='';const h=document.createElement('h3');h.textContent='Cerca de ti';lb.append(h);
+  P.barrio.forEach(l=>{const d=document.createElement('div');d.className='lugar';
+    d.innerHTML='<span class="emo"></span><div><b></b><p></p><a target="_blank" rel="noopener">Ver en el mapa ›</a></div>';
+    d.querySelector('.emo').textContent=l.e;d.querySelector('b').textContent=l.t;d.querySelector('p').textContent=l.d;
+    d.querySelector('a').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(l.q);lb.append(d)});
+  valor($('sa-hora'),P.checkout);valor($('sa-llaves'),P.llaves);
+  const ck='mrvita_salida_'+P.id;let marc={};try{marc=JSON.parse(localStorage.getItem(ck))||{}}catch(e){}
+  $('sa-lista').textContent='';
+  P.salida.forEach((t,i)=>{const l=document.createElement('label');const c=document.createElement('input');c.type='checkbox';c.checked=!!marc[i];
+    c.onchange=()=>{marc[i]=c.checked;try{localStorage.setItem(ck,JSON.stringify(marc))}catch(e){}};const s=document.createElement('span');s.textContent=t;l.append(c,s);$('sa-lista').append(l)});
+  $('sa-sug').textContent=P.salidaSugerida?'Lista sugerida: MR Vita la ajusta a su departamento.':'';
+  const r=$('sa-resena');r.textContent='';
+  if(P.resena){const a=document.createElement('a');a.className='btn';a.href=P.resena;a.target='_blank';a.rel='noopener';a.textContent='Dejar mi reseña';r.append(a)}else r.append(pend());
+  $('flotante').href=wa('Hola MR Vita, me alojo en el departamento {depto}.');
+  $('enlace').textContent=enlace().replace('https://','');$('enlace').href=enlace();
+  $('papel-depto').textContent=P.nombre+' · '+P.comuna;
+  qr();
+}
+function qr(){
+  const box=$('qr');
+  if(QR_FIJO[P.id]){box.innerHTML=QR_FIJO[P.id];return}
+  box.textContent='Armando el QR…';
+  const hacer=()=>{try{const q=qrcode(0,'M');q.addData(enlace());q.make();box.innerHTML=q.createSvgTag({cellSize:6,margin:4,scalable:true})}catch(e){box.textContent='No se pudo armar el QR. Usa el enlace de abajo.'}};
+  if(window.qrcode)return hacer();
+  const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';s.onload=hacer;s.onerror=()=>{box.textContent='Sin conexión para armar el QR. Usa el enlace de abajo.'};document.head.append(s);
+}
+function irA(sec){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.s===sec));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='s-'+sec));scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>irA(b.dataset.s));
+document.querySelectorAll('[data-wa]').forEach(b=>b.onclick=()=>open(wa(b.dataset.wa),'_blank','noopener'));
+$('ll-llegue').onclick=()=>open(wa('Hola MR Vita, ya llegué al departamento {depto}.'),'_blank','noopener');
+$('es-copiar').onclick=()=>{try{navigator.clipboard.writeText(P.wifi.clave).then(()=>{$('es-copiar').textContent='Clave copiada'})}catch(e){}};
+if(PROPIEDADES.length>1){$('d-elegir').hidden=false;PROPIEDADES.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.nombre+' · '+p.comuna;$('d-select').append(o)});
+  $('d-select').onchange=()=>{P=PROPIEDADES.find(p=>p.id===$('d-select').value);try{localStorage.setItem(K,P.id)}catch(e){}history.replaceState(null,'','?depto='+P.id);pintar()}}
+elegir();if(PROPIEDADES.length>1)$('d-select').value=P.id;pintar();
+$('compartir-btn').onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='s-compartir'));scrollTo(0,0)};
+$('copiar').onclick=()=>{const m=$('msg');try{navigator.clipboard.writeText(enlace()).then(()=>{m.textContent='Enlace copiado.'},()=>{m.textContent=enlace()})}catch(e){m.textContent=enlace()}};
+$('enviar-enlace').onclick=()=>{
+  const t='Hola, te comparto la guía de tu estadía en el '+P.nombre+' de MR Vita: check-in, WiFi, reglas de la casa y el barrio.';
+  if(navigator.share){navigator.share({title:'MR Vita · Guía del huésped',text:t,url:enlace()}).catch(()=>{});return}
+  open('https://wa.me/?text='+encodeURIComponent(t+' '+enlace()),'_blank','noopener');
+};
+$('imprimir').onclick=()=>print();
+let prompt_=null;
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone)$('instalar').hidden=true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e});
+addEventListener('appinstalled',()=>{$('instalar').hidden=true});
+$('instalar').onclick=async()=>{
+  if(prompt_){prompt_.prompt();await prompt_.userChoice;prompt_=null;return}
+  $('como').hidden=false;
+  $('como').textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)?'En Safari toca Compartir y luego «Agregar a inicio».':'En el menú del navegador elige «Instalar app» o «Agregar a pantalla de inicio».';
+};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('mrvita_app_sw.js',{scope:'./mrvita_app'});
+</script>
+</body>
+</html>
