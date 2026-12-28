@@ -236,14 +236,14 @@ var CUIDADOS=[
 var ESPECIALIDADES=['Urgencias 24 horas','Atención a domicilio','Extracciones','Implantes','Endodoncia','Periodoncia','Ortodoncia','Rehabilitación oral','Odontopediatría','Cirugías','Rejuvenecimiento facial'];
 var COMUNAS=['Providencia','Ñuñoa','Las Condes','La Reina','Vitacura','Santiago Centro','Otra comuna'];
 var MOTIVOS=SINTOMAS.map(function(s){return s.n}).concat(['Control o limpieza','Evaluación de implantes','Ortodoncia','Rejuvenecimiento facial']);
-var LLAVE='app-portosalud-v1';
+var LLAVE='app-portosalud-v2';
 function $(id){return document.getElementById(id)}
 function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
 function boton(c,x,f){var b=el('button',c,x);b.type='button';b.onclick=f;return b}
 function icono(k){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.innerHTML=IC[k];return s}
 function lista(items){var u=el('ul','lista');items.forEach(function(t){u.appendChild(el('li',null,t))});return u}
 var D;try{D=JSON.parse(localStorage.getItem(LLAVE))}catch(e){}
-if(!D)D={datos:{donde:'En la consulta',para:'Para mí',cuando:'Lo antes posible'},historial:[{fecha:'Atención de ejemplo',datos:{motivo:'Control o limpieza',donde:'En la consulta',para:'Para mí',cuando:'Otro día'}}]};
+if(!D)D={datos:{donde:'En la consulta',para:'Yo',cuando:'Lo antes posible'},historial:[{fecha:'Atención de ejemplo',datos:{motivo:'Control o limpieza',donde:'En la consulta',para:'Yo',cuando:'Otro día'}}]};
 function guardar(){try{localStorage.setItem(LLAVE,JSON.stringify(D))}catch(e){}}
 
 /* 1. Urgencia */
@@ -271,7 +271,7 @@ function consejo(s){
 /* 2. Consulta o domicilio */
 var CAMPOS=[
  ['motivo','¿Qué necesitas?','select',MOTIVOS],
- ['para','¿Para quién es?','select',['Para mí','Para un hijo o hija','Para un adulto mayor','Para otra persona']],
+ ['para','¿Quién se atiende?','select',['Yo','Un hijo o hija','Un adulto mayor','Otra persona']],
  ['comuna','Comuna','select',COMUNAS,'casa'],
  ['direccion','Dirección (calle, número, depto.)','input',null,'casa'],
  ['cuando','¿Cuándo?','select',['Lo antes posible','Hoy en la tarde','Hoy en la noche','Mañana','Otro día']],
@@ -305,7 +305,7 @@ function texto(d){
   var t='Hola, quiero pedir una atención en Porto Salud\n';
   if(d.nombre)t+='Paciente: '+d.nombre+'\n';
   t+='Motivo: '+(d.motivo||'Por evaluar')+'\n';
-  t+=(d.para||'Para mí')+'\n';
+  t+='Se atiende: '+(d.para==='Yo'||!d.para?'yo':d.para.toLowerCase())+'\n';
   t+='Atención: '+(d.donde||'En la consulta');
   if(d.donde==='A domicilio'){if(d.comuna)t+=', '+d.comuna;if(d.direccion)t+=' ('+d.direccion+')'}
   t+='\nCuándo: '+(d.cuando||'Lo antes posible');
@@ -344,7 +344,7 @@ function historial(){
   if(!D.historial.length){s.appendChild(el('div','vacio','Aquí quedan tus atenciones para repetirlas con un toque.'));return}
   D.historial.forEach(function(h){
     var c=el('div','caja');c.appendChild(el('b',null,h.fecha));
-    [['Motivo',h.datos.motivo],['Para',h.datos.para],['Dónde',h.datos.donde+(h.datos.donde==='A domicilio'&&h.datos.comuna?', '+h.datos.comuna:'')]].forEach(function(r){
+    [['Motivo',h.datos.motivo],['Se atiende',h.datos.para],['Dónde',h.datos.donde+(h.datos.donde==='A domicilio'&&h.datos.comuna?', '+h.datos.comuna:'')]].forEach(function(r){
       if(!r[1])return;var l=el('div','linea');l.appendChild(el('span',null,r[0]));l.appendChild(el('b',null,r[1]));c.appendChild(l)});
     c.appendChild(boton('btn','Repetir esta atención',function(){D.datos=JSON.parse(JSON.stringify(h.datos));D.datos.cuando='Lo antes posible';guardar();ver('atencion')}));
     s.appendChild(c)});

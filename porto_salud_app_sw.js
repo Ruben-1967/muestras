@@ -1,4 +1,4 @@
-const C='portosalud-app-v1';
+const C='portosalud-app-v2';
 const F=['porto_salud_app.html','porto_salud_app.webmanifest','porto_salud_icon_192.png','porto_salud_icon_512.png','porto_salud_logo.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
