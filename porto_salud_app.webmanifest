@@ -1,0 +1,15 @@
+{
+ "name": "Porto Salud · Urgencia dental 24 horas",
+ "short_name": "Porto Salud",
+ "lang": "es-CL",
+ "start_url": "porto_salud_app.html",
+ "scope": "porto_salud_app",
+ "id": "porto_salud_app.html",
+ "display": "standalone",
+ "background_color": "#F2F7F2",
+ "theme_color": "#044682",
+ "icons": [
+  {"src": "porto_salud_icon_192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+  {"src": "porto_salud_icon_512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+ ]
+}
