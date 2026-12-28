@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · Audio Led (muestra)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="audioled_logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#1F2A37;background:#F2F5FB}
+h1,h2{font-family:"Plus Jakarta Sans",Inter,sans-serif;color:#0B2A6B;margin:0}
+a{color:#0B2A6B}
+[hidden]{display:none!important}
+.top{background:#0B2A6B;color:#fff;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top a{color:#fff;font-weight:600;text-decoration:none;padding:10px 0}
+.logo{background:#000;border-radius:10px;padding:6px 10px;display:inline-flex}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 20px 64px;display:flex;flex-direction:column;gap:24px}
+.aviso{background:#FFF4D6;color:#5E4300;border-radius:12px;padding:12px 16px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.kpi{background:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:4px}
+.kpi strong{font:800 32px "Plus Jakarta Sans",sans-serif;color:#0B2A6B}
+.kpi span{color:#394656;font-size:14px}
+.tabla{background:#fff;border-radius:18px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:760px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #E3E8F2;vertical-align:top}
+th{background:#F5F8FD;color:#0B2A6B;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
+select{min-height:40px;border:1px solid #CFD7E6;border-radius:10px;padding:0 8px;font:inherit;background:#fff}
+.vacio{padding:28px;text-align:center;color:#5B6675}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.Nueva{background:#E8F6E7;color:#2E7D2A}.Contactada{background:#E5EEF8;color:#0B2A6B}.Atendida{background:#EEE;color:#444}
+button.sec{min-height:44px;border:2px solid #0B2A6B;background:#fff;color:#0B2A6B;border-radius:12px;padding:0 16px;font:600 15px Inter,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="top">
+<span class="logo"><img src="audioled_logo.jpg" alt="Audio Led" style="height:32px;display:block"></span>
+<strong>Admin de tu sitio</strong>
+<a href="audioled.html">← Volver al sitio</a>
+</header>
+<main class="wrap">
+<div class="aviso">Muestra: aquí ves las consultas que llegan desde el formulario de tu sitio. En esta demo quedan guardadas solo en este navegador.</div>
+<section style="display:flex;flex-direction:column;gap:14px">
+<h1 style="font-size:26px">Resumen</h1>
+<div class="kpis">
+<div class="kpi"><strong id="kTotal">0</strong><span>Consultas recibidas</span></div>
+<div class="kpi"><strong id="kNuevas">0</strong><span>Sin contactar</span></div>
+<div class="kpi"><strong id="kPantalla">0</strong><span>Piden pantalla LED</span></div>
+<div class="kpi"><strong id="kCot">0</strong><span>Cotizaciones enviadas</span></div>
+</div>
+</section>
+<section style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+<h2 style="font-size:22px">Consultas</h2>
+<button type="button" class="sec" id="ejemplo">Agregar consulta de ejemplo</button>
+</div>
+<div class="tabla">
+<table>
+<thead><tr><th>N°</th><th>Recibida</th><th>Nombre</th><th>Evento</th><th>Fecha y personas</th><th>Equipos</th><th>Estado</th></tr></thead>
+<tbody id="filas"></tbody>
+</table>
+<div class="vacio" id="vacio">Todavía no hay consultas. Arma un evento en el sitio o agrega una de ejemplo.</div>
+</div>
+</section>
+</main>
+<script>
+(function(){
+var CLAVE='audioled-demo';
+function leer(){try{return JSON.parse(localStorage.getItem(CLAVE))||{}}catch(e){return{}}}
+function guardar(db){try{localStorage.setItem(CLAVE,JSON.stringify(db))}catch(e){}}
+function esc(t){var d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML}
+function dos(a,b){return esc(a)+'<br><small style="color:#5B6675">'+esc(b)+'</small>'}
+function pintar(){
+ var cs=leer().consultas||[],tb=document.getElementById('filas');tb.innerHTML='';
+ document.getElementById('vacio').hidden=cs.length>0;
+ document.getElementById('kTotal').textContent=cs.length;
+ document.getElementById('kNuevas').textContent=cs.filter(function(c){return c.estado==='Nueva'}).length;
+ document.getElementById('kPantalla').textContent=cs.filter(function(c){return /pantalla/i.test(c.equipos||'')}).length;
+ document.getElementById('kCot').textContent=cs.filter(function(c){return c.estado==='Cotizada'}).length;
+ cs.forEach(function(c,i){
+  var tr=document.createElement('tr');
+  tr.innerHTML='<td><strong>'+esc(c.num)+'</strong></td><td>'+esc(new Date(c.fecha).toLocaleDateString('es-CL'))+'</td><td>'+dos(c.nombre,c.comuna)+'</td><td>'+dos(c.tipo,c.lugar)+'</td><td>'+dos(c.cuando,c.personas)+'</td><td>'+esc(c.equipos)+'</td>';
+  var td=document.createElement('td');var s=document.createElement('select');s.setAttribute('aria-label','Estado de '+c.num);
+  ['Nueva','Contactada','Cotizada'].forEach(function(o){var op=document.createElement('option');op.textContent=o;if(o===c.estado)op.selected=true;s.appendChild(op)});
+  s.addEventListener('change',function(){var d=leer();d.consultas[i].estado=s.value;guardar(d);pintar()});
+  td.appendChild(s);tr.appendChild(td);tb.appendChild(tr);
+ });
+}
+document.getElementById('ejemplo').addEventListener('click',function(){
+ var db=leer();db.consultas=db.consultas||[];var n=db.consultas.length;
+ var ej=[['Camila (ejemplo)','Osorno','Matrimonio','Salón','Por definir','150','Sonido, Iluminación, Pista de baile'],['Jorge (ejemplo)','Puerto Octay','Feria','Aire libre','Por definir','600','Sonido, Pantalla LED, Escenario'],['Valentina (ejemplo)','Río Negro','Licenciatura','Salón','Por definir','250','Sonido, Pantalla LED']][n%3];
+ db.consultas.unshift({num:'AL-'+(1001+n),fecha:new Date().toISOString(),nombre:ej[0],comuna:ej[1],tipo:ej[2],lugar:ej[3],cuando:ej[4],personas:ej[5],equipos:ej[6],estado:'Nueva'});
+ guardar(db);pintar();
+});
+pintar();
+})();
+</script>
+<script src="visita.js" defer></script>
+</body>
+</html>

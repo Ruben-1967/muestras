@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Audio Led | Sonido, iluminación y pantallas LED en Osorno</title>
+<meta name="description" content="Arriendo de equipos audiovisuales y producción de eventos en Osorno: sonido, iluminación y pantallas LED.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --negro:#05070D;--noche:#0B1730;--azul:#1677FF;--celeste:#27C4FF;--plata:#C9CED8;--blanco:#fff;
+  --vidrio:rgba(255,255,255,.055);--borde:rgba(201,206,216,.18);
+  --sombra:0 18px 50px rgba(0,0,0,.38);--r:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--negro);color:var(--blanco);font:400 1.0625rem/1.65 Inter,system-ui,sans-serif;overflow-x:hidden}
+img,video,svg,iframe{display:block;max-width:100%}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.15;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(1.75rem,3.6vw,2.7rem);font-weight:600}
+h3{font-size:1.2rem;font-weight:600}
+p{margin:0}
+a{color:var(--celeste)}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--celeste);outline-offset:3px}
+.cont{width:min(1180px,100% - 40px);margin-inline:auto}
+section{padding:clamp(64px,8vw,112px) 0;scroll-margin-top:72px}
+.panel{background:radial-gradient(1000px 420px at 85% 0,rgba(22,119,255,.16),transparent 70%),var(--noche)}
+.cab{max-width:640px;margin-bottom:40px}
+.cab p{color:var(--plata);margin-top:12px}
+.tarjeta{background:var(--vidrio);border:1px solid var(--borde);border-radius:var(--r);box-shadow:var(--sombra);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 24px;border-radius:999px;border:1px solid transparent;font:600 1rem Inter,sans-serif;text-decoration:none;cursor:pointer;transition:filter .2s,background-color .2s}
+.btn-p{background:linear-gradient(120deg,#1677FF,#0A5FDB);color:#fff;box-shadow:0 10px 30px rgba(22,119,255,.45)}
+.btn-s{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45);color:#fff}
+.btn:hover{filter:brightness(1.15)}
+.ejemplo{display:inline-block;font-size:.8rem;font-weight:600;line-height:1;padding:6px 10px;border-radius:999px;background:rgba(39,196,255,.14);color:#8FDEFF;border:1px solid rgba(39,196,255,.35)}
+
+/* Barra */
+.barra{position:fixed;inset:0 0 auto;z-index:50;border-bottom:1px solid transparent;transition:background-color .3s,box-shadow .3s}
+.barra .cont{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font:700 1.2rem Sora,sans-serif;text-shadow:0 1px 8px rgba(0,0,0,.6);white-space:nowrap}
+.marca i{width:58px;height:44px;border-radius:12px;background:#000 url("audioled_logo.jpg") 50% 0/170% auto no-repeat;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.menu{display:flex;gap:4px;align-items:center}
+.menu a{color:#fff;text-decoration:none;font-size:.95rem;font-weight:500;padding:10px 12px;border-radius:999px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.menu a:hover{background:rgba(127,160,210,.2)}
+.menu a.destacado{background:var(--azul);text-shadow:none;color:#fff}
+.burger{display:none;width:48px;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:rgba(5,7,13,.25);color:#fff;cursor:pointer;align-items:center;justify-content:center}
+.barra.clara{background:rgba(244,247,253,.86);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 8px 30px rgba(0,0,0,.22);border-color:rgba(255,255,255,.5)}
+.clara .marca,.clara .menu a{color:var(--noche);text-shadow:none}
+.clara .menu a.destacado{color:#fff}
+.clara .burger{color:var(--noche);border-color:rgba(11,23,48,.25);background:rgba(255,255,255,.6)}
+@media (max-width:1080px){
+  .burger{display:flex}
+  .menu{display:none;position:absolute;top:76px;left:12px;right:12px;flex-direction:column;align-items:stretch;padding:10px;border-radius:18px;background:rgba(8,17,38,.96);border:1px solid var(--borde);box-shadow:var(--sombra);max-height:calc(100svh - 90px);overflow:auto}
+  .menu.abierto{display:flex}
+  .menu a,.clara .menu a{color:#fff;font-size:1.05rem;padding:13px 16px;text-shadow:none}
+}
+
+/* Portada */
+.portada{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:96px 0 48px;overflow:hidden;isolation:isolate}
+.portada video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.25) contrast(1.12);z-index:-2}
+.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,7,13,.32),rgba(5,7,13,.08) 65%,rgba(5,7,13,.18));z-index:-1}
+.vidrio-portada{max-width:590px;padding:clamp(20px,3.2vw,36px);border-radius:26px;background:rgba(10,20,45,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-shadow:0 20px 60px rgba(0,0,0,.22);text-shadow:0 1px 3px rgba(0,0,0,.9),0 2px 18px rgba(0,0,0,.8)}
+.saludo{position:relative;padding:14px 52px 12px 16px;margin-bottom:22px;border-radius:16px;background:rgba(5,12,30,.14);border:1px solid rgba(255,255,255,.22);font-size:.9rem;line-height:1.5}
+.saludo strong{display:block;font:600 1rem Sora,sans-serif;margin-bottom:2px}
+.saludo a{display:inline-block;padding:6px 0;font-weight:600;color:#9BE3FF}
+.saludo button{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:1.6rem;cursor:pointer;text-shadow:inherit}
+.reloj{font-size:.8rem;color:#E4E8EF}
+.pista-reloj{height:3px;border-radius:3px;background:rgba(255,255,255,.22);margin-top:5px;overflow:hidden}
+.pista-reloj span{display:block;height:100%;background:linear-gradient(90deg,var(--celeste),var(--azul));transform-origin:left}
+.lugar{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.4);font-size:.9rem;font-weight:600;margin-bottom:14px}
+.portada h1{font-size:clamp(2rem,4.5vw,3.5rem);font-weight:700}
+.degradado{background:linear-gradient(95deg,#27C4FF,#4C9BFF 55%,#1677FF);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 10px rgba(0,0,0,.85));white-space:nowrap}
+.bajada{margin:16px 0 24px;max-width:46ch}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.acciones .btn{text-shadow:0 1px 4px rgba(0,0,0,.45)}
+@media (max-width:560px){.acciones .btn{width:100%}}
+
+/* Servicios */
+.servicios{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.servicio{overflow:hidden;display:flex;flex-direction:column}
+.servicio img{width:calc(100% - 16px);margin:8px;border-radius:14px;aspect-ratio:4/3;object-fit:cover}
+.servicio div{padding:8px 20px 20px;display:flex;flex-direction:column;flex:1}
+.servicio p{color:var(--plata);font-size:.95rem;margin:8px 0 14px}
+.nota{font-size:.78rem;color:#9AA6BC;margin-top:auto}
+@media (max-width:1000px){.servicios{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.servicios{grid-template-columns:1fr}}
+
+/* Arma tu evento */
+#arma{background:radial-gradient(900px 500px at 15% 10%,rgba(22,119,255,.24),transparent 65%),radial-gradient(700px 400px at 95% 90%,rgba(39,196,255,.14),transparent 65%),var(--noche)}
+.sim{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:start}
+.sim>*{min-width:0}
+.escena{padding:10px;position:sticky;top:88px}
+.escena svg{width:100%;height:auto;border-radius:14px}
+.equipos{display:flex;flex-wrap:wrap;gap:8px;padding:12px 4px 4px;border:0;margin:0}
+.equipos button{min-height:46px;padding:8px 16px;border-radius:999px;border:1px solid var(--borde);background:rgba(255,255,255,.05);color:var(--plata);font:600 .95rem Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.equipos button::before{content:"";width:9px;height:9px;border-radius:50%;background:#4A5874}
+.equipos button[aria-pressed="true"]{background:rgba(22,119,255,.26);border-color:var(--celeste);color:#fff}
+.equipos button[aria-pressed="true"]::before{background:var(--celeste);box-shadow:0 0 10px 2px var(--celeste)}
+.controles{padding:22px;display:grid;gap:16px}
+label{display:block;font-size:.9rem;font-weight:600;color:var(--plata)}
+input,select,textarea{display:block;width:100%;margin-top:6px;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid rgba(201,206,216,.28);background:rgba(5,7,13,.6);color:#fff;font:400 1rem Inter,sans-serif;color-scheme:dark;min-width:0}
+input:focus,select:focus,textarea:focus{border-color:var(--celeste)}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--azul);min-height:44px}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fila>*{min-width:0}
+.par{display:grid;gap:16px}
+.montaje{padding:16px;border-radius:16px;background:rgba(5,7,13,.45);border:1px solid var(--borde)}
+.montaje h3{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:1.05rem}
+.montaje ul{margin:10px 0 8px;padding-left:18px;font-size:.95rem}
+.montaje small{color:#9AA6BC;display:block;line-height:1.45}
+#consulta{min-height:220px;resize:vertical;font-size:.95rem;line-height:1.55}
+.enviar{display:flex;flex-wrap:wrap;gap:10px}
+.enviar .btn{flex:1 1 170px}
+.aviso{font-size:.9rem;color:#8FDEFF;min-height:1.5em}
+@media (max-width:900px){.sim{grid-template-columns:minmax(0,1fr)}.escena{position:static}}
+@media (max-width:420px){.fila{grid-template-columns:1fr}.controles{padding:16px}}
+
+/* Escenario dibujado */
+.capa{opacity:.07;transition:opacity .5s}
+.capa.on{opacity:1}
+.haz{transform-box:fill-box;transform-origin:50% 0;animation:barrido 5s ease-in-out infinite alternate}
+.haz:nth-of-type(even){animation-direction:alternate-reverse}
+@keyframes barrido{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.onda{animation:onda 2s ease-out infinite}
+@keyframes onda{0%{opacity:0}35%{opacity:.8}100%{opacity:0}}
+.led-mov{animation:giro 14s linear infinite;transform-origin:320px 162px}
+@keyframes giro{to{transform:rotate(360deg)}}
+
+/* Galería */
+.galeria{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.galeria button{grid-column:span 2;position:relative;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:zoom-in;background:var(--noche);box-shadow:var(--sombra);color:#fff;text-align:left;aspect-ratio:4/3}
+.galeria button:nth-child(-n+2){grid-column:span 3;aspect-ratio:16/10}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.galeria button:hover img{transform:scale(1.04)}
+.galeria span{position:absolute;inset:auto 0 0;padding:36px 16px 12px;background:linear-gradient(transparent,rgba(5,7,13,.88));font:500 .9rem/1.4 Inter,sans-serif}
+@media (max-width:760px){.galeria{grid-template-columns:1fr}.galeria button,.galeria button:nth-child(-n+2){grid-column:auto;aspect-ratio:4/3}}
+dialog{border:0;padding:0;background:transparent;color:#fff;max-width:min(1100px,94vw);max-height:92vh;overflow:visible}
+dialog::backdrop{background:rgba(3,5,10,.92)}
+dialog img{max-height:78vh;max-width:94vw;margin:auto;border-radius:16px}
+dialog p{text-align:center;margin:12px 0;font-size:.95rem}
+dialog button{display:block;margin:0 auto}
+
+/* Tipos */
+.tipos{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.tipo{display:flex;flex-direction:column;padding:10px}
+.tipo figure{margin:0;position:relative}
+.tipo img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px}
+.tipo figcaption{position:absolute;left:10px;bottom:10px;font-size:.75rem;padding:3px 9px;border-radius:999px;background:rgba(5,7,13,.72)}
+.tipo .txt{padding:16px 12px 8px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;flex:1}
+.tipo p{color:var(--plata);font-size:.97rem}
+.tipo .btn{margin-top:auto;min-height:46px}
+@media (max-width:760px){.tipos{grid-template-columns:1fr}}
+
+/* Asistente */
+.asis{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.asis>*{min-width:0}
+details{margin-bottom:12px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;padding:14px 20px;font:600 1.02rem Sora,sans-serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.6rem;color:var(--celeste);line-height:1}
+details[open] summary::after{content:"−"}
+details p{padding:0 20px 20px;color:var(--plata)}
+.chat{padding:18px}
+.chat header{display:flex;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--borde)}
+.chat header b{font:600 1.05rem Sora,sans-serif;flex:1}
+.icono{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--celeste),var(--azul))}
+.burbuja{max-width:86%;padding:11px 15px;margin-bottom:10px;border-radius:18px 18px 18px 5px;background:rgba(255,255,255,.09);font-size:.97rem}
+.burbuja.yo{margin-left:auto;background:#0F62DA;border-radius:18px 18px 5px 18px}
+@media (max-width:860px){.asis{grid-template-columns:1fr}}
+
+/* Nosotros y reseñas */
+.nosotros{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.nosotros .logo{border-radius:var(--r);background:#000;box-shadow:0 20px 70px rgba(22,119,255,.28);width:100%}
+.nosotros p{color:var(--plata);margin-top:16px;max-width:52ch}
+@media (max-width:860px){.nosotros{grid-template-columns:1fr}}
+.resenas{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.resena{padding:22px}
+.resena i{display:block;height:10px;border-radius:9px;background:rgba(201,206,216,.16);margin-top:12px}
+.resena i:last-child{width:60%}
+@media (max-width:760px){.resenas{grid-template-columns:1fr}}
+
+/* Contacto y pie */
+.contacto{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.contacto>*{min-width:0}
+.contacto form{padding:22px;display:grid;gap:14px}
+.correo{display:inline-block;margin:14px 0 20px;font-weight:600;overflow-wrap:anywhere;padding:8px 0}
+.mapa{width:100%;height:300px;border:0;border-radius:var(--r);box-shadow:var(--sombra)}
+@media (max-width:860px){.contacto{grid-template-columns:1fr}}
+footer{padding:44px 0 90px;border-top:1px solid var(--borde);text-align:center;color:var(--plata)}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-bottom:18px}
+footer nav a{color:#fff;text-decoration:none;padding:11px 14px}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.onda{opacity:.6}}
+</style>
+</head>
+<body>
+
+<header class="barra" id="barra">
+  <div class="cont">
+    <a class="marca" href="#inicio"><i aria-hidden="true"></i>Audio Led</a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a class="destacado" href="#arma">Arma tu evento</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#tipos">Tipos de evento</a>
+      <a href="#asistente">Asistente 24/7</a>
+      <a href="#nosotros">Audio Led</a>
+      <a href="#contacto">Contacto</a><a href="audioled_admin.html">Admin</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<div class="portada" id="inicio">
+  <video id="video" data-m-poster="hero.jpg" muted autoplay playsinline preload="auto" aria-hidden="true"><source data-m-src="video1.mp4" type="video/mp4"></video>
+  <div class="cont">
+    <div class="vidrio-portada">
+      <div class="saludo" id="saludo">
+        <button type="button" id="cerrarSaludo" aria-label="Cerrar mensaje">×</button>
+        <strong>Preparado para Eduardo, Audio Led</strong>
+        <p>Armamos esta muestra para que quien organiza un evento te cuente qué necesita y te llegue la cotización ordenada.</p>
+        <a href="#arma">Prueba armar un evento ↓</a>
+        <div class="reloj">Este mensaje se cierra en <span id="seg">20</span> s</div>
+        <div class="pista-reloj" aria-hidden="true"><span id="barraReloj"></span></div>
+      </div>
+      <span class="lugar">Osorno</span>
+      <h1>Sonido, luces y <span class="degradado">pantallas LED</span> para tu evento</h1>
+      <p class="bajada">Arriendo de equipos audiovisuales y producción de eventos. Cuéntanos qué vas a celebrar y arma tu montaje.</p>
+      <div class="acciones">
+        <a class="btn btn-p" href="#arma">Arma tu evento</a>
+        <a class="btn btn-s" href="#eventos">Ver eventos</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="servicios">
+  <div class="cont">
+    <div class="cab"><h2>Lo que ponemos en tu evento</h2><p>Arrienda lo que te falta o pide el montaje completo.</p></div>
+    <div class="servicios">
+      <article class="servicio tarjeta"><img data-m-src="serv_sonido.jpg" alt="Sistema de sonido y consola junto a un escenario" loading="lazy"><div><h3>Sonido</h3><p>Para que se escuchen bien el discurso, la música y la fiesta.</p><span class="nota">Imagen referencial</span></div></article>
+      <article class="servicio tarjeta"><img data-m-src="serv_iluminacion.jpg" alt="Luces azules y bola de espejos sobre una pista llena" loading="lazy"><div><h3>Iluminación</h3><p>Ambiente para el salón y movimiento para la pista de baile.</p><span class="nota">Imagen referencial</span></div></article>
+      <article class="servicio tarjeta"><img data-m-src="serv_pantallas.jpg" alt="Pantalla LED de gran tamaño en un escenario" loading="lazy"><div><h3>Pantallas LED</h3><p>Muestra fotos, videos, nombres y transmisiones a todo el público.</p><span class="nota">Imagen referencial</span></div></article>
+      <article class="servicio tarjeta"><img data-m-src="serv_aire_libre.jpg" alt="Escenario con pantalla LED al aire libre junto a un lago" loading="lazy"><div><h3>Escenarios y eventos al aire libre</h3><p>Tarima, estructura de aluminio, sonido y pantalla en exterior.</p><span class="nota">Imagen referencial</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="arma">
+  <div class="cont">
+    <div class="cab"><h2>Arma tu evento</h2><p>Enciende cada equipo, mira cómo queda el escenario y llévate la consulta lista para enviar.</p></div>
+    <div class="sim">
+      <div class="escena tarjeta">
+        <svg id="escenario" viewBox="0 0 640 440" role="img" aria-label="Dibujo del escenario">
+          <defs>
+            <linearGradient id="gHaz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FDEFF" stop-opacity=".75"/><stop offset="1" stop-color="#1677FF" stop-opacity="0"/></linearGradient>
+            <linearGradient id="gLed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#27C4FF"/><stop offset=".5" stop-color="#1677FF"/><stop offset="1" stop-color="#0A1F6B"/></linearGradient>
+            <linearGradient id="gCielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030610"/><stop offset="1" stop-color="#14305F"/></linearGradient>
+            <clipPath id="cLed"><rect x="200" y="105" width="240" height="120" rx="4"/></clipPath>
+          </defs>
+
+          <g id="fondo-salon">
+            <rect width="640" height="440" fill="#0A1124"/>
+            <path d="M0 0H70V300H0ZM570 0H640V300H570Z" fill="#111B36"/>
+            <path d="M0 38Q80 70 160 38T320 38T480 38T640 38" fill="none" stroke="#5B6B91" stroke-width="1"/>
+            <path d="M0 38Q80 70 160 38T320 38T480 38T640 38" fill="none" stroke="#FFE7B0" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="0 17"/>
+          </g>
+          <g id="fondo-carpa" hidden>
+            <rect width="640" height="440" fill="#0C1428"/>
+            <path d="M320 0L0 92V0ZM320 0L640 92V0Z" fill="#060A17"/>
+            <path d="M320 0L40 84M320 0L140 56M320 0L235 34M320 0L405 34M320 0L500 56M320 0L600 84" stroke="#C9CED8" stroke-opacity=".3" stroke-width="2"/>
+            <path d="M0 92L320 6L640 92" fill="none" stroke="#C9CED8" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M0 92q32 26 64 0t64 0t64 0t64 0t64 0t64 0t64 0t64 0t64 0t64 0" transform="translate(0 -2)" fill="#1B2A4D" opacity=".55"/>
+            <path d="M24 90V330M616 90V330" stroke="#8E97AB" stroke-width="5"/>
+          </g>
+          <g id="fondo-libre" hidden>
+            <rect width="640" height="440" fill="url(#gCielo)"/>
+            <g fill="#fff"><circle cx="40" cy="40" r="1.6"/><circle cx="110" cy="90" r="1"/><circle cx="190" cy="30" r="1.3"/><circle cx="270" cy="55" r="1"/><circle cx="380" cy="24" r="1.5"/><circle cx="470" cy="70" r="1"/><circle cx="540" cy="30" r="1.4"/><circle cx="605" cy="95" r="1.1"/><circle cx="60" cy="150" r="1"/><circle cx="590" cy="160" r="1.3"/></g>
+            <path d="M330 320L540 130Q552 121 564 130L640 200V320Z" fill="#132850"/>
+            <path d="M519 149L540 130Q552 121 564 130L588 152L573 146L562 158L550 145L535 156Z" fill="#DCE8FF"/>
+            <path d="M0 300q20-55 40-12q16-48 38-6q22-38 44 4q20-30 40 14V320H0Z" fill="#071020"/>
+          </g>
+          <rect y="300" width="640" height="140" fill="#070B16"/>
+
+          <!-- Estructura: acompaña a luces y pantalla -->
+          <g id="estructura" class="capa">
+            <g stroke="#C9CED8" stroke-width="2.5" fill="none">
+              <path d="M120 64H520M120 84H520"/><path d="M120 84l20-20l20 20l20-20l20 20l20-20l20 20l20-20l20 20l20-20l20 20l20-20l20 20l20-20l20 20l20-20l20 20l20-20l20 20l20-20l20 20"/>
+              <path d="M120 64V300M138 64V300M502 64V300M520 64V300"/><path d="M120 120l18 30l-18 30l18 30l-18 30l18 30M520 120l-18 30l18 30l-18 30l18 30l-18 30"/>
+            </g>
+          </g>
+
+          <g data-eq="pantalla" class="capa">
+            <rect x="194" y="99" width="252" height="132" rx="7" fill="#02040A"/>
+            <rect x="200" y="105" width="240" height="120" rx="4" fill="url(#gLed)"/>
+            <g clip-path="url(#cLed)"><g class="led-mov" fill="none" stroke="#fff" stroke-linecap="round">
+              <path d="M320 162c30-50 90-40 150-10" stroke-opacity=".75" stroke-width="7"/>
+              <path d="M320 162c-30 50-90 40-150 10" stroke-opacity=".55" stroke-width="10"/>
+              <path d="M320 162c50 30 40 80 0 110" stroke-opacity=".35" stroke-width="5"/>
+              <path d="M320 162c-50-30-40-80 0-110" stroke-opacity=".45" stroke-width="4"/>
+            </g></g>
+          </g>
+
+          <g data-eq="escenario" class="capa">
+            <path d="M112 270H528L548 292H92Z" fill="#24365F"/>
+            <rect x="92" y="292" width="456" height="34" fill="#121C36"/>
+            <path d="M92 292H548" stroke="#27C4FF" stroke-width="2.5"/>
+          </g>
+
+          <g data-eq="sonido" class="capa">
+            <g fill="#161F36" stroke="#8E97AB" stroke-width="1.5">
+              <path d="M62 88h40l-3 24H65ZM64 114h36l-3 24H67ZM67 140h31l-4 24H71ZM538 88h40l-3 24h-34ZM540 114h36l-3 24h-30ZM542 140h31l-4 24h-23Z"/>
+              <rect x="50" y="262" width="62" height="64" rx="4"/><rect x="528" y="262" width="62" height="64" rx="4"/>
+              <path d="M218 286l8-18h30l8 18ZM376 286l8-18h30l8 18Z"/>
+            </g>
+            <g fill="#27C4FF"><circle cx="81" cy="294" r="15" opacity=".5"/><circle cx="559" cy="294" r="15" opacity=".5"/></g>
+            <g fill="none" stroke="#27C4FF" stroke-width="3" stroke-linecap="round">
+              <path class="onda" d="M44 104q-16 24 0 48M596 104q16 24 0 48"/>
+              <path class="onda" style="animation-delay:.6s" d="M28 90q-28 38 0 76M612 90q28 38 0 76"/>
+            </g>
+          </g>
+
+          <g data-eq="pista" class="capa">
+            <g id="baldosas"></g>
+            <path d="M190 334H450L522 420H118Z" fill="none" stroke="#27C4FF" stroke-width="2"/>
+          </g>
+
+          <g data-eq="luces" class="capa">
+            <g style="mix-blend-mode:screen">
+              <path class="haz" d="M170 90L120 330H220Z" fill="url(#gHaz)"/>
+              <path class="haz" d="M245 90L205 340H305Z" fill="url(#gHaz)"/>
+              <path class="haz" d="M320 90L270 330H370Z" fill="url(#gHaz)" opacity=".6"/>
+              <path class="haz" d="M395 90L335 340H435Z" fill="url(#gHaz)"/>
+              <path class="haz" d="M470 90L420 330H520Z" fill="url(#gHaz)"/>
+            </g>
+            <g fill="#10182B" stroke="#C9CED8" stroke-width="1.5"><rect x="160" y="80" width="20" height="17" rx="5"/><rect x="235" y="80" width="20" height="17" rx="5"/><rect x="310" y="80" width="20" height="17" rx="5"/><rect x="385" y="80" width="20" height="17" rx="5"/><rect x="460" y="80" width="20" height="17" rx="5"/></g>
+            <g fill="#E9F9FF"><circle cx="170" cy="97" r="6"/><circle cx="245" cy="97" r="6"/><circle cx="320" cy="97" r="6"/><circle cx="395" cy="97" r="6"/><circle cx="470" cy="97" r="6"/></g>
+          </g>
+
+          <g id="publico" fill="#02040B" stroke="#2C4A86" stroke-width="1"></g>
+        </svg>
+        <div class="equipos" role="group" aria-label="Equipos del montaje">
+          <button type="button" data-btn="sonido" aria-pressed="true">Sonido</button>
+          <button type="button" data-btn="luces" aria-pressed="true">Iluminación</button>
+          <button type="button" data-btn="pantalla" aria-pressed="false">Pantalla LED</button>
+          <button type="button" data-btn="escenario" aria-pressed="true">Escenario</button>
+          <button type="button" data-btn="pista" aria-pressed="false">Pista de baile</button>
+        </div>
+      </div>
+
+      <form class="controles tarjeta" id="sim" onsubmit="return false">
+        <div class="par">
+          <label>Tipo de evento
+            <select id="tipo"><option>Matrimonios y galas</option><option>Fiestas y licenciaturas</option><option>Actos municipales y al aire libre</option><option>Ferias y empresas</option><option>Otro</option></select>
+          </label>
+          <label>Lugar
+            <select id="sitio"><option value="salon">Salón</option><option value="carpa">Carpa</option><option value="libre">Aire libre</option></select>
+          </label>
+        </div>
+        <label>Asistentes: <output id="nAsis" for="asistentes">150 personas</output>
+          <input type="range" id="asistentes" min="30" max="2000" step="10" value="150">
+        </label>
+        <label>Fecha del evento<input type="date" id="fecha"></label>
+        <div class="montaje">
+          <h3>Montaje sugerido <span class="ejemplo">Ejemplo</span></h3>
+          <ul id="lista"></ul>
+          <small>Referencia según la cantidad de personas. El equipo final, la disponibilidad y el valor los confirma Eduardo.</small>
+        </div>
+        <div class="fila">
+          <label>Tu nombre<input id="nombre" autocomplete="name"></label>
+          <label>Comuna<input id="comuna" autocomplete="address-level2"></label>
+        </div>
+        <label>Tu consulta lista<textarea id="consulta" readonly></textarea></label>
+        <div class="enviar">
+          <button type="button" class="btn btn-s" id="copiar">Copiar consulta</button>
+          <a class="btn btn-p" id="correo" href="mailto:arriendosyeventososorno@gmail.com">Enviar por correo</a>
+        </div>
+        <p class="aviso" id="aviso" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="eventos">
+  <div class="cont">
+    <div class="cab"><h2>Eventos realizados</h2><p>Toca una foto para verla en grande.</p></div>
+    <div class="galeria">
+      <button type="button"><img data-m-src="evento_gala.jpg" alt="Salón preparado para una gala con pantalla LED y luces" loading="lazy"><span>Gala en salón con pantalla LED</span></button>
+      <button type="button"><img data-m-src="evento_municipal.jpg" alt="Escenario al aire libre de la Municipalidad de Osorno" loading="lazy"><span>Escenario municipal al aire libre</span></button>
+      <button type="button"><img data-m-src="evento_pista.jpg" alt="Pista de baile blanca y negra en un salón con ventanales" loading="lazy"><span>Pista de baile</span></button>
+      <button type="button"><img data-m-src="evento_pantalla_exterior.jpg" alt="Estructura de pantalla LED en montaje sobre césped" loading="lazy"><span>Pantalla LED en montaje exterior</span></button>
+      <button type="button"><img data-m-src="evento_cueca.jpg" alt="Pantalla LED y parlantes en un campeonato de cueca" loading="lazy"><span>Campeonato de cueca</span></button>
+    </div>
+  </div>
+</section>
+
+<section id="tipos" class="panel">
+  <div class="cont">
+    <div class="cab"><h2>¿Qué vas a celebrar?</h2><p>Elige el tuyo y lo dejamos marcado en el simulador. Los equipos de cada caso son de ejemplo.</p></div>
+    <div class="tipos">
+      <article class="tipo tarjeta"><figure><img data-m-src="salon.jpg" alt="Salón de matrimonio con pantalla LED y pista iluminada" loading="lazy"><figcaption>Imagen referencial</figcaption></figure><div class="txt"><span class="ejemplo">Ejemplo</span><h3>Matrimonios y galas</h3><p>Suele llevar: sonido, iluminación ambiental, pantalla LED y pista de baile.</p><button type="button" class="btn btn-s" data-cotizar="Matrimonios y galas" data-eqs="sonido,luces,pantalla,pista">Cotizar este</button></div></article>
+      <article class="tipo tarjeta"><figure><img data-m-src="publico.jpg" alt="Público bailando frente a pantallas y luces azules" loading="lazy"><figcaption>Imagen referencial</figcaption></figure><div class="txt"><span class="ejemplo">Ejemplo</span><h3>Fiestas y licenciaturas</h3><p>Suele llevar: sonido con micrófonos, luces de fiesta, pantalla LED y pista de baile.</p><button type="button" class="btn btn-s" data-cotizar="Fiestas y licenciaturas" data-eqs="sonido,luces,pantalla,pista">Cotizar este</button></div></article>
+      <article class="tipo tarjeta"><figure><img data-m-src="evento_municipal.jpg" alt="Escenario municipal con pantalla y sonido en un parque" loading="lazy"></figure><div class="txt"><span class="ejemplo">Ejemplo</span><h3>Actos municipales y al aire libre</h3><p>Suele llevar: escenario, estructura, sonido de mayor alcance, pantalla LED e iluminación.</p><button type="button" class="btn btn-s" data-cotizar="Actos municipales y al aire libre" data-eqs="sonido,luces,pantalla,escenario">Cotizar este</button></div></article>
+      <article class="tipo tarjeta"><figure><img data-m-src="evento_pantalla_exterior.jpg" alt="Pantalla LED instalada en una feria al aire libre" loading="lazy"></figure><div class="txt"><span class="ejemplo">Ejemplo</span><h3>Ferias y empresas</h3><p>Suele llevar: pantalla LED, sonido para anuncios y micrófono.</p><button type="button" class="btn btn-s" data-cotizar="Ferias y empresas" data-eqs="sonido,pantalla">Cotizar este</button></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="asistente">
+  <div class="cont">
+    <div class="cab"><h2>Asistente 24/7</h2><p>Resuelve las dudas típicas a cualquier hora. Preguntas y conversación de ejemplo.</p></div>
+    <div class="asis">
+      <div>
+        <details class="tarjeta"><summary>¿Qué necesito para cotizar?</summary><p>La fecha, el lugar y el tipo de evento. Si ya sabes cuántas personas van, agrégalo. La disponibilidad y el valor los confirma Eduardo.</p></details>
+        <details class="tarjeta"><summary>¿Instalan y operan los equipos?</summary><p>Audio Led arrienda equipos audiovisuales y produce eventos. Qué incluye la instalación y la operación en tu caso lo confirma Eduardo.</p></details>
+        <details class="tarjeta"><summary>¿Trabajan al aire libre?</summary><p>Sí, en la galería hay montajes al aire libre. Las condiciones de tu lugar, como energía, acceso y protección ante lluvia, las confirma Eduardo.</p></details>
+      </div>
+      <div class="chat tarjeta">
+        <header>
+          <span class="icono" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-3A8 8 0 1 1 21 12Z"/><path d="M9 10v4M13 8v8M17 11v2"/></svg></span>
+          <b>Asistente 24/7</b><span class="ejemplo">Ejemplo</span>
+        </header>
+        <p class="burbuja yo">Hola, necesito sonido y pantalla para un matrimonio.</p>
+        <p class="burbuja">¡Felicitaciones! Para anotarlo, ¿qué fecha es, en qué lugar y cuántas personas van?</p>
+        <p class="burbuja yo">Es un sábado de marzo, en un salón en Osorno. Somos unas 150 personas.</p>
+        <p class="burbuja">Anotado. Eduardo te confirma disponibilidad y valor por WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="nosotros" class="panel">
+  <div class="cont nosotros">
+    <div>
+      <h2>Audio Led</h2>
+      <p>Sonido, iluminación y pantallas LED en Osorno. Arrendamos equipos audiovisuales y producimos eventos: desde un matrimonio en un salón hasta un acto con escenario al aire libre.</p>
+      <p>Tú nos cuentas qué quieres que pase en tu evento y vemos juntos qué equipos necesita.</p>
+    </div>
+    <img class="logo" data-m-src="logo.jpg" alt="Audio Led: sonido, iluminación, pantallas LED" loading="lazy">
+  </div>
+</section>
+
+<section id="resenas">
+  <div class="cont">
+    <div class="cab"><h2>Aquí se mostrarán tus reseñas de Google</h2><p>Los espacios de abajo son de ejemplo, sin opiniones ni puntajes.</p></div>
+    <div class="resenas">
+      <div class="resena tarjeta"><span class="ejemplo">Ejemplo</span><i></i><i></i><i></i></div>
+      <div class="resena tarjeta"><span class="ejemplo">Ejemplo</span><i></i><i></i><i></i></div>
+      <div class="resena tarjeta"><span class="ejemplo">Ejemplo</span><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="panel">
+  <div class="cont contacto">
+    <div>
+      <h2>Cotiza tu evento</h2>
+      <p style="margin-top:12px;color:var(--plata)">Escríbenos con la fecha y el lugar de tu evento.</p>
+      <a class="correo" href="mailto:arriendosyeventososorno@gmail.com">arriendosyeventososorno@gmail.com</a>
+      <iframe class="mapa" title="Mapa de Osorno" src="https://www.google.com/maps?q=Osorno,+Chile&z=12&hl=es&output=embed" loading="lazy"></iframe>
+    </div>
+    <form class="tarjeta" id="formContacto">
+      <label>Tu nombre<input name="nombre" required autocomplete="name"></label>
+      <label>Tipo de evento
+        <select name="tipo" id="tipoContacto" required><option value="">Elige una opción</option><option>Matrimonios y galas</option><option>Fiestas y licenciaturas</option><option>Actos municipales y al aire libre</option><option>Ferias y empresas</option><option>Otro</option></select>
+      </label>
+      <div class="fila">
+        <label>Fecha<input type="date" name="fecha" required></label>
+        <label>Lugar<input name="lugar" required placeholder="Recinto y comuna"></label>
+      </div>
+      <label>Cuéntanos más (opcional)<textarea name="mensaje" rows="3"></textarea></label>
+      <button class="btn btn-p" type="submit">Enviar por correo</button>
+      <p style="font-size:.85rem;color:#9AA6BC">Se abre tu correo con el mensaje listo para enviar.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="cont">
+    <nav aria-label="Pie de página">
+      <a href="#servicios">Servicios</a><a href="#arma">Arma tu evento</a><a href="#eventos">Eventos</a><a href="#tipos">Tipos de evento</a><a href="#asistente">Asistente 24/7</a><a href="#nosotros">Audio Led</a><a href="#contacto">Contacto</a><a href="audioled_admin.html">Admin</a>
+    </nav>
+    <p>Audio Led, Osorno</p>
+    <p>Propuesta de demostración creada por Multidigital</p>
+  </div>
+</footer>
+
+<dialog id="visor" aria-label="Foto ampliada">
+  <img id="grande" alt="">
+  <p id="pie"></p>
+  <button type="button" class="btn btn-s" id="cerrarVisor">Cerrar</button>
+</dialog>
+
+<script>(function(){var M={"logo.jpg": "audioled_logo.jpg", "hero.jpg": "audioled_hero.jpg", "serv_sonido.jpg": "audioled_serv_sonido.jpg", "serv_iluminacion.jpg": "audioled_serv_iluminacion.jpg", "serv_pantallas.jpg": "audioled_serv_pantallas.jpg", "serv_aire_libre.jpg": "audioled_serv_aire_libre.jpg", "salon.jpg": "audioled_salon.jpg", "publico.jpg": "audioled_publico.jpg", "evento_gala.jpg": "audioled_evento_gala.jpg", "evento_pista.jpg": "audioled_evento_pista.jpg", "evento_municipal.jpg": "audioled_evento_municipal.jpg", "evento_pantalla_exterior.jpg": "audioled_evento_pantalla_exterior.jpg", "evento_cueca.jpg": "audioled_evento_cueca.jpg", "video1.mp4": "audioled_video1.mp4"};document.querySelectorAll("[data-m-src]").forEach(function(e){e.removeAttribute("loading");e.src=M[e.getAttribute("data-m-src")]});var v=document.getElementById("video");v.poster=M["hero.jpg"];v.load()})();</script>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)}, $$=function(s){return [].slice.call(document.querySelectorAll(s))};
+  var CORREO='arriendosyeventososorno@gmail.com';
+
+  /* Barra y menú */
+  var barra=$('#barra'), menu=$('#menu'), burger=$('#burger');
+  function alDesplazar(){
+    var y=Math.max(window.pageYOffset||0, document.documentElement.scrollTop, document.body.scrollTop);
+    barra.classList.toggle('clara', y>40);
+  }
+  document.addEventListener('scroll', alDesplazar, true);
+  alDesplazar();
+  function cerrarMenu(){menu.classList.remove('abierto');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Abrir menú')}
+  burger.addEventListener('click',function(){
+    var abierto=menu.classList.toggle('abierto');
+    burger.setAttribute('aria-expanded',abierto);
+    burger.setAttribute('aria-label',abierto?'Cerrar menú':'Abrir menú');
+  });
+  menu.addEventListener('click',function(e){if(e.target.tagName==='A')cerrarMenu()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrarMenu()});
+
+  /* Video: se reproduce 2 veces y queda quieto */
+  var video=$('#video'), vueltas=0;
+  video.muted=true;
+  video.addEventListener('ended',function(){if(++vueltas<2){video.currentTime=0;video.play()}});
+  var p=video.play(); if(p&&p.catch)p.catch(function(){});
+
+  /* Saludo: 20 s, se detiene con la pestaña oculta */
+  var saludo=$('#saludo'), resta=20000, ultimo=null, timer;
+  function cerrarSaludo(){clearInterval(timer);saludo.hidden=true}
+  timer=setInterval(function(){
+    var ahora=Date.now();
+    if(!document.hidden && ultimo!==null) resta-=Math.min(ahora-ultimo,250);
+    ultimo=document.hidden?null:ahora;
+    $('#seg').textContent=Math.max(0,Math.ceil(resta/1000));
+    $('#barraReloj').style.transform='scaleX('+Math.max(0,resta/20000)+')';
+    if(resta<=0)cerrarSaludo();
+  },100);
+  document.addEventListener('visibilitychange',function(){ultimo=null});
+  $('#cerrarSaludo').addEventListener('click',cerrarSaludo);
+
+  /* Pista de baile dibujada en perspectiva */
+  var NS='http://www.w3.org/2000/svg', baldosas=$('#baldosas');
+  for(var f=0;f<4;f++)for(var c=0;c<8;c++){
+    var pt=function(col,fil){var t=fil/4,izq=190-72*t,der=450+72*t;return (izq+(der-izq)*col/8)+','+(334+86*t)};
+    var r=document.createElementNS(NS,'polygon');
+    r.setAttribute('points',[pt(c,f),pt(c+1,f),pt(c+1,f+1),pt(c,f+1)].join(' '));
+    r.setAttribute('fill',(f+c)%2?'#0D1222':'#DDE6FA');
+    baldosas.appendChild(r);
+  }
+
+  /* Simulador */
+  var eq={sonido:true,luces:true,pantalla:false,escenario:true,pista:false};
+  var montajes={
+    sonido:['2 cajas activas y 1 micrófono inalámbrico','4 cajas, 2 subwoofers, consola y 2 micrófonos','Sistema de sonido con 4 subwoofers, monitores y consola','Sistema de gran alcance colgado, subwoofers, monitores y consola'],
+    luces:['4 focos LED de ambiente','8 focos LED y 4 cabezas móviles','Estructura de aluminio, 12 focos LED y 6 cabezas móviles','Estructura de aluminio, 24 focos LED y 12 cabezas móviles'],
+    pantalla:['Pantalla LED de 2 × 1,5 m','Pantalla LED de 3 × 2 m','Pantalla LED de 4 × 3 m','Pantalla LED de 6 × 4 m, más pantallas laterales'],
+    escenario:['Tarima de 3 × 2 m','Escenario de 5 × 4 m','Escenario de 8 × 6 m','Escenario de 10 × 8 m'],
+    pista:['Pista de baile de 3 × 3 m','Pista de baile de 5 × 5 m','Pista de baile de 7 × 7 m','Pista de baile de 9 × 9 m']
+  };
+  var nombres={sonido:'Sonido',luces:'Iluminación',pantalla:'Pantalla LED',escenario:'Escenario',pista:'Pista de baile'};
+  var sitios={salon:'Salón',carpa:'Carpa',libre:'Aire libre'};
+  var tipo=$('#tipo'), sitio=$('#sitio'), asis=$('#asistentes');
+
+  function fechaCL(v){return v?v.split('-').reverse().join('-'):''}
+  function mailto(asunto,cuerpo){return 'mailto:'+CORREO+'?subject='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(cuerpo)}
+
+  function dibujarPublico(n){
+    var g=$('#publico'), total=Math.round(5+Math.sqrt((n-30)/1970)*75), html='';
+    for(var i=0;i<total;i++){
+      /* posiciones fijas; se deja libre el centro cuando hay pista */
+      var u=(i*0.618034)%1, v=(i*0.414214)%1;
+      var x=10+u*620, y=(n>600?372:398)+v*(n>600?62:36);
+      if(eq.pista && x>120 && x<520){x=u<.5?10+u*220:520+(u-.5)*220}
+      var s=7+v*4;
+      html+='<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+')"><circle r="'+s.toFixed(1)+'"/><path d="M'+(-s*1.7)+' 40Q'+(-s*1.7)+' '+s+' 0 '+s+'T'+(s*1.7)+' 40Z"/></g>';
+    }
+    g.innerHTML=html;
+  }
+
+  function actualizar(){
+    var n=+asis.value, nivel=n<=100?0:n<=300?1:n<=800?2:3;
+    var activos=Object.keys(eq).filter(function(k){return eq[k]});
+    $('#nAsis').textContent=n.toLocaleString('es-CL')+' personas';
+    ['salon','carpa','libre'].forEach(function(k){
+      var g=$('#fondo-'+k);
+      if(k===sitio.value)g.removeAttribute('hidden');else g.setAttribute('hidden','');
+    });
+    $$('#escenario [data-eq]').forEach(function(g){g.classList.toggle('on',eq[g.getAttribute('data-eq')])});
+    $('#estructura').classList.toggle('on',eq.luces||eq.pantalla);
+    $$('[data-btn]').forEach(function(b){b.setAttribute('aria-pressed',eq[b.getAttribute('data-btn')])});
+    $('#escenario').setAttribute('aria-label','Dibujo del escenario en '+sitios[sitio.value].toLowerCase()+'. Encendido: '+(activos.map(function(k){return nombres[k]}).join(', ')||'nada'));
+    dibujarPublico(n);
+
+    var lista=activos.map(function(k){return montajes[k][nivel]});
+    if(sitio.value!=='salon' && activos.length) lista.push('Energía y protección ante lluvia: por confirmar');
+    if(!lista.length) lista=['Enciende un equipo para ver la sugerencia.'];
+    $('#lista').innerHTML=lista.map(function(t){return '<li>'+t+'</li>'}).join('');
+
+    var nom=$('#nombre').value.trim(), com=$('#comuna').value.trim();
+    var texto='Hola Eduardo, quiero cotizar un evento.\n\n'
+      +'Nombre: '+(nom||'(por completar)')+'\n'
+      +'Comuna: '+(com||'(por completar)')+'\n'
+      +'Tipo de evento: '+tipo.value+'\n'
+      +'Lugar: '+sitios[sitio.value]+'\n'
+      +'Fecha: '+(fechaCL($('#fecha').value)||'(por definir)')+'\n'
+      +'Asistentes: '+n.toLocaleString('es-CL')+'\n'
+      +'Necesito: '+(activos.map(function(k){return nombres[k]}).join(', ')||'(por definir)')+'\n\n'
+      +'¿Me confirmas disponibilidad y valor?';
+    $('#consulta').value=texto;
+    $('#correo').href=mailto('Consulta de evento: '+tipo.value,texto);
+    $('#aviso').textContent='';
+  }
+
+  $$('[data-btn]').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-btn');eq[k]=!eq[k];actualizar()})});
+  $('#sim').addEventListener('input',function(e){if(e.target.id!=='consulta')actualizar()});
+  $('#sim').addEventListener('change',function(e){if(e.target.id!=='consulta')actualizar()});
+
+  $$('[data-cotizar]').forEach(function(b){b.addEventListener('click',function(){
+    tipo.value=$('#tipoContacto').value=b.getAttribute('data-cotizar');
+    var lista=b.getAttribute('data-eqs').split(',');
+    Object.keys(eq).forEach(function(k){eq[k]=lista.indexOf(k)>-1});
+    if(tipo.value==='Actos municipales y al aire libre')sitio.value='libre';
+    actualizar();
+    $('#arma').scrollIntoView();
+  })});
+
+  $('#copiar').addEventListener('click',function(){
+    var t=$('#consulta');
+    function listo(){$('#aviso').textContent='Consulta copiada.'}
+    function aMano(){
+      t.focus();t.select();
+      var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+      if(ok)listo();else $('#aviso').textContent='Selecciona el texto y cópialo.';
+    }
+    if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(listo,aMano);else aMano();
+  });
+  actualizar();
+
+  /* Galería */
+  var visor=$('#visor');
+  $$('.galeria button').forEach(function(b){b.addEventListener('click',function(){
+    var img=b.querySelector('img');
+    $('#grande').src=img.currentSrc||img.src;$('#grande').alt=img.alt;
+    $('#pie').textContent=b.querySelector('span').textContent;
+    visor.showModal();
+  })});
+  $('#cerrarVisor').addEventListener('click',function(){visor.close()});
+  visor.addEventListener('click',function(e){if(e.target===visor)visor.close()});
+
+  /* Contacto */
+  $('#formContacto').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=e.target.elements;
+    var texto='Nombre: '+f.nombre.value+'\nTipo de evento: '+f.tipo.value+'\nFecha: '+fechaCL(f.fecha.value)+'\nLugar: '+f.lugar.value+(f.mensaje.value?'\n\n'+f.mensaje.value:'');
+    location.href=mailto('Cotización: '+f.tipo.value,texto);
+  });
+})();
+</script>
+<script>
+(function(){
+  function guardar(c){try{var d=JSON.parse(localStorage.getItem('audioled-demo'))||{};d.consultas=d.consultas||[];
+    c.num='AL-'+(1001+d.consultas.length);c.fecha=new Date().toISOString();c.estado='Nueva';d.consultas.unshift(c);
+    localStorage.setItem('audioled-demo',JSON.stringify(d))}catch(e){}}
+  function v(i){var e=document.getElementById(i);return e?e.value:''}
+  function delSimulador(){var x=v('consulta'),g=function(k){var m=x.match(new RegExp(k+': (.*)'));return m?m[1]:''};
+    guardar({nombre:g('Nombre'),comuna:g('Comuna'),tipo:g('Tipo de evento'),lugar:g('Lugar'),cuando:g('Fecha'),personas:g('Asistentes'),equipos:g('Necesito')})}
+  ['copiar','correo'].forEach(function(i){var b=document.getElementById(i);if(b)b.addEventListener('click',delSimulador)});
+  var f=document.getElementById('formContacto');
+  if(f)f.addEventListener('submit',function(){var e=f.elements;guardar({nombre:e.nombre.value,comuna:e.lugar.value,tipo:e.tipo.value,lugar:'',cuando:e.fecha.value,personas:'',equipos:''})});
+})();
+</script>
+<script src="visita.js" defer></script>
+<script src="https://agendabot-backend-bbw5.onrender.com/chat-web/widget.js" data-clave="demo-audioled" defer></script>
+</body>
+</html>
