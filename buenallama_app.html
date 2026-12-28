@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B2A5B">
+<title>Buena Llama · Estufas y aire acondicionado</title>
+<link rel="manifest" href="buenallama_app.webmanifest">
+<link rel="apple-touch-icon" href="buenallama_icon_192.png">
+<style>
+:root{--azul:#0B2A5B;--azul2:#071B3D;--fuego:#EC7A1C;--oro:#FFC24D;--cielo:#17A8D8;--suave:#FBF7F1;--tinta:#152238;--gris:#5C6577;--linea:#EADFD0;--ok:#1F8A4C;--alerta:#B3261E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--suave);color:var(--tinta);line-height:1.45;padding-bottom:84px}
+.marco{max-width:560px;margin:0 auto}
+header{background:linear-gradient(120deg,var(--azul2),var(--azul) 62%,#24457A);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+header img{width:46px;height:46px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+header h1{font-size:19px;flex:1;line-height:1.2}
+header small{display:block;font-weight:400;font-size:12.5px;opacity:.92}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:12px;background:var(--fuego);color:#fff;font-weight:700;padding:13px 18px;display:inline-block;text-align:center;text-decoration:none}
+.btn.azul{background:var(--azul)}
+.btn.claro{background:#fff;color:var(--azul);border:1px solid var(--linea)}
+.btn.wsp{background:#1F9D55}
+.btn.chico{padding:9px 12px;font-size:14px}
+#instalar{padding:9px 12px;animation:titila 2s ease-in-out infinite}
+#compartir-btn{padding:9px 10px}
+@keyframes titila{0%,100%{background:#fff;color:var(--azul);box-shadow:0 0 0 0 rgba(255,255,255,.7)}50%{background:var(--fuego);color:#fff;box-shadow:0 0 0 7px rgba(255,255,255,0)}}
+@media (prefers-reduced-motion:reduce){#instalar{animation:none;background:var(--fuego);color:#fff}}
+main{padding:12px}
+section{display:none}section.on{display:block}
+.aviso{font-size:13px;color:var(--gris);margin-bottom:10px}
+.aviso a{color:var(--azul)}
+.ref{font-size:12.5px;color:var(--gris);background:#fff;border-left:4px solid var(--fuego);border-radius:8px;padding:8px 10px;margin:10px 0}
+h2{font-size:16px;margin:16px 0 8px;color:var(--azul)}
+.caja{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:14px;margin-bottom:12px}
+.caja .btn{width:100%;margin-top:12px}
+input,textarea,select{width:100%;border:1px solid var(--linea);border-radius:12px;padding:12px;font-size:15px;font-family:inherit;background:#fff;color:var(--tinta)}
+select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23152238' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:38px}
+label{display:block;font-size:13px;color:var(--gris);margin-top:10px}
+label input,label textarea,label select{margin-top:4px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tiles button{border:1px solid var(--linea);background:#fff;border-radius:14px;padding:12px 10px;text-align:left;font-weight:700;color:var(--tinta);display:flex;gap:10px;align-items:center;min-height:64px}
+.tiles button small{display:block;font-weight:400;font-size:12px;color:var(--gris)}
+.tiles button.on{border-color:var(--fuego);background:#FFF3E6}
+.ic{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--oro),var(--fuego));display:grid;place-items:center;flex:none}
+.ic.frio{background:linear-gradient(135deg,#8FDDF5,var(--cielo))}
+.ic svg{width:21px;height:21px;fill:none;stroke:var(--azul2);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.seg.dos{grid-template-columns:1fr 1fr}
+.seg button{border:1px solid var(--linea);background:#fff;border-radius:12px;padding:10px 6px;font-weight:700;color:var(--gris);font-size:14px}
+.seg button.on{border-color:var(--azul);background:#E8EEF8;color:var(--azul)}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--fuego);height:32px}
+.fila{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font-weight:700}
+.fila output{color:var(--fuego);font-size:17px}
+.res{background:linear-gradient(150deg,var(--azul2),var(--azul));color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
+.res-top{display:flex;align-items:center;gap:14px}
+.llama{width:64px;height:84px;flex:none;display:grid;place-items:end center}
+.llama svg{transform-origin:50% 100%;transition:transform .35s ease}
+.k{font-size:12px;text-transform:uppercase;letter-spacing:.05em;opacity:.8}
+.kw{font-size:34px;font-weight:800;line-height:1.1}
+.kw small{font-size:15px;font-weight:600;margin-left:4px}
+.sug{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.1);border-radius:12px;padding:10px;margin-top:12px}
+.sug img{width:70px;height:70px;border-radius:10px;object-fit:cover;background:#fff;flex:none}
+.sug h3{font-size:15.5px}
+.sug p{font-size:13.5px;opacity:.9}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.stat{background:rgba(255,255,255,.1);border-radius:12px;padding:10px}
+.stat b{display:block;font-size:18px;color:var(--oro)}
+.stat span{font-size:12.5px;opacity:.9}
+.equipo{display:flex;gap:12px}
+.equipo .ic{width:44px;height:44px;border-radius:12px}
+.equipo .ic svg{width:25px;height:25px}
+.equipo h3{font-size:15.5px}
+.equipo p{font-size:13.5px;color:var(--gris)}
+.estado{display:inline-block;border-radius:20px;padding:3px 10px;font-size:12.5px;font-weight:700;margin-top:6px}
+.estado.al-dia{background:#E5F4EA;color:var(--ok)}
+.estado.pronto{background:#FFF1DE;color:#A2520A}
+.estado.toca{background:#FBE6E4;color:var(--alerta)}
+.ej{display:inline-block;background:var(--suave);border:1px solid var(--linea);border-radius:20px;padding:1px 8px;font-size:11.5px;color:var(--gris);margin-left:6px;vertical-align:middle;font-weight:600}
+.acciones{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.acciones .btn{width:100%;margin:0;padding:11px 8px;font-size:14px}
+.mini{background:none;border:0;color:var(--gris);text-decoration:underline;font-size:13px;margin-top:10px;margin-right:14px}
+.banner{display:flex;gap:10px;align-items:center;background:#FFF3E6;border:1px solid #F6C99B;border-radius:14px;padding:12px;margin-bottom:12px}
+.banner p{flex:1;font-size:14px}
+.linea{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--linea);font-size:14px}
+pre{white-space:pre-wrap;font-size:14px;line-height:1.5;font-family:inherit;background:#e5f7d8;border-radius:12px;padding:12px}
+.vacio{text-align:center;color:var(--gris);padding:18px 10px}
+.lista{padding-left:18px;margin:4px 0}
+.lista li{margin:4px 0;font-size:14.5px}
+.galeria{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.galeria figure{background:#fff;border:1px solid var(--linea);border-radius:12px;overflow:hidden}
+.galeria img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.galeria figcaption{font-size:12.5px;color:var(--gris);padding:6px 8px}
+.etiquetas{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.etiquetas span{background:var(--suave);border:1px solid var(--linea);border-radius:20px;padding:5px 10px;font-size:13px}
+.qr{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:12px;margin:12px auto;max-width:300px}
+.qr svg{display:block;width:100%;height:auto}
+.enlace{display:block;word-break:break-all;background:#fff;border:1px dashed var(--fuego);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--azul);text-decoration:none;text-align:center}
+.solo-papel{display:none}
+@media print{header,nav,.aviso,.no-papel{display:none!important}body{background:#fff;padding:0}section{display:none!important}#compartir{display:block!important;text-align:center}.solo-papel{display:block;font-size:20px;margin:8px 0}.qr{border:0;max-width:420px}}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--linea);display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+nav button{flex:1;border:0;background:none;padding:10px 2px;border-radius:12px;font-weight:700;font-size:13px;color:var(--gris)}
+nav button.on{background:var(--suave);color:var(--azul)}
+nav i{font-style:normal;background:var(--alerta);color:#fff;border-radius:20px;padding:0 6px;margin-left:3px;font-size:11.5px}
+</style>
+</head>
+<body>
+<div class="marco">
+<header>
+  <img src="buenallama_icon_192.png" alt="">
+  <h1>Buena Llama<small>Estufas a pellet y aire acondicionado</small></h1>
+  <button class="btn claro" id="compartir-btn" type="button">Compartir</button>
+  <button class="btn claro" id="instalar" type="button">Instalar</button>
+</header>
+<main>
+  <p class="aviso" id="como" hidden></p>
+  <p class="aviso">App de ejemplo: la solicitud no se envía a nadie. <a href="buenallama.html">Ver el sitio</a></p>
+
+  <section id="pedir" class="on"></section>
+
+  <section id="calcula">
+    <h2 style="margin-top:4px">Calcula tu calor</h2>
+    <p class="aviso">Mueve los controles y mira qué potencia y qué equipo le calzan a tu casa.</p>
+    <div class="caja">
+      <div class="fila"><span>Metros cuadrados</span><output id="m2-txt"></output></div>
+      <input id="m2" type="range" min="20" max="200" step="1" aria-label="Metros cuadrados">
+      <div class="fila"><span>Aislación de tu casa</span></div>
+      <div class="seg" id="aisl"></div>
+      <div class="fila"><span>¿Qué buscas?</span></div>
+      <div class="seg dos" id="busca"></div>
+      <div class="fila"><span>Horas de uso al día</span><output id="horas-txt"></output></div>
+      <input id="horas" type="range" min="2" max="16" step="1" aria-label="Horas de uso al día">
+    </div>
+    <div class="res" aria-live="polite">
+      <div class="res-top">
+        <div class="llama" aria-hidden="true"><svg id="llama" width="64" height="84" viewBox="0 0 96 130"><defs><linearGradient id="f1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#EC7A1C"/><stop offset="1" stop-color="#FFC24D"/></linearGradient><linearGradient id="f2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFD38A"/><stop offset="1" stop-color="#FFF3CF"/></linearGradient></defs><path d="M48 4c4 26 36 40 36 78a36 36 0 0 1-72 0c0-14 6-24 14-32 1 10 5 17 11 20C34 48 40 24 48 4z" fill="url(#f1)"/><path d="M48 62c3 14 20 22 20 42a20 20 0 0 1-40 0c0-8 4-14 9-19 1 6 3 9 7 11C42 86 44 72 48 62z" fill="url(#f2)"/></svg></div>
+        <div><div class="k">Potencia referencial</div><div class="kw"><span id="kw"></span><small>kW</small></div></div>
+      </div>
+      <div class="sug"><img id="sug-img" src="buenallama_app_equipo_pellet.jpg" alt=""><div><div class="k">Equipo sugerido</div><h3 id="sug-t"></h3><p id="sug-p"></p></div></div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <p class="ref">Estimación referencial; la confirma la visita técnica.</p>
+    <button class="btn" type="button" id="pedir-calc" style="width:100%">Pedir visita con este cálculo</button>
+  </section>
+
+  <section id="equipos"></section>
+
+  <section id="nosotros">
+    <div class="caja">
+      <h2 style="margin-top:0">Buena Llama, Concepción</h2>
+      <p style="font-size:14.5px">Vende e instala estufas a pellet y aire acondicionado en Concepción, y da mantención y servicio técnico.</p>
+      <ul class="lista">
+        <li>Venta de estufas a pellet marca Amesti</li>
+        <li>Instalación de estufas a pellet y a leña</li>
+        <li>Instalación de aire acondicionado</li>
+        <li>Mantención de estufas a pellet y a leña</li>
+        <li>Servicio técnico multimarca, con técnicos certificados</li>
+      </ul>
+    </div>
+    <h2>Trabajos reales</h2>
+    <div class="galeria">
+      <figure><img src="buenallama_app_trabajo_slim.jpg" alt="Estufa a pellet slim blanca instalada en un comedor" loading="lazy"><figcaption>Estufa slim blanca en un comedor</figcaption></figure>
+      <figure><img src="buenallama_app_trabajo_esquina.jpg" alt="Estufa a pellet negra instalada en una esquina con muro de piedra" loading="lazy"><figcaption>Estufa en esquina con muro de piedra</figcaption></figure>
+      <figure><img src="buenallama_app_trabajo_lena.jpg" alt="Cocina a leña instalada con tubo de acero" loading="lazy"><figcaption>Cocina a leña con tiraje en acero</figcaption></figure>
+      <figure><img src="buenallama_app_trabajo_aires.jpg" alt="Equipos de aire acondicionado instalados" loading="lazy"><figcaption>Aires acondicionados instalados</figcaption></figure>
+    </div>
+    <h2>Dónde atendemos</h2>
+    <div class="caja">
+      <p class="aviso" style="margin:0">Concepción y alrededores. Cobertura por confirmar.</p>
+      <div class="etiquetas" id="comunas"></div>
+    </div>
+    <a class="btn azul" style="display:block" href="buenallama.html">Ver el sitio de Buena Llama</a>
+  </section>
+
+  <section id="compartir">
+    <div class="caja" style="text-align:center">
+      <h2 style="margin-top:0">Comparte la app</h2>
+      <p class="aviso no-papel">Que la escaneen con la cámara del celular, o envía el enlace por WhatsApp.</p>
+      <p class="solo-papel"><b>Buena Llama</b> · Pide tu visita y lleva tus mantenciones desde el celular</p>
+      <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#0b2a5b" d="M2 2.5h7m3 0h1m1 0h1m5 0h6m2 0h7m-33 1h1m5 0h1m2 0h1m2 0h1m2 0h1m2 0h1m2 0h1m2 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m6 0h1m3 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h6m2 0h3m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m1 0h1m2 0h2m3 0h1m7 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m6 0h1m3 0h2m1 0h1m-24 1h1m1 0h5m3 0h5m2 0h1m1 0h2m1 0h2m2 0h5m-30 1h2m1 0h2m1 0h2m1 0h4m2 0h6m1 0h1m2 0h2m1 0h2m1 0h1m-32 1h2m1 0h1m1 0h1m5 0h6m3 0h1m3 0h2m1 0h1m1 0h2m-32 1h3m1 0h2m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m1 0h2m1 0h2m3 0h5m-29 1h3m1 0h3m1 0h1m1 0h3m2 0h1m2 0h1m2 0h1m1 0h3m1 0h2m-33 1h1m3 0h1m2 0h1m7 0h1m2 0h5m3 0h1m3 0h3m-33 1h2m1 0h1m1 0h4m1 0h4m1 0h2m3 0h2m3 0h2m4 0h1m-32 1h1m2 0h1m4 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h3m1 0h4m1 0h2m-30 1h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m2 0h1m-32 1h1m3 0h1m1 0h1m1 0h1m1 0h4m1 0h1m1 0h6m2 0h2m1 0h2m1 0h1m-32 1h2m1 0h3m1 0h4m2 0h2m2 0h1m1 0h2m3 0h4m1 0h1m-31 1h6m1 0h4m1 0h1m2 0h2m3 0h2m5 0h4m-31 1h1m5 0h3m2 0h3m1 0h1m2 0h1m5 0h2m1 0h3m1 0h2m-33 1h2m2 0h2m3 0h1m2 0h1m2 0h3m1 0h3m1 0h1m2 0h1m2 0h2m1 0h1m-33 1h1m1 0h1m1 0h3m2 0h2m1 0h2m4 0h1m6 0h7m-32 1h1m1 0h1m1 0h1m2 0h1m3 0h1m2 0h1m1 0h1m3 0h3m2 0h1m2 0h3m-31 1h1m1 0h2m1 0h2m1 0h3m2 0h1m2 0h2m2 0h1m2 0h6m2 0h1m-24 1h2m2 0h1m1 0h1m1 0h5m3 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m3 0h1m4 0h3m2 0h1m1 0h3m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h2m1 0h3m1 0h1m1 0h2m1 0h2m1 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h2m1 0h1m1 0h6m-30 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h3m2 0h3m2 0h5m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h5m4 0h6m1 0h2m-31 1h1m5 0h1m2 0h1m3 0h3m5 0h1m6 0h3m-31 1h7m1 0h1m1 0h4m1 0h1m1 0h1m1 0h1m2 0h4m1 0h1m3 0h1"/></svg></div>
+      <p class="solo-papel">Escanea con la cámara y toca Instalar</p>
+      <a class="enlace" id="enlace" href="https://muestras.multidigital.cl/buenallama_app.html">muestras.multidigital.cl/buenallama_app.html</a>
+      <p class="aviso no-papel" id="msg" style="margin-top:8px"></p>
+      <button class="btn wsp no-papel" type="button" id="enviar-enlace">Enviar el enlace</button>
+      <button class="btn claro no-papel" type="button" id="copiar">Copiar el enlace</button>
+      <button class="btn claro no-papel" type="button" id="imprimir">Imprimir el QR</button>
+    </div>
+  </section>
+</main>
+</div>
+<nav>
+  <button type="button" data-v="pedir" class="on">Pedir visita</button>
+  <button type="button" data-v="calcula">Calcula</button>
+  <button type="button" data-v="equipos">Mis equipos<i id="n" hidden></i></button>
+  <button type="button" data-v="nosotros">Buena Llama</button>
+</nav>
+<script>
+(function(){
+var LLAVE='app-buenallama-v1';
+var IC={
+ fuego:'<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-4 2.5-5 .2 1.6 1 2.7 2 3-.5-3.5.5-6.5 1.5-9z"/>',
+ aire:'<rect x="2.5" y="5" width="19" height="7" rx="2"/><path d="M6 9.5h12M7 15v2M12 15v4M17 15v2"/>',
+ inst:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3.5 17.2a1.8 1.8 0 0 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.3-.6-.6-2.3z"/>',
+ mant:'<path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2.5"/>',
+ falla:'<path d="M12 3 2.5 20h19z"/><path d="M12 9.5v5M12 17.3v.2"/>',
+ consulta:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 9.5h7M8.5 12.5h4"/>',
+ lena:'<rect x="5" y="5" width="14" height="15" rx="2"/><path d="M5 10h14M9 14h6M10 2.5v2.5M14 2.5v2.5"/>'
+};
+var SERVICIOS=[
+ {n:'Estufa a pellet',d:'Comprar e instalar',ic:'fuego'},
+ {n:'Aire acondicionado',d:'Comprar e instalar',ic:'aire',frio:true},
+ {n:'Instalación',d:'Ya tengo el equipo',ic:'inst'},
+ {n:'Mantención',d:'Pellet o leña',ic:'mant'},
+ {n:'Servicio técnico',d:'Mi equipo tiene una falla',ic:'falla'},
+ {n:'Otra consulta',d:'Pregúntanos',ic:'consulta'}
+];
+var EQUIPOS=['Estufa a pellet','Estufa a leña','Cocina a leña','Aire acondicionado'];
+var COMUNAS=['Concepción','San Pedro de la Paz','Talcahuano','Hualpén','Chiguayante','Penco','Otra comuna'];
+var FALLAS=['No enciende','Se apaga sola','Sale humo u olor','Hace ruido','Muestra un error en la pantalla','No calienta o no enfría bien','Otra falla'];
+var M2=['Hasta 40 m²','40 a 70 m²','70 a 100 m²','100 a 150 m²','Más de 150 m²'];
+var MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function $(id){return document.getElementById(id)}
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+function boton(c,x,f){var b=el('button',c,x);b.type='button';b.onclick=f;return b}
+function icono(k,frio){var d=el('span','ic'+(frio?' frio':''));d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';return d}
+function icEquipo(t){return t==='Aire acondicionado'?icono('aire',true):t==='Estufa a pellet'?icono('fuego'):icono('lena')}
+
+var D;try{D=JSON.parse(localStorage.getItem(LLAVE))}catch(e){}
+if(!D||!D.f){D={f:{servicio:'',comuna:'Concepción',cuando:'Esta semana',horario:'Me da lo mismo'},calc:{m2:70,aisl:'normal',busca:'calor',horas:8},
+ equipos:[{id:'ej1',tipo:'Estufa a pellet',marca:'Amesti',donde:'Living',instalada:'2024-05',ultima:'2025-04',cada:12,ejemplo:true}],
+ solicitudes:[]}}
+function guardar(){try{localStorage.setItem(LLAVE,JSON.stringify(D))}catch(e){}}
+
+/* ---------- fechas de mantención ---------- */
+function ym(s){var p=(s||'').split('-');return p.length===2?{a:+p[0],m:+p[1]-1}:null}
+function proxima(e){var b=ym(e.ultima)||ym(e.instalada);if(!b)return null;var m=b.m+(+e.cada||12);return new Date(b.a+Math.floor(m/12),m%12,1)}
+function textoMes(d){return MESES[d.getMonth()]+' de '+d.getFullYear()}
+function estado(e){var p=proxima(e);if(!p)return null;var dias=(p-new Date())/864e5;
+ if(dias<=0)return{c:'toca',t:'Le toca mantención desde '+textoMes(p)};
+ if(dias<=45)return{c:'pronto',t:'Mantención en '+textoMes(p)};
+ return{c:'al-dia',t:'Al día · próxima en '+textoMes(p)}}
+function nombreEquipo(e){return e.tipo+(e.marca?' '+e.marca:'')+(e.donde?' ('+e.donde.toLowerCase()+')':'')}
+function pendientes(){return D.equipos.filter(function(e){var s=estado(e);return s&&s.c!=='al-dia'})}
+function contador(){var n=pendientes().length;$('n').hidden=!n;$('n').textContent=n}
+
+/* ---------- pedir visita ---------- */
+function campos(){
+ var s=D.f.servicio,c=[];
+ if(s==='Estufa a pellet'||s==='Aire acondicionado'){
+  c.push(['tipo','Tipo de propiedad','select',['Casa','Departamento','Oficina o local','Otro']]);
+  c.push(['m2','Metros cuadrados a calefaccionar'+(s==='Aire acondicionado'?' o enfriar':''),'select',M2]);
+  if(s==='Aire acondicionado')c.push(['uso','¿Para qué lo quieres?','select',['Frío y calor','Solo frío']]);
+ }
+ if(s==='Instalación')c.push(['equipo','¿Qué equipo hay que instalar?','select',EQUIPOS]);
+ if(s==='Mantención'||s==='Servicio técnico'){
+  c.push(['equipo','Equipo','select',EQUIPOS]);
+  c.push(['marca','Marca','select',['Amesti','Otra marca','No sé']]);
+ }
+ if(s==='Servicio técnico')c.push(['falla','¿Qué le pasa?','select',FALLAS]);
+ if(s==='Mantención')c.push(['cantidad','¿Cuántos equipos?','select',['1','2','3 o más']]);
+ c.push(['comuna','Comuna','select',COMUNAS]);
+ c.push(['cuando','¿Para cuándo?','select',['Lo antes posible','Esta semana','Este mes','Antes del invierno','A coordinar']]);
+ c.push(['horario','Horario de la visita','select',['Mañana','Tarde','Me da lo mismo']]);
+ c.push(['nombre','Tu nombre','input']);
+ c.push(['nota',s==='Servicio técnico'?'Cuéntanos la falla (modelo, desde cuándo, código de error)':'Detalle o pregunta','textarea']);
+ return c;
+}
+function pedir(){
+ var s=$('pedir');s.textContent='';
+ var p=pendientes();
+ if(p.length){var b=el('div','banner'),t=el('p');t.textContent='Le toca mantención a tu '+nombreEquipo(p[0])+'.';b.appendChild(t);
+  b.appendChild(boton('btn chico','Pedirla',function(){pedirMantencion(p[0])}));s.appendChild(b)}
+ s.appendChild(el('h2',null,'¿Qué necesitas?'));
+ var g=el('div','tiles');
+ SERVICIOS.forEach(function(x){var b=boton(D.f.servicio===x.n?'on':'',null,function(){D.f.servicio=x.n;guardar();pedir();setTimeout(function(){var f=$('form');if(f)f.scrollIntoView({behavior:'smooth',block:'start'})},30)});
+  b.appendChild(icono(x.ic,x.frio));var t=el('span',null,x.n);t.appendChild(el('small',null,x.d));b.appendChild(t);g.appendChild(b)});
+ s.appendChild(g);
+ if(!D.f.servicio){s.appendChild(el('p','ref','Elige una opción y te pedimos solo lo necesario. Llega al WhatsApp de Buena Llama con todos los datos listos.'));return}
+ var c=el('div','caja');c.id='form';
+ c.appendChild(el('b',null,D.f.servicio));
+ campos().forEach(function(x){
+  var l=el('label',null,x[1]),i=el(x[2]);
+  if(x[2]==='select'){var o0=el('option',null,'Selecciona');o0.value='';i.appendChild(o0);x[3].forEach(function(v){var o=el('option',null,v);o.value=v;i.appendChild(o)})}
+  if(x[2]==='textarea')i.rows=3;
+  i.value=D.f[x[0]]||'';
+  i.oninput=i.onchange=function(){D.f[x[0]]=i.value;guardar()};
+  l.appendChild(i);c.appendChild(l)});
+ if(D.f.servicio==='Servicio técnico'||D.f.servicio==='Mantención')c.appendChild(el('p','aviso','Si tienes una foto del equipo o de la placa con el modelo, mándala en el mismo chat de WhatsApp.')).style.marginTop='10px';
+ c.appendChild(boton('btn wsp','Enviar por WhatsApp',enviar));
+ s.appendChild(c);
+}
+function texto(){
+ var f=D.f,t='Hola Buena Llama, quiero pedir una visita.\n';
+ t+='Servicio: '+f.servicio+'\n';
+ campos().forEach(function(x){if(x[0]==='nota'||x[0]==='nombre'||!f[x[0]])return;
+  var k={tipo:'Propiedad',m2:'Superficie',uso:'Uso',equipo:'Equipo',marca:'Marca',falla:'Falla',cantidad:'Cantidad de equipos',comuna:'Comuna',cuando:'Para cuándo',horario:'Horario'}[x[0]];
+  t+=k+': '+f[x[0]]+'\n'});
+ if(f.nota)t+='Detalle: '+f.nota+'\n';
+ if(f.nombre)t+='Nombre: '+f.nombre+'\n';
+ return t.trim();
+}
+function enviar(){
+ var t=texto(),s=$('pedir');
+ D.solicitudes.unshift({fecha:'Solicitud del '+new Date().toLocaleDateString('es-CL',{day:'numeric',month:'long'}),f:JSON.parse(JSON.stringify(D.f))});
+ D.solicitudes=D.solicitudes.slice(0,5);guardar();
+ s.textContent='';var c=el('div','caja');
+ c.appendChild(el('p',null,'En tu app, este mensaje llega al WhatsApp de Buena Llama, que te confirma el día y el valor de la visita:'));
+ c.appendChild(el('pre',null,t));
+ c.appendChild(boton('btn','Hacer otra solicitud',function(){D.f.servicio='';D.f.nota='';guardar();pedir()}));
+ s.appendChild(c);scrollTo(0,0);
+}
+function irA(serv,extra){D.f.servicio=serv;for(var k in extra)D.f[k]=extra[k];guardar();ver('pedir');setTimeout(function(){var f=$('form');if(f)f.scrollIntoView({block:'start'})},30)}
+function pedirMantencion(e){irA('Mantención',{equipo:e.tipo,marca:e.marca==='Amesti'?'Amesti':(e.marca?'Otra marca':'No sé'),cantidad:'1',nota:'Mantención de '+nombreEquipo(e)+(e.ultima?', la última fue en '+textoMes(new Date(ym(e.ultima).a,ym(e.ultima).m,1)):'')+'.'})}
+
+/* ---------- calcula tu calor ---------- */
+var FACT={buena:.08,normal:.10,poca:.13};
+function nf(n,d){return n.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function rango(m){return m<=40?M2[0]:m<=70?M2[1]:m<=100?M2[2]:m<=150?M2[3]:M2[4]}
+function calc(){
+ var c=D.calc,kw=c.m2*FACT[c.aisl],btu=Math.round(c.m2*600),sacos=Math.round(kw*c.horas*30*.6/4.3/15),ambos=c.busca==='ambos';
+ $('m2').value=c.m2;$('horas').value=c.horas;$('m2-txt').textContent=c.m2+' m²';$('horas-txt').textContent=c.horas+' h';
+ $('kw').textContent=nf(kw,1);
+ $('llama').style.transform='scale('+(.65+.35*Math.min(1,kw/20)).toFixed(2)+')';
+ $('sug-t').textContent=ambos?'Aire acondicionado, o ambos':'Estufa a pellet';
+ $('sug-p').textContent=ambos?'El aire te da calor en invierno y frío en verano. Si prefieres llama, súmalo a una estufa a pellet.':'Calefacción dedicada para tu espacio, con pellet en sacos de 15 kg.';
+ $('sug-img').src=ambos?'buenallama_app_equipo_aire.jpg':'buenallama_app_equipo_pellet.jpg';
+ $('sug-img').alt=ambos?'Aire acondicionado split en un living':'Estufa a pellet Amesti negra';
+ var st=$('stats');st.textContent='';
+ function stat(b,s){var d=el('div','stat');d.appendChild(el('b',null,b));d.appendChild(el('span',null,s));st.appendChild(d)}
+ if(ambos)stat(nf(btu,0)+' BTU','aproximados para aire acondicionado');
+ stat('≈ '+sacos+' sacos','de pellet de 15 kg al mes '+(ambos?'si sumas estufa a pellet':'con '+c.horas+' h de uso al día'));
+ seg('aisl',[['buena','Buena'],['normal','Normal'],['poca','Poca']]);
+ seg('busca',[['calor','Solo calefacción'],['ambos','Calor y frío']]);
+ return {kw:kw,btu:btu,sacos:sacos,ambos:ambos};
+}
+function seg(k,ops){var d=$(k);d.textContent='';ops.forEach(function(o){var b=boton(D.calc[k]===o[0]?'on':'',o[1],function(){D.calc[k]=o[0];guardar();calc()});b.setAttribute('aria-pressed',D.calc[k]===o[0]);d.appendChild(b)})}
+$('m2').oninput=function(){D.calc.m2=+this.value;guardar();calc()};
+$('horas').oninput=function(){D.calc.horas=+this.value;guardar();calc()};
+$('pedir-calc').onclick=function(){var r=calc(),c=D.calc,al={buena:'buena',normal:'normal',poca:'poca'}[c.aisl];
+ irA(r.ambos?'Aire acondicionado':'Estufa a pellet',{m2:rango(c.m2),uso:r.ambos?'Frío y calor':D.f.uso,
+  nota:'Cálculo de la app: '+c.m2+' m², aislación '+al+', '+(r.ambos?'calor y frío':'solo calefacción')+', '+c.horas+' h de uso al día. Potencia referencial '+nf(r.kw,1)+' kW'+(r.ambos?', '+nf(r.btu,0)+' BTU aprox.':'')+', ≈ '+r.sacos+' sacos de pellet de 15 kg al mes.'})};
+
+/* ---------- mis equipos ---------- */
+var editando=null;
+function equipos(){
+ var s=$('equipos');s.textContent='';
+ s.appendChild(el('h2',null,'Mis equipos'));
+ s.appendChild(el('p','aviso','Anota tus estufas y aires, y la app te avisa cuándo les toca mantención.'));
+ if(!D.equipos.length)s.appendChild(el('div','vacio','Aún no tienes equipos anotados.'));
+ D.equipos.forEach(function(e){
+  var c=el('div','caja'),r=el('div','equipo'),t=el('div');
+  r.appendChild(icEquipo(e.tipo));
+  var h=el('h3',null,e.tipo+(e.marca?' '+e.marca:''));if(e.ejemplo)h.appendChild(el('span','ej','Ejemplo'));t.appendChild(h);
+  var det=[];if(e.donde)det.push(e.donde);if(e.instalada){var a=ym(e.instalada);det.push('instalada en '+textoMes(new Date(a.a,a.m,1)))}
+  if(det.length)t.appendChild(el('p',null,det.join(' · ')));
+  if(e.ultima){var u=ym(e.ultima);t.appendChild(el('p',null,'Última mantención: '+textoMes(new Date(u.a,u.m,1))))}
+  var st=estado(e);if(st)t.appendChild(el('span','estado '+st.c,st.t));
+  r.appendChild(t);c.appendChild(r);
+  var a=el('div','acciones');
+  a.appendChild(boton('btn','Pedir mantención',function(){pedirMantencion(e)}));
+  a.appendChild(boton('btn claro','Reportar una falla',function(){irA('Servicio técnico',{equipo:e.tipo,marca:e.marca==='Amesti'?'Amesti':(e.marca?'Otra marca':'No sé'),nota:nombreEquipo(e)+': '})}));
+  c.appendChild(a);
+  var p=proxima(e);
+  if(p&&p>new Date())c.appendChild(boton('mini','Agregar el aviso a mi calendario',function(){calendario(e,p)}));
+  c.appendChild(boton('mini','Ya le hicieron la mantención',function(){var h=new Date();e.ultima=h.getFullYear()+'-'+('0'+(h.getMonth()+1)).slice(-2);guardar();contador();equipos()}));
+  c.appendChild(boton('mini','Editar',function(){editando=e.id;equipos();var f=$('form-eq');if(f)f.scrollIntoView({block:'start'})}));
+  c.appendChild(boton('mini','Quitar',function(){D.equipos=D.equipos.filter(function(x){return x!==e});guardar();contador();equipos()}));
+  s.appendChild(c)});
+ s.appendChild(formEquipo());
+ if(D.solicitudes.length){
+  s.appendChild(el('h2',null,'Tus solicitudes'));
+  D.solicitudes.forEach(function(h){var c=el('div','caja');c.appendChild(el('b',null,h.fecha));
+   ['servicio','equipo','falla','comuna'].forEach(function(k){if(h.f[k]){var l=el('div','linea');l.appendChild(el('span',null,{servicio:'Servicio',equipo:'Equipo',falla:'Falla',comuna:'Comuna'}[k]));l.appendChild(el('b',null,h.f[k]));c.appendChild(l)}});
+   c.appendChild(boton('btn azul','Repetir esta solicitud',function(){D.f=JSON.parse(JSON.stringify(h.f));guardar();ver('pedir');setTimeout(function(){var f=$('form');if(f)f.scrollIntoView({block:'start'})},30)}));
+   s.appendChild(c)});
+ }
+}
+function formEquipo(){
+ var e=D.equipos.filter(function(x){return x.id===editando})[0],v=e||{tipo:'',marca:'',donde:'',instalada:'',ultima:'',cada:12};
+ var c=el('div','caja');c.id='form-eq';
+ c.appendChild(el('b',null,e?'Editar equipo':'Agregar un equipo'));
+ var cs={};
+ function campo(k,lab,tipo,ops){var l=el('label',null,lab),i=el(tipo==='select'?'select':'input');
+  if(tipo==='select'){var o0=el('option',null,'Selecciona');o0.value='';i.appendChild(o0);ops.forEach(function(o){var op=el('option',null,o[1]);op.value=o[0];i.appendChild(op)})}else i.type=tipo;
+  i.value=v[k]==null?'':v[k];cs[k]=i;l.appendChild(i);c.appendChild(l)}
+ campo('tipo','Equipo','select',EQUIPOS.map(function(x){return[x,x]}));
+ campo('marca','Marca o modelo','text');cs.marca.placeholder='Ej.: Amesti';
+ campo('donde','Dónde está','text');cs.donde.placeholder='Ej.: Living, dormitorio, local';
+ campo('instalada','Mes de instalación','month');
+ campo('ultima','Última mantención','month');
+ campo('cada','Recordarme la mantención','select',[['6','Cada 6 meses'],['12','Una vez al año']]);
+ c.appendChild(el('p','aviso','Tú eliges cada cuánto. El técnico te dice lo ideal para tu equipo.')).style.marginTop='8px';
+ c.appendChild(boton('btn azul',e?'Guardar cambios':'Agregar equipo',function(){
+  if(!cs.tipo.value){cs.tipo.focus();return}
+  var n={id:e?e.id:'e'+Date.now(),tipo:cs.tipo.value,marca:cs.marca.value.trim(),donde:cs.donde.value.trim(),instalada:cs.instalada.value,ultima:cs.ultima.value,cada:+cs.cada.value||12};
+  if(e)D.equipos[D.equipos.indexOf(e)]=n;else D.equipos.push(n);
+  editando=null;guardar();contador();equipos()}));
+ if(e)c.appendChild(boton('mini','Cancelar',function(){editando=null;equipos()}));
+ return c;
+}
+function calendario(e,p){
+ function f(d){return d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)}
+ var fin=new Date(p.getFullYear(),p.getMonth(),p.getDate()+1);
+ var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Buena Llama//App//ES','BEGIN:VEVENT','UID:'+e.id+'-'+f(p)+'@buenallama','DTSTAMP:'+f(new Date())+'T000000Z','DTSTART;VALUE=DATE:'+f(p),'DTEND;VALUE=DATE:'+f(fin),
+  'SUMMARY:Mantención '+nombreEquipo(e)+' (Buena Llama)','DESCRIPTION:Pide la mantención desde la app de Buena Llama.','BEGIN:VALARM','TRIGGER:-P3D','ACTION:DISPLAY','DESCRIPTION:Mantención de tu equipo','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='mantencion-buena-llama.ics';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);
+}
+
+/* ---------- navegación y compartir ---------- */
+function ver(v){
+ if(v==='pedir')pedir();if(v==='equipos')equipos();if(v==='calcula')calc();
+ [].forEach.call(document.querySelectorAll('section'),function(s){s.classList.toggle('on',s.id===v)});
+ [].forEach.call(document.querySelectorAll('nav button'),function(b){b.classList.toggle('on',b.getAttribute('data-v')===v)});
+ scrollTo(0,0);
+}
+[].forEach.call(document.querySelectorAll('nav button'),function(b){b.onclick=function(){ver(b.getAttribute('data-v'))}});
+COMUNAS.slice(0,-1).forEach(function(c){$('comunas').appendChild(el('span',null,c))});
+var APP_URL='https://muestras.multidigital.cl/buenallama_app.html';
+$('compartir-btn').onclick=function(){ver('compartir')};
+$('copiar').onclick=function(){var m=$('msg');try{navigator.clipboard.writeText(APP_URL).then(function(){m.textContent='Enlace copiado.'},function(){m.textContent=APP_URL})}catch(e){m.textContent=APP_URL}};
+$('enviar-enlace').onclick=function(){
+ if(navigator.share){navigator.share({title:'Buena Llama',text:'Pide tu visita a Buena Llama desde esta app:',url:APP_URL}).catch(function(){});return}
+ open('https://wa.me/?text='+encodeURIComponent('Pide tu visita a Buena Llama desde esta app: '+APP_URL),'_blank');
+};
+$('imprimir').onclick=function(){print()};
+var aviso=null;
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();aviso=e});
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('instalar').hidden=true;
+$('instalar').onclick=function(){
+ if(aviso){aviso.prompt();aviso=null;return}
+ var c=$('como');c.hidden=false;
+ c.textContent=/iphone|ipad/i.test(navigator.userAgent)?'En iPhone: abre este enlace en Safari, toca Compartir y luego "Agregar a inicio".':'Abre el menú del navegador (⋮) y toca "Instalar aplicación" o "Agregar a la pantalla principal".';
+};
+addEventListener('appinstalled',function(){$('instalar').hidden=true});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('buenallama_app_sw.js',{scope:'./buenallama_app'});
+pedir();contador();
+})();
+</script>
+</body>
+</html>
