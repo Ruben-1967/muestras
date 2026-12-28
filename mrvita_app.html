@@ -66,6 +66,7 @@ ol.pasos b{display:block;font-weight:500}
 ol.pasos p{font-size:14.5px;color:var(--suave)}
 .acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .acc .btn{flex:1 1 160px}
+.res{flex:1 1 200px;display:flex;align-items:center;gap:4px}.res .btn{flex:1}
 .wifi{display:flex;align-items:center;gap:12px}
 .wifi svg{flex:none}
 .lugar{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--linea)}
@@ -185,7 +186,7 @@ nav button.on{background:var(--crema);color:var(--oliva2)}
     </div>
     <div class="caja">
       <h3>¿Cómo estuvo tu estadía?</h3>
-      <p>Tu reseña nos ayuda mucho. Gracias por elegirnos.</p>
+      <p>Tu reseña nos ayuda mucho. Puedes dejarla en Google o, si reservaste por Airbnb, cuando Airbnb te la pida después de tu salida. Gracias por elegirnos.</p>
       <div class="acc" id="sa-resena"></div>
     </div>
   </section>
@@ -226,7 +227,9 @@ nav button.on{background:var(--crema);color:var(--oliva2)}
    - Un dato en null se muestra como «Por completar».
    ====================================================================== */
 const E=v=>({v,ej:true});
-const CONTACTO={whatsapp:'56975663398',nombre:'MR Vita'};
+const CONTACTO={whatsapp:'56975663398',nombre:'MR Vita',
+ /* enlace para dejar reseña en el Perfil de Negocio de Google de MR Vita (el mismo para todos los departamentos) */
+ resenaGoogle:E('https://www.google.com/maps/search/?api=1&query=MR+Vita+Mundo+Inmobiliario')};
 const REGLAS_EJ=[
  {t:'Horario de silencio',v:E('De 22:00 a 08:00')},
  {t:'Fumar',v:E('No se fuma dentro del departamento ni en el balcón')},
@@ -263,7 +266,7 @@ const PROPIEDADES=[
   llaves:E('En la caja de seguridad, bien cerrada'),
   salida:SALIDA_EJ,
   salidaSugerida:true,
-  resena:E('https://www.airbnb.cl/'),
+  airbnb:E('https://www.airbnb.cl/'),             /* enlace del anuncio de este departamento en Airbnb */
   barrio:[
    {e:'🛍️',t:'Cenco Costanera (ex Costanera Center)',d:'Mall con supermercado Jumbo, tiendas y restoranes, y el mirador Sky Costanera a 300 metros de altura.',q:'Cenco Costanera Providencia'},
    {e:'🚇',t:'Metro Los Leones (líneas 1 y 6)',d:'También tienes cerca la estación Tobalaba (líneas 1 y 4).',q:'Metro Los Leones Santiago'},
@@ -301,7 +304,7 @@ const PROPIEDADES=[
   llaves:E('No hay llaves: solo cierra la puerta al salir'),
   salida:SALIDA_EJ,
   salidaSugerida:true,
-  resena:E('https://www.airbnb.cl/'),
+  airbnb:E('https://www.airbnb.cl/'),             /* enlace del anuncio de este departamento en Airbnb */
   barrio:[
    {e:'🚇',t:'Metro El Golf (línea 1)',d:'Para moverte por Providencia, Las Condes y el centro.',q:'Metro El Golf Santiago'},
    {e:'🍽️',t:'MUT, Mercado Urbano Tobalaba',d:'Comida para todos los gustos, terrazas, tiendas de diseño y jardines. Se conecta con el metro Tobalaba.',q:'MUT Mercado Urbano Tobalaba'},
@@ -338,7 +341,7 @@ const PROPIEDADES=[
   llaves:E('Déjalas sobre la mesa del comedor y cierra la puerta'),
   salida:SALIDA_EJ,
   salidaSugerida:true,
-  resena:E('https://www.airbnb.cl/'),
+  airbnb:E('https://www.airbnb.cl/'),             /* enlace del anuncio de este departamento en Airbnb */
   barrio:[
    {e:'🎭',t:'Barrio Lastarria y Bellas Artes',d:'Cafés, restoranes con terraza, tiendas de diseño y el Palacio de Bellas Artes.',q:'Barrio Lastarria Santiago'},
    {e:'🌳',t:'Parque Forestal',d:'A pasos, con senderos y árboles antiguos para caminar.',q:'Parque Forestal Santiago'},
@@ -385,7 +388,9 @@ function pintar(){
     c.onchange=()=>{marc[i]=c.checked;try{localStorage.setItem(ck,JSON.stringify(marc))}catch(e){}};const s=document.createElement('span');s.textContent=t;l.append(c,s);$('sa-lista').append(l)});
   $('sa-sug').textContent=P.salidaSugerida?'Lista sugerida: MR Vita la ajusta a su departamento.':'';
   const r=$('sa-resena');r.textContent='';
-  if(P.resena){const a=document.createElement('a');a.className='btn';a.href=txt(P.resena);a.target='_blank';a.rel='noopener';a.textContent='Dejar mi reseña';r.append(a);if(P.resena.ej)r.append(ejTag())}else r.append(pend());
+  [['Reseña en Google',CONTACTO.resenaGoogle],['Reseña en Airbnb',P.airbnb]].forEach(([n,u])=>{const w=document.createElement('span');w.className='res';
+    if(u){const a=document.createElement('a');a.className='btn';a.href=txt(u);a.target='_blank';a.rel='noopener';a.textContent=n;w.append(a);if(u.ej)w.append(ejTag())}else{const b=document.createElement('b');b.textContent=n+': ';w.append(b,pend())}
+    r.append(w)});
   $('flotante').href=wa('Hola MR Vita, me alojo en el departamento {depto}.');
   $('enlace').textContent=enlace().replace('https://','');$('enlace').href=enlace();
   $('papel-depto').textContent=P.nombre+' · '+P.comuna;
