@@ -35,25 +35,9 @@ select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/s
 h2{font-size:16px;margin:16px 0 8px;color:var(--azul)}
 .caja{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:14px;margin-bottom:12px}
 .caja .btn{width:100%;margin-top:12px}
-.grande{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:18px;padding:18px;background:linear-gradient(120deg,var(--verde2),var(--verde));color:#fff;box-shadow:0 6px 18px rgba(29,102,27,.25)}
-.grande b{display:block;font-size:20px}
-.grande span{font-size:13.5px;opacity:.95}
-.grande svg{width:46px;height:46px;flex:none}
-.sintomas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.sintomas button{border:1px solid var(--linea);background:#fff;border-radius:14px;padding:12px 10px;text-align:left;font-weight:700;font-size:14px;color:var(--tinta);display:flex;flex-direction:column;gap:6px;min-height:92px}
-.sintomas button svg{width:28px;height:28px;fill:none;stroke:var(--verde2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.sintomas button.on{border-color:var(--verde);background:#EAF6E9}
-.nivel{display:inline-block;border-radius:20px;padding:3px 10px;font-size:12.5px;font-weight:700;margin:6px 0 4px}
-.nivel.ahora{background:#FDE8E7;color:var(--alerta)}
-.nivel.hoy{background:#FFF3D6;color:#8A5A00}
-.nivel.pronto{background:#E6F0FA;color:var(--azul)}
 .lista{padding-left:18px;margin:6px 0}
 .lista li{margin:4px 0;font-size:14.5px}
 .sub{font-size:13px;font-weight:700;color:var(--gris);text-transform:uppercase;letter-spacing:.04em;margin-top:12px}
-.esp{display:flex;align-items:center;gap:8px;background:var(--suave);border-radius:10px;padding:8px 10px;margin-top:10px;font-size:14px}
-.esp b{color:var(--verde2)}
-.rojo{border-color:#F4C7C4;background:#FFF7F6}
-.rojo b{color:var(--alerta)}
 label{display:block;font-size:13px;color:var(--gris);margin-top:10px}
 label input,label textarea,label select{margin-top:4px}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
@@ -92,31 +76,9 @@ nav button.on{background:var(--suave);color:var(--azul)}
 </header>
 <main>
   <p class="aviso" id="como" hidden></p>
-  <p class="aviso">App de ejemplo: las indicaciones son generales y la solicitud no se envía a nadie.</p>
+  <p class="aviso">App de ejemplo: la solicitud no se envía a nadie.</p>
 
-  <section id="urgencia" class="on">
-    <button class="grande" type="button" id="tengo">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.2 4.5 2 7.5.6 2.4 1 6 2.6 6 1.7 0 1.6-4.6 3-6.5.4-.5.8-.5 1.4-.5h0c.6 0 1 0 1.4.5 1.4 1.9 1.3 6.5 3 6.5 1.6 0 2-3.6 2.6-6 .8-3 2-4.5 2-7.5C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></svg>
-      <span><b>Tengo una urgencia</b>Elige qué te pasa y te decimos qué hacer mientras llegas</span>
-    </button>
-    <div id="eleccion" hidden>
-      <h2>¿Qué te pasa?</h2>
-      <div class="sintomas" id="sintomas"></div>
-    </div>
-    <div id="consejo"></div>
-    <div class="caja rojo">
-      <b>Ve a un servicio de urgencia hospitalario si:</b>
-      <ul class="lista">
-        <li>Te cuesta respirar o tragar.</li>
-        <li>La hinchazón sube hacia el ojo o baja hacia el cuello.</li>
-        <li>Tienes fiebre alta o te sientes muy decaído.</li>
-        <li>Hubo un golpe en la cabeza con mareo, vómitos o pérdida de conocimiento.</li>
-      </ul>
-    </div>
-    <p class="ref">Orientación referencial, no reemplaza la evaluación de un dentista.</p>
-  </section>
-
-  <section id="atencion"></section>
+  <section id="atencion" class="on"></section>
 
   <section id="cuidados">
     <h2>Cuidados después del tratamiento</h2>
@@ -162,57 +124,13 @@ nav button.on{background:var(--suave);color:var(--azul)}
 </main>
 </div>
 <nav>
-  <button type="button" data-v="urgencia" class="on">Urgencia</button>
-  <button type="button" data-v="atencion">Pedir atención</button>
+  <button type="button" data-v="atencion" class="on">Pedir atención</button>
   <button type="button" data-v="cuidados">Cuidados</button>
   <button type="button" data-v="clinica">Clínica</button>
 </nav>
 <script>
 (function(){
-var IC={
- dolor:'<path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.2 4.5 2 7.5.6 2.4 1 6 2.6 6 1.7 0 1.6-4.6 3-6.5.8-1 2-1 2.8 0 1.4 1.9 1.3 6.5 3 6.5 1.6 0 2-3.6 2.6-6 .8-3 2-4.5 2-7.5C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/><path d="M12 8v3M10.5 9.5h3"/>',
- roto:'<path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.2 4.5 2 7.5.6 2.4 1 6 2.6 6 1.7 0 1.6-4.6 3-6.5.8-1 2-1 2.8 0 1.4 1.9 1.3 6.5 3 6.5 1.6 0 2-3.6 2.6-6 .8-3 2-4.5 2-7.5C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/><path d="M13 3.6l-2 3 2.5 1.5-2 3"/>',
- hinchazon:'<circle cx="12" cy="11" r="8"/><path d="M8.5 9.5h.01M15.5 9.5h.01M9 14.5c1.6 1.2 4.4 1.2 6 0"/><path d="M19.5 13.5c1.5.5 2 2 1.5 3.5"/>',
- golpe:'<path d="M4 4l4 4M20 4l-4 4M12 2v4"/><path d="M8 12c-2 0-3 1.5-3 3 0 2.5 1 3 1.5 5 .3 1 .6 2 1.5 2s1-2 1.8-3c.5-.6 1.9-.6 2.4 0 .8 1 .9 3 1.8 3s1.2-1 1.5-2c.5-2 1.5-2.5 1.5-5 0-1.5-1-3-3-3-1.2 0-1.8.6-3 .6S9.2 12 8 12z"/>',
- sangrado:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
- nino:'<circle cx="12" cy="8" r="4"/><path d="M5 21c.5-4 3.5-6 7-6s6.5 2 7 6"/><path d="M10.5 8.5h.01M13.5 8.5h.01"/>',
- ortodoncia:'<rect x="3" y="9" width="18" height="6" rx="3"/><path d="M7 9v6M12 9v6M17 9v6M3 12h18"/>',
- otra:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/>'
-};
-var SINTOMAS=[
- {k:'dolor',n:'Dolor de muela',nivel:['hoy','Pide atención hoy. Si el dolor no te deja dormir, ven ahora.'],
-  hacer:['Enjuágate con agua tibia con un poco de sal.','Pasa hilo dental con suavidad, por si hay comida atrapada.','Si hay hinchazón, aplica frío por fuera de la mejilla, por ratos.'],
-  evitar:['Comidas o bebidas muy frías, calientes o dulces.','Poner remedios o pastillas directo sobre la encía.'],
-  esp:'Urgencia dental y endodoncia'},
- {k:'roto',n:'Diente roto o astillado',nivel:['hoy','Pide atención hoy, aunque no duela.'],
-  hacer:['Guarda el trozo que se soltó en un envase con leche o suero fisiológico.','Enjuágate con agua tibia.','Si un borde corta la lengua o la mejilla, cúbrelo con cera de ortodoncia o chicle sin azúcar.'],
-  evitar:['Masticar por ese lado.','Morder cosas duras.'],
-  esp:'Urgencia dental y rehabilitación oral'},
- {k:'hinchazon',n:'Cara o encía hinchada',nivel:['ahora','Puede ser una infección: necesitas atención hoy mismo.'],
-  hacer:['Aplica frío por fuera de la cara, por ratos.','Enjuágate con agua tibia con sal.','Descansa con la cabeza más alta que el cuerpo.'],
-  evitar:['Poner calor en la cara.','Pinchar o reventar la zona hinchada.'],
-  esp:'Urgencia dental, cirugía y periodoncia'},
- {k:'golpe',n:'Golpe o diente caído',nivel:['ahora','Ven ahora: mientras antes te atiendan, mejor.'],
-  hacer:['Si se cayó un diente definitivo, tómalo por la parte blanca, nunca por la raíz.','Si está sucio, enjuágalo un momento con leche o suero, sin frotarlo.','Guárdalo en un envase con leche o suero y tráelo contigo.','Si sangra, muerde una gasa limpia.'],
-  evitar:['Dejar el diente secarse o envolverlo en papel.','Volver a poner un diente de leche que se cayó.'],
-  esp:'Urgencia dental y cirugía'},
- {k:'sangrado',n:'Sangrado que no para',nivel:['ahora','Si sigue sangrando mucho después de presionar, ven ahora.'],
-  hacer:['Muerde una gasa limpia doblada, con presión firme, por 30 minutos sin mirar.','Mantén la cabeza alta.'],
-  evitar:['Escupir o enjuagarte fuerte.','Tomar con bombilla o fumar.'],
-  esp:'Urgencia dental, cirugía y periodoncia'},
- {k:'nino',n:'Niño o niña con molestia',nivel:['hoy','Pide atención hoy; si hubo golpe o hinchazón, ven ahora.'],
-  hacer:['Mantén la calma y revisa su boca con buena luz.','Si hubo golpe o hinchazón, frío por fuera de la cara.','Ofrécele comidas blandas y tibias.'],
-  evitar:['Darle remedios sin indicación del dentista o del pediatra.','Volver a poner un diente de leche que se cayó.'],
-  esp:'Odontopediatría'},
- {k:'ortodoncia',n:'Frenillo, prótesis o tapadura',nivel:['pronto','Pide hora en los próximos días; si hay dolor, hoy.'],
-  hacer:['Si un alambre pincha, cúbrelo con cera de ortodoncia o un algodón.','Si se rompió la prótesis, guarda todas las piezas.','Si se cayó una tapadura, mantén la zona limpia.'],
-  evitar:['Pegar la prótesis con pegamento de la casa.','Masticar por ese lado.'],
-  esp:'Ortodoncia y rehabilitación oral'},
- {k:'otra',n:'Otra molestia',nivel:['pronto','Cuéntanos qué te pasa y te orientamos.'],
-  hacer:['Anota desde cuándo te molesta y si hay dolor, hinchazón o sangrado.'],
-  evitar:['Esperar a que el dolor aumente.'],
-  esp:'Evaluación general'}
-];
+var SINTOMAS=['Dolor de muela','Diente roto o astillado','Cara o encía hinchada','Golpe o diente caído','Sangrado que no para','Niño o niña con molestia','Frenillo, prótesis o tapadura','Otra molestia'];
 var CUIDADOS=[
  {n:'Extracción',hacer:['Muerde la gasa entre 30 y 45 minutos.','El primer día aplica frío por fuera de la cara, por ratos.','Come blando y tibio o frío, y mastica por el otro lado.','Cepíllate con cuidado, sin tocar la herida.','Desde el día siguiente, enjuágate suave con agua tibia y sal si tu dentista te lo indicó.'],
   evitar:['Escupir, enjuagarte fuerte o tomar con bombilla las primeras 24 horas.','Fumar o tomar alcohol mientras cicatriza.','Hacer ejercicio fuerte el primer día.'],
@@ -235,38 +153,15 @@ var CUIDADOS=[
 ];
 var ESPECIALIDADES=['Urgencias 24 horas','Atención a domicilio','Extracciones','Implantes','Endodoncia','Periodoncia','Ortodoncia','Rehabilitación oral','Odontopediatría','Cirugías','Rejuvenecimiento facial'];
 var COMUNAS=['Providencia','Ñuñoa','Las Condes','La Reina','Vitacura','Santiago Centro','Otra comuna'];
-var MOTIVOS=SINTOMAS.map(function(s){return s.n}).concat(['Control o limpieza','Evaluación de implantes','Ortodoncia','Rejuvenecimiento facial']);
+var MOTIVOS=SINTOMAS.concat(['Control o limpieza','Evaluación de implantes','Ortodoncia','Rejuvenecimiento facial']);
 var LLAVE='app-portosalud-v2';
 function $(id){return document.getElementById(id)}
 function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
 function boton(c,x,f){var b=el('button',c,x);b.type='button';b.onclick=f;return b}
-function icono(k){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.innerHTML=IC[k];return s}
 function lista(items){var u=el('ul','lista');items.forEach(function(t){u.appendChild(el('li',null,t))});return u}
 var D;try{D=JSON.parse(localStorage.getItem(LLAVE))}catch(e){}
 if(!D)D={datos:{donde:'En la consulta',para:'Yo',cuando:'Lo antes posible'},historial:[{fecha:'Atención de ejemplo',datos:{motivo:'Control o limpieza',donde:'En la consulta',para:'Yo',cuando:'Otro día'}}]};
 function guardar(){try{localStorage.setItem(LLAVE,JSON.stringify(D))}catch(e){}}
-
-/* 1. Urgencia */
-var elegido=null;
-$('tengo').onclick=function(){$('eleccion').hidden=false;$('eleccion').scrollIntoView({behavior:'smooth'})};
-function sintomas(){
-  var c=$('sintomas');c.textContent='';
-  SINTOMAS.forEach(function(s){
-    var b=boton(elegido===s.k?'on':'',null,function(){elegido=s.k;sintomas();consejo(s)});
-    b.appendChild(icono(s.k));b.appendChild(el('span',null,s.n));c.appendChild(b)});
-}
-function consejo(s){
-  var c=$('consejo');c.textContent='';
-  var k=el('div','caja');
-  k.appendChild(el('h2',null,s.n));
-  k.lastChild.style.marginTop='0';
-  k.appendChild(el('span','nivel '+s.nivel[0],s.nivel[1]));
-  k.appendChild(el('p','sub','Mientras llegas'));k.appendChild(lista(s.hacer));
-  k.appendChild(el('p','sub','Evita'));k.appendChild(lista(s.evitar));
-  var e=el('div','esp');e.appendChild(document.createTextNode('Te atiende: '));e.appendChild(el('b',null,s.esp));k.appendChild(e);
-  k.appendChild(boton('btn verde','Pedir atención por esto',function(){D.datos.motivo=s.n;if(s.nivel[0]==='ahora')D.datos.cuando='Lo antes posible';guardar();ver('atencion')}));
-  c.appendChild(k);k.scrollIntoView({behavior:'smooth',block:'start'});
-}
 
 /* 2. Consulta o domicilio */
 var CAMPOS=[
@@ -320,7 +215,7 @@ function enviar(){
   s.textContent='';var c=el('div','caja');
   c.appendChild(el('p',null,'En tu app, este mensaje llega al WhatsApp de Porto Salud, que te confirma la hora:'));
   c.appendChild(el('pre',null,t));
-  c.appendChild(boton('btn','Volver al inicio',function(){ver('urgencia')}));
+  c.appendChild(boton('btn','Pedir otra atención',function(){ver('atencion')}));
   s.appendChild(c);scrollTo(0,0);
 }
 
@@ -379,7 +274,7 @@ $('instalar').onclick=function(){
 };
 addEventListener('appinstalled',function(){$('instalar').hidden=true});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('porto_salud_app_sw.js',{scope:'./porto_salud_app'});
-sintomas();
+atencion();
 })();
 </script>
 </body>
