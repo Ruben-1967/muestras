@@ -1,4 +1,4 @@
-const C='dulce-taller-v1';
+const C='dulce-taller-v2';
 const F=['dulce_taller_app.html','dulce_taller_app.webmanifest','dulce_taller_icon_192.png','dulce_taller_icon_512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
