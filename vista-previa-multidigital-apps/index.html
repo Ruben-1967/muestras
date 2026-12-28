@@ -247,7 +247,7 @@ body{transition:--acc 1.2s ease}
    <div class="md-precio-mini"><span><b>$2.900 + IVA</b> al mes con tu sitio en Multidigital</span><span><b>$4.900 + IVA</b> al mes sin sitio con nosotros</span></div>
    <div class="ctas"><a href="apps/" class="btn btn-dark">Ver las apps →</a></div>
   </div>
-  <div class="md-home" role="img" aria-label="Pantalla de inicio de un celular con apps de negocios instaladas"><span class="md-hora">9:41</span><div class="md-icons"><a href="https://muestras.multidigital.cl/huevos_catavas_app.html" target="_blank" rel="noopener"><img src="https://muestras.multidigital.cl/huevos_catavas_icon_192.png" alt="" width="58" height="58" loading="lazy">Huevos Catavas</a><a href="https://muestras.multidigital.cl/nexo_distribucion_app.html" target="_blank" rel="noopener"><img src="https://muestras.multidigital.cl/nexo_distribucion_icon_192.png" alt="" width="58" height="58" loading="lazy">Nexo Distribución</a><a href="https://muestras.multidigital.cl/deportes_nuevo_lider_app.html" target="_blank" rel="noopener"><img src="https://muestras.multidigital.cl/deportes_nuevo_lider_icon_192.png" alt="" width="58" height="58" loading="lazy">Deportes Nuevo Líder</a><a href="https://muestras.multidigital.cl/siatenf_homecare_app.html" target="_blank" rel="noopener"><img src="https://muestras.multidigital.cl/siatenf_homecare_icon_192.png" alt="" width="58" height="58" loading="lazy">Siatenf Home Care</a><a href="https://muestras.multidigital.cl/ej_agri_aleman_app.html" target="_blank" rel="noopener"><img src="https://muestras.multidigital.cl/agri_aleman_icon_192.png" alt="" width="58" height="58" loading="lazy">Agri Alemán</a><a href="https://muestras.multidigital.cl/puna_travel_app.html" target="_blank" rel="noopener"><img src="https://muestras.multidigital.cl/puna_travel_icon_192.png" alt="" width="58" height="58" loading="lazy">Puna Travel</a></div><div class="md-tip"><b>Una pequeña muestra</b>de apps que hemos hecho para pymes chilenas.</div></div>
+  <div class="md-home" role="img" aria-label="Pantalla de inicio de un celular con apps de negocios instaladas"><span class="md-hora">9:41</span><div class="md-icons"><a href="https://muestras.multidigital.cl/buenallama_app.html" target="_blank" rel="noopener"><img src="https://muestras.multidigital.cl/buenallama_icon_192.png" alt="" width="58" height="58" loading="lazy">Buena Llama</a><a href="https://muestras.multidigital.cl/porto_salud_app.html" target="_blank" rel="noopener"><img src="https://muestras.multidigital.cl/porto_salud_icon_192.png" alt="" width="58" height="58" loading="lazy">Porto Salud</a><a href="https://muestras.multidigital.cl/huevos_catavas_app.html" target="_blank" rel="noopener"><img src="https://muestras.multidigital.cl/huevos_catavas_icon_192.png" alt="" width="58" height="58" loading="lazy">Huevos Catavas</a><a href="https://muestras.multidigital.cl/nexo_distribucion_app.html" target="_blank" rel="noopener"><img src="https://muestras.multidigital.cl/nexo_distribucion_icon_192.png" alt="" width="58" height="58" loading="lazy">Nexo Distribución</a><a href="https://muestras.multidigital.cl/deportes_nuevo_lider_app.html" target="_blank" rel="noopener"><img src="https://muestras.multidigital.cl/deportes_nuevo_lider_icon_192.png" alt="" width="58" height="58" loading="lazy">Deportes Nuevo Líder</a><a href="https://muestras.multidigital.cl/siatenf_homecare_app.html" target="_blank" rel="noopener"><img src="https://muestras.multidigital.cl/siatenf_homecare_icon_192.png" alt="" width="58" height="58" loading="lazy">Siatenf Home Care</a><a href="https://muestras.multidigital.cl/ej_agri_aleman_app.html" target="_blank" rel="noopener"><img src="https://muestras.multidigital.cl/agri_aleman_icon_192.png" alt="" width="58" height="58" loading="lazy">Agri Alemán</a><a href="https://muestras.multidigital.cl/puna_travel_app.html" target="_blank" rel="noopener"><img src="https://muestras.multidigital.cl/puna_travel_icon_192.png" alt="" width="58" height="58" loading="lazy">Puna Travel</a></div><div class="md-tip"><b>Una pequeña muestra</b>de apps que hemos hecho para pymes chilenas.</div></div>
  </div>
 </section>
 
@@ -317,6 +317,22 @@ body{transition:--acc 1.2s ease}
   <div class="plegal"><span>© 2026 Multidigital SpA. Todos los derechos reservados.</span><span>Hecho en Chile</span></div>
  </div>
 </footer>
+<script>
+(function(){
+ // Íconos del celular: se actualizan solos desde muestras/apps.json (hasta 9).
+ var M='https://muestras.multidigital.cl/',cajas=document.querySelectorAll('.md-icons');
+ if(!cajas.length)return;
+ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function ok(f){return /^[a-z0-9_]+\.(html|png|jpg)$/.test(f)}
+ fetch(M+'apps.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+  if(!d||!d.apps)return;
+  var h=d.apps.filter(function(a){return ok(a.archivo)&&ok(a.icono)}).slice(0,9).map(function(a){
+   return '<a href="'+M+esc(a.archivo)+'" target="_blank" rel="noopener"><img src="'+M+esc(a.icono)+'" alt="" width="58" height="58" loading="lazy">'+esc(a.nombre)+'</a>';
+  }).join('');
+  if(h)cajas.forEach(function(c){c.innerHTML=h});
+ }).catch(function(){});
+})();
+</script>
 <script src="assets/site.js"></script>
 <script>
 (function(){
