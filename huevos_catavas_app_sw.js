@@ -1,4 +1,4 @@
-const C='catavas-app-v1';
+const C='catavas-app-v2';
 const F=['huevos_catavas_app.html','huevos_catavas_app.webmanifest','huevos_catavas_icon_192.png','huevos_catavas_icon_512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
