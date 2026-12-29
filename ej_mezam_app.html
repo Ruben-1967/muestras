@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1B1B1B">
+<title>Mezam · Cotiza tu reparación</title>
+<link rel="manifest" href="ej_mezam_app.webmanifest">
+<link rel="apple-touch-icon" href="mezam_icon_192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&display=swap"></noscript>
+<style>
+:root{--negro:#1B1B1B;--negro2:#0F0F0F;--ama:#EBB402;--ama2:#C99A00;--suave:#F5F3EE;--tinta:#1E1E1E;--gris:#5E5E5E;--linea:#E2DDD2;--ok:#1F8A4C;--alerta:#B3261E;--wsp:#1F9D55}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--suave);color:var(--tinta);line-height:1.45;padding-bottom:84px}
+.marco{max-width:560px;margin:0 auto}
+header{background:linear-gradient(120deg,var(--negro2),var(--negro) 65%,#2B2B2B);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;border-bottom:4px solid var(--ama)}
+header img{width:46px;height:46px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+header h1{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-size:22px;letter-spacing:.02em;flex:1;line-height:1.1;text-transform:uppercase}
+header small{display:block;font-family:Barlow,system-ui,sans-serif;font-weight:500;font-size:12.5px;opacity:.9;text-transform:none;letter-spacing:0}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:12px;background:var(--ama);color:var(--negro);font-weight:700;padding:13px 18px;display:inline-block;text-align:center;text-decoration:none}
+.btn.negro{background:var(--negro);color:#fff}
+.btn.claro{background:#fff;color:var(--negro);border:1px solid var(--linea)}
+.btn.wsp{background:var(--wsp);color:#fff}
+.btn.chico{padding:9px 12px;font-size:14px}
+#instalar{padding:9px 12px;animation:titila 2s ease-in-out infinite}
+#compartir-btn{padding:9px 10px}
+@keyframes titila{0%,100%{background:#fff;color:var(--negro);box-shadow:0 0 0 0 rgba(235,180,2,.7)}50%{background:var(--ama);color:var(--negro);box-shadow:0 0 0 7px rgba(235,180,2,0)}}
+@media (prefers-reduced-motion:reduce){#instalar{animation:none;background:var(--ama)}}
+main{padding:12px}
+section{display:none}section.on{display:block}
+.aviso{font-size:13px;color:var(--gris);margin-bottom:10px}
+.aviso a{color:var(--negro);font-weight:600}
+.ref{font-size:12.5px;color:var(--gris);background:#fff;border-left:4px solid var(--ama);border-radius:8px;padding:8px 10px;margin:10px 0}
+h2{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-size:19px;letter-spacing:.02em;text-transform:uppercase;margin:16px 0 8px;color:var(--negro)}
+.caja{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:14px;margin-bottom:12px}
+.caja>.btn{width:100%;margin-top:12px}
+input,textarea,select{width:100%;border:1px solid var(--linea);border-radius:12px;padding:12px;font-size:15px;font-family:inherit;background:#fff;color:var(--tinta)}
+select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%231B1B1B' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:38px}
+label{display:block;font-size:13px;color:var(--gris);margin-top:10px}
+label input,label textarea,label select{margin-top:4px}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tiles button{border:1px solid var(--linea);background:#fff;border-radius:14px;padding:12px 10px;text-align:left;font-weight:700;color:var(--tinta);display:flex;gap:10px;align-items:center;min-height:64px;line-height:1.2}
+.tiles button small{display:block;font-weight:500;font-size:12px;color:var(--gris);margin-top:2px}
+.tiles button.on{border-color:var(--ama);background:#FFF7DB;box-shadow:inset 0 0 0 1px var(--ama)}
+.ic{width:38px;height:38px;border-radius:10px;background:var(--negro);display:grid;place-items:center;flex:none}
+.ic svg{width:24px;height:24px;fill:none;stroke:var(--ama);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.seg.dos{grid-template-columns:1fr 1fr}
+.seg button{border:1px solid var(--linea);background:#fff;border-radius:12px;padding:10px 6px;font-weight:700;color:var(--gris);font-size:14px;line-height:1.2}
+.seg button.on{border-color:var(--negro);background:var(--negro);color:var(--ama)}
+.seg button.urg.on{background:var(--alerta);border-color:var(--alerta);color:#fff}
+.fotos{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.fotos figure{position:relative;width:78px;height:78px;border-radius:10px;overflow:hidden;border:1px solid var(--linea)}
+.fotos img{width:100%;height:100%;object-fit:cover;display:block}
+.fotos button{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-weight:700;line-height:24px;padding:0}
+.subir{display:flex;align-items:center;justify-content:center;gap:8px;border:2px dashed var(--ama2);background:#FFFBEA;border-radius:12px;padding:14px;font-weight:700;color:var(--negro);margin-top:6px;cursor:pointer;text-align:center}
+.subir input{display:none}
+.pasos{display:flex;gap:6px;margin:4px 0 10px}
+.pasos span{flex:1;height:5px;border-radius:5px;background:var(--linea)}
+.pasos span.on{background:var(--ama)}
+.equipo{display:flex;gap:12px}
+.equipo .ic{width:46px;height:46px;border-radius:12px}
+.equipo .ic svg{width:28px;height:28px}
+.equipo h3{font-size:16px}
+.equipo p{font-size:13.5px;color:var(--gris)}
+.estado{display:inline-block;border-radius:20px;padding:3px 10px;font-size:12.5px;font-weight:700;margin-top:6px}
+.estado.al-dia{background:#E5F4EA;color:var(--ok)}
+.estado.pronto{background:#FFF1D0;color:#8A5A00}
+.estado.toca{background:#FBE6E4;color:var(--alerta)}
+.ej{display:inline-block;background:var(--suave);border:1px solid var(--linea);border-radius:20px;padding:1px 8px;font-size:11.5px;color:var(--gris);margin-left:6px;vertical-align:middle;font-weight:600}
+.acciones{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.acciones .btn{width:100%;margin:0;padding:11px 8px;font-size:14px}
+.mini{background:none;border:0;color:var(--gris);text-decoration:underline;font-size:13px;margin-top:10px;margin-right:14px}
+.banner{display:flex;gap:10px;align-items:center;background:#FFF7DB;border:1px solid #F0D27A;border-radius:14px;padding:12px;margin-bottom:12px}
+.banner p{flex:1;font-size:14px}
+.linea{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--linea);font-size:14px}
+.linea:last-child{border-bottom:0}
+.linea b{text-align:right}
+pre{white-space:pre-wrap;font-size:14px;line-height:1.5;font-family:inherit;background:#e5f7d8;border-radius:12px;padding:12px}
+.vacio{text-align:center;color:var(--gris);padding:18px 10px}
+.lista{padding-left:18px;margin:4px 0}
+.lista li{margin:4px 0;font-size:14.5px}
+.etiquetas{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.etiquetas span{background:var(--suave);border:1px solid var(--linea);border-radius:20px;padding:5px 10px;font-size:13px;font-weight:600}
+.hero{background:var(--negro);color:#fff;border-radius:16px;padding:16px;margin-bottom:12px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;border:16px solid rgba(235,180,2,.25)}
+.hero b{font-family:"Barlow Condensed",Barlow,sans-serif;font-size:24px;text-transform:uppercase;color:var(--ama);display:block;line-height:1.1}
+.hero p{font-size:14px;opacity:.92;margin-top:4px;max-width:85%}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:3px 10px;font-size:12.5px;font-weight:600}
+.contacto{display:grid;gap:8px}
+.contacto .btn{width:100%}
+.qr{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:12px;margin:12px auto;max-width:300px}
+.qr svg{display:block;width:100%;height:auto}
+.enlace{display:block;word-break:break-all;background:#fff;border:1px dashed var(--ama2);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--negro);text-decoration:none;text-align:center;font-weight:600}
+#compartir .btn{width:100%;margin-top:8px}
+.solo-papel{display:none}
+@media print{header,nav,.aviso,.no-papel{display:none!important}body{background:#fff;padding:0}section{display:none!important}#compartir{display:block!important;text-align:center}.solo-papel{display:block;font-size:20px;margin:8px 0}.qr{border:0;max-width:420px}}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--linea);display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+nav button{flex:1;border:0;background:none;padding:10px 2px;border-radius:12px;font-weight:700;font-size:13.5px;color:var(--gris)}
+nav button.on{background:var(--negro);color:var(--ama)}
+nav i{font-style:normal;background:var(--alerta);color:#fff;border-radius:20px;padding:0 6px;margin-left:3px;font-size:11.5px}
+/* Cabecera angosta: en celulares y en la vista de multidigital.cl/apps, los botones pasan a una segunda fila */
+@media (max-width:440px){header{flex-wrap:wrap;row-gap:10px}header h1{flex:1 1 calc(100% - 64px);min-width:0}header #compartir-btn,header #instalar{flex:1 1 0;padding:9px 10px;text-align:center;justify-content:center}}
+</style>
+</head>
+<body>
+<div class="marco">
+<header>
+  <img src="mezam_icon_192.png" alt="">
+  <h1>Mezam Oleohidráulica<small>Cilindros, bombas, dirección y mangueras · Temuco</small></h1>
+  <button class="btn claro" id="compartir-btn" type="button">Compartir</button>
+  <button class="btn claro" id="instalar" type="button">Instalar</button>
+</header>
+<main>
+  <p class="aviso" id="como" hidden></p>
+  <p class="aviso">App de ejemplo: la cotización no le llega a Mezam. <a href="https://mezam.cl" target="_blank" rel="noopener">Ver el sitio</a></p>
+
+  <section id="cotizar" class="on"></section>
+  <section id="equipos"></section>
+
+  <section id="mezam">
+    <div class="hero">
+      <b>Mezam Oleohidráulica</b>
+      <p>Servicio y repuestos de maquinaria forestal, agrícola, construcción, industrial y automotriz. Más de 10 años en el rubro.</p>
+      <div class="chips"><span>Servicio 24/7 por WhatsApp</span><span>Envíos a todo Chile</span></div>
+    </div>
+    <div class="caja contacto">
+      <p class="aviso" style="margin:0">En la app de Mezam, aquí van su WhatsApp y su teléfono.</p>
+      <a class="btn claro" href="https://www.google.com/maps/search/?api=1&amp;query=Ministro+Zenteno+87%2C+Temuco%2C+Chile" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="caja">
+      <h2 style="margin-top:0">Taller</h2>
+      <div class="linea"><span>Dirección</span><b>Ministro Zenteno 87, local B, Temuco</b></div>
+      <div class="linea"><span>Lunes a viernes</span><b>9:00 a 13:00 y 15:00 a 18:00</b></div>
+      <div class="linea"><span>Sábado</span><b>9:00 a 13:00</b></div>
+      <div class="linea"><span>WhatsApp</span><b>24/7</b></div>
+      <div class="linea"><span>Instagram</span><b><a href="https://www.instagram.com/mezam_oleohidraulica" target="_blank" rel="noopener" style="color:inherit">@mezam_oleohidraulica</a></b></div>
+    </div>
+    <div class="caja">
+      <h2 style="margin-top:0">Servicios</h2>
+      <ul class="lista">
+        <li>Fabricación y reparación de cilindros hidráulicos</li>
+        <li>Reparación de bombas hidráulicas</li>
+        <li>Reparación de cajas de válvulas</li>
+        <li>Reparación de cajas de dirección</li>
+        <li>Reparación de cremalleras de dirección</li>
+        <li>Fabricación y reparación de mangueras hidráulicas</li>
+        <li>Fabricación de piezas especiales</li>
+      </ul>
+      <div class="etiquetas"><span>Forestal</span><span>Agrícola</span><span>Construcción</span><span>Industrial</span><span>Automotriz</span></div>
+    </div>
+  </section>
+
+  <section id="compartir">
+    <div class="caja" style="text-align:center">
+      <h2 style="margin-top:0">Comparte la app</h2>
+      <p class="aviso no-papel">Que la escaneen con la cámara del celular, o envía el enlace por WhatsApp.</p>
+      <p class="solo-papel"><b>Mezam Oleohidráulica</b> · Cotiza tu reparación desde el celular</p>
+      <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#1b1b1b" d="M2 2.5h7m2 0h1m2 0h3m1 0h3m2 0h1m4 0h7m-33 1h1m5 0h1m1 0h1m2 0h2m5 0h1m5 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m3 0h2m4 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h3m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m3 0h5m2 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m4 0h1m1 0h3m2 0h2m1 0h1m2 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m1 0h2m2 0h2m2 0h2m3 0h1m-25 1h1m5 0h1m1 0h2m3 0h2m2 0h1m1 0h2m1 0h1m2 0h2m2 0h3m-29 1h1m1 0h1m1 0h3m1 0h5m1 0h3m1 0h3m4 0h3m-29 1h1m2 0h2m1 0h3m1 0h6m4 0h1m3 0h1m1 0h1m1 0h2m-31 1h1m1 0h3m2 0h4m1 0h1m3 0h2m1 0h1m2 0h2m1 0h7m-32 1h1m2 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m2 0h1m2 0h1m2 0h1m-25 1h2m1 0h1m1 0h2m1 0h2m6 0h1m4 0h1m2 0h2m1 0h4m-33 1h8m1 0h2m3 0h3m4 0h1m3 0h2m2 0h3m-32 1h1m3 0h1m3 0h7m1 0h1m1 0h1m1 0h1m3 0h2m1 0h4m1 0h1m-30 1h1m1 0h4m3 0h1m2 0h1m1 0h1m4 0h1m2 0h1m1 0h2m3 0h1m-32 1h1m5 0h1m1 0h1m1 0h1m2 0h3m1 0h6m2 0h1m2 0h2m1 0h1m-33 1h2m1 0h1m1 0h3m1 0h1m1 0h2m1 0h6m1 0h3m1 0h3m1 0h4m-33 1h1m4 0h1m1 0h2m3 0h3m1 0h1m3 0h1m4 0h1m2 0h3m-28 1h2m1 0h2m1 0h2m1 0h1m2 0h1m2 0h1m3 0h1m1 0h2m1 0h3m1 0h2m-33 1h5m2 0h4m3 0h1m2 0h1m2 0h1m2 0h1m3 0h2m-29 1h1m2 0h5m1 0h4m5 0h1m6 0h2m4 0h1m-32 1h1m3 0h1m2 0h4m4 0h2m3 0h1m1 0h2m1 0h1m1 0h4m1 0h1m-33 1h5m1 0h1m3 0h4m8 0h1m1 0h5m1 0h3m-25 1h1m1 0h1m1 0h9m3 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m2 0h3m1 0h5m2 0h5m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m9 0h3m3 0h3m3 0h4m-32 1h1m1 0h3m1 0h1m4 0h4m1 0h1m2 0h1m2 0h1m1 0h6m-30 1h1m1 0h3m1 0h1m4 0h1m1 0h2m3 0h4m1 0h3m1 0h3m1 0h2m-33 1h1m1 0h3m1 0h1m2 0h4m1 0h2m3 0h1m4 0h1m2 0h2m2 0h2m-33 1h1m5 0h1m2 0h1m1 0h1m2 0h1m5 0h1m2 0h8m-31 1h7m1 0h1m3 0h1m1 0h2m1 0h1m1 0h1m2 0h4m1 0h1m3 0h1"/></svg></div>
+      <p class="solo-papel">Escanea con la cámara y toca Instalar</p>
+      <a class="enlace" id="enlace" href="https://muestras.multidigital.cl/ej_mezam_app.html">muestras.multidigital.cl/ej_mezam_app.html</a>
+      <p class="aviso no-papel" id="msg" style="margin-top:8px"></p>
+      <button class="btn wsp no-papel" type="button" id="enviar-enlace">Enviar el enlace</button>
+      <button class="btn claro no-papel" type="button" id="copiar">Copiar el enlace</button>
+      <button class="btn claro no-papel" type="button" id="imprimir">Imprimir el QR</button>
+    </div>
+  </section>
+</main>
+</div>
+<nav>
+  <button type="button" data-v="cotizar" class="on">Cotizar</button>
+  <button type="button" data-v="equipos">Mis equipos<i id="n" hidden></i></button>
+  <button type="button" data-v="mezam">Mezam</button>
+</nav>
+<script>
+(function(){
+/* DEMO = true: la cotización se muestra y se puede probar en tu propio WhatsApp, sin llegarle a Mezam.
+   Al contratar: DEMO = false y el mensaje va al WhatsApp de Mezam (y a su asistente Totemsystem). */
+var DEMO=true;
+var WSP='';
+var ENCABEZADO='Solicitud de cotización – App Mezam';
+var LLAVE='app-mezam-v1';
+var IC={
+ cilindro:'<rect x="3" y="8.5" width="11" height="7" rx="1.2"/><path d="M14 12h6M6 8.5v7M11.5 8.5v7"/><circle cx="21" cy="12" r="1.3"/>',
+ bomba:'<circle cx="10" cy="13" r="6"/><circle cx="10" cy="13" r="2"/><path d="M16 13h5M10 7V3.5M7 3.5h6"/>',
+ valvula:'<rect x="3" y="7" width="18" height="10" rx="1.5"/><path d="M7 7V4M12 7V4M17 7V4M7 17v3M17 17v3"/><circle cx="7" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="17" cy="12" r="1"/>',
+ direccion:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3.5v6M4.5 15l5.3-1.8M19.5 15l-5.3-1.8"/>',
+ cremallera:'<path d="M2.5 15.5h19"/><path d="M4 15.5v-2M7 15.5v-2M10 15.5v-2M13 15.5v-2M16 15.5v-2M19 15.5v-2"/><circle cx="11.5" cy="8" r="3.5"/>',
+ manguera:'<path d="M3 18c4 0 4-12 9-12s5 12 9 12"/><rect x="1.5" y="16.5" width="3" height="4" rx=".6"/><rect x="19.5" y="16.5" width="3" height="4" rx=".6"/>',
+ especial:'<path d="M12 2.5l2.2 2.3 3.1-.4.6 3.1 2.8 1.5-1.2 2.9 1.2 2.9-2.8 1.5-.6 3.1-3.1-.4L12 21.5l-2.2-2.3-3.1.4-.6-3.1-2.8-1.5L4.5 12 3.3 9.1l2.8-1.5.6-3.1 3.1.4z"/><circle cx="12" cy="12" r="3"/>',
+ duda:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.8M12 16.8v.2"/>',
+ tractor:'<circle cx="7" cy="16" r="4"/><circle cx="18" cy="17" r="2.5"/><path d="M4 12V7h6l2 5h6l1 3M10 7v5"/>',
+ camion:'<rect x="2" y="6" width="12" height="9" rx="1"/><path d="M14 9h4l3 3v3h-7"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+ grua:'<path d="M5 20V5l12 3M5 9l11 3M17 8v6"/><path d="M15 14h4l-2 3z"/><path d="M2.5 20h7"/>'
+};
+var PIEZAS=[
+ {n:'Cilindro hidráulico',d:'Reparar o fabricar',ic:'cilindro',fab:true},
+ {n:'Bomba hidráulica',d:'Reparación',ic:'bomba'},
+ {n:'Caja de válvulas',d:'Reparación',ic:'valvula'},
+ {n:'Caja de dirección',d:'Reparación',ic:'direccion'},
+ {n:'Cremallera de dirección',d:'Reparación',ic:'cremallera'},
+ {n:'Manguera hidráulica',d:'Reparar o fabricar',ic:'manguera',fab:true},
+ {n:'Pieza especial',d:'Fabricación a medida',ic:'especial',fab:true},
+ {n:'No sé qué pieza es',d:'Mándanos la foto',ic:'duda'}
+];
+var RUBROS={
+ 'Forestal':['Skidder','Harvester (cosechadora forestal)','Forwarder','Grúa forestal','Camión forestal','Otra máquina'],
+ 'Agrícola':['Tractor','Cosechadora','Cargador frontal','Pulverizadora','Implemento agrícola','Otra máquina'],
+ 'Construcción':['Retroexcavadora','Excavadora','Minicargador','Motoniveladora','Rodillo compactador','Otra máquina'],
+ 'Industrial':['Grúa horquilla','Prensa hidráulica','Central hidráulica','Plataforma elevadora','Otra máquina'],
+ 'Automotriz':['Camión','Tolva o rampla','Camioneta','Auto','Bus','Otro vehículo']
+};
+var PROBLEMAS={
+ 'Cilindro hidráulico':['Bota aceite (fuga en sellos)','Vástago rayado o picado','No sostiene, baja solo','Vástago o camisa doblada','Necesito uno nuevo','Otro problema'],
+ 'Bomba hidráulica':['No da presión o pierde fuerza','Hace ruido','Bota aceite','Se calienta','Otro problema'],
+ 'Caja de válvulas':['Un comando no responde','Los movimientos están lentos','Bota aceite','Otro problema'],
+ 'Caja de dirección':['Dirección dura','Tiene juego u holgura','Bota aceite','Hace ruido','Otro problema'],
+ 'Cremallera de dirección':['Dirección dura','Tiene juego u holgura','Bota aceite','Hace ruido','Otro problema'],
+ 'Manguera hidráulica':['Reventada','Fuga en el terminal','Gastada o con grietas','Necesito una nueva','Otro problema'],
+ 'Pieza especial':['Copiar una pieza que tengo','Fabricar según plano o medidas','Otro'],
+ 'No sé qué pieza es':['Bota aceite','Pierde fuerza','Hace ruido','Se rompió','Otro problema']
+};
+var URGENCIA=['Máquina detenida','Esta semana','Puedo esperar'];
+var CIUDADES=['Temuco','Padre Las Casas','Lautaro','Nueva Imperial','Villarrica','Pucón','Victoria','Angol','Otra ciudad de La Araucanía','Otra región de Chile'];
+var MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function $(id){return document.getElementById(id)}
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+function boton(c,x,f){var b=el('button',c,x);b.type='button';b.onclick=f;return b}
+function icono(k){var d=el('span','ic');d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';return d}
+function icRubro(r){return r==='Automotriz'?icono('camion'):r==='Forestal'||r==='Construcción'||r==='Industrial'?icono('grua'):icono('tractor')}
+function pieza(n){return PIEZAS.filter(function(p){return p.n===n})[0]}
+
+var D;try{D=JSON.parse(localStorage.getItem(LLAVE))}catch(e){}
+function nuevaF(){return {pieza:'',trabajo:'',rubro:'',maquina:'',marca:'',problema:'',diam:'',vastago:'',carrera:'',largo:'',pulgadas:'',terminales:'',medidas:'',urgencia:'',entrega:'',nombre:D&&D.yo?D.yo.nombre:'',empresa:D&&D.yo?D.yo.empresa:'',ciudad:D&&D.yo?D.yo.ciudad:'',nota:''}}
+if(!D||!D.f){D={yo:{nombre:'',empresa:'',ciudad:''},
+ equipos:[{id:'ej1',rubro:'Agrícola',maquina:'Tractor',marca:'New Holland TD5',horas:'4.200',ultima:'2025-06',cada:12,ejemplo:true}],
+ solicitudes:[]};D.f=nuevaF()}
+function guardar(){try{localStorage.setItem(LLAVE,JSON.stringify(D))}catch(e){}}
+if(!D.lista)D.lista=[];
+var FOTOS=[],FOTOSL=D.lista.map(function(){return[]}); /* las fotos viven solo mientras la app está abierta */
+
+/* ---------- fechas de revisión ---------- */
+function ym(s){var p=(s||'').split('-');return p.length===2?{a:+p[0],m:+p[1]-1}:null}
+function proxima(e){var b=ym(e.ultima);if(!b)return null;var m=b.m+(+e.cada||12);return new Date(b.a+Math.floor(m/12),m%12,1)}
+function textoMes(d){return MESES[d.getMonth()]+' de '+d.getFullYear()}
+function estado(e){var p=proxima(e);if(!p)return null;var dias=(p-new Date())/864e5;
+ if(dias<=0)return{c:'toca',t:'Le toca revisión desde '+textoMes(p)};
+ if(dias<=45)return{c:'pronto',t:'Revisión en '+textoMes(p)};
+ return{c:'al-dia',t:'Al día · próxima revisión en '+textoMes(p)}}
+function nombreEquipo(e){return e.maquina+(e.marca?' '+e.marca:'')}
+function pendientes(){return D.equipos.filter(function(e){var s=estado(e);return s&&s.c!=='al-dia'})}
+function contador(){var n=pendientes().length;$('n').hidden=!n;$('n').textContent=n}
+
+/* ---------- cotizar ---------- */
+function campoSel(c,k,lab,ops,ph){var l=el('label',null,lab),i=el('select');var o0=el('option',null,ph||'Selecciona');o0.value='';i.appendChild(o0);
+ ops.forEach(function(v){var o=el('option',null,v);o.value=v;i.appendChild(o)});i.value=D.f[k]||'';if(i.value!==(D.f[k]||''))i.value='';
+ i.onchange=function(){D.f[k]=i.value;if(k==='rubro'){D.f.maquina='';D.f.marca=''}guardar();if(k==='rubro'||k==='trabajo')cotizar(true)};l.appendChild(i);c.appendChild(l);return i}
+function campoTxt(c,k,lab,ph,tipo){var l=el('label',null,lab),i=el(tipo==='area'?'textarea':'input');if(tipo==='area')i.rows=3;else i.type=tipo||'text';
+ if(tipo==='number'){i.inputMode='decimal';i.min='0'}
+ if(ph)i.placeholder=ph;i.value=D.f[k]||'';i.oninput=function(){D.f[k]=i.value;if(k==='nombre'||k==='empresa'){D.yo[k]=i.value}guardar()};l.appendChild(i);c.appendChild(l);return i}
+function segmento(c,k,ops,cl){var d=el('div','seg'+(ops.length===2?' dos':''));ops.forEach(function(o){var b=boton((D.f[k]===o?'on':'')+(cl&&o===ops[0]?' '+cl:''),o,function(){D.f[k]=o;guardar();[].forEach.call(d.children,function(x){x.classList.toggle('on',x===b)})});b.setAttribute('aria-pressed',D.f[k]===o);d.appendChild(b)});c.appendChild(d);return d}
+function titulo(c,t){var f=el('div','fila');f.style.cssText='margin-top:14px;font-weight:700;font-size:14.5px';f.textContent=t;c.appendChild(f)}
+
+var PZK=['pieza','trabajo','rubro','maquina','marca','problema','diam','vastago','carrera','largo','pulgadas','terminales','medidas'];
+function piezaActual(){var p={};PZK.forEach(function(k){p[k]=D.f[k]||''});return p}
+function limpiarPieza(){['pieza','trabajo','problema','diam','vastago','carrera','largo','pulgadas','terminales','medidas'].forEach(function(k){D.f[k]=''})}
+function faltaPieza(p){var x=[];if(!p.rubro)x.push('el rubro');if(!p.problema)x.push(p.pieza==='Pieza especial'?'qué hay que hacer':'qué le pasa');return x}
+function unir(a){return a.join(', ').replace(/, ([^,]*)$/,' y $1')}
+function irForm(){setTimeout(function(){var e=$('form');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},30)}
+
+function cotizar(mantener){
+ var s=$('cotizar');var y=scrollY;s.textContent='';
+ var p=pendientes();
+ if(p.length&&!D.lista.length){var b=el('div','banner'),t=el('p');t.textContent='A tu '+nombreEquipo(p[0])+' le toca revisión de mangueras y cilindros.';b.appendChild(t);
+  b.appendChild(boton('btn chico','Cotizarla',function(){desdeEquipo(p[0],'revision')}));s.appendChild(b)}
+ var n=D.lista.length;
+ if(n){
+  s.appendChild(el('h2',null,'Piezas en esta cotización'));
+  D.lista.forEach(function(it,i){var c=el('div','caja'),r=el('div','equipo'),t=el('div');
+   r.appendChild(icono(pieza(it.pieza).ic));
+   t.appendChild(el('h3',null,(i+1)+'. '+it.pieza+(it.trabajo==='Fabricación'?' (fabricación)':'')));
+   t.appendChild(el('p',null,[it.maquina||it.rubro,it.marca].filter(Boolean).join(' · ')));
+   t.appendChild(el('p',null,it.problema+(FOTOSL[i].length?' · '+FOTOSL[i].length+' foto'+(FOTOSL[i].length>1?'s':''):'')));
+   r.appendChild(t);c.appendChild(r);
+   c.appendChild(boton('mini','Editar',function(){var q=D.lista.splice(i,1)[0],fq=FOTOSL.splice(i,1)[0];if(D.f.pieza){D.lista.push(piezaActual());FOTOSL.push(FOTOS)}PZK.forEach(function(k){D.f[k]=q[k]});FOTOS=fq;guardar();cotizar();irForm()}));
+   c.appendChild(boton('mini','Quitar',function(){D.lista.splice(i,1);FOTOSL.splice(i,1)[0].forEach(function(x){URL.revokeObjectURL(x.url)});guardar();cotizar(true)}));
+   s.appendChild(c)});
+ }
+ s.appendChild(el('h2',null,n?'¿Qué otra pieza necesitas?':'¿Qué pieza necesitas?'));
+ var g=el('div','tiles');
+ PIEZAS.forEach(function(x){var b=boton(D.f.pieza===x.n?'on':'',null,function(){var f=D.f;f.pieza=x.n;f.problema='';f.trabajo=x.fab&&x.n!=='Pieza especial'?(f.trabajo||'Reparación'):(x.n==='Pieza especial'?'Fabricación':'Reparación');guardar();cotizar();irForm()});
+  b.appendChild(icono(x.ic));var t=el('span',null,x.n);t.appendChild(el('small',null,x.d));b.appendChild(t);g.appendChild(b)});
+ s.appendChild(g);
+ if(!D.f.pieza&&!n){s.appendChild(el('p','ref','Elige la pieza y te pedimos solo lo necesario. Puedes sumar varias piezas en una misma cotización, que llega ordenada al WhatsApp de Mezam, con las fotos.'));return}
+ var f=D.f,c;
+ if(f.pieza){
+  var pz=pieza(f.pieza);c=el('div','caja');c.id='form';
+  var h=el('b',null,(n?'Pieza '+(n+1)+': ':'')+f.pieza);h.style.fontSize='17px';c.appendChild(h);
+  if(pz.fab&&f.pieza!=='Pieza especial'){titulo(c,'¿Qué necesitas?');segmento(c,'trabajo',['Reparación','Fabricación'])}
+  titulo(c,'La máquina');
+  campoSel(c,'rubro','Rubro',Object.keys(RUBROS));
+  if(f.rubro)campoSel(c,'maquina','Tipo de máquina',RUBROS[f.rubro]);
+  campoTxt(c,'marca','Marca y modelo','Ej.: John Deere 6110, Komatsu PC200');
+  titulo(c,'La pieza');
+  campoSel(c,'problema',f.pieza==='Pieza especial'?'¿Qué hay que hacer?':'¿Qué le pasa?',PROBLEMAS[f.pieza]);
+  if(f.pieza==='Cilindro hidráulico'){
+   var m=el('div','tres');c.appendChild(m);
+   campoTxt(m,'diam','Ø camisa (mm)','Ej.: 80','number');
+   campoTxt(m,'vastago','Ø vástago (mm)','Ej.: 45','number');
+   campoTxt(m,'carrera','Carrera (mm)','Ej.: 400','number');
+   c.appendChild(el('p','aviso','Si no las tienes, déjalas en blanco: con la foto basta para partir.')).style.margin='6px 0 0';
+  }else if(f.pieza==='Manguera hidráulica'){
+   var m2=el('div','tres');c.appendChild(m2);
+   campoTxt(m2,'largo','Largo (cm)','Ej.: 120','number');
+   campoSel(m2,'pulgadas','Diámetro',['1/4"','3/8"','1/2"','5/8"','3/4"','1"','Más de 1"','No sé']);
+   campoSel(m2,'terminales','Terminales',['Recto y recto','Recto y codo','Codo y codo','No sé']);
+  }else{
+   campoTxt(c,'medidas','Medidas o número de parte (si lo tienes)','Ej.: código en la placa');
+  }
+  titulo(c,'Fotos de esta pieza');
+  var fs=el('div','fotos');FOTOS.forEach(function(ft,i){var fig=el('figure'),im=el('img');im.src=ft.url;im.alt='Foto '+(i+1);fig.appendChild(im);fig.appendChild(boton(null,'×',function(){URL.revokeObjectURL(ft.url);FOTOS.splice(i,1);cotizar(true)}));fs.appendChild(fig)});
+  c.appendChild(fs);
+  if(FOTOS.length<3){var lb=el('label','subir');var inp=el('input');inp.type='file';inp.accept='image/*';inp.multiple=true;
+   inp.onchange=function(){[].slice.call(inp.files,0,3-FOTOS.length).forEach(function(file){FOTOS.push({file:file,url:URL.createObjectURL(file)})});cotizar(true)};
+   lb.appendChild(inp);lb.appendChild(document.createTextNode(FOTOS.length?'Agregar otra foto':'Sacar o elegir una foto'));c.appendChild(lb)}
+  c.appendChild(el('p','aviso','Ideal: la pieza completa y la placa o el código, si tiene. Hasta 3 fotos por pieza.')).style.margin='6px 0 0';
+  var ep=el('p','aviso');ep.id='falta-pieza';ep.style.cssText='color:var(--alerta);margin:10px 0 0';c.appendChild(ep);
+  c.appendChild(boton('btn negro','+ Agregar otra pieza',function(){
+   var x=faltaPieza(piezaActual());if(x.length){$('falta-pieza').textContent='Antes de agregar otra, falta '+unir(x)+'.';return}
+   D.lista.push(piezaActual());FOTOSL.push(FOTOS);FOTOS=[];limpiarPieza();
+   guardar();cotizar();setTimeout(function(){var t=document.querySelector('#cotizar .tiles');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},30)}));
+  s.appendChild(c);
+ }
+ c=el('div','caja');if(!f.pieza)c.id='form';
+ var hh=el('b',null,'Para toda la cotización');hh.style.fontSize='17px';c.appendChild(hh);
+ titulo(c,'¿Qué tan urgente es?');
+ segmento(c,'urgencia',URGENCIA,'urg');
+ titulo(c,'Entrega');
+ segmento(c,'entrega',['Voy al taller en Temuco','Envío a mi ciudad']);
+ titulo(c,'Tus datos');
+ campoTxt(c,'nombre','Tu nombre');
+ campoTxt(c,'empresa','Empresa o predio (opcional)','Ej.: Forestal Los Robles');
+ campoSel(c,'ciudad','Ciudad',CIUDADES);
+ campoTxt(c,'nota','Algo más que debamos saber','Ej.: desde cuándo falla, cuántas unidades','area');
+ var er=el('p','aviso');er.id='falta';er.style.cssText='color:var(--alerta);margin:10px 0 0';c.appendChild(er);
+ var tot=n+(f.pieza?1:0);
+ c.appendChild(boton('btn wsp',tot>1?'Enviar cotización de '+tot+' piezas por WhatsApp':'Enviar cotización por WhatsApp',enviar));
+ s.appendChild(c);
+ if(mantener)scrollTo(0,y);
+}
+
+function items(){var L=D.lista.map(function(p,i){return{p:p,fotos:FOTOSL[i]}});if(D.f.pieza)L.push({p:piezaActual(),fotos:FOTOS});return L}
+function medidas(p){var med=[];
+ if(p.pieza==='Cilindro hidráulico'){if(p.diam)med.push('camisa Ø'+p.diam+' mm');if(p.vastago)med.push('vástago Ø'+p.vastago+' mm');if(p.carrera)med.push('carrera '+p.carrera+' mm')}
+ else if(p.pieza==='Manguera hidráulica'){if(p.largo)med.push('largo '+p.largo+' cm');if(p.pulgadas)med.push('diámetro '+p.pulgadas);if(p.terminales)med.push('terminales '+p.terminales.toLowerCase())}
+ else if(p.medidas)med.push(p.medidas);
+ return med.join(', ')||'por confirmar'}
+function lineas(){
+ var f=D.f,IT=items(),L=[ENCABEZADO];
+ function a(k,v){if(v)L.push(k+': '+v)}
+ if(IT.length>1)a('Cantidad de piezas',String(IT.length));
+ IT.forEach(function(x,i){var p=x.p;
+  if(IT.length>1){L.push('');L.push('Pieza '+(i+1)+' de '+IT.length)}
+  a('Pieza',p.pieza);a('Trabajo',p.trabajo);a('Rubro',p.rubro);a('Máquina',p.maquina);a('Marca y modelo',p.marca);
+  a(p.pieza==='Pieza especial'?'Qué hacer':'Problema',p.problema);a('Medidas',medidas(p));
+  a('Fotos',x.fotos.length?x.fotos.length+' adjunta'+(x.fotos.length>1?'s':''):'sin foto')});
+ if(IT.length>1)L.push('');
+ a('Urgencia',f.urgencia);a('Entrega',f.entrega);
+ a('Nombre',f.nombre);a('Empresa',f.empresa);a('Ciudad',f.ciudad);a('Detalle',f.nota);
+ return L.join('\n');
+}
+function enviar(){
+ var f=D.f,IT=items(),falta=[];
+ if(!IT.length){$('falta').textContent='Elige al menos una pieza.';return}
+ IT.forEach(function(x,i){var e=faltaPieza(x.p);if(e.length)falta.push((IT.length>1?'en la pieza '+(i+1)+' ':'')+unir(e))});
+ if(!f.urgencia)falta.push('la urgencia');if(!f.nombre.trim())falta.push('tu nombre');if(!f.ciudad)falta.push('la ciudad');
+ if(falta.length){$('falta').textContent='Falta '+unir(falta)+'.';return}
+ var t=lineas(),archivos=[];IT.forEach(function(x){x.fotos.forEach(function(ft){archivos.push(ft.file)})});
+ var urls=[];IT.forEach(function(x){x.fotos.forEach(function(ft){urls.push(ft.url)})});
+ D.yo={nombre:f.nombre,empresa:f.empresa,ciudad:f.ciudad};
+ D.solicitudes.unshift({fecha:'Cotización del '+new Date().toLocaleDateString('es-CL',{day:'numeric',month:'long'}),piezas:IT.map(function(x){return x.p}),f:{urgencia:f.urgencia,entrega:f.entrega,nota:f.nota}});
+ D.solicitudes=D.solicitudes.slice(0,8);guardar();
+ if(!DEMO){mandar(t,archivos,'https://wa.me/'+WSP+'?text=');return}
+ var s=$('cotizar');s.textContent='';var c=el('div','caja');
+ c.appendChild(el('p',null,'En tu app, este mensaje llega al WhatsApp de Mezam junto con las fotos, y Mezam te responde con el valor y el plazo:'));
+ c.appendChild(el('pre',null,t));
+ if(urls.length){var fs=el('div','fotos');urls.forEach(function(u){var fig=el('figure'),im=el('img');im.src=u;im.alt='';fig.appendChild(im);fs.appendChild(fig)});c.appendChild(fs)}
+ c.appendChild(el('p','ref','Pruébalo: el botón de abajo abre tu WhatsApp con este mensaje'+(urls.length?' y las fotos':'')+'. Elige tu propio chat; a Mezam no le llega nada.'));
+ c.appendChild(boton('btn wsp','Probar en mi WhatsApp',function(){mandar(t,archivos,'https://wa.me/?text=')}));
+ c.appendChild(boton('btn claro','Hacer otra cotización',function(){nueva();cotizar()}));
+ s.appendChild(c);scrollTo(0,0);
+}
+function nueva(){FOTOS.concat.apply(FOTOS,FOTOSL).forEach(function(x){URL.revokeObjectURL(x.url)});FOTOS=[];FOTOSL=[];D.lista=[];D.f=nuevaF();guardar()}
+/* Un link de WhatsApp no puede llevar fotos. Si el celular permite compartir archivos, se abre "Compartir"
+   con las fotos y el texto (se elige WhatsApp y el chat de Mezam). Si no, se abre el chat con el texto
+   y se recuerda adjuntar las fotos. */
+function mandar(t,archivos,base){
+ if(archivos.length&&navigator.canShare&&navigator.canShare({files:archivos})){
+  navigator.share({files:archivos,text:t}).catch(function(){abrir(t,base,true)});return}
+ abrir(t,base,archivos.length>0);
+}
+function abrir(t,base,recordar){
+ if(recordar){var m=$('falta')||document.querySelector('#cotizar .ref');if(m)m.textContent='Se abrió WhatsApp con el mensaje. Adjunta las fotos con el clip 📎 en el mismo chat.'}
+ open(base+encodeURIComponent(t),'_blank');
+}
+function desdeEquipo(e,tipo){
+ nueva();var f=D.f;f.rubro=e.rubro;f.maquina=e.maquina;f.marca=e.marca;
+ if(tipo==='revision'){f.pieza='Manguera hidráulica';f.trabajo='Reparación';f.problema='Gastada o con grietas';f.urgencia='Puedo esperar';f.nota='Revisión de mangueras y cilindros de '+nombreEquipo(e)+(e.horas?' ('+e.horas+' horas)':'')+'.'}
+ guardar();ver('cotizar');setTimeout(function(){var x=$('form');if(x)x.scrollIntoView({block:'start'})},30);
+}
+
+/* ---------- mis equipos ---------- */
+var editando=null;
+function equipos(){
+ var s=$('equipos');s.textContent='';
+ s.appendChild(el('h2',null,'Mis equipos'));
+ s.appendChild(el('p','aviso','Guarda tus máquinas una vez: cotizas sin volver a escribir la marca y el modelo, y la app te avisa cuándo revisar mangueras y cilindros.'));
+ if(!D.equipos.length)s.appendChild(el('div','vacio','Aún no tienes máquinas guardadas.'));
+ D.equipos.forEach(function(e){
+  var c=el('div','caja'),r=el('div','equipo'),t=el('div');
+  r.appendChild(icRubro(e.rubro));
+  var h=el('h3',null,nombreEquipo(e));if(e.ejemplo)h.appendChild(el('span','ej','Ejemplo'));t.appendChild(h);
+  var det=[e.rubro];if(e.horas)det.push(e.horas+' horas');t.appendChild(el('p',null,det.join(' · ')));
+  if(e.ultima){var u=ym(e.ultima);t.appendChild(el('p',null,'Última revisión: '+textoMes(new Date(u.a,u.m,1))))}
+  var st=estado(e);if(st)t.appendChild(el('span','estado '+st.c,st.t));
+  r.appendChild(t);c.appendChild(r);
+  var a=el('div','acciones');
+  a.appendChild(boton('btn','Cotizar piezas',function(){nueva();var f=D.f;f.rubro=e.rubro;f.maquina=e.maquina;f.marca=e.marca;guardar();ver('cotizar')}));
+  a.appendChild(boton('btn claro','Pedir revisión',function(){desdeEquipo(e,'revision')}));
+  c.appendChild(a);
+  var p=proxima(e);
+  if(p&&p>new Date())c.appendChild(boton('mini','Agregar el aviso a mi calendario',function(){calendario(e,p)}));
+  c.appendChild(boton('mini','Ya la revisaron',function(){var hh=new Date();e.ultima=hh.getFullYear()+'-'+('0'+(hh.getMonth()+1)).slice(-2);guardar();contador();equipos()}));
+  c.appendChild(boton('mini','Editar',function(){editando=e.id;equipos();var x=$('form-eq');if(x)x.scrollIntoView({block:'start'})}));
+  c.appendChild(boton('mini','Quitar',function(){D.equipos=D.equipos.filter(function(x){return x!==e});guardar();contador();equipos()}));
+  s.appendChild(c)});
+ s.appendChild(formEquipo());
+ if(D.solicitudes.length){
+  s.appendChild(el('h2',null,'Tus cotizaciones'));
+  D.solicitudes.forEach(function(hs){var c=el('div','caja');c.appendChild(el('b',null,hs.fecha));
+   var pzs=hs.piezas||(hs.f&&hs.f.pieza?[hs.f]:[]);
+   pzs.forEach(function(p,i){var l=el('div','linea');l.appendChild(el('span',null,(pzs.length>1?(i+1)+'. ':'')+p.pieza));l.appendChild(el('b',null,[p.maquina,p.problema].filter(Boolean).join(' · ')));c.appendChild(l)});
+   if(hs.f&&hs.f.urgencia){var l=el('div','linea');l.appendChild(el('span',null,'Urgencia'));l.appendChild(el('b',null,hs.f.urgencia));c.appendChild(l)}
+   c.appendChild(boton('btn negro','Repetir esta cotización',function(){nueva();var q=pzs.slice();var u=q.pop();q.forEach(function(p){D.lista.push(JSON.parse(JSON.stringify(p)));FOTOSL.push([])});if(u)PZK.forEach(function(k){D.f[k]=u[k]||''});if(hs.f){D.f.urgencia=hs.f.urgencia||'';D.f.entrega=hs.f.entrega||''}guardar();ver('cotizar');setTimeout(function(){var x=$('form');if(x)x.scrollIntoView({block:'start'})},30)}));
+   s.appendChild(c)});
+ }
+}
+function formEquipo(){
+ var e=D.equipos.filter(function(x){return x.id===editando})[0],v=e||{rubro:'',maquina:'',marca:'',horas:'',ultima:'',cada:12};
+ var c=el('div','caja');c.id='form-eq';
+ c.appendChild(el('b',null,e?'Editar máquina':'Agregar una máquina'));
+ var cs={};
+ function campo(k,lab,tipo,ops){var l=el('label',null,lab),i=el(tipo==='select'?'select':'input');
+  if(tipo==='select'){var o0=el('option',null,'Selecciona');o0.value='';i.appendChild(o0);ops.forEach(function(o){var op=el('option',null,o[1]);op.value=o[0];i.appendChild(op)})}else i.type=tipo;
+  i.value=v[k]==null?'':v[k];cs[k]=i;l.appendChild(i);c.appendChild(l);return i}
+ var r=campo('rubro','Rubro','select',Object.keys(RUBROS).map(function(x){return[x,x]}));
+ var mq=campo('maquina','Tipo de máquina','select',(RUBROS[v.rubro]||[]).map(function(x){return[x,x]}));
+ r.onchange=function(){mq.textContent='';var o0=el('option',null,'Selecciona');o0.value='';mq.appendChild(o0);(RUBROS[r.value]||[]).forEach(function(x){var o=el('option',null,x);o.value=x;mq.appendChild(o)})};
+ campo('marca','Marca y modelo','text');cs.marca.placeholder='Ej.: John Deere 6110';
+ campo('horas','Horas de uso o kilometraje (opcional)','text');cs.horas.placeholder='Ej.: 4.200';
+ campo('ultima','Última revisión de mangueras y cilindros','month');
+ campo('cada','Recordarme la revisión','select',[['3','Cada 3 meses'],['6','Cada 6 meses'],['12','Una vez al año']]);
+ c.appendChild(el('p','aviso','Tú eliges cada cuánto. En Mezam te dicen lo ideal según el uso de tu máquina.')).style.marginTop='8px';
+ c.appendChild(boton('btn negro',e?'Guardar cambios':'Agregar máquina',function(){
+  if(!cs.rubro.value){cs.rubro.focus();return}if(!cs.maquina.value){cs.maquina.focus();return}
+  var n={id:e?e.id:'e'+Date.now(),rubro:cs.rubro.value,maquina:cs.maquina.value,marca:cs.marca.value.trim(),horas:cs.horas.value.trim(),ultima:cs.ultima.value,cada:+cs.cada.value||12};
+  if(e)D.equipos[D.equipos.indexOf(e)]=n;else D.equipos.push(n);
+  editando=null;guardar();contador();equipos()}));
+ if(e)c.appendChild(boton('mini','Cancelar',function(){editando=null;equipos()}));
+ return c;
+}
+function calendario(e,p){
+ function f(d){return d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)}
+ var fin=new Date(p.getFullYear(),p.getMonth(),p.getDate()+1);
+ var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mezam//App//ES','BEGIN:VEVENT','UID:'+e.id+'-'+f(p)+'@mezam','DTSTAMP:'+f(new Date())+'T000000Z','DTSTART;VALUE=DATE:'+f(p),'DTEND;VALUE=DATE:'+f(fin),
+  'SUMMARY:Revisión hidráulica '+nombreEquipo(e)+' (Mezam)','DESCRIPTION:Cotiza la revisión desde la app de Mezam.','BEGIN:VALARM','TRIGGER:-P3D','ACTION:DISPLAY','DESCRIPTION:Revisión de mangueras y cilindros','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='revision-mezam.ics';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);
+}
+
+/* ---------- navegación y compartir ---------- */
+function ver(v){
+ if(v==='cotizar')cotizar();if(v==='equipos')equipos();
+ [].forEach.call(document.querySelectorAll('section'),function(s){s.classList.toggle('on',s.id===v)});
+ [].forEach.call(document.querySelectorAll('nav button'),function(b){b.classList.toggle('on',b.getAttribute('data-v')===v)});
+ scrollTo(0,0);
+}
+[].forEach.call(document.querySelectorAll('nav button'),function(b){b.onclick=function(){ver(b.getAttribute('data-v'))}});
+var APP_URL='https://muestras.multidigital.cl/ej_mezam_app.html';
+$('compartir-btn').onclick=function(){ver('compartir')};
+$('copiar').onclick=function(){var m=$('msg');try{navigator.clipboard.writeText(APP_URL).then(function(){m.textContent='Enlace copiado.'},function(){m.textContent=APP_URL})}catch(e){m.textContent=APP_URL}};
+$('enviar-enlace').onclick=function(){
+ if(navigator.share){navigator.share({title:'Mezam Oleohidráulica',text:'Cotiza tu reparación hidráulica con Mezam desde esta app:',url:APP_URL}).catch(function(){});return}
+ open('https://wa.me/?text='+encodeURIComponent('Cotiza tu reparación hidráulica con Mezam desde esta app: '+APP_URL),'_blank');
+};
+$('imprimir').onclick=function(){print()};
+var aviso=null;
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();aviso=e});
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('instalar').hidden=true;
+$('instalar').onclick=function(){
+ if(aviso){aviso.prompt();aviso=null;return}
+ var c=$('como');c.hidden=false;
+ c.textContent=/iphone|ipad/i.test(navigator.userAgent)?'En iPhone: abre este enlace en Safari, toca Compartir y luego "Agregar a inicio".':'Abre el menú del navegador (⋮) y toca "Instalar aplicación" o "Agregar a la pantalla principal".';
+};
+addEventListener('appinstalled',function(){$('instalar').hidden=true});
+cotizar();contador();
+})();
+</script>
+</body>
+</html>

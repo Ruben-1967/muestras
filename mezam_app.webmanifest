@@ -1,0 +1,25 @@
+{
+ "name": "Mezam Oleohidráulica · Cotiza tu reparación",
+ "short_name": "Mezam",
+ "lang": "es-CL",
+ "start_url": "mezam_app.html",
+ "scope": "mezam_app",
+ "id": "mezam_app.html",
+ "display": "standalone",
+ "background_color": "#F5F3EE",
+ "theme_color": "#1B1B1B",
+ "icons": [
+  {
+   "src": "mezam_icon_192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "mezam_icon_512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
