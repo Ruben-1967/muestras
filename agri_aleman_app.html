@@ -8,7 +8,9 @@
 <link rel="manifest" href="agri_aleman_app.webmanifest">
 <link rel="apple-touch-icon" href="agri_aleman_icon_192.png">
 <meta name="apple-mobile-web-app-title" content="Agri Alemán">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<!-- Fuentes sin bloquear la carga: si Google Fonts tarda o está bloqueado (navegador de WhatsApp en iPhone), la página igual se muestra -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&display=swap"></noscript>
 <style>body{margin:0}
 .ap{max-width:480px;margin:0 auto;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;background:#F2F3F5;color:#1F2328;font:400 16px/1.45 Barlow,system-ui,sans-serif}
 .ap *{box-sizing:border-box}
