@@ -393,7 +393,7 @@ footer nav a{color:#fff;text-decoration:none;padding:11px 14px}
 
 <section id="eventos">
   <div class="cont">
-    <div class="cab"><h2>Eventos realizados</h2><p>Fotos de tus redes. Toca una para verla en grande.</p></div>
+    <div class="cab"><h2>Eventos realizados</h2><p>Fotos de tus redes. Toca una para verla en grande. Las cambias desde el Admin.</p></div>
     <div class="galeria">
       <button type="button"><img data-m-src="evento_gala.jpg" alt="Cena de gala con pantalla LED sobre estructura" loading="lazy"><span>Cena corporativa con pantalla LED</span></button>
       <button type="button"><img data-m-src="evento_municipal.jpg" alt="Congreso en un salón de hotel con pantallas y luces moradas" loading="lazy"><span>Congreso en hotel</span></button>
@@ -510,6 +510,25 @@ footer nav a{color:#fff;text-decoration:none;padding:11px 14px}
   <button type="button" class="btn btn-s" id="cerrarVisor">Cerrar</button>
 </dialog>
 
+<script>
+/* Galería editable desde el Admin (muestra: se guarda en este navegador) */
+(function(){
+  var BASE=[{id:'g0',m:'evento_gala.jpg',alt:'Cena de gala con pantalla LED sobre estructura',cap:'Cena corporativa con pantalla LED'},
+    {id:'g1',m:'evento_municipal.jpg',alt:'Congreso en un salón de hotel con pantallas y luces moradas',cap:'Congreso en hotel'},
+    {id:'g2',m:'evento_pista.jpg',alt:'Comediante en el escenario con luces azules',cap:'Show de stand-up'},
+    {id:'g3',m:'evento_pantalla_exterior.jpg',alt:'Lanzamiento de marca con pantallas y luces de ambiente',cap:'Lanzamiento de marca'},
+    {id:'g4',m:'evento_cueca.jpg',alt:'Conjunto folclórico en escenario con pantalla LED',cap:'Show folclórico con pantalla LED'}];
+  var d={};try{d=JSON.parse(localStorage.getItem('planb-demo'))||{}}catch(e){}
+  if(!Array.isArray(d.fotos))return;
+  function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  var html=d.fotos.filter(function(f){return !f.oculta}).map(function(f){
+    var b=BASE.filter(function(x){return x.id===f.id})[0];
+    var img=f.src?'<img src="'+esc(f.src)+'" alt="'+esc(f.cap||'Foto de un evento')+'">':(b?'<img data-m-src="'+b.m+'" alt="'+esc(b.alt)+'">':'');
+    return img?'<button type="button">'+img+'<span>'+esc(f.cap||(b?b.cap:''))+'</span></button>':'';
+  }).join('');
+  if(html)document.querySelector('#eventos .galeria').innerHTML=html;
+})();
+</script>
 <script>(function(){var M={"logo.jpg": "planb_eventosur_logo.jpg", "hero.jpg": "planb_eventosur_hero.jpg?v=2", "serv_sonido.jpg": "planb_eventosur_consola.jpg", "serv_iluminacion.jpg": "planb_eventosur_iluminacion.jpg", "serv_pantallas.jpg": "planb_eventosur_pantalla.jpg", "serv_aire_libre.jpg": "planb_eventosur_concierto.jpg", "salon.jpg": "planb_eventosur_congreso.jpg", "publico.jpg": "planb_eventosur_concierto.jpg", "evento_gala.jpg": "planb_eventosur_gala.jpg", "evento_pista.jpg": "planb_eventosur_standup.jpg", "evento_municipal.jpg": "planb_eventosur_congreso.jpg", "evento_pantalla_exterior.jpg": "planb_eventosur_lanzamiento.jpg", "evento_cueca.jpg": "planb_eventosur_folclor.jpg", "nosotros.jpg": "planb_eventosur_equipo.jpg", "video1.mp4": "planb_eventosur_video.mp4?v=2"};document.querySelectorAll("[data-m-src]").forEach(function(e){e.removeAttribute("loading");e.src=M[e.getAttribute("data-m-src")]});var v=document.getElementById("video");v.poster=M["hero.jpg"];v.load()})();</script>
 <script>
 (function(){

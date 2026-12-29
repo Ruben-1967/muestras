@@ -1,101 +1,108 @@
-<!doctype html>
-<html lang="es-CL">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin · Plan B Eventosur (muestra)</title>
-<meta name="robots" content="noindex">
-<link rel="icon" href="planb_eventosur_logo.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<style>
-body{margin:0;font-family:Inter,system-ui,sans-serif;color:#1F2A37;background:#F2F5FB}
-h1,h2{font-family:"Plus Jakarta Sans",Inter,sans-serif;color:#6B4E00;margin:0}
-a{color:#6B4E00}
-[hidden]{display:none!important}
-.top{background:#141006;color:#fff;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.top a{color:#fff;font-weight:600;text-decoration:none;padding:10px 0}
-.logo{background:#000;border-radius:10px;padding:6px 10px;display:inline-flex}
-.wrap{max-width:1100px;margin:0 auto;padding:24px 20px 64px;display:flex;flex-direction:column;gap:24px}
-.aviso{background:#FFF4D6;color:#5E4300;border-radius:12px;padding:12px 16px;font-size:14px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
-.kpi{background:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:4px}
-.kpi strong{font:800 32px "Plus Jakarta Sans",sans-serif;color:#6B4E00}
-.kpi span{color:#394656;font-size:14px}
-.tabla{background:#fff;border-radius:18px;overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:15px;min-width:760px}
-th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #E3E8F2;vertical-align:top}
-th{background:#F5F8FD;color:#6B4E00;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
-select{min-height:40px;border:1px solid #CFD7E6;border-radius:10px;padding:0 8px;font:inherit;background:#fff}
-.vacio{padding:28px;text-align:center;color:#5B6675}
-.chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
-.Nueva{background:#E8F6E7;color:#2E7D2A}.Contactada{background:#E5EEF8;color:#6B4E00}.Atendida{background:#EEE;color:#444}
-button.sec{min-height:44px;border:2px solid #6B4E00;background:#fff;color:#6B4E00;border-radius:12px;padding:0 16px;font:600 15px Inter,sans-serif;cursor:pointer}
-</style>
-</head>
-<body>
-<header class="top">
-<span class="logo"><img src="planb_eventosur_logo.jpg" alt="Plan B Eventosur" style="height:36px;width:36px;border-radius:50%;display:block"></span>
-<strong style="color:#FFD43B">Admin de tu sitio</strong>
-<a href="planb_eventosur.html">← Volver al sitio</a>
-</header>
-<main class="wrap">
-<div class="aviso">Muestra: aquí ves las consultas que llegan desde el formulario de tu sitio. En esta demo quedan guardadas solo en este navegador.</div>
-<section style="display:flex;flex-direction:column;gap:14px">
-<h1 style="font-size:26px">Resumen</h1>
-<div class="kpis">
-<div class="kpi"><strong id="kTotal">0</strong><span>Consultas recibidas</span></div>
-<div class="kpi"><strong id="kNuevas">0</strong><span>Sin contactar</span></div>
-<div class="kpi"><strong id="kPantalla">0</strong><span>Piden pantalla LED</span></div>
-<div class="kpi"><strong id="kCot">0</strong><span>Cotizaciones enviadas</span></div>
-</div>
-</section>
-<section style="display:flex;flex-direction:column;gap:14px">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-<h2 style="font-size:22px">Consultas</h2>
-<button type="button" class="sec" id="ejemplo">Agregar consulta de ejemplo</button>
-</div>
-<div class="tabla">
-<table>
-<thead><tr><th>N°</th><th>Recibida</th><th>Nombre</th><th>Evento</th><th>Fecha y personas</th><th>Equipos</th><th>Estado</th></tr></thead>
-<tbody id="filas"></tbody>
-</table>
-<div class="vacio" id="vacio">Todavía no hay consultas. Arma un evento en el sitio o agrega una de ejemplo.</div>
-</div>
-</section>
-</main>
+<!DOCTYPE html><html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Admin · Plan B Eventosur (ejemplo)</title><link rel="icon" href="planb_eventosur_logo.jpg"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,"Segoe UI",sans-serif;background:#f3f4f6;color:#1F2328;display:flex;min-height:100vh}
+aside{width:220px;background:#141006;color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:6px;flex:none}
+aside h1{font-size:19px;padding:0 10px 14px;letter-spacing:.5px}aside h1 span{color:#FFD43B}aside h1 small{display:block;font-weight:400;opacity:.7;font-size:12px;letter-spacing:0;margin-top:4px}
+aside button,aside a{border:0;background:transparent;color:#fff;text-align:left;font:inherit;padding:11px 12px;border-radius:10px;cursor:pointer;text-decoration:none}
+aside button[aria-current=true]{background:#F2B705;color:#141006;font-weight:700}
+aside a{margin-top:auto;color:#FFD43B;font-weight:700}
+main{flex:1;padding:24px;min-width:0;max-width:1000px}
+h2{font-size:24px;margin-bottom:6px}.sub{color:#5b6470;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:18px}
+.kpi,.tarj{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(28,35,43,.07)}
+.kpi b{display:block;font-size:30px}.kpi span{color:#5b6470;font-size:14px}
+.lista{display:grid;gap:12px}
+label{font-size:12px;font-weight:700;color:#5b6470;display:grid;gap:4px}
+input,select{font:inherit;font-size:15px;padding:9px 11px;border:1.5px solid #d5d9df;border-radius:10px;width:100%;color:#1F2328;background:#fff}
+.precios{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:11px 20px;background:#F2B705;color:#141006;cursor:pointer;margin-top:14px}
+.tabla{overflow-x:auto;background:#fff;border-radius:16px;box-shadow:0 4px 14px rgba(28,35,43,.07)}
+table{width:100%;border-collapse:collapse;min-width:760px}th,td{padding:12px;text-align:left;border-bottom:1px solid #eee;font-size:14px;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:#5b6470;letter-spacing:.4px}
+td:first-child{white-space:nowrap}td small{display:block;color:#5b6470;font-size:12px;margin-top:3px}
+td select{min-width:130px;padding:6px 8px;font-size:14px}
+.chip{font-size:11px;font-weight:800;background:#FFF1C2;color:#6B4E00;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.chip.ej{background:#e5e7eb;color:#4b5563}
+.nota{background:#FFF6D6;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:18px}
+#aviso-ok{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1f7a45;color:#fff;padding:11px 20px;border-radius:999px;font-weight:700;display:none;white-space:nowrap}
+.fotos{display:grid;gap:12px}
+.foto{display:grid;grid-template-columns:140px 1fr;gap:14px;align-items:start}
+.foto .img{position:relative}.foto img{width:140px;height:105px;object-fit:cover;border-radius:10px;display:block;background:#e5e7eb}
+.foto.off img{opacity:.35;filter:grayscale(1)}
+.foto .tag{position:absolute;left:6px;top:6px;font-size:10px;font-weight:800;background:#F2B705;color:#141006;border-radius:999px;padding:2px 7px}
+.acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mini{font:inherit;font-size:13px;font-weight:700;border:1.5px solid #d5d9df;background:#fff;color:#1F2328;border-radius:999px;padding:7px 12px;cursor:pointer}
+.mini:disabled{opacity:.4;cursor:default}.mini.pel{color:#b42318}
+.btn.sec{background:#fff;color:#1F2328;border:1.5px solid #d5d9df}
+@media(max-width:520px){.foto{grid-template-columns:96px 1fr}.foto img{width:96px;height:80px}}
+@media(max-width:720px){body{display:block}aside{width:auto;flex-direction:row;overflow-x:auto;position:sticky;top:0;z-index:2;padding:10px;white-space:nowrap}aside h1{display:none}aside a{margin-top:0}main{padding:16px}}
+</style></head><body>
+<aside><h1>PLAN B <span>EVENTOSUR</span><small>Panel de administración</small></h1>
+<button data-s="resumen">Resumen</button><button data-s="solicitudes">Solicitudes</button><button data-s="fotos">Fotos de eventos</button>
+<a href="planb_eventosur.html">← Ver el sitio</a></aside>
+<main id="v"></main><div id="aviso-ok"></div>
 <script>
-(function(){
 var CLAVE='planb-demo';
+var ESTADOS=['Nueva','Cotizada','Confirmada','Realizada','Perdida'];
+var BASE_FOTOS=[{"id":"g0","cap":"Cena corporativa con pantalla LED","thumb":"planb_eventosur_gala.jpg"},{"id":"g1","cap":"Congreso en hotel","thumb":"planb_eventosur_congreso.jpg"},{"id":"g2","cap":"Show de stand-up","thumb":"planb_eventosur_standup.jpg"},{"id":"g3","cap":"Lanzamiento de marca","thumb":"planb_eventosur_lanzamiento.jpg"},{"id":"g4","cap":"Show folclórico con pantalla LED","thumb":"planb_eventosur_folclor.jpg"}];
+var MAX_FOTOS=12;
+var EJEMPLOS=[
+{n:'PB-0998',ej:1,nombre:'Camila (ejemplo)',tipo:'Eventos corporativos y congresos',equipos:'Sonido, Pantalla LED, Iluminación',lugar:'Salón u hotel',comuna:'Coyhaique',cuando:'Marzo',personas:'200',fecha:'22-12',estado:'Cotizada'},
+{n:'PB-0997',ej:1,nombre:'Jorge (ejemplo)',tipo:'Shows y espectáculos',equipos:'Sonido, Iluminación, Pantalla LED, Escenario',lugar:'Gimnasio',comuna:'Puerto Aysén',cuando:'Febrero',personas:'500',fecha:'20-12',estado:'Confirmada'},
+{n:'PB-0996',ej:1,nombre:'Valentina (ejemplo)',tipo:'Matrimonios y galas',equipos:'Sonido, Iluminación, Pista de baile',lugar:'Salón u hotel',comuna:'Coyhaique',cuando:'Enero',personas:'150',fecha:'18-12',estado:'Realizada'}
+];
 function leer(){try{return JSON.parse(localStorage.getItem(CLAVE))||{}}catch(e){return{}}}
-function guardar(db){try{localStorage.setItem(CLAVE,JSON.stringify(db))}catch(e){}}
-function esc(t){var d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML}
-function dos(a,b){return esc(a)+'<br><small style="color:#5B6675">'+esc(b)+'</small>'}
-function pintar(){
- var cs=leer().consultas||[],tb=document.getElementById('filas');tb.innerHTML='';
- document.getElementById('vacio').hidden=cs.length>0;
- document.getElementById('kTotal').textContent=cs.length;
- document.getElementById('kNuevas').textContent=cs.filter(function(c){return c.estado==='Nueva'}).length;
- document.getElementById('kPantalla').textContent=cs.filter(function(c){return /pantalla/i.test(c.equipos||'')}).length;
- document.getElementById('kCot').textContent=cs.filter(function(c){return c.estado==='Cotizada'}).length;
- cs.forEach(function(c,i){
-  var tr=document.createElement('tr');
-  tr.innerHTML='<td><strong>'+esc(c.num)+'</strong></td><td>'+esc(new Date(c.fecha).toLocaleDateString('es-CL'))+'</td><td>'+dos(c.nombre,c.comuna)+'</td><td>'+dos(c.tipo,c.lugar)+'</td><td>'+dos(c.cuando,c.personas)+'</td><td>'+esc(c.equipos)+'</td>';
-  var td=document.createElement('td');var s=document.createElement('select');s.setAttribute('aria-label','Estado de '+c.num);
-  ['Nueva','Contactada','Cotizada'].forEach(function(o){var op=document.createElement('option');op.textContent=o;if(o===c.estado)op.selected=true;s.appendChild(op)});
-  s.addEventListener('change',function(){var d=leer();d.consultas[i].estado=s.value;guardar(d);pintar()});
-  td.appendChild(s);tr.appendChild(td);tb.appendChild(tr);
- });
-}
-document.getElementById('ejemplo').addEventListener('click',function(){
- var db=leer();db.consultas=db.consultas||[];var n=db.consultas.length;
- var ej=[['Camila (ejemplo)','Coyhaique','Congreso','Salón u hotel','Por definir','200','Sonido, Pantalla LED, Iluminación'],['Jorge (ejemplo)','Puerto Aysén','Show','Salón u hotel','Por definir','500','Sonido, Iluminación, Pantalla LED, Escenario'],['Valentina (ejemplo)','Coyhaique','Matrimonio','Salón u hotel','Por definir','150','Sonido, Iluminación, Pista de baile']][n%3];
- db.consultas.unshift({num:'PB-'+(1001+n),fecha:new Date().toISOString(),nombre:ej[0],comuna:ej[1],tipo:ej[2],lugar:ej[3],cuando:ej[4],personas:ej[5],equipos:ej[6],estado:'Nueva'});
- guardar(db);pintar();
-});
-pintar();
-})();
+function guardar(d){try{localStorage.setItem(CLAVE,JSON.stringify(d));return true}catch(e){return false}}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var t;function dice(x){var a=document.getElementById('aviso-ok');a.textContent=x;a.style.display='block';clearTimeout(t);t=setTimeout(function(){a.style.display='none'},2500)}
+function solicitudes(){var d=leer(),e=d.estados||{};return (d.consultas||[]).map(function(c){return {n:c.num,nombre:c.nombre||'Desde tu sitio',tipo:c.tipo,equipos:c.equipos,lugar:c.lugar,comuna:c.comuna,cuando:c.cuando,personas:c.personas,fecha:c.fecha?new Date(c.fecha).toLocaleDateString('es-CL',{day:'2-digit',month:'2-digit'}):'',estado:c.estado||'Nueva'}}).concat(EJEMPLOS).map(function(c){return Object.assign({},c,{estado:e[c.n]||c.estado})})}
+function fotos(){var d=leer();if(Array.isArray(d.fotos))return d.fotos;return BASE_FOTOS.map(function(b){return{id:b.id,cap:b.cap}})}
+function thumb(f){if(f.src)return f.src;var b=BASE_FOTOS.filter(function(x){return x.id===f.id})[0];return b?b.thumb:''}
+function esBase(id){return BASE_FOTOS.some(function(b){return b.id===id})}
+function ponFotos(l,msg){var d=leer();d.fotos=l;if(guardar(d)){if(msg)dice(msg);return true}dice('No cabe en este navegador: prueba con una foto más liviana');return false}
+function achicar(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var m=1280,w=im.width,h=im.height,k=Math.min(1,m/Math.max(w,h));var c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',0.78))};im.onerror=function(){dice('No se pudo leer esa imagen')};im.src=r.result};r.readAsDataURL(file)}
+var S={
+resumen:function(){var l=solicitudes(),cuenta=function(x){return l.filter(function(c){return c.estado===x}).length};
+var nuevas=l.filter(function(c){return !c.ej});
+return '<h2>Hola, Elwin</h2><p class="sub">Así se ve tu panel. Aquí llegan las consultas de eventos que dejan en tu sitio.</p>'+
+'<div class="nota">Esto es una muestra. Usa “Arma tu evento” o el formulario de cotización en el sitio y vuelve aquí: la consulta aparece en Solicitudes. Las que dicen “ejemplo” son de muestra. En “Fotos de eventos” puedes cambiar, ordenar u ocultar las fotos del sitio.</div>'+
+'<div class="kpis"><div class="kpi"><b>'+cuenta('Nueva')+'</b><span>Nuevas por responder</span></div><div class="kpi"><b>'+cuenta('Cotizada')+'</b><span>Cotizadas, esperando respuesta</span></div><div class="kpi"><b>'+cuenta('Confirmada')+'</b><span>Eventos confirmados</span></div><div class="kpi"><b>'+l.filter(function(c){return /pantalla/i.test(c.equipos||'')}).length+'</b><span>Piden pantalla LED</span></div></div>'+
+'<div class="tarj"><h3 style="margin-bottom:10px">Desde tu sitio</h3>'+(nuevas.length?'<div class="lista">'+nuevas.slice(0,5).map(function(c){return '<div><b>'+esc(c.n)+' · '+esc(c.tipo)+'</b> <span class="chip">'+esc(c.estado)+'</span><br><small style="color:#5b6470">'+esc([c.nombre,c.comuna,c.cuando,c.personas?c.personas+' personas':''].filter(Boolean).join(' · '))+'</small></div>'}).join('')+'</div>':'<p class="sub" style="margin:0">Todavía no hay consultas desde el sitio. Prueba armar un evento o pedir una cotización.</p>')+'</div>'},
+solicitudes:function(){var l=solicitudes();
+return '<h2>Solicitudes</h2><p class="sub">Cambia el estado a medida que avanzas con cada cliente.</p><div class="tabla"><table><thead><tr><th>N°</th><th>Evento</th><th>Qué necesita</th><th>Dónde</th><th>Fecha y personas</th><th>Estado</th></tr></thead><tbody>'+
+l.map(function(c){return '<tr><td><b>'+esc(c.n)+'</b>'+(c.ej?'<small><span class="chip ej">ejemplo</span></small>':'')+'<small>'+esc(c.fecha||'')+'</small></td><td>'+esc(c.tipo)+'<small>'+esc(c.nombre)+'</small></td><td>'+esc(c.equipos)+'</td><td>'+esc(c.lugar)+'<small>'+esc(c.comuna)+'</small></td><td>'+esc(c.cuando)+'<small>'+esc(c.personas?c.personas+' personas':'')+'</small></td><td><select data-n="'+esc(c.n)+'">'+ESTADOS.map(function(e){return '<option'+(e===c.estado?' selected':'')+'>'+e+'</option>'}).join('')+'</select></td></tr>'}).join('')+'</tbody></table></div>'},
+fotos:function(){var l=fotos();
+return '<h2>Fotos de eventos</h2><p class="sub">Son las fotos de “Eventos realizados”. Los cambios se ven al abrir o recargar el sitio.</p>'+
+'<div class="fotos">'+l.map(function(f,i){var on=!f.oculta;
+return '<div class="tarj foto'+(on?'':' off')+'" data-i="'+i+'"><div class="img"><img src="'+esc(thumb(f))+'" alt=""></div><div>'+
+'<label>Texto de la foto<input data-cap="'+i+'" value="'+esc(f.cap||'')+'" maxlength="40" placeholder="Ej.: Show en el Gimnasio Regional"></label>'+
+'<div class="acc"><label class="mini" style="display:inline-block">Cambiar foto<input type="file" accept="image/*" data-cambia="'+i+'" hidden></label>'+
+'<button class="mini" data-acc="sube" data-i="'+i+'"'+(i===0?' disabled':'')+'>↑ Subir</button><button class="mini" data-acc="baja" data-i="'+i+'"'+(i===l.length-1?' disabled':'')+'>↓ Bajar</button>'+
+'<button class="mini" data-acc="oculta" data-i="'+i+'">'+(on?'Ocultar':'Mostrar')+'</button>'+
+(esBase(f.id)?(f.src?'<button class="mini" data-acc="original" data-i="'+i+'">Volver a la original</button>':''):'<button class="mini pel" data-acc="quita" data-i="'+i+'">Eliminar</button>')+
+'</div></div></div>'}).join('')+'</div>'+
+'<div class="fila" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px">'+(l.length<MAX_FOTOS?'<label class="btn" style="display:inline-block">+ Agregar foto<input type="file" accept="image/*" id="agrega" hidden></label>':'<p class="sub">Llegaste al máximo de '+MAX_FOTOS+' fotos.</p>')+
+'<button class="btn sec" id="restaura">Restaurar las fotos originales</button></div>'}
+};
+var v=document.getElementById('v'),sec='resumen';
+function ver(x){sec=S[x]?x:'resumen';document.querySelectorAll('aside button').forEach(function(b){b.setAttribute('aria-current',b.dataset.s===sec)});v.innerHTML=S[sec]();}
+document.querySelector('aside').addEventListener('click',function(e){var b=e.target.closest('button');if(b)ver(b.dataset.s)});
+v.addEventListener('change',function(e){var s=e.target;
+if(s.dataset.cap!=null){var l=fotos();l[+s.dataset.cap].cap=s.value.trim();ponFotos(l,'Texto guardado');return}
+if(s.dataset.cambia!=null&&s.files[0]){var ix=+s.dataset.cambia;achicar(s.files[0],function(u){var l=fotos();l[ix].src=u;if(ponFotos(l,'Foto cambiada'))ver('fotos')});return}
+if(s.id==='agrega'&&s.files[0]){achicar(s.files[0],function(u){var l=fotos();l.push({id:'n'+Date.now(),src:u,cap:''});if(ponFotos(l,'Foto agregada'))ver('fotos')});return}
+if(s.matches('select[data-n]')){var d=leer();d.estados=d.estados||{};d.estados[s.dataset.n]=s.value;if(guardar(d))dice('Estado guardado')}});
+v.addEventListener('click',function(e){var a=e.target.closest('[data-acc]');if(a){var l=fotos(),i=+a.dataset.i,k=a.dataset.acc;
+if(k==='sube'&&i>0){var x=l[i];l[i]=l[i-1];l[i-1]=x}
+else if(k==='baja'&&i<l.length-1){var y=l[i];l[i]=l[i+1];l[i+1]=y}
+else if(k==='oculta'){l[i].oculta=!l[i].oculta}
+else if(k==='original'){delete l[i].src}
+else if(k==='quita'){if(!confirm('¿Eliminar esta foto?'))return;l.splice(i,1)}
+if(ponFotos(l,'Listo, ya se ve en el sitio'))ver('fotos');return}
+if(e.target.id==='restaura'){if(!confirm('¿Volver a las fotos originales? Se pierden los cambios de esta sección.'))return;var d=leer();delete d.fotos;guardar(d);dice('Fotos originales restauradas');ver('fotos')}});
+window.addEventListener('storage',function(){ver(sec)});
+ver(location.hash.replace('#','').split('#')[0]||'resumen');
 </script>
 <script src="visita.js" defer></script>
-</body>
-</html>
+</body></html>
