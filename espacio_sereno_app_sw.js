@@ -1,4 +1,4 @@
-const C='espacio-sereno-v1';
+const C='espacio-sereno-v2';
 const F=['espacio_sereno_app.html','espacio_sereno_app.webmanifest','espacio_sereno_icon_180.png','espacio_sereno_icon_192.png','espacio_sereno_icon_512.png','psicologia_daniela_consulta.jpg','psicologo_fernando_poster.jpg','ios-instalar.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));

@@ -37,6 +37,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 main{padding:12px}
 section{display:none}section.on{display:block}
 .aviso{font-size:13px;color:var(--gris);margin-bottom:10px}
+.aviso a{color:var(--prin);font-weight:700}
 .ref{font-size:12.5px;color:var(--gris);background:#fff;border-left:4px solid var(--terra);border-radius:8px;padding:8px 10px;margin:10px 0}
 h2{font-family:Lora,Georgia,serif;font-weight:600;font-size:18px;margin:18px 0 8px;color:var(--prin2)}
 h2 .n{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--prin);color:#fff;font:700 13px system-ui,sans-serif;align-items:center;justify-content:center;margin-right:6px;vertical-align:2px}
@@ -159,7 +160,7 @@ nav button.on{background:var(--arena);color:var(--prin)}
 </header>
 <main>
   <p class="aviso" id="como" hidden></p>
-  <p class="aviso">App de ejemplo: el nombre del centro, la dirección y los valores son de ejemplo, y la reserva no se envía a nadie.</p>
+  <p class="aviso">App de ejemplo: el nombre del centro, la dirección y los valores son de ejemplo, y la reserva no se envía a nadie. <a href="espacio_sereno_admin.html">Ver el Admin del centro</a></p>
 
   <section id="reservar" class="on"></section>
   <section id="mis"></section>
@@ -231,6 +232,12 @@ var WSP='';
 var CENTRO='Espacio Sereno';
 var ENCABEZADO='Solicitud de reserva – App '+CENTRO;
 var APP_URL='https://muestras.multidigital.cl/espacio_sereno_app.html';
+/* Horas tachadas por el centro en su Admin (backend: GET /horas-box/<clave>). Sin conexión, la vista
+   previa usa las que marcó el Admin de ejemplo en este navegador; si el centro aún no tacha ninguna,
+   se muestra una ocupación de ejemplo. */
+var API_HORAS='https://agendabot-backend-bbw5.onrender.com/horas-box/espacio-sereno';
+var LLAVE_TACHADAS='horas-box-espacio-sereno';
+var TACHADAS=null;
 var BOXES=[
  {id:'luz',n:'Box Luz',foto:'psicologia_daniela_consulta.jpg',corta:'Sillón y sofá, luz cálida',d:'Sillón, sofá y luz cálida, con ventana y plantas. Ideal para terapia individual.',tags:['Hasta 3 personas','Ventana']},
  {id:'bosque',n:'Box Bosque',foto:'psicologo_fernando_poster.jpg',corta:'Dos sillones, más amplio',d:'Dos sillones, mesa baja y cortinas que oscurecen. Para parejas, familias o sesiones en línea.',tags:['Hasta 4 personas','Bueno para sesiones en línea']}
@@ -265,7 +272,19 @@ var HOY=clave(new Date());
 function pasada(k,h){if(k<HOY)return true;if(k>HOY)return false;return new Date().getHours()>=h}
 /* Ocupación de ejemplo, siempre igual para el mismo box, día y hora */
 function hash(s){var x=2166136261;for(var i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)}return x>>>0}
-function ocupada(b,k,h){var dw=fecha(k).getDay(),p=(h>=17&&dw!==6)?48:30;return hash(b+'|'+k+'|'+h)%100<p}
+function ocupadaEjemplo(b,k,h){var dw=fecha(k).getDay(),p=(h>=17&&dw!==6)?48:30;return hash(b+'|'+k+'|'+h)%100<p}
+function conTachadas(){return !!(TACHADAS&&TACHADAS.length)}
+function ocupada(b,k,h){return conTachadas()?TACHADAS.indexOf(b+'|'+k+'|'+h)>=0:ocupadaEjemplo(b,k,h)}
+function tachadasLocales(){try{var a=JSON.parse(localStorage.getItem(LLAVE_TACHADAS));return Array.isArray(a)?a:null}catch(e){return null}}
+function leerTachadas(){
+ var listo=false,ctl=window.AbortController?new AbortController():null;
+ var t=setTimeout(function(){if(ctl)ctl.abort()},9000);
+ try{fetch(API_HORAS,{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  listo=true;clearTimeout(t);TACHADAS=(d.tomadas||[]).map(function(x){return x.box+'|'+x.f+'|'+x.h});refrescar()
+ }).catch(function(){clearTimeout(t);local()})}catch(e){local()}
+ function local(){if(listo)return;var l=tachadasLocales();if(l){TACHADAS=l;refrescar()}}
+}
+function refrescar(){if($('reservar').classList.contains('on')&&!$('reservar').querySelector('pre'))reservar()}
 function igual(a,b){return a.box===b.box&&a.f===b.f&&a.h===b.h}
 function indice(arr,x){for(var i=0;i<arr.length;i++)if(igual(arr[i],x))return i;return -1}
 function orden(a,b){return a.f<b.f?-1:a.f>b.f?1:a.h-b.h}
@@ -358,7 +377,7 @@ function reservar(){
   bt.appendChild(el('b',null,bloque(h)));bt.appendChild(el('small',null,txt));g.appendChild(bt)});
   c.appendChild(g);
   var ly2=el('div','leyenda');[['l1','Disponible'],['l2','Ocupado'],['l3','Elegida']].forEach(function(x){ly2.appendChild(el('span',x[0],x[1]))});c.appendChild(ly2);
-  c.appendChild(el('p','ref','Ocupación de ejemplo. En la app del centro, las horas se leen de su agenda real.'))}
+  c.appendChild(el('p','ref',conTachadas()?'Las horas tachadas las marca el centro. Tu solicitud queda pendiente hasta que el centro la confirme.':'Ocupación de ejemplo: cuando el centro tache horas en su Admin, aquí se ven las reales.'))}
  s.appendChild(c);
 
  /* Paso 4: revisar y enviar */
@@ -414,6 +433,7 @@ function texto(P){
  if(P.semanas>1&&!D.cambio)L.push('Repetir: cada semana, '+P.semanas+' semanas');
  if(P.no.length&&!D.cambio)L.push('Ocupadas, no incluidas: '+P.no.map(function(y){return diaCorto(y.f)+' '+dos(y.h)+':00'}).join(', '));
  L.push('Total: '+P.ok.length+(P.ok.length===1?' hora':' horas')+' · '+pesos(P.total));
+ L.push('Estado: pendiente de confirmación del centro');
  if(f.nota.trim())L.push('Nota: '+f.nota.trim());
  return L.join('\n');
 }
@@ -423,11 +443,11 @@ function enviar(){
  if(falta.length){$('falta').textContent='Falta '+falta.join(' y ')+'.';return}
  var P=plan(),t=texto(P);
  if(D.cambio){var i=indice(D.mis,D.cambio);if(i>=0)D.mis.splice(i,1)}
- P.ok.forEach(function(y){if(!esMia(y.box,y.f,y.h))D.mis.push({box:y.box,f:y.f,h:y.h,estado:'Por confirmar'})});
+ P.ok.forEach(function(y){if(!esMia(y.box,y.f,y.h))D.mis.push({box:y.box,f:y.f,h:y.h,estado:'Pendiente de confirmación'})});
  D.sel=[];D.cambio=null;D.f.repetir='1';D.f.nota='';guardar();
  if(!DEMO&&WSP){open('https://wa.me/'+WSP+'?text='+encodeURIComponent(t),'_blank')}
  var s=$('reservar');s.textContent='';var c=el('div','caja');
- c.appendChild(el('p',null,'En la app del centro, este mensaje le llega a su WhatsApp, que te confirma las horas y te envía el código de acceso:'));
+ c.appendChild(el('p',null,'Tu solicitud queda pendiente de confirmación. En la app del centro, este mensaje le llega a su WhatsApp; el centro tacha tus horas en su Admin y te confirma con el código de acceso:'));
  c.appendChild(el('pre',null,t));
  c.appendChild(el('p','ref','Pruébalo: el botón de abajo abre tu WhatsApp con este mensaje. Elige tu propio chat; al centro no le llega nada.'));
  c.appendChild(boton('btn wsp','Probar en mi WhatsApp',function(){open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}));
@@ -461,7 +481,7 @@ function mis(){
   r.appendChild(a);c.appendChild(r)});
  s.appendChild(c);
  s.appendChild(boton('btn claro','Agregar a mi calendario',calendario));s.lastChild.style.width='100%';
- s.appendChild(el('p','ref','Cambios y anulaciones con 24 horas de aviso. «Por confirmar» pasa a «Confirmada» cuando el centro responde.'));
+ s.appendChild(el('p','ref','Cambios y anulaciones con 24 horas de aviso. «Pendiente de confirmación» pasa a «Confirmada» cuando el centro responde.'));
 }
 function anular(x){
  var t=['Solicitud de anulación – App '+CENTRO,'Profesional: '+(D.f.nombre.trim()||'(tu nombre)'),'Anular: '+boxDe(x.box).n+', '+diaCorto(x.f)+' '+bloque(x.h)].join('\n');
@@ -510,6 +530,9 @@ $('instalar').onclick=function(){
 addEventListener('appinstalled',function(){$('instalar').hidden=true});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('espacio_sereno_app_sw.js',{scope:'./espacio_sereno_app'});
 reservar();
+leerTachadas();
+document.addEventListener('visibilitychange',function(){if(!document.hidden)leerTachadas()});
+addEventListener('storage',function(e){if(e.key===LLAVE_TACHADAS)leerTachadas()});
 })();
 </script>
 </body>
