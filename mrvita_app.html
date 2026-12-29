@@ -10,7 +10,9 @@
 <link rel="apple-touch-icon" href="mrvita_icon_192.png">
 <link rel="icon" href="mrvita_icon_192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<!-- Fuentes sin bloquear la carga: si Google Fonts tarda o está bloqueado (pasa en el navegador de WhatsApp en iPhone), la página igual se muestra -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Jost:wght@300;400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Jost:wght@300;400;500&display=swap"></noscript>
 <style>
 :root{--crema:#f7f3ea;--beige:#ece4d3;--oro:#b39256;--oro2:#8a6d37;--oliva:#5d6640;--oliva2:#404729;--tinta:#2f3027;--suave:#6c6a5c;--linea:#e2d8c3;--blanco:#fffdf8}
 *{box-sizing:border-box;margin:0;padding:0}
