@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B7F75">
+<title>Mi familia en Integralife · Centro médico</title>
+<meta name="claude:search" content="App instalable de ejemplo para un centro médico familiar: el paciente agrega a los integrantes de su familia, pide hora para uno o varios y anota sus controles con recordatorio. Colores verde azulado y verde lima, fotos de atención médica y menú inferior de cuatro pestañas.">
+<link rel="manifest" href="integralife_app.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="integralife_icon_180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Integralife">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script src="ios-instalar.js" defer></script>
+<style>
+:root{--teal:#0B7F75;--teal2:#0A5E57;--agua:#0FA396;--verde:#6BC72B;--verde2:#2F6410;--suave:#F4FBF8;--tinta:#10333B;--gris:#4E6A70;--linea:#D3ECE6;--menta:#E2F5F1;--lima:#E9F8DF;--alerta:#B3261E;--ambar:#8A5A00}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--suave);color:var(--tinta);line-height:1.45;padding-bottom:88px}
+.marco{max-width:560px;margin:0 auto}
+header{background:linear-gradient(120deg,var(--teal2),var(--teal) 55%,var(--agua));color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+header img{width:46px;height:46px;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+header h1{font-size:18px;flex:1;line-height:1.2}
+header small{display:block;font-weight:400;font-size:12.5px;opacity:.92}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:12px;background:var(--teal);color:#fff;font-weight:700;padding:13px 18px}
+.btn.claro{background:#fff;color:var(--teal);border:1px solid var(--linea)}
+.btn.verde{background:var(--verde2)}
+.btn.wsp{background:#1F9D55}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+#instalar{padding:9px 12px;animation:titila 2s ease-in-out infinite}
+#compartir-btn{padding:9px 10px}
+@keyframes titila{0%,100%{background:#fff;color:var(--teal);box-shadow:0 0 0 0 rgba(255,255,255,.7)}50%{background:var(--verde);color:#10333B;box-shadow:0 0 0 7px rgba(255,255,255,0)}}
+@media (prefers-reduced-motion:reduce){#instalar{animation:none;background:var(--verde);color:#10333B}}
+main{padding:12px}
+section{display:none}section.on{display:block}
+.aviso{font-size:13px;color:var(--gris);margin-bottom:10px}
+.ref{font-size:12.5px;color:var(--gris);background:#fff;border-left:4px solid var(--verde);border-radius:8px;padding:8px 10px;margin:10px 0}
+input,textarea,select{width:100%;border:1px solid var(--linea);border-radius:12px;padding:12px;font-size:16px;font-family:inherit;background:#fff;color:var(--tinta)}
+select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%2310333B' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:38px}
+h2{font-size:16px;margin:16px 0 8px;color:var(--teal2)}
+.caja{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:14px;margin-bottom:12px}
+.caja>.btn{width:100%;margin-top:12px}
+label{display:block;font-size:13px;color:var(--gris);margin-top:10px}
+label input,label textarea,label select{margin-top:4px}
+pre{white-space:pre-wrap;font-size:14px;line-height:1.5;font-family:inherit;background:#e5f7d8;border-radius:12px;padding:12px;margin-top:8px}
+.vacio{text-align:center;color:var(--gris);padding:18px 10px}
+.linea{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--linea);font-size:14px}
+.linea span:first-child{color:var(--gris)}
+.linea b{text-align:right}
+.ej{display:inline-block;font-size:11px;font-weight:700;background:var(--lima);color:var(--verde2);border-radius:20px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.portada{position:relative;border-radius:16px;overflow:hidden;margin-bottom:12px;background:var(--teal2)}
+.portada img{display:block;width:100%;height:170px;object-fit:cover;object-position:center 30%}
+.portada div{position:absolute;left:0;right:0;bottom:0;padding:14px;color:#fff;background:linear-gradient(180deg,rgba(6,32,38,0),rgba(6,32,38,.78));font-weight:700;font-size:17px;line-height:1.25}
+.portada div small{display:block;font-weight:400;font-size:13px;opacity:.95;margin-top:2px}
+.persona{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--linea)}
+.persona:last-child{border-bottom:0}
+.avatar{flex:none;width:44px;height:44px;border-radius:50%;background:var(--menta);color:var(--teal2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px}
+.persona .t{flex:1;min-width:0}
+.persona .t b{display:block}
+.persona .t span{font-size:13px;color:var(--gris)}
+.mini{border:1px solid var(--linea);background:#fff;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700;color:var(--teal)}
+.mini.rojo{color:var(--alerta)}
+.acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips button{border:1px solid var(--linea);background:#fff;border-radius:20px;padding:8px 13px;font-size:14px;font-weight:600;color:var(--gris)}
+.chips button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.fila{display:flex;align-items:center;gap:10px;background:var(--menta);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px}
+.fila span{flex:1}
+.fila button{border:0;background:none;color:var(--alerta);font-weight:700;font-size:13px;padding:6px}
+.ctrl{border-left:5px solid var(--verde);}
+.ctrl.pronto{border-left-color:#E0A100}
+.ctrl.toca{border-left-color:var(--alerta)}
+.estado{font-size:13px;font-weight:700;margin-top:2px}
+.ctrl.pronto .estado{color:var(--ambar)}
+.ctrl.toca .estado{color:var(--alerta)}
+.al-dia .estado{color:var(--verde2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.esp{background:#fff;border:1px solid var(--linea);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.esp img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.esp b{font-size:13.5px;padding:8px 10px 2px;line-height:1.25;flex:1}
+.esp button{margin:6px 10px 10px;border:0;border-radius:10px;background:var(--menta);color:var(--teal2);font-weight:700;font-size:13px;padding:8px}
+.mapa{width:100%;height:190px;border:0;border-radius:12px;margin-top:10px;background:var(--linea)}
+.logo{display:block;max-width:200px;width:60%;margin:2px auto 10px}
+.qr{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:12px;margin:12px auto;max-width:300px}
+.qr svg{display:block;width:100%;height:auto}
+.enlace{display:block;word-break:break-all;background:#fff;border:1px dashed var(--agua);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--teal);text-decoration:none;text-align:center}
+#compartir .btn{width:100%;margin-top:10px}
+.solo-papel{display:none}
+@media print{header,nav,.aviso,.no-papel{display:none!important}body{background:#fff;padding:0}section{display:none!important}#compartir{display:block!important;text-align:center}.solo-papel{display:block;font-size:20px;margin:8px 0}.qr{border:0;max-width:420px}}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--linea);display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+nav button{flex:1;border:0;background:none;padding:10px 2px;border-radius:12px;font-weight:700;font-size:13px;color:var(--gris);position:relative}
+nav button.on{background:var(--menta);color:var(--teal2)}
+#n{position:absolute;top:4px;right:12%;background:var(--alerta);color:#fff;border-radius:20px;font-size:11px;min-width:18px;padding:1px 5px}
+@media (max-width:440px){header{flex-wrap:wrap;row-gap:10px}header h1{flex:1 1 calc(100% - 64px);min-width:0}header #compartir-btn,header #instalar{flex:1 1 0;padding:9px 10px;text-align:center;justify-content:center}}
+</style>
+</head>
+<body>
+<div class="marco">
+<header>
+  <img src="integralife_icon_192.png" alt="">
+  <h1>Mi familia en Integralife<small>Centro médico integral y familiar</small></h1>
+  <button class="btn claro" id="compartir-btn" type="button">Compartir</button>
+  <button class="btn claro" id="instalar" type="button">Instalar</button>
+</header>
+<main>
+  <p class="aviso" id="como" hidden></p>
+  <p class="aviso">App de ejemplo: los integrantes, controles y el horario son de ejemplo, y la solicitud no se envía a nadie.</p>
+
+  <section id="familia" class="on">
+    <div class="portada"><img src="integralife_app_familia.jpg" alt="Familia sonriendo en su casa"><div>Toda tu familia en un solo lugar<small>Agrega a cada integrante una vez y pide su hora en segundos.</small></div></div>
+    <div class="caja" id="lista-familia"></div>
+    <div class="caja" id="form-persona"></div>
+  </section>
+
+  <section id="hora"></section>
+
+  <section id="controles">
+    <h2 style="margin-top:4px">Controles de tu familia</h2>
+    <p class="aviso">Anota los controles que te indicó tu profesional y la app te los recuerda. La app no da indicaciones médicas.</p>
+    <div id="lista-controles"></div>
+    <div class="caja" id="form-control"></div>
+  </section>
+
+  <section id="centro">
+    <div class="caja">
+      <img class="logo" src="integralife_app_logo.png" alt="Integralife Centro Médico">
+      <div class="linea"><span>Dónde</span><b>Lomas Coloradas, San Pedro de la Paz</b></div>
+      <div class="linea"><span>Lunes a viernes</span><b>9:00 a 19:00<span class="ej">ejemplo</span></b></div>
+      <div class="linea"><span>Sábado</span><b>9:00 a 13:00<span class="ej">ejemplo</span></b></div>
+      <div class="linea"><span>Instagram</span><b><a href="https://www.instagram.com/centromedico_integralife/" target="_blank" rel="noopener" style="color:var(--teal)">@centromedico_integralife</a></b></div>
+      <iframe class="mapa" loading="lazy" title="Mapa de Lomas Coloradas, San Pedro de la Paz" src="https://maps.google.com/maps?q=Lomas%20Coloradas%2C%20San%20Pedro%20de%20la%20Paz&amp;z=14&amp;hl=es&amp;output=embed"></iframe>
+      <div class="acciones">
+        <a class="btn verde" style="flex:1;text-align:center;text-decoration:none" href="https://www.google.com/maps/search/?api=1&amp;query=Lomas+Coloradas+San+Pedro+de+la+Paz" target="_blank" rel="noopener">Cómo llegar</a>
+        <button class="btn wsp" style="flex:1" type="button" id="wsp-centro">WhatsApp</button>
+      </div>
+      <p class="aviso" id="wsp-msg" style="margin:8px 0 0" hidden>En la app publicada, este botón abre el WhatsApp de Integralife.</p>
+    </div>
+    <h2>Especialidades</h2>
+    <div class="grid" id="especialidades"></div>
+    <h2>Tus solicitudes</h2>
+    <div id="historial"></div>
+  </section>
+
+  <section id="compartir">
+    <div class="caja" style="text-align:center">
+      <h2 style="margin-top:0">Comparte la app</h2>
+      <p class="aviso no-papel">Que la escaneen con la cámara del celular, o envía el enlace por WhatsApp.</p>
+      <p class="solo-papel"><b>Mi familia en Integralife</b> · Pide la hora de toda tu familia desde el celular</p>
+      <p class="solo-papel">Escanea con la cámara y toca Instalar</p>
+      <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#0b7f75" d="M2 2.5h7m1 0h2m1 0h3m3 0h4m1 0h2m2 0h7m-33 1h1m5 0h1m1 0h4m1 0h1m3 0h2m1 0h4m2 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m8 0h2m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m3 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m2 0h3m4 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m3 0h1m3 0h1m4 0h4m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m3 0h1m1 0h1m2 0h2m4 0h2m-25 1h1m1 0h2m1 0h3m2 0h1m3 0h1m1 0h3m1 0h2m2 0h1m1 0h1m2 0h1m1 0h2m-33 1h2m2 0h1m2 0h1m2 0h1m1 0h1m3 0h1m1 0h4m1 0h1m2 0h2m1 0h2m1 0h1m-33 1h1m1 0h2m1 0h3m2 0h1m3 0h1m1 0h2m2 0h1m2 0h2m1 0h4m1 0h2m-33 1h3m1 0h1m3 0h1m4 0h2m1 0h1m2 0h2m2 0h1m1 0h3m1 0h1m2 0h1m-32 1h1m1 0h1m2 0h4m2 0h1m2 0h1m2 0h2m2 0h1m1 0h2m2 0h2m1 0h2m-30 1h1m1 0h1m2 0h1m1 0h1m1 0h2m2 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h3m-32 1h1m1 0h1m2 0h2m2 0h2m2 0h4m1 0h2m2 0h1m3 0h2m1 0h1m-29 1h5m1 0h1m2 0h1m1 0h2m2 0h1m1 0h1m1 0h4m1 0h2m2 0h2m-28 1h2m1 0h5m3 0h2m2 0h1m1 0h7m1 0h3m-24 1h1m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1m2 0h4m1 0h2m1 0h2m-33 1h1m2 0h1m1 0h3m2 0h1m1 0h4m1 0h1m2 0h2m5 0h2m1 0h1m-31 1h1m1 0h4m2 0h3m2 0h1m2 0h1m6 0h4m1 0h1m3 0h1m-33 1h3m3 0h1m4 0h3m4 0h4m7 0h2m1 0h1m-33 1h3m2 0h1m1 0h3m2 0h1m1 0h2m1 0h7m2 0h1m2 0h1m2 0h1m-30 1h6m2 0h1m1 0h2m1 0h2m2 0h2m1 0h3m1 0h1m1 0h4m-32 1h4m3 0h3m1 0h1m1 0h1m1 0h1m1 0h2m7 0h3m-30 1h1m1 0h1m1 0h3m3 0h4m1 0h3m1 0h2m2 0h7m1 0h1m-24 1h5m1 0h4m1 0h1m3 0h2m3 0h2m-30 1h7m1 0h2m1 0h1m1 0h1m5 0h2m1 0h3m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h6m1 0h1m4 0h2m1 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m4 0h1m1 0h3m1 0h1m1 0h3m1 0h6m1 0h1m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m6 0h1m1 0h4m3 0h1m1 0h1m2 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h2m3 0h1m4 0h6m2 0h1m-31 1h1m5 0h1m2 0h3m1 0h7m3 0h3m1 0h2m3 0h1m-33 1h7m1 0h2m1 0h1m1 0h6m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1"/></svg></div>
+      <a class="enlace" id="enlace" href="https://muestras.multidigital.cl/integralife_app.html">muestras.multidigital.cl/integralife_app.html</a>
+      <p class="aviso no-papel" id="msg" style="margin-top:8px"></p>
+      <button class="btn wsp no-papel" type="button" id="enviar-enlace">Enviar el enlace</button>
+      <button class="btn claro no-papel" type="button" id="copiar">Copiar el enlace</button>
+      <button class="btn claro no-papel" type="button" id="imprimir">Imprimir el QR</button>
+    </div>
+  </section>
+</main>
+</div>
+<nav>
+  <button type="button" data-v="familia" class="on">Mi familia</button>
+  <button type="button" data-v="hora">Pedir hora</button>
+  <button type="button" data-v="controles">Controles<span id="n" hidden></span></button>
+  <button type="button" data-v="centro">Centro</button>
+</nav>
+<script>
+(function(){
+/* App de ejemplo "Mi familia en Integralife" (Propuesta de Multidigital, 29-dic-2026).
+   Todo queda en este celular (localStorage). La solicitud de hora se arma como un
+   mensaje de WhatsApp con encabezado fijo ("Solicitud de hora – App Integralife") para
+   que Totemsystem la reconozca; en esta muestra solo se muestra y no se envía. */
+var CENTRO='Integralife';
+var ENCABEZADO='Solicitud de hora – App '+CENTRO;
+var ESP=[
+ ['medicina','Atención médica general'],['laboratorio','Exámenes de laboratorio'],['cardio','Exámenes cardiológicos'],
+ ['psicologia','Atención psicológica'],['matrona','Matrona'],['kinesiologia','Kinesiología'],['dental','Dental'],
+ ['enfermeria','Enfermería y curaciones avanzadas'],['estetica','Medicina estética'],['podologia','Podología']];
+var NOMBRES=ESP.map(function(e){return e[1]});
+var PARENTESCOS=['Yo','Hijo o hija','Pareja','Mamá o papá','Abuelo o abuela','Otro familiar'];
+var EDADES=['Menor de 12 años','Entre 12 y 17 años','De 18 a 64 años','65 años o más'];
+var HORARIOS=['En la mañana','A mediodía','En la tarde','Sábado en la mañana'];
+var CUANDO=['Lo antes posible','Esta semana','La próxima semana','Este mes'];
+var REPETIR=[['0','No se repite'],['3','Cada 3 meses'],['6','Cada 6 meses'],['12','Cada año']];
+var LLAVE='app-integralife-v1';
+
+function $(id){return document.getElementById(id)}
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+function boton(c,x,f){var b=el('button',c,x);b.type='button';b.onclick=f;return b}
+function uid(){return Math.random().toString(36).slice(2,9)}
+function hoy(){var d=new Date();d.setHours(0,0,0,0);return d}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function deIso(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function sumaMeses(s,m){var d=deIso(s);d.setMonth(d.getMonth()+m);return iso(d)}
+function sumaDias(n){var d=hoy();d.setDate(d.getDate()+n);return iso(d)}
+function fechaLarga(s){var d=deIso(s),o={weekday:'long',day:'numeric',month:'long'};if(d.getFullYear()!==hoy().getFullYear())o.year='numeric';return d.toLocaleDateString('es-CL',o)}
+
+var D;try{D=JSON.parse(localStorage.getItem(LLAVE))}catch(e){}
+if(!D){
+  var a=uid(),b=uid(),c=uid();
+  D={personas:[
+      {id:a,nombre:'Carolina',parentesco:'Yo',edad:'De 18 a 64 años',ej:true},
+      {id:b,nombre:'Tomás',parentesco:'Hijo o hija',edad:'Menor de 12 años',ej:true},
+      {id:c,nombre:'Rosa',parentesco:'Mamá o papá',edad:'65 años o más',ej:true}],
+    controles:[
+      {id:uid(),persona:b,que:'Dental',fecha:sumaDias(12),repetir:'6',ej:true},
+      {id:uid(),persona:c,que:'Exámenes de laboratorio',fecha:sumaDias(-3),repetir:'12',ej:true},
+      {id:uid(),persona:a,que:'Matrona',fecha:sumaDias(80),repetir:'12',ej:true}],
+    pedido:{filas:[],horario:'',cuando:'Lo antes posible',nota:''},
+    historial:[],ultima:null};
+}
+function guardar(){try{localStorage.setItem(LLAVE,JSON.stringify(D))}catch(e){}}
+function persona(id){for(var i=0;i<D.personas.length;i++)if(D.personas[i].id===id)return D.personas[i];return null}
+function etiquetaPersona(p){return p.nombre+(p.parentesco==='Yo'?' (yo)':' · '+p.parentesco.toLowerCase())}
+function ej(n){if(n.ej)return el('span','ej','ejemplo');return null}
+
+/* ---------- Mi familia ---------- */
+var editando=null;
+function familia(){
+  var c=$('lista-familia');c.textContent='';
+  c.appendChild(el('h2',null,'Tu familia'));c.firstChild.style.marginTop='0';
+  if(!D.personas.length)c.appendChild(el('div','vacio','Agrega a la primera persona: tú.'));
+  D.personas.forEach(function(p){
+    var r=el('div','persona');r.appendChild(el('div','avatar',p.nombre.charAt(0).toUpperCase()));
+    var t=el('div','t'),b=el('b',null,p.nombre);var e=ej(p);if(e)b.appendChild(e);t.appendChild(b);
+    t.appendChild(el('span',null,p.parentesco+' · '+p.edad));r.appendChild(t);
+    r.appendChild(boton('mini','Pedir hora',function(){D.pedido.filas.push({persona:p.id,esp:''});guardar();ver('hora')}));
+    r.appendChild(boton('mini','Editar',function(){editando=p.id;formPersona();$('form-persona').scrollIntoView({behavior:'smooth'})}));
+    c.appendChild(r)});
+  if(D.personas.some(function(p){return p.ej}))c.appendChild(boton('mini rojo','Borrar los de ejemplo',function(){
+    var ids=D.personas.filter(function(p){return p.ej}).map(function(p){return p.id});
+    D.personas=D.personas.filter(function(p){return !p.ej});
+    D.controles=D.controles.filter(function(x){return ids.indexOf(x.persona)<0&&!x.ej});
+    D.pedido.filas=D.pedido.filas.filter(function(f){return ids.indexOf(f.persona)<0});
+    editando=null;guardar();familia();contador()}));
+  formPersona();
+}
+function formPersona(){
+  var p=editando?persona(editando):null,c=$('form-persona');c.textContent='';
+  c.appendChild(el('h2',null,p?'Editar a '+p.nombre:'Agregar integrante'));c.firstChild.style.marginTop='0';
+  var nl=el('label',null,'Nombre'),n=el('input');n.placeholder='Ej. Tomás';n.maxLength=40;n.value=p?p.nombre:'';nl.appendChild(n);c.appendChild(nl);
+  var pl=el('label',null,'¿Quién es para ti?'),ps=sel(PARENTESCOS,'Selecciona',p?p.parentesco:(D.personas.some(function(x){return x.parentesco==='Yo'})?'':'Yo'));pl.appendChild(ps);c.appendChild(pl);
+  var el2=el('label',null,'Edad'),es=sel(EDADES,'Selecciona',p?p.edad:'');el2.appendChild(es);c.appendChild(el2);
+  var m=el('p','aviso');m.style.margin='8px 0 0';c.appendChild(m);
+  c.appendChild(boton('btn',p?'Guardar cambios':'Agregar a mi familia',function(){
+    if(!n.value.trim()||!ps.value||!es.value){m.textContent='Completa nombre, quién es y edad.';return}
+    if(p){p.nombre=n.value.trim();p.parentesco=ps.value;p.edad=es.value;delete p.ej}
+    else D.personas.push({id:uid(),nombre:n.value.trim(),parentesco:ps.value,edad:es.value});
+    editando=null;guardar();familia()}));
+  if(p){
+    c.appendChild(boton('btn claro','Cancelar',function(){editando=null;formPersona()}));
+    c.appendChild(boton('mini rojo','Quitar a '+p.nombre,function(){
+      D.personas=D.personas.filter(function(x){return x.id!==p.id});
+      D.controles=D.controles.filter(function(x){return x.persona!==p.id});
+      D.pedido.filas=D.pedido.filas.filter(function(f){return f.persona!==p.id});
+      editando=null;guardar();familia();contador()}));
+    c.lastChild.style.marginTop='10px';
+  }
+}
+function sel(ops,ph,val){var s=el('select'),o=el('option',null,ph);o.value='';s.appendChild(o);
+  ops.forEach(function(v){var k=Array.isArray(v)?v[0]:v,t=Array.isArray(v)?v[1]:v,x=el('option',null,t);x.value=k;s.appendChild(x)});
+  s.value=val||'';if(s.value!==(val||''))s.value='';return s}
+
+/* ---------- Pedir hora ---------- */
+function hora(){
+  var s=$('hora');s.textContent='';var P=D.pedido;
+  P.filas=P.filas.filter(function(f){return persona(f.persona)});
+  var c=el('div','caja');
+  c.appendChild(el('h2',null,'¿Quién se atiende y en qué?'));c.firstChild.style.marginTop='0';
+  if(!D.personas.length){c.appendChild(el('div','vacio','Primero agrega a tu familia en «Mi familia».'));s.appendChild(c);return}
+  c.appendChild(el('p','aviso','Toca a cada integrante que necesita hora. Puedes pedir para varios en una sola solicitud.'));
+  var ch=el('div','chips');
+  D.personas.forEach(function(p){
+    var on=P.filas.some(function(f){return f.persona===p.id});
+    ch.appendChild(boton(on?'on':'',p.nombre,function(){
+      if(on)P.filas=P.filas.filter(function(f){return f.persona!==p.id});else P.filas.push({persona:p.id,esp:''});
+      guardar();hora()}))});
+  c.appendChild(ch);
+  P.filas.forEach(function(f){
+    var p=persona(f.persona),l=el('label',null,'Especialidad para '+p.nombre),x=sel(NOMBRES,'Elige la especialidad',f.esp);
+    x.onchange=function(){f.esp=x.value;guardar();revisar()};l.appendChild(x);c.appendChild(l)});
+  s.appendChild(c);
+  var k=el('div','caja');
+  var hl=el('label',null,'Horario que les acomoda'),hs=sel(HORARIOS,'Elige un horario',P.horario);hs.onchange=function(){P.horario=hs.value;guardar();revisar()};hl.appendChild(hs);k.appendChild(hl);
+  var cl=el('label',null,'¿Para cuándo?'),cs=sel(CUANDO,'Elige',P.cuando);cs.onchange=function(){P.cuando=cs.value;guardar()};cl.appendChild(cs);k.appendChild(cl);
+  var nl=el('label',null,'Algo que el centro deba saber (opcional)'),nt=el('textarea');nt.rows=2;nt.maxLength=300;nt.placeholder='Ej. Tomás tiene control escolar el jueves.';nt.value=P.nota||'';nt.oninput=function(){P.nota=nt.value;guardar()};nl.appendChild(nt);k.appendChild(nl);
+  k.appendChild(el('p','ref','No escribas diagnósticos ni resultados de exámenes: el centro te pregunta lo necesario al confirmar.'));
+  var falta=el('p','aviso');falta.style.margin='8px 0 0';k.appendChild(falta);
+  var b=boton('btn wsp','Enviar solicitud por WhatsApp',enviar);k.appendChild(b);
+  s.appendChild(k);
+  function revisar(){
+    var f=[];if(!P.filas.length)f.push('elige quién se atiende');
+    if(P.filas.some(function(x){return !x.esp}))f.push('elige la especialidad');
+    if(!P.horario)f.push('elige un horario');
+    falta.textContent=f.length?'Falta: '+f.join(', ')+'.':'';b.disabled=!!f.length}
+  revisar();
+  if(D.ultima){var u=el('div','caja');u.appendChild(el('p','aviso','Tu última solicitud:'));u.appendChild(el('pre',null,D.ultima));s.appendChild(u)}
+}
+function contacto(){var y=D.personas.filter(function(p){return p.parentesco==='Yo'})[0];return y?y.nombre:''}
+function texto(P){
+  var L=[ENCABEZADO];
+  P.filas.forEach(function(f,i){var p=persona(f.persona);
+    L.push((P.filas.length>1?'Paciente '+(i+1):'Paciente')+': '+p.nombre+(p.parentesco==='Yo'?' (quien escribe, ':' (')+p.edad.toLowerCase()+') · '+f.esp)});
+  L.push('Horario que acomoda: '+P.horario);
+  L.push('Cuándo: '+(P.cuando||'Lo antes posible'));
+  var c=contacto();if(c)L.push('Contacto: '+c);
+  if((P.nota||'').trim())L.push('Nota: '+P.nota.trim());
+  L.push('Estado: pendiente de confirmación del centro');
+  return L.join('\n');
+}
+function enviar(){
+  var P=D.pedido,t=texto(P);
+  D.historial.unshift({fecha:new Date().toLocaleDateString('es-CL',{day:'numeric',month:'long'}),filas:P.filas.map(function(f){return{persona:f.persona,esp:f.esp}}),horario:P.horario,cuando:P.cuando});
+  D.historial=D.historial.slice(0,6);D.ultima=t;
+  D.pedido={filas:[],horario:P.horario,cuando:'Lo antes posible',nota:''};guardar();
+  var s=$('hora');s.textContent='';var c=el('div','caja');
+  c.appendChild(el('h2',null,'Solicitud lista'));c.firstChild.style.marginTop='0';
+  c.appendChild(el('p',null,'En la app publicada, este mensaje llega al WhatsApp de Integralife, que te confirma día y hora:'));
+  c.appendChild(el('pre',null,t));
+  c.appendChild(el('p','aviso','En esta muestra no se envía a nadie.'));c.lastChild.style.marginTop='8px';
+  c.appendChild(boton('btn','Pedir otra hora',function(){ver('hora')}));
+  c.appendChild(boton('btn claro','Anotar un control',function(){ver('controles')}));
+  s.appendChild(c);scrollTo(0,0);
+}
+
+/* ---------- Controles ---------- */
+function estado(x){var d=Math.round((deIso(x.fecha)-hoy())/864e5);
+  if(d<0)return{c:'toca',t:'Le tocaba el '+fechaLarga(x.fecha)};
+  if(d===0)return{c:'toca',t:'Le toca hoy'};
+  if(d<=30)return{c:'pronto',t:'En '+d+(d===1?' día':' días')+' · '+fechaLarga(x.fecha)};
+  return{c:'al-dia',t:fechaLarga(x.fecha)}}
+function contador(){var n=D.controles.filter(function(x){return persona(x.persona)&&estado(x).c!=='al-dia'}).length;$('n').hidden=!n;$('n').textContent=n}
+function controles(){
+  var s=$('lista-controles');s.textContent='';
+  var L=D.controles.filter(function(x){return persona(x.persona)}).sort(function(a,b){return a.fecha<b.fecha?-1:1});
+  if(!L.length)s.appendChild(el('div','vacio','Aún no anotas controles. Agrega el primero abajo.'));
+  L.forEach(function(x){
+    var p=persona(x.persona),e=estado(x),c=el('div','caja ctrl '+e.c);
+    var b=el('b',null,x.que+' de '+p.nombre);var t=ej(x);if(t)b.appendChild(t);c.appendChild(b);
+    c.appendChild(el('div','estado',e.t));
+    var r=REPETIR.filter(function(y){return y[0]===String(x.repetir||'0')})[0];
+    if(r&&r[0]!=='0')c.appendChild(el('p','aviso',r[1])).style.margin='2px 0 0';
+    var a=el('div','acciones');
+    a.appendChild(boton('mini','Pedir hora',function(){
+      var esp=NOMBRES.indexOf(x.que)>=0?x.que:'';
+      if(!D.pedido.filas.some(function(f){return f.persona===p.id}))D.pedido.filas.push({persona:p.id,esp:esp});guardar();ver('hora')}));
+    a.appendChild(boton('mini','Agregar a mi calendario',function(){calendario(x,p)}));
+    a.appendChild(boton('mini',x.repetir&&x.repetir!=='0'?'Listo, anotar el próximo':'Listo',function(){
+      if(x.repetir&&x.repetir!=='0'){var base=x.fecha<iso(hoy())?iso(hoy()):x.fecha;x.fecha=sumaMeses(base,+x.repetir)}
+      else D.controles=D.controles.filter(function(y){return y.id!==x.id});
+      delete x.ej;guardar();controles();contador()}));
+    a.appendChild(boton('mini rojo','Quitar',function(){D.controles=D.controles.filter(function(y){return y.id!==x.id});guardar();controles();contador()}));
+    c.appendChild(a);s.appendChild(c)});
+  formControl();
+}
+function formControl(){
+  var c=$('form-control');c.textContent='';
+  c.appendChild(el('h2',null,'Anotar un control'));c.firstChild.style.marginTop='0';
+  if(!D.personas.length){c.appendChild(el('div','vacio','Primero agrega a tu familia.'));return}
+  var pl=el('label',null,'¿Para quién?'),ps=sel(D.personas.map(function(p){return[p.id,p.nombre]}),'Selecciona','');pl.appendChild(ps);c.appendChild(pl);
+  var ql=el('label',null,'¿Qué control?'),qs=sel(NOMBRES.concat(['Otro']),'Selecciona','');ql.appendChild(qs);c.appendChild(ql);
+  var ol=el('label',null,'¿Cuál?'),ot=el('input');ot.placeholder='Ej. Control del niño sano';ot.maxLength=50;ol.appendChild(ot);ol.hidden=true;c.appendChild(ol);
+  qs.onchange=function(){ol.hidden=qs.value!=='Otro'};
+  var fl=el('label',null,'Fecha'),fi=el('input');fi.type='date';fi.min=iso(hoy());fl.appendChild(fi);c.appendChild(fl);
+  var rl=el('label',null,'¿Se repite?'),rs=sel(REPETIR,'Selecciona','0');rl.appendChild(rs);c.appendChild(rl);
+  var m=el('p','aviso');m.style.margin='8px 0 0';c.appendChild(m);
+  c.appendChild(boton('btn','Guardar control',function(){
+    var que=qs.value==='Otro'?ot.value.trim():qs.value;
+    if(!ps.value||!que||!fi.value){m.textContent='Completa para quién, qué control y la fecha.';return}
+    D.controles.push({id:uid(),persona:ps.value,que:que,fecha:fi.value,repetir:rs.value||'0'});guardar();controles();contador();scrollTo(0,0)}));
+}
+function calendario(x,p){
+  var f=function(d){return d.replace(/-/g,'')},fin=deIso(x.fecha);fin.setDate(fin.getDate()+1);
+  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Integralife//App//ES','BEGIN:VEVENT','UID:'+x.id+'-'+f(x.fecha)+'@integralife',
+    'DTSTAMP:'+f(iso(new Date()))+'T000000Z','DTSTART;VALUE=DATE:'+f(x.fecha),'DTEND;VALUE=DATE:'+f(iso(fin)),
+    'SUMMARY:Control de '+p.nombre+': '+x.que+' (Integralife)','DESCRIPTION:Pide la hora desde la app Mi familia en Integralife.',
+    'BEGIN:VALARM','TRIGGER:-P2D','ACTION:DISPLAY','DESCRIPTION:Control de '+p.nombre+': '+x.que,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='control-integralife.ics';
+  document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);
+}
+
+/* ---------- Centro ---------- */
+ESP.forEach(function(e){
+  var c=el('div','esp'),i=el('img');i.src='integralife_app_'+e[0]+'.jpg';i.alt=e[1];i.loading='lazy';c.appendChild(i);
+  c.appendChild(el('b',null,e[1]));
+  c.appendChild(boton('','Pedir hora',function(){
+    if(!D.personas.length){ver('familia');return}
+    if(!D.pedido.filas.length)D.pedido.filas.push({persona:D.personas[0].id,esp:e[1]});
+    else D.pedido.filas.forEach(function(f){if(!f.esp)f.esp=e[1]});
+    guardar();ver('hora')}));
+  $('especialidades').appendChild(c)});
+$('wsp-centro').onclick=function(){$('wsp-msg').hidden=false};
+function historial(){
+  var s=$('historial');s.textContent='';
+  var H=D.historial.filter(function(h){return h.filas.every(function(f){return persona(f.persona)})});
+  if(!H.length){s.appendChild(el('div','vacio','Aquí quedan tus solicitudes para repetirlas con un toque.'));return}
+  H.forEach(function(h){
+    var c=el('div','caja');c.appendChild(el('b',null,'Solicitud del '+h.fecha));
+    h.filas.forEach(function(f){var l=el('div','linea');l.appendChild(el('span',null,persona(f.persona).nombre));l.appendChild(el('b',null,f.esp));c.appendChild(l)});
+    c.appendChild(boton('btn claro','Repetir esta solicitud',function(){D.pedido.filas=h.filas.map(function(f){return{persona:f.persona,esp:f.esp}});D.pedido.horario=h.horario;guardar();ver('hora')}));
+    s.appendChild(c)});
+}
+
+function ver(v){
+  if(v==='familia')familia();if(v==='hora')hora();if(v==='controles')controles();if(v==='centro')historial();
+  [].forEach.call(document.querySelectorAll('section'),function(s){s.classList.toggle('on',s.id===v)});
+  [].forEach.call(document.querySelectorAll('nav button'),function(b){b.classList.toggle('on',b.getAttribute('data-v')===v)});
+  scrollTo(0,0);
+}
+[].forEach.call(document.querySelectorAll('nav button'),function(b){b.onclick=function(){ver(b.getAttribute('data-v'))}});
+
+/* ---------- Compartir e instalar ---------- */
+var APP_URL='https://muestras.multidigital.cl/integralife_app.html';
+$('compartir-btn').onclick=function(){ver('compartir')};
+$('copiar').onclick=function(){var m=$('msg');try{navigator.clipboard.writeText(APP_URL).then(function(){m.textContent='Enlace copiado.'},function(){m.textContent=APP_URL})}catch(e){m.textContent=APP_URL}};
+$('enviar-enlace').onclick=function(){
+  if(navigator.share){navigator.share({title:'Mi familia en Integralife',text:'Pide la hora de toda tu familia en Integralife desde el celular:',url:APP_URL}).catch(function(){});return}
+  open('https://wa.me/?text='+encodeURIComponent('Pide la hora de toda tu familia en Integralife desde el celular: '+APP_URL),'_blank');
+};
+$('imprimir').onclick=function(){print()};
+var aviso=null;
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();aviso=e});
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('instalar').hidden=true;
+$('instalar').onclick=function(){
+  if(aviso){aviso.prompt();aviso=null;return}
+  var c=$('como');c.hidden=false;
+  c.textContent=/iphone|ipad/i.test(navigator.userAgent)?'En iPhone: abre este enlace en Safari, toca Compartir y luego "Agregar a inicio".':'Abre el menú del navegador (⋮) y toca "Instalar aplicación" o "Agregar a la pantalla principal".';
+};
+addEventListener('appinstalled',function(){$('instalar').hidden=true});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('integralife_app_sw.js',{scope:'./integralife_app'});
+guardar();familia();contador();
+})();
+</script>
+</body>
+</html>
