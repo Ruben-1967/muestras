@@ -1,4 +1,4 @@
-const C='mrvita-guia-v3';
+const C='mrvita-guia-v4';
 const F=['mrvita_app.html','mrvita_app.webmanifest','mrvita_icon_192.png','mrvita_icon_512.png','mrvita_app_logo.png','mrvita_app_holanda.jpg','mrvita_app_salida.jpg','mrvita_app_lascondes.jpg','mrvita_app_lastarria.jpg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
