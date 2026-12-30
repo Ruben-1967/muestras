@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070604">
+<title>Mi evento con Plan B · Plan B Eventosur</title>
+<meta name="claude:search" content="App instalable de ejemplo para una productora de eventos de Coyhaique: el cliente arma su evento y recibe un montaje sugerido de sonido, luces y pantalla LED, deja listo lo que quiere proyectar, lleva la cuenta regresiva con su lista de pendientes y ve montajes reales. Incluye QR y enlace para compartir.">
+<link rel="manifest" href="planb_eventosur_app.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="planb_eventosur_icon_180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Plan B">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script src="ios-instalar.js" defer></script>
+<style>
+:root{--negro:#070604;--noche:#120F08;--caja:#1B160C;--caja2:#241D10;--oro:#F2B705;--oro2:#FFD43B;--tinta:#F6F1E4;--gris:#B9B2A2;--linea:rgba(214,208,194,.2);--ok:#4CC27A;--alerta:#FF7A6B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--negro);color:var(--tinta);line-height:1.45;padding-bottom:84px}
+.marco{max-width:560px;margin:0 auto}
+header{background:linear-gradient(120deg,#000,#17130A 60%,#2B2106);border-bottom:1px solid var(--linea);padding:14px 16px;display:flex;align-items:center;gap:10px}
+header img{width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 2px rgba(242,183,5,.5)}
+header h1{font-size:19px;flex:1;line-height:1.2}
+header small{display:block;font-weight:400;font-size:12.5px;color:var(--gris)}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:12px;background:var(--oro);color:#120E02;font-weight:700;padding:13px 18px;display:inline-block;text-align:center;text-decoration:none}
+.btn.claro{background:transparent;color:var(--tinta);border:1px solid var(--linea)}
+.btn.wsp{background:#1F9D55;color:#fff}
+.btn.chico{padding:9px 12px;font-size:14px}
+#instalar{padding:9px 12px;animation:titila 2s ease-in-out infinite}
+#compartir-btn{padding:9px 10px}
+@keyframes titila{0%,100%{background:transparent;color:var(--tinta);box-shadow:0 0 0 0 rgba(242,183,5,.6)}50%{background:var(--oro);color:#120E02;box-shadow:0 0 0 7px rgba(242,183,5,0)}}
+@media (prefers-reduced-motion:reduce){#instalar{animation:none;background:var(--oro);color:#120E02}}
+main{padding:12px}
+section{display:none}section.on{display:block}
+.aviso{font-size:13px;color:var(--gris);margin-bottom:10px}
+.aviso a{color:var(--oro2)}
+.ref{font-size:12.5px;color:var(--gris);background:var(--caja);border-left:4px solid var(--oro);border-radius:8px;padding:8px 10px;margin:10px 0}
+h2{font-size:16px;margin:16px 0 8px;color:var(--oro2)}
+h3{font-size:15px}
+.caja{background:var(--caja);border:1px solid var(--linea);border-radius:14px;padding:14px;margin-bottom:12px}
+.caja>.btn{width:100%;margin-top:12px}
+input,textarea,select{width:100%;border:1px solid var(--linea);border-radius:12px;padding:12px;font-size:15px;font-family:inherit;background:var(--noche);color:var(--tinta)}
+input[type=date],input[type=time]{color-scheme:dark}
+select{appearance:none;-webkit-appearance:none;background:var(--noche) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23F2B705' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:38px}
+label{display:block;font-size:13px;color:var(--gris);margin-top:10px}
+label input,label textarea,label select{margin-top:4px}
+.dos-col{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tiles button{border:1px solid var(--linea);background:var(--caja);border-radius:14px;padding:12px 10px;text-align:left;font-weight:700;color:var(--tinta);display:flex;gap:10px;align-items:center;min-height:62px}
+.tiles button small{display:block;font-weight:400;font-size:12px;color:var(--gris)}
+.tiles button.on{border-color:var(--oro);background:#2E2408}
+.ic{width:36px;height:36px;border-radius:10px;background:#2A2209;display:grid;place-items:center;flex:none}
+.ic svg{width:21px;height:21px;fill:none;stroke:var(--oro);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.equipos{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.equipos button{border:1px solid var(--linea);background:var(--noche);border-radius:20px;padding:8px 12px;font-weight:600;color:var(--gris);font-size:14px}
+.equipos button.on{border-color:var(--oro);background:#2E2408;color:var(--oro2)}
+.equipos button.on:before{content:"✓ "}
+.montaje{list-style:none;margin-top:8px}
+.montaje li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--linea);font-size:14.5px}
+.montaje li:last-child{border-bottom:0}
+.montaje b{display:block;font-size:13px;color:var(--oro2)}
+.ej{display:inline-block;background:transparent;border:1px solid var(--linea);border-radius:20px;padding:1px 8px;font-size:11.5px;color:var(--gris);margin-left:6px;vertical-align:middle;font-weight:600}
+.acciones{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.acciones .btn{width:100%;margin:0;padding:11px 8px;font-size:14px}
+.mini{background:none;border:0;color:var(--gris);text-decoration:underline;font-size:13px;margin-top:10px;margin-right:14px}
+.banner{display:flex;gap:10px;align-items:center;background:#2E2408;border:1px solid rgba(242,183,5,.5);border-radius:14px;padding:12px;margin-bottom:12px}
+.banner p{flex:1;font-size:14px}
+.linea{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--linea);font-size:14px}
+.linea span{color:var(--gris)}
+.linea b{text-align:right}
+pre{white-space:pre-wrap;font-size:14px;line-height:1.5;font-family:inherit;background:#0F2A18;color:#E6F7EA;border-radius:12px;padding:12px}
+/* pantalla LED */
+.escena{position:relative;background:radial-gradient(120% 90% at 50% 0%,#2A1F05 0%,#0A0803 60%,#000 100%);border-radius:14px;padding:16px 14px 0;overflow:hidden;border:1px solid var(--linea)}
+.estructura{border:5px solid #3B3B3B;border-bottom-width:0;border-radius:3px 3px 0 0;padding:6px;background:#111}
+.led{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.2px);background-size:5px 5px}
+.led .slide{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:8%;opacity:0;transition:opacity .6s}
+.led .slide.on{opacity:1}
+.led img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.led img.logo{object-fit:contain;padding:12%}
+.led p{font-weight:800;font-size:clamp(18px,6vw,30px);line-height:1.15;color:#fff;text-shadow:0 0 18px rgba(242,183,5,.75)}
+.led small{display:block;font-weight:600;font-size:.55em;color:var(--oro2);margin-top:6px}
+.piso{height:26px;background:linear-gradient(#1a1408,#000);margin:0 -14px;position:relative}
+.piso:before,.piso:after{content:"";position:absolute;bottom:26px;width:8px;height:22px;background:#3B3B3B}
+.piso:before{left:16px}.piso:after{right:16px}
+.contador-led{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--gris);margin-top:8px}
+.fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.fotos div{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--noche);border:1px solid var(--linea)}
+.fotos img{width:100%;height:100%;object-fit:cover}
+.fotos button{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;font-size:14px;line-height:1}
+.subir{display:flex;align-items:center;justify-content:center;gap:8px;border:1px dashed var(--oro);border-radius:12px;padding:11px;color:var(--oro2);font-weight:700;font-size:14px;margin-top:8px;cursor:pointer;text-align:center}
+.subir input{display:none}
+.msj{display:flex;gap:6px;align-items:center;margin-top:6px}
+.msj input{flex:1}
+.msj button{flex:none;width:42px;height:44px;border-radius:12px;border:1px solid var(--linea);background:var(--noche);color:var(--gris);font-size:18px}
+.archivo{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--noche);border:1px solid var(--linea);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px}
+/* cuenta regresiva */
+.cuenta{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin:10px 0 4px}
+.cuenta div{background:var(--noche);border:1px solid var(--linea);border-radius:12px;padding:10px 2px}
+.cuenta b{display:block;font-size:28px;color:var(--oro);font-variant-numeric:tabular-nums;line-height:1.1}
+.cuenta span{font-size:12px;color:var(--gris)}
+.barra{height:8px;border-radius:8px;background:var(--noche);border:1px solid var(--linea);overflow:hidden;margin:8px 0 4px}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--oro),var(--oro2))}
+.check{display:flex;gap:10px;align-items:flex-start;width:100%;border:0;background:none;color:var(--tinta);text-align:left;padding:9px 0;border-bottom:1px dashed var(--linea);font-size:14.5px}
+.check:last-child{border-bottom:0}
+.check i{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--oro);display:grid;place-items:center;font-style:normal;font-size:14px;color:#120E02;margin-top:1px}
+.check.ok i{background:var(--oro)}
+.check.ok span{color:var(--gris);text-decoration:line-through}
+/* montajes */
+.filtros{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px}
+.filtros button{flex:none;border:1px solid var(--linea);background:var(--caja);border-radius:20px;padding:8px 12px;font-weight:600;color:var(--gris);font-size:14px}
+.filtros button.on{border-color:var(--oro);color:var(--oro2);background:#2E2408}
+.galeria{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.galeria button{position:relative;border:0;padding:0;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:var(--caja);color:#fff;text-align:left}
+.galeria img{width:100%;height:100%;object-fit:cover;display:block}
+.galeria span{position:absolute;left:0;right:0;bottom:0;padding:24px 10px 9px;font-size:13px;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+dialog{border:0;border-radius:16px;padding:0;background:var(--caja);color:var(--tinta);max-width:min(520px,94vw);width:100%}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+dialog img{width:100%;display:block;max-height:62vh;object-fit:cover}
+dialog .pie{padding:12px 14px 14px}
+dialog .pie p{font-size:13.5px;color:var(--gris);margin-top:4px}
+.qr{background:#fff;border-radius:14px;padding:12px;margin:12px auto;max-width:300px}
+.qr svg{display:block;width:100%;height:auto}
+.enlace{display:block;word-break:break-all;background:var(--caja);border:1px dashed var(--oro);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--oro2);text-decoration:none;text-align:center}
+.solo-papel{display:none}
+#compartir .btn{width:100%;margin-top:8px}
+@media print{header,nav,.aviso,.no-papel{display:none!important}body{background:#fff;color:#000;padding:0}section{display:none!important}#compartir{display:block!important;text-align:center}#compartir .caja{background:#fff;border:0}.solo-papel{display:block;font-size:20px;margin:8px 0;color:#000}.qr{max-width:420px}}
+nav{position:fixed;left:0;right:0;bottom:0;background:#0B0904;border-top:1px solid var(--linea);display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+nav button{flex:1;border:0;background:none;padding:10px 2px;border-radius:12px;font-weight:700;font-size:13px;color:var(--gris)}
+nav button.on{background:#2A2209;color:var(--oro2)}
+nav i{font-style:normal;background:var(--oro);color:#120E02;border-radius:20px;padding:0 6px;margin-left:3px;font-size:11.5px}
+@media (max-width:440px){header{flex-wrap:wrap;row-gap:10px}header h1{flex:1 1 calc(100% - 64px);min-width:0}header #compartir-btn,header #instalar{flex:1 1 0;padding:9px 10px;text-align:center;justify-content:center}}
+</style>
+</head>
+<body>
+<div class="marco">
+<header>
+  <img src="planb_eventosur_icon_192.png" alt="">
+  <h1>Mi evento con Plan B<small>Plan B Eventosur · Coyhaique</small></h1>
+  <button class="btn claro" id="compartir-btn" type="button">Compartir</button>
+  <button class="btn claro" id="instalar" type="button">Instalar</button>
+</header>
+<main>
+  <p class="aviso" id="como" hidden></p>
+  <p class="aviso" id="aviso-demo">App de ejemplo: la consulta no se envía a nadie. <a href="planb_eventosur.html">Ver el sitio</a></p>
+
+  <section id="arma" class="on"></section>
+  <section id="pantalla"></section>
+  <section id="evento"></section>
+  <section id="montajes"></section>
+
+  <section id="compartir">
+    <div class="caja" style="text-align:center">
+      <h2 style="margin-top:0">Comparte la app</h2>
+      <p class="aviso no-papel">Que la escaneen con la cámara del celular, o envía el enlace por WhatsApp.</p>
+      <p class="solo-papel"><b>Plan B Eventosur</b> · Arma tu evento con sonido, luces y pantalla LED</p>
+      <div class="qr"><svg viewBox="0 0 37 37" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#070604" d="M2 2.5h7m2 0h1m1 0h1m1 0h1m3 0h4m1 0h2m2 0h7m-33 1h1m5 0h1m3 0h1m2 0h3m1 0h1m4 0h1m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h2m1 0h2m1 0h1m1 0h3m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h5m1 0h1m1 0h2m4 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h6m1 0h1m1 0h3m1 0h3m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h9m1 0h1m5 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h3m2 0h1m5 0h1m-22 1h1m1 0h5m2 0h3m1 0h3m1 0h1m2 0h1m1 0h1m3 0h5m-29 1h2m1 0h1m1 0h2m1 0h2m4 0h6m1 0h1m2 0h2m1 0h4m-33 1h8m7 0h2m1 0h1m6 0h2m1 0h1m1 0h2m-30 1h1m1 0h1m9 0h2m2 0h1m1 0h7m1 0h5m-33 1h1m2 0h4m8 0h1m1 0h1m1 0h2m1 0h1m2 0h1m3 0h1m1 0h2m-33 1h3m4 0h3m2 0h1m1 0h3m2 0h5m2 0h1m3 0h3m-32 1h2m1 0h1m1 0h2m1 0h2m10 0h1m2 0h5m1 0h2m-29 1h2m2 0h1m4 0h1m3 0h1m1 0h1m2 0h3m1 0h3m1 0h2m-31 1h2m4 0h2m2 0h2m5 0h1m4 0h2m1 0h1m1 0h2m3 0h1m-33 1h1m2 0h3m1 0h1m1 0h2m5 0h1m1 0h6m2 0h2m1 0h2m1 0h1m-32 1h3m1 0h3m1 0h2m1 0h1m1 0h2m4 0h3m2 0h1m1 0h2m1 0h1m-30 1h5m3 0h1m2 0h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h4m-30 1h3m2 0h3m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h3m1 0h2m-33 1h3m2 0h1m2 0h4m2 0h2m1 0h7m1 0h2m2 0h1m2 0h1m-33 1h1m2 0h2m1 0h3m2 0h1m2 0h2m2 0h1m1 0h1m4 0h4m1 0h2m-32 1h1m3 0h2m2 0h1m1 0h1m3 0h2m5 0h2m2 0h1m2 0h4m-32 1h1m2 0h2m1 0h1m2 0h9m2 0h1m3 0h5m3 0h1m-25 1h1m2 0h1m4 0h6m2 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m4 0h1m3 0h2m3 0h1m2 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h4m1 0h3m4 0h2m1 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h3m3 0h1m1 0h1m1 0h2m1 0h6m-30 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h3m1 0h4m2 0h1m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1m2 0h1m1 0h6m1 0h2m-31 1h1m5 0h1m2 0h1m1 0h1m1 0h1m1 0h2m2 0h3m3 0h1m2 0h3m-31 1h7m1 0h1m1 0h1m3 0h1m2 0h1m1 0h1m2 0h3m1 0h2m3 0h1"/></svg></div>
+      <p class="solo-papel">Escanea con la cámara y toca Instalar</p>
+      <a class="enlace" id="enlace" href="https://muestras.multidigital.cl/planb_eventosur_app.html">muestras.multidigital.cl/planb_eventosur_app.html</a>
+      <p class="aviso no-papel" id="msg" style="margin-top:8px"></p>
+      <button class="btn wsp no-papel" type="button" id="enviar-enlace">Enviar el enlace</button>
+      <button class="btn claro no-papel" type="button" id="copiar">Copiar el enlace</button>
+      <button class="btn claro no-papel" type="button" id="imprimir">Imprimir el QR</button>
+    </div>
+  </section>
+</main>
+</div>
+<dialog id="visor"><img id="v-img" alt=""><div class="pie"><b id="v-cap"></b><p id="v-txt"></p><div class="acciones"><button class="btn" type="button" id="v-cotizar">Quiero uno así</button><button class="btn claro" type="button" id="v-cerrar">Cerrar</button></div></div></dialog>
+<nav>
+  <button type="button" data-v="arma" class="on">Cotizar</button>
+  <button type="button" data-v="pantalla">Pantalla</button>
+  <button type="button" data-v="evento">Mi evento<i id="n" hidden></i></button>
+  <button type="button" data-v="montajes">Montajes</button>
+</nav>
+<script>
+(function(){
+/* DEMO=true: la app es de ejemplo y no escribe al WhatsApp de Plan B Eventosur.
+   Para el cliente real: DEMO=false y su número en WSP / TEL (solo dígitos, con 56). */
+var DEMO=true, WSP='', TEL='';
+var APP_URL='https://muestras.multidigital.cl/planb_eventosur_app.html';
+var LLAVE='app-planb-eventosur-v1';
+var IC={
+ anillos:'<circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10 5h4l-2 3z"/>',
+ empresa:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+ congreso:'<rect x="3" y="3" width="18" height="11" rx="1.5"/><path d="M12 14v3M8 21l4-4 4 4"/>',
+ show:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>',
+ fiesta:'<path d="M8 3h8l-1 7a3 3 0 0 1-6 0z"/><path d="M12 13v7M8 21h8"/>',
+ otro:'<circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/>'
+};
+var TIPOS=[
+ {k:'matrimonio',n:'Matrimonio',d:'Ceremonia y fiesta',ic:'anillos',eq:['sonido','luces','pantalla','pista']},
+ {k:'empresa',n:'Evento de empresa',d:'Cena, aniversario, premiación',ic:'empresa',eq:['sonido','luces','pantalla']},
+ {k:'congreso',n:'Congreso o seminario',d:'Charlas y expositores',ic:'congreso',eq:['sonido','pantalla']},
+ {k:'show',n:'Show o concierto',d:'Artistas en escenario',ic:'show',eq:['sonido','luces','pantalla','escenario']},
+ {k:'fiesta',n:'Fiesta o celebración',d:'Cumpleaños, graduación',ic:'fiesta',eq:['sonido','luces','pista']},
+ {k:'otro',n:'Otro evento',d:'Cuéntanos qué tienes',ic:'otro',eq:['sonido']}
+];
+var EQ={sonido:'Sonido',luces:'Iluminación',pantalla:'Pantalla LED',escenario:'Escenario',pista:'Pista de baile'};
+var MONTAJES={
+ sonido:['2 cajas activas y 1 micrófono inalámbrico','4 cajas, 2 subwoofers, consola y 2 micrófonos','Sistema de sonido con 4 subwoofers, monitores y consola','Sistema de gran alcance colgado, subwoofers, monitores y consola'],
+ luces:['4 focos LED de ambiente','8 focos LED y 4 cabezas móviles','Estructura de aluminio, 12 focos LED y 6 cabezas móviles','Estructura de aluminio, 24 focos LED y 12 cabezas móviles'],
+ pantalla:['Pantalla LED de 2 × 1,5 m','Pantalla LED de 3 × 2 m','Pantalla LED de 4 × 3 m','Pantalla LED de 6 × 4 m, más pantallas laterales'],
+ escenario:['Tarima de 3 × 2 m','Escenario de 5 × 4 m','Escenario de 8 × 6 m','Escenario de 10 × 8 m'],
+ pista:['Pista de baile de 3 × 3 m','Pista de baile de 5 × 5 m','Pista de baile de 7 × 7 m','Pista de baile de 9 × 9 m']
+};
+var EXTRA={matrimonio:'Micrófono para la ceremonia, los discursos y el brindis',empresa:'Micrófono de mano para saludos y premiación',congreso:'Micrófonos para el panel y para las preguntas del público',show:'Monitores de escenario y operador en la consola',fiesta:'Música y micrófono para los saludos'};
+var PERSONAS=['Hasta 50','51 a 100','101 a 300','301 a 800','Más de 800'];
+var LUGARES=['Salón u hotel','Gimnasio o recinto techado','Carpa','Aire libre'];
+var ETIQ={tipo:'Tipo de evento',fecha:'Fecha',hora:'Hora de inicio',personas:'Asistentes',lugar:'Lugar',comuna:'Comuna o recinto',nombre:'Nombre',nota:'Detalle'};
+var FOTOS=[
+ {f:'planb_eventosur_hero.jpg',c:'Ceremonia de premiación con pantalla LED',g:'empresa',t:'empresa',x:'Escenario con pantalla LED de fondo, atril y luces de ambiente.'},
+ {f:'planb_eventosur_congreso.jpg',c:'Congreso en hotel',g:'empresa',t:'congreso',x:'Salón con pantallas para las presentaciones e iluminación de color.'},
+ {f:'planb_eventosur_gala.jpg',c:'Cena corporativa con pantalla LED',g:'empresa',t:'empresa',x:'Pantalla LED sobre estructura frente a las mesas.'},
+ {f:'planb_eventosur_lanzamiento.jpg',c:'Lanzamiento de marca',g:'empresa',t:'empresa',x:'Recinto con pantallas, estructura y luces de ambiente.'},
+ {f:'planb_eventosur_concierto.jpg',c:'Concierto en vivo',g:'show',t:'show',x:'Luces de escenario y sonido para un artista en vivo.'},
+ {f:'planb_eventosur_pantalla.jpg',c:'Show con pantalla LED',g:'show',t:'show',x:'Escenario con pantalla LED curva y sonido colgado.'},
+ {f:'planb_eventosur_standup.jpg',c:'Show de stand-up',g:'show',t:'show',x:'Iluminación de escenario y micrófono para el humorista.'},
+ {f:'planb_eventosur_folclor.jpg',c:'Show folclórico con pantalla LED',g:'show',t:'show',x:'Conjunto en escenario con pantalla LED y estructura de luces.'},
+ {f:'planb_eventosur_iluminacion.jpg',c:'Iluminación de ambiente',g:'tecnica',t:'fiesta',x:'Luces de color para ambientar el recinto.'},
+ {f:'planb_eventosur_consola.jpg',c:'Operación de sonido en vivo',g:'tecnica',t:'show',x:'Consola y operadores durante el evento.'},
+ {f:'planb_eventosur_equipo.jpg',c:'Equipo técnico en el evento',g:'tecnica',t:'show',x:'El equipo de Plan B a cargo del sonido y las pantallas.'}
+];
+var GRUPOS=[['todos','Todos'],['empresa','Empresas y congresos'],['show','Shows'],['tecnica','Técnica']];
+var PEND={
+ base:['Confirmar la fecha, el horario y el lugar con Plan B','Enviar la dirección y cómo se llega al recinto','Confirmar la energía eléctrica del lugar (enchufes o generador)','Coordinar con el recinto la hora de montaje'],
+ pantalla:['Dejar listo lo que se va a proyectar en la pantalla LED'],
+ matrimonio:['Elegir la música de la entrada, el vals y la fiesta','Definir quién habla en los discursos y el brindis'],
+ empresa:['Enviar el logo y las presentaciones','Definir quién habla y en qué orden'],
+ congreso:['Enviar el programa con horarios y expositores','Juntar las presentaciones en un pendrive o una carpeta'],
+ show:['Enviar la ficha técnica del artista','Confirmar el horario de la prueba de sonido'],
+ fiesta:['Armar la lista de canciones','Definir los momentos especiales (torta, saludos)'],
+ otro:[],
+ afuera:['Tener un plan por si llueve o hay viento'],
+ fin:['Dejar el teléfono del encargado del lugar para el día del evento']
+};
+function $(id){return document.getElementById(id)}
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+function boton(c,x,f){var b=el('button',c,x);b.type='button';b.onclick=f;return b}
+function icono(k){var d=el('span','ic');d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';return d}
+function tipo(k){for(var i=0;i<TIPOS.length;i++)if(TIPOS[i].k===k)return TIPOS[i]}
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function enDias(n){var d=new Date();d.setDate(d.getDate()+n);return iso(d)}
+function fechaLarga(v){if(!v)return '';var d=new Date(v+'T12:00:00');return d.toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+
+var D;try{D=JSON.parse(localStorage.getItem(LLAVE))}catch(e){}
+if(!D||!D.f){D={f:{tipo:'',eq:[],personas:'',lugar:''},
+ evento:{tipo:'matrimonio',fecha:enDias(52),hora:'19:00',personas:'101 a 300',lugar:'Salón u hotel',eq:['sonido','luces','pantalla','pista'],ejemplo:true,hechos:[0,4]},
+ led:{fotos:[],msjs:[],ejemplo:true}}}
+function guardar(){try{localStorage.setItem(LLAVE,JSON.stringify(D))}catch(e){aviso('No queda espacio en el celular para guardar más fotos.')}}
+function aviso(t){var m=$('msg-led');if(m){m.hidden=false;m.textContent=t}}
+
+/* ---------- arma tu evento ---------- */
+function nivel(p){var i=PERSONAS.indexOf(p);return i<=0?0:i===1?1:i===2?2:3}
+function montaje(f){
+ var n=nivel(f.personas),l=[];
+ Object.keys(EQ).forEach(function(k){if(f.eq.indexOf(k)>=0)l.push([EQ[k],MONTAJES[k][n]])});
+ if(f.tipo&&EXTRA[f.tipo]&&f.eq.indexOf('sonido')>=0)l.push(['Para tu evento',EXTRA[f.tipo]]);
+ if((f.lugar==='Carpa'||f.lugar==='Aire libre')&&l.length)l.push(['En '+f.lugar.toLowerCase(),'Energía y protección ante lluvia: por confirmar']);
+ return l;
+}
+function arma(){
+ var s=$('arma');s.textContent='';
+ var ev=D.evento,dias=ev&&!ev.ejemplo?diasPara(ev.fecha):null;
+ if(dias!==null&&dias>=0){var b=el('div','banner'),t=el('p');t.textContent=(dias===0?'Tu evento es hoy':'Faltan '+dias+(dias===1?' día':' días')+' para tu evento')+'.';b.appendChild(t);b.appendChild(boton('btn chico','Ver',function(){ver('evento')}));s.appendChild(b)}
+ s.appendChild(el('h2',null,'¿Qué evento vas a hacer?'));
+ var g=el('div','tiles');
+ TIPOS.forEach(function(x){var b=boton(D.f.tipo===x.k?'on':'',null,function(){if(D.f.tipo!==x.k){D.f.tipo=x.k;D.f.eq=x.eq.slice()}guardar();arma();setTimeout(function(){var f=$('form');if(f)f.scrollIntoView({behavior:'smooth',block:'start'})},30)});
+  b.appendChild(icono(x.ic));var t=el('span',null,x.n);t.appendChild(el('small',null,x.d));b.appendChild(t);g.appendChild(b)});
+ s.appendChild(g);
+ if(!D.f.tipo){s.appendChild(el('p','ref','Elige el tipo de evento y te sugerimos el montaje de sonido, luces y pantalla LED. La consulta le llega a Elwin por WhatsApp con todos los datos.'));return}
+ var c=el('div','caja');c.id='form';
+ c.appendChild(el('b',null,tipo(D.f.tipo).n));
+ c.appendChild(campo('personas','¿Cuántas personas?','select',PERSONAS));
+ c.appendChild(campo('lugar','¿Dónde es?','select',LUGARES));
+ var dc=el('div','dos-col');dc.appendChild(campo('fecha','Fecha','date'));dc.appendChild(campo('hora','Hora de inicio','time'));c.appendChild(dc);
+ c.appendChild(campo('comuna','Comuna o recinto','input'));
+ var l=el('label',null,'¿Qué necesitas?');c.appendChild(l);
+ var e=el('div','equipos');Object.keys(EQ).forEach(function(k){e.appendChild(boton(D.f.eq.indexOf(k)>=0?'on':'',EQ[k],function(){var i=D.f.eq.indexOf(k);if(i>=0)D.f.eq.splice(i,1);else D.f.eq.push(k);guardar();arma()}))});c.appendChild(e);
+ var m=el('div','caja');m.id='montaje';m.style.cssText='margin:14px 0 0;background:var(--noche)';c.appendChild(m);
+ c.appendChild(campo('nombre','Tu nombre','input'));
+ c.appendChild(campo('nota','Algo más que quieras contar (opcional)','textarea'));
+ c.appendChild(boton('btn wsp','Enviar consulta por WhatsApp',enviar));
+ c.appendChild(boton('mini','Cambiar de evento',function(){D.f.tipo='';guardar();arma()}));
+ s.appendChild(c);pintarMontaje();
+}
+function campo(k,et,tp,ops){
+ var l=el('label',null,et),i=el(tp==='select'||tp==='textarea'?tp:'input');
+ if(tp==='select'){var o0=el('option',null,'Selecciona');o0.value='';i.appendChild(o0);ops.forEach(function(v){var o=el('option',null,v);o.value=v;i.appendChild(o)})}
+ else if(tp==='textarea')i.rows=3;else i.type=tp==='input'?'text':tp;
+ if(tp==='date')i.min=iso(new Date());
+ i.value=D.f[k]||'';i.id='f-'+k;
+ i.oninput=i.onchange=function(){D.f[k]=i.value;guardar();if(k==='personas'||k==='lugar')pintarMontaje()};
+ l.appendChild(i);return l;
+}
+function pintarMontaje(){
+ var m=$('montaje');if(!m)return;m.textContent='';
+ var h=el('b',null,'Montaje sugerido');h.appendChild(el('span','ej','Ejemplo'));m.appendChild(h);
+ var l=montaje(D.f);
+ if(!D.f.personas){m.appendChild(el('p','aviso','Elige cuántas personas van y te mostramos el equipo que suele llevar.')).style.margin='6px 0 0';return}
+ if(!l.length){m.appendChild(el('p','aviso','Marca al menos un equipo.')).style.margin='6px 0 0';return}
+ var ul=el('ul','montaje');l.forEach(function(x){var li=el('li'),d=el('div');d.appendChild(el('b',null,x[0]));d.appendChild(document.createTextNode(x[1]));li.appendChild(d);ul.appendChild(li)});m.appendChild(ul);
+ m.appendChild(el('p','aviso','Referencia según la cantidad de personas. El equipo final, la disponibilidad y el valor los confirma Elwin.')).style.margin='8px 0 0';
+}
+function texto(f){
+ var t='Hola Elwin, quiero cotizar un evento.\n\n';
+ t+='Tipo de evento: '+tipo(f.tipo).n+'\n';
+ if(f.fecha)t+='Fecha: '+fechaLarga(f.fecha)+'\n';
+ if(f.hora)t+='Hora de inicio: '+f.hora+'\n';
+ ['personas','lugar','comuna'].forEach(function(k){if(f[k])t+=ETIQ[k]+': '+f[k]+'\n'});
+ t+='Necesito: '+(f.eq.map(function(k){return EQ[k]}).join(', ')||'por definir')+'\n';
+ if(f.nota)t+='Detalle: '+f.nota+'\n';
+ if(f.nombre)t+='Nombre: '+f.nombre+'\n';
+ return (t+'\n¿Me confirmas disponibilidad y valor?\n(Enviado desde la app de Plan B Eventosur)').trim();
+}
+function enviar(){
+ var falta=['personas','lugar','comuna'].filter(function(k){return !D.f[k]});
+ if(falta.length){var i=$('f-'+falta[0]);i.focus();i.scrollIntoView({block:'center'});return}
+ var f=JSON.parse(JSON.stringify(D.f)),t=texto(f);
+ /* el evento cotizado pasa a "Mi evento" */
+ var prev=D.evento&&!D.evento.ejemplo?D.evento:null;
+ D.evento={tipo:f.tipo,fecha:f.fecha||'',hora:f.hora||'',personas:f.personas,lugar:f.lugar,comuna:f.comuna,eq:f.eq.slice(),ejemplo:false,hechos:prev&&prev.tipo===f.tipo?prev.hechos:[]};
+ guardar();contador();
+ if(DEMO)alAdmin(f);
+ var s=$('arma');s.textContent='';var c=el('div','caja');
+ if(DEMO){
+  c.appendChild(el('p',null,'En la app de Plan B Eventosur, este mensaje le llega a Elwin por WhatsApp y te responde con la disponibilidad y el valor:'));
+  c.appendChild(el('pre',null,t));
+  c.appendChild(el('p','aviso','En esta muestra la consulta también aparece en el Admin del sitio.')).style.margin='8px 0 0';
+  c.appendChild(boton('btn wsp','Probar en mi WhatsApp',function(){open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}));
+ }else{
+  open('https://wa.me/'+WSP+'?text='+encodeURIComponent(t),'_blank');
+  c.appendChild(el('p',null,'Listo: se abrió WhatsApp con tu consulta. Si no se abrió, toca el botón.'));
+  c.appendChild(boton('btn wsp','Abrir WhatsApp',function(){open('https://wa.me/'+WSP+'?text='+encodeURIComponent(t),'_blank')}));
+ }
+ c.appendChild(boton('btn','Ver la cuenta regresiva de mi evento',function(){ver('evento')}));
+ c.appendChild(boton('btn claro','Armar otro evento',function(){D.f={tipo:'',eq:[],personas:'',lugar:'',nombre:D.f.nombre};guardar();arma()}));
+ s.appendChild(c);scrollTo(0,0);
+}
+/* Solo en la muestra: deja la consulta en el Admin de ejemplo (mismo navegador). */
+function alAdmin(f){try{var d=JSON.parse(localStorage.getItem('planb-demo'))||{};d.consultas=d.consultas||[];
+ d.consultas.unshift({num:'PB-'+(1001+d.consultas.length),fecha:new Date().toISOString(),estado:'Nueva',nombre:f.nombre||'Desde la app',comuna:f.comuna,tipo:tipo(f.tipo).n,lugar:f.lugar,cuando:f.fecha?f.fecha.split('-').reverse().join('-'):'',personas:f.personas,equipos:f.eq.map(function(k){return EQ[k]}).join(', ')});
+ localStorage.setItem('planb-demo',JSON.stringify(d))}catch(e){}}
+
+/* ---------- mi pantalla LED ---------- */
+var ARCH=[],VIDEO=null,giro=null,pos=0;
+var EJ_LED={
+ matrimonio:{titulo:'Camila & Diego',sub:'Bienvenidos a nuestro matrimonio',msjs:['¡Gracias por acompañarnos!','21:00 · Cena','23:30 · Vals y fiesta']},
+ empresa:{titulo:'Aniversario 2027',sub:'Gracias por un gran año',msjs:['20:30 · Bienvenida','21:00 · Cena','22:30 · Premiación']},
+ congreso:{titulo:'Congreso Aysén 2027',sub:'Bienvenidos',msjs:['09:00 · Inauguración','11:00 · Café','13:00 · Almuerzo']},
+ show:{titulo:'Esta noche, en vivo',sub:'Gracias por venir',msjs:['Apaga el flash, disfruta el show','Síguenos en redes']},
+ fiesta:{titulo:'¡Feliz cumpleaños, Vale!',sub:'Bienvenidos a la fiesta',msjs:['23:00 · Torta','¡A bailar!']},
+ otro:{titulo:'Nuestro evento',sub:'Bienvenidos',msjs:['Gracias por acompañarnos']}
+};
+function ledEjemplo(){var ev=D.evento,L=D.led;if(!L.ejemplo||!ev)return;var k=ev.tipo||'matrimonio';if(L.tipoEj===k)return;var e=EJ_LED[k]||EJ_LED.otro;L.titulo=e.titulo;L.sub=e.sub;L.msjs=e.msjs.slice();L.tipoEj=k;guardar()}
+function slides(){var L=D.led,r=[];
+ if(L.logo)r.push({img:L.logo,logo:true});
+ if(L.titulo||L.sub)r.push({p:L.titulo,s:L.sub});
+ L.fotos.forEach(function(f){r.push({img:f})});
+ L.msjs.forEach(function(m){if(m)r.push({p:m})});
+ if(!r.length)r.push({p:'Tu evento',s:'Agrega un título, fotos o mensajes'});
+ return r}
+function pantalla(){
+ ledEjemplo();var s=$('pantalla'),L=D.led;s.textContent='';
+ s.appendChild(el('h2',null,'Mi pantalla LED'));
+ s.appendChild(el('p','aviso','Deja listo lo que quieres proyectar en tu evento. Así se verá en la pantalla:'));
+ var e=el('div','escena'),es=el('div','estructura'),led=el('div','led');led.id='led';es.appendChild(led);e.appendChild(es);e.appendChild(el('div','piso'));s.appendChild(e);
+ var cl=el('div','contador-led');cl.id='cl';s.appendChild(cl);
+ pintarLed();
+ if(L.ejemplo)s.appendChild(el('p','ref','Lo que ves es un ejemplo. Cambia el título, sube tus fotos y escribe tus mensajes.'));
+ /* título */
+ var c=el('div','caja');c.appendChild(el('h3',null,'Portada'));
+ c.appendChild(entrada('Título (nombres, empresa o evento)',L.titulo,function(v){L.titulo=v}));
+ c.appendChild(entrada('Frase de bienvenida',L.sub,function(v){L.sub=v}));
+ if(L.logo){var a=el('div','archivo');a.appendChild(el('span',null,'Logo cargado'));a.appendChild(boton('btn claro chico','Quitar',function(){delete L.logo;cambio()}));c.appendChild(a)}
+ else c.appendChild(subir('Subir logo (opcional)',false,function(fs){achicar(fs[0],500,'image/png',function(u){L.logo=u;cambio()})}));
+ s.appendChild(c);
+ /* fotos */
+ c=el('div','caja');c.appendChild(el('h3',null,'Fotos ('+L.fotos.length+' de 8)'));
+ c.appendChild(el('p','aviso','Mejor horizontales: la pantalla es más ancha que alta.')).style.margin='4px 0 0';
+ if(L.fotos.length){var g=el('div','fotos');L.fotos.forEach(function(u,i){var d=el('div'),im=el('img');im.src=u;im.alt='Foto '+(i+1);d.appendChild(im);var x=boton(null,'×',function(){L.fotos.splice(i,1);ARCH.splice(i,1);cambio()});x.setAttribute('aria-label','Quitar foto '+(i+1));d.appendChild(x);g.appendChild(d)});c.appendChild(g)}
+ if(L.fotos.length<8)c.appendChild(subir('Subir fotos',true,function(fs){var n=Math.min(fs.length,8-L.fotos.length),k=0;if(!n)return;for(var i=0;i<n;i++)(function(f){ARCH.push(f);achicar(f,640,'image/jpeg',function(u){L.fotos.push(u);if(++k===n)cambio()})})(fs[i])}));
+ s.appendChild(c);
+ /* video */
+ c=el('div','caja');c.appendChild(el('h3',null,'Video (opcional)'));
+ if(VIDEO){var v=el('div','archivo');v.appendChild(el('span',null,VIDEO.name));v.appendChild(boton('btn claro chico','Quitar',function(){VIDEO=null;cambio()}));c.appendChild(v)}
+ else{c.appendChild(el('p','aviso','Un video horizontal (MP4). Se lo mandas a Elwin al enviar tu pantalla.')).style.margin='4px 0 0';c.appendChild(subir('Elegir video',false,function(fs){VIDEO=fs[0];cambio()},'video/*'))}
+ s.appendChild(c);
+ /* mensajes */
+ c=el('div','caja');c.appendChild(el('h3',null,'Mensajes'));
+ c.appendChild(el('p','aviso','Saludos, el programa del evento o lo que quieras que se lea en grande.')).style.margin='4px 0 0';
+ L.msjs.forEach(function(m,i){var r=el('div','msj'),inp=el('input');inp.value=m;inp.maxLength=60;inp.setAttribute('aria-label','Mensaje '+(i+1));inp.oninput=function(){L.msjs[i]=inp.value;L.ejemplo=false;guardar();pintarLed()};r.appendChild(inp);var x=boton(null,'×',function(){L.msjs.splice(i,1);cambio()});x.setAttribute('aria-label','Quitar mensaje');r.appendChild(x);c.appendChild(r)});
+ if(L.msjs.length<10)c.appendChild(boton('mini','+ Agregar mensaje',function(){L.msjs.push('');cambio();var i=document.querySelectorAll('.msj input');if(i.length)i[i.length-1].focus()}));
+ s.appendChild(c);
+ var m=el('p','aviso');m.id='msg-led';m.hidden=true;s.appendChild(m);
+ var b=boton('btn wsp','Enviar mi pantalla a Elwin',enviarLed);b.style.width='100%';s.appendChild(b);
+ s.appendChild(el('p','ref','El tamaño de la pantalla y el formato final de los archivos los confirma Elwin según tu montaje.'));
+}
+function entrada(et,v,f){var l=el('label',null,et),i=el('input');i.value=v||'';i.maxLength=50;i.oninput=function(){f(i.value);D.led.ejemplo=false;guardar();pintarLed()};l.appendChild(i);return l}
+function subir(t,multi,f,acc){var l=el('label','subir'),i=el('input');i.type='file';i.accept=acc||'image/*';if(multi)i.multiple=true;i.onchange=function(){if(i.files&&i.files.length)f([].slice.call(i.files))};l.appendChild(document.createTextNode(t));l.appendChild(i);return l}
+function achicar(f,max,tipoImg,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL(tipoImg,.72))};im.onerror=function(){aviso('No pudimos leer esa imagen.')};im.src=r.result};r.readAsDataURL(f)}
+function cambio(){D.led.ejemplo=false;guardar();pantalla()}
+function pintarLed(){
+ var led=$('led');if(!led)return;clearInterval(giro);led.textContent='';
+ var sl=slides();sl.forEach(function(x,i){var d=el('div','slide'+(i===0?' on':''));
+  if(x.img){var im=el('img',x.logo?'logo':'');im.src=x.img;im.alt='';d.appendChild(im)}
+  else{var p=el('p',null,x.p||'');if(x.s)p.appendChild(el('small',null,x.s));d.appendChild(p)}
+  led.appendChild(d)});
+ pos=0;var cl=$('cl');function rot(){if(cl)cl.textContent='Diapositiva '+(pos+1)+' de '+sl.length+' · cambia cada 3 segundos'}rot();
+ if(sl.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)giro=setInterval(function(){var d=led.children;if(!d.length||!document.body.contains(led)){clearInterval(giro);return}d[pos].classList.remove('on');pos=(pos+1)%d.length;d[pos].classList.add('on');rot()},3000);
+}
+function textoLed(){var L=D.led,t='Hola Elwin, te dejo lo que quiero proyectar en la pantalla LED';
+ var ev=D.evento;if(ev&&!ev.ejemplo){t+=' de mi '+tipo(ev.tipo).n.toLowerCase();if(ev.fecha)t+=' del '+fechaLarga(ev.fecha)}
+ t+='.\n\n';
+ if(L.titulo)t+='Título: '+L.titulo+'\n';if(L.sub)t+='Bienvenida: '+L.sub+'\n';
+ var ms=L.msjs.filter(Boolean);if(ms.length)t+='Mensajes:\n'+ms.map(function(m){return '• '+m}).join('\n')+'\n';
+ t+='Logo: '+(L.logo?'sí':'no')+' · Fotos: '+L.fotos.length+' · Video: '+(VIDEO?'sí':'no')+'\n';
+ if(L.logo||L.fotos.length||VIDEO)t+='Te mando los archivos en este mismo chat.\n';
+ return t+'(Enviado desde la app de Plan B Eventosur)'}
+function enviarLed(){
+ var t=textoLed(),m=$('msg-led');
+ if(DEMO){m.hidden=false;m.textContent='';var c=el('div','caja');c.style.marginTop='8px';c.appendChild(el('p',null,'En la app de Plan B Eventosur, esto le llega a Elwin por WhatsApp junto con tus fotos y tu video:'));c.appendChild(el('pre',null,t));m.appendChild(c);m.scrollIntoView({block:'start',behavior:'smooth'});return}
+ var fs=ARCH.slice();if(VIDEO)fs.push(VIDEO);
+ if(fs.length&&navigator.canShare&&navigator.canShare({files:fs})){navigator.share({files:fs,text:t}).catch(function(){});return}
+ open('https://wa.me/'+WSP+'?text='+encodeURIComponent(t),'_blank');
+ if(D.led.fotos.length||VIDEO){m.hidden=false;m.textContent='Se abrió WhatsApp con tu mensaje. Adjunta las fotos y el video en ese mismo chat.'}
+}
+
+/* ---------- mi evento: cuenta regresiva ---------- */
+function diasPara(f){if(!f)return null;var d=new Date(f+'T00:00:00'),h=new Date();h.setHours(0,0,0,0);return Math.round((d-h)/864e5)}
+function lista(ev){var l=PEND.base.slice();if(ev.eq&&ev.eq.indexOf('pantalla')>=0)l=l.concat(PEND.pantalla);l=l.concat(PEND[ev.tipo]||[]);if(ev.lugar==='Carpa'||ev.lugar==='Aire libre')l=l.concat(PEND.afuera);return l.concat(PEND.fin)}
+function pendientes(){var ev=D.evento;if(!ev||ev.ejemplo)return 0;var d=diasPara(ev.fecha);if(d===null||d<0||d>30)return 0;return lista(ev).length-(ev.hechos||[]).length}
+function contador(){var n=pendientes();$('n').hidden=!n;$('n').textContent=n}
+var tic=null;
+function evento(){
+ var s=$('evento'),ev=D.evento;s.textContent='';clearInterval(tic);
+ var h=el('h2',null,'Mi evento');if(ev.ejemplo)h.appendChild(el('span','ej','Ejemplo'));s.appendChild(h);
+ var c=el('div','caja');
+ c.appendChild(el('b',null,tipo(ev.tipo).n+(ev.personas?' · '+ev.personas+' personas':'')));
+ var d=diasPara(ev.fecha);
+ if(!ev.fecha){c.appendChild(el('p','aviso','Pon la fecha y te mostramos cuánto falta.')).style.margin='6px 0 0'}
+ else{c.appendChild(el('p','aviso',fechaLarga(ev.fecha)+(ev.hora?' · '+ev.hora+' h':''))).style.margin='2px 0 0';
+  if(d<0)c.appendChild(el('p',null,'Tu evento ya pasó. ¡Esperamos que haya salido increíble!'));
+  else{var g=el('div','cuenta');g.id='cuenta';c.appendChild(g);setTimeout(reloj,0);tic=setInterval(function(){if(!document.body.contains(g))return clearInterval(tic);reloj()},1000);
+   if(d<=7)c.appendChild(el('div','banner',d===0?'Hoy es el día. Elwin y su equipo llegan a montar a la hora acordada.':'Ya falta poco: revisa lo pendiente para que el montaje salga sin apuros.')).style.margin='8px 0 0'}}
+ var dc=el('div','dos-col'),lf=el('label',null,'Fecha'),f=el('input');f.type='date';f.value=ev.fecha||'';f.onchange=function(){ev.fecha=f.value;ev.ejemplo=false;guardar();contador();evento()};lf.appendChild(f);dc.appendChild(lf);
+ var lh=el('label',null,'Hora'),hi=el('input');hi.type='time';hi.value=ev.hora||'';hi.onchange=function(){ev.hora=hi.value;ev.ejemplo=false;guardar();evento()};lh.appendChild(hi);dc.appendChild(lh);c.appendChild(dc);
+ if(ev.fecha&&d>=0)c.appendChild(boton('mini','Agregar el aviso a mi calendario',function(){calendario(ev)}));
+ s.appendChild(c);
+ /* checklist */
+ var L=lista(ev),hechos=ev.hechos||(ev.hechos=[]);
+ c=el('div','caja');c.appendChild(el('h3',null,'Lo que falta coordinar'));
+ var b=el('div','barra'),i=el('i');i.style.width=Math.round(hechos.length/L.length*100)+'%';b.appendChild(i);c.appendChild(b);
+ c.appendChild(el('p','aviso',hechos.length+' de '+L.length+' listos')).style.margin='0 0 4px';
+ L.forEach(function(t,k){var ok=hechos.indexOf(k)>=0,x=boton('check'+(ok?' ok':''),null,function(){var j=hechos.indexOf(k);if(j>=0)hechos.splice(j,1);else hechos.push(k);guardar();contador();evento()});
+  x.setAttribute('aria-pressed',ok);var q=el('i',null,ok?'✓':'');x.appendChild(q);x.appendChild(el('span',null,t));
+  c.appendChild(x)});
+ s.appendChild(c);
+ /* resumen */
+ c=el('div','caja');c.appendChild(el('h3',null,'Tu montaje'));
+ [['Lugar',ev.lugar+(ev.comuna?' · '+ev.comuna:'')],['Equipos',(ev.eq||[]).map(function(k){return EQ[k]}).join(', ')]].forEach(function(r){if(!r[1])return;var l=el('div','linea');l.appendChild(el('span',null,r[0]));l.appendChild(el('b',null,r[1]));c.appendChild(l)});
+ var a=el('div','acciones');
+ a.appendChild(boton('btn','Mi pantalla LED',function(){ver('pantalla')}));
+ a.appendChild(boton('btn claro','Cambiar datos',function(){D.f={tipo:ev.tipo,eq:(ev.eq||[]).slice(),personas:ev.personas,lugar:ev.lugar,fecha:ev.fecha,hora:ev.hora,comuna:ev.comuna||'',nombre:D.f.nombre};guardar();ver('arma');setTimeout(function(){var x=$('form');if(x)x.scrollIntoView({block:'start'})},30)}));
+ c.appendChild(a);s.appendChild(c);
+ if(ev.ejemplo)s.appendChild(el('p','ref','Es un evento de ejemplo. Cuando cotices el tuyo en Cotizar, aparece aquí con su propia lista.'));
+}
+function reloj(){var g=$('cuenta');if(!g)return;var ev=D.evento,t=new Date(ev.fecha+'T'+(ev.hora||'00:00')+':00')-new Date();if(t<0)t=0;
+ var v=[Math.floor(t/864e5),Math.floor(t/36e5)%24,Math.floor(t/6e4)%60,Math.floor(t/1e3)%60],n=['días','horas','min','seg'];
+ g.textContent='';v.forEach(function(x,i){var d=el('div');d.appendChild(el('b',null,i?('0'+x).slice(-2):x));d.appendChild(el('span',null,n[i]));g.appendChild(d)})}
+function calendario(ev){
+ function f(d){return d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)}
+ var ini=new Date(ev.fecha+'T12:00:00'),fin=new Date(ini.getFullYear(),ini.getMonth(),ini.getDate()+1),hora=ev.hora?ev.hora.replace(':','')+'00':'';
+ var nom=tipo(ev.tipo).n;
+ var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Plan B Eventosur//App//ES','BEGIN:VEVENT','UID:evento-'+f(ini)+'@planb-eventosur','DTSTAMP:'+f(new Date())+'T000000Z',
+  hora?'DTSTART:'+f(ini)+'T'+hora:'DTSTART;VALUE=DATE:'+f(ini),hora?'DURATION:PT5H':'DTEND;VALUE=DATE:'+f(fin),
+  'SUMMARY:'+nom+' con Plan B Eventosur','DESCRIPTION:Revisa lo pendiente en la app de Plan B Eventosur.',
+  'BEGIN:VALARM','TRIGGER:-P7D','ACTION:DISPLAY','DESCRIPTION:Falta una semana para tu evento','END:VALARM',
+  'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Mañana es tu evento','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='mi-evento-plan-b.ics';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);
+}
+
+/* ---------- montajes ---------- */
+var filtro='todos',actual=null;
+function montajes(){
+ var s=$('montajes');s.textContent='';
+ s.appendChild(el('h2',null,'Montajes de Plan B'));
+ s.appendChild(el('p','aviso','Eventos reales en Coyhaique y Aysén. Toca uno para verlo en grande.'));
+ var fl=el('div','filtros');GRUPOS.forEach(function(g){fl.appendChild(boton(filtro===g[0]?'on':'',g[1],function(){filtro=g[0];montajes()}))});s.appendChild(fl);
+ var gr=el('div','galeria');
+ FOTOS.filter(function(x){return filtro==='todos'||x.g===filtro}).forEach(function(x){var b=boton(null,null,function(){abrir(x)}),im=el('img');im.src=x.f;im.alt=x.c;im.loading='lazy';b.appendChild(im);b.appendChild(el('span',null,x.c));gr.appendChild(b)});
+ s.appendChild(gr);
+ s.appendChild(el('p','ref','Fotos tomadas de las redes de Plan B Eventosur.'));
+}
+function abrir(x){actual=x;$('v-img').src=x.f;$('v-img').alt=x.c;$('v-cap').textContent=x.c;$('v-txt').textContent=x.x;var v=$('visor');if(v.showModal)v.showModal();else v.setAttribute('open','')}
+function cerrar(){var v=$('visor');if(v.close)v.close();else v.removeAttribute('open')}
+$('v-cerrar').onclick=cerrar;
+$('visor').addEventListener('click',function(e){if(e.target===$('visor'))cerrar()});
+$('v-cotizar').onclick=function(){cerrar();if(actual){var t=tipo(actual.t);D.f.tipo=t.k;D.f.eq=t.eq.slice();if(actual.f.indexOf('pantalla')>=0||actual.c.indexOf('pantalla')>=0){if(D.f.eq.indexOf('pantalla')<0)D.f.eq.push('pantalla')}D.f.nota='Quiero un montaje como el de la foto: '+actual.c+'.';guardar()}ver('arma');setTimeout(function(){var x=$('form');if(x)x.scrollIntoView({block:'start'})},30)};
+
+/* ---------- navegación y compartir ---------- */
+function ver(v){
+ if(v!=='pantalla')clearInterval(giro);
+ if(v==='arma')arma();if(v==='pantalla')pantalla();if(v==='evento')evento();if(v==='montajes')montajes();
+ [].forEach.call(document.querySelectorAll('section'),function(s){s.classList.toggle('on',s.id===v)});
+ [].forEach.call(document.querySelectorAll('nav button'),function(b){b.classList.toggle('on',b.getAttribute('data-v')===v)});
+ scrollTo(0,0);
+}
+[].forEach.call(document.querySelectorAll('nav button'),function(b){b.onclick=function(){ver(b.getAttribute('data-v'))}});
+if(!DEMO)$('aviso-demo').hidden=true;
+$('compartir-btn').onclick=function(){ver('compartir')};
+$('copiar').onclick=function(){var m=$('msg');try{navigator.clipboard.writeText(APP_URL).then(function(){m.textContent='Enlace copiado.'},function(){m.textContent=APP_URL})}catch(e){m.textContent=APP_URL}};
+$('enviar-enlace').onclick=function(){
+ var t='Arma tu evento con Plan B Eventosur (sonido, luces y pantalla LED) desde esta app: ';
+ if(navigator.share){navigator.share({title:'Plan B Eventosur',text:t,url:APP_URL}).catch(function(){});return}
+ open('https://wa.me/?text='+encodeURIComponent(t+APP_URL),'_blank');
+};
+$('imprimir').onclick=function(){print()};
+var avisoInst=null;
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();avisoInst=e});
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('instalar').hidden=true;
+$('instalar').onclick=function(){
+ if(avisoInst){avisoInst.prompt();avisoInst=null;return}
+ var c=$('como');c.hidden=false;
+ c.textContent=/iphone|ipad/i.test(navigator.userAgent)?'En iPhone: abre este enlace en Safari, toca Compartir y luego "Agregar a inicio".':'Abre el menú del navegador (⋮) y toca "Instalar aplicación" o "Agregar a la pantalla principal".';
+};
+addEventListener('appinstalled',function(){$('instalar').hidden=true});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('planb_eventosur_app_sw.js',{scope:'./planb_eventosur_app'});
+arma();contador();
+})();
+</script>
+</body>
+</html>
