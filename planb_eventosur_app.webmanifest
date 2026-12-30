@@ -1,0 +1,25 @@
+{
+ "name": "Mi evento con Plan B · Plan B Eventosur",
+ "short_name": "Plan B",
+ "lang": "es-CL",
+ "start_url": "planb_eventosur_app.html",
+ "scope": "planb_eventosur_app",
+ "id": "planb_eventosur_app.html",
+ "display": "standalone",
+ "background_color": "#070604",
+ "theme_color": "#070604",
+ "icons": [
+  {
+   "src": "planb_eventosur_icon_192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "planb_eventosur_icon_512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
