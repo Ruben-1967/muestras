@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12355B">
+<title>Servicios Maby · Especialista en hogar</title>
+<meta name="claude:search" content="App instalable de ejemplo para una empresa de servicios del hogar: el cliente pide gasfitería, destapes, electricidad, cerrajería, vidriería, armado de muebles, limpieza o traslados por WhatsApp, ve qué hacer en una urgencia y lleva las mantenciones de su casa. Incluye QR y enlace para compartir.">
+<link rel="manifest" href="servicios_maby_app.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="servicios_maby_icon_180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Servicios Maby">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script src="ios-instalar.js" defer></script>
+<style>
+:root{--azul:#12355B;--azul2:#0B2440;--oro:#F2A900;--oro2:#FFF4D6;--suave:#F5F7FA;--tinta:#16212F;--gris:#5B6575;--linea:#E1E6ED;--ok:#1F8A4C;--alerta:#B3261E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--suave);color:var(--tinta);line-height:1.45;padding-bottom:84px}
+.marco{max-width:560px;margin:0 auto}
+header{background:linear-gradient(120deg,var(--azul2),var(--azul) 62%,#1F4C7E);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+header img{width:46px;height:46px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+header h1{font-size:19px;flex:1;line-height:1.2}
+header small{display:block;font-weight:400;font-size:12.5px;opacity:.92}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:12px;background:var(--oro);color:var(--azul2);font-weight:700;padding:13px 18px;display:inline-block;text-align:center;text-decoration:none}
+.btn.azul{background:var(--azul);color:#fff}
+.btn.claro{background:#fff;color:var(--azul);border:1px solid var(--linea)}
+.btn.wsp{background:#1F9D55;color:#fff}
+.btn.rojo{background:var(--alerta);color:#fff}
+.btn.chico{padding:9px 12px;font-size:14px}
+#instalar{padding:9px 12px;animation:titila 2s ease-in-out infinite}
+#compartir-btn{padding:9px 10px}
+@keyframes titila{0%,100%{background:#fff;color:var(--azul);box-shadow:0 0 0 0 rgba(255,255,255,.7)}50%{background:var(--oro);color:var(--azul2);box-shadow:0 0 0 7px rgba(255,255,255,0)}}
+@media (prefers-reduced-motion:reduce){#instalar{animation:none;background:var(--oro);color:var(--azul2)}}
+main{padding:12px}
+section{display:none}section.on{display:block}
+.aviso{font-size:13px;color:var(--gris);margin-bottom:10px}
+.aviso a{color:var(--azul)}
+.ref{font-size:12.5px;color:var(--gris);background:#fff;border-left:4px solid var(--oro);border-radius:8px;padding:8px 10px;margin:10px 0}
+.precio{font-size:14px;background:var(--oro2);border:1px solid #F3D88A;border-radius:12px;padding:10px 12px;margin-top:12px}
+.precio b{color:var(--azul2)}
+h2{font-size:16px;margin:16px 0 8px;color:var(--azul)}
+.caja{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:14px;margin-bottom:12px}
+.caja .btn{width:100%;margin-top:12px}
+input,textarea,select{width:100%;border:1px solid var(--linea);border-radius:12px;padding:12px;font-size:15px;font-family:inherit;background:#fff;color:var(--tinta)}
+select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%2316212F' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:38px}
+label{display:block;font-size:13px;color:var(--gris);margin-top:10px}
+label input,label textarea,label select{margin-top:4px}
+.dos-col{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tiles button{border:1px solid var(--linea);background:#fff;border-radius:14px;padding:12px 10px;text-align:left;font-weight:700;color:var(--tinta);display:flex;gap:10px;align-items:center;min-height:64px}
+.tiles button small{display:block;font-weight:400;font-size:12px;color:var(--gris)}
+.tiles button.on{border-color:var(--oro);background:var(--oro2)}
+.ic{width:36px;height:36px;border-radius:10px;background:var(--azul);display:grid;place-items:center;flex:none}
+.ic svg{width:21px;height:21px;fill:none;stroke:var(--oro);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ic.rojo{background:#FBE6E4}.ic.rojo svg{stroke:var(--alerta)}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:6px}
+.seg button{border:1px solid var(--linea);background:#fff;border-radius:12px;padding:10px 6px;font-weight:700;color:var(--gris);font-size:14px}
+.seg button.on{border-color:var(--azul);background:#E8EEF7;color:var(--azul)}
+.urg{display:flex;gap:12px;align-items:center;width:100%;border:1px solid var(--linea);background:#fff;border-radius:14px;padding:12px;text-align:left;margin-bottom:8px;color:var(--tinta)}
+.urg h3{font-size:15.5px}
+.urg p{font-size:13px;color:var(--gris)}
+.urg.on{border-color:var(--alerta)}
+.pasos{counter-reset:p;list-style:none;margin:8px 0 0}
+.pasos li{counter-increment:p;position:relative;padding-left:34px;margin:10px 0;font-size:14.5px}
+.pasos li:before{content:counter(p);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--azul);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.peligro{background:#FBE6E4;border:1px solid #F1B8B2;border-radius:14px;padding:12px;margin-bottom:12px}
+.peligro h3{color:var(--alerta);font-size:15.5px}
+.peligro p,.peligro li{font-size:14px}
+.peligro .btn{width:100%;margin-top:10px}
+.item{display:flex;gap:12px}
+.item h3{font-size:15.5px}
+.item p{font-size:13.5px;color:var(--gris)}
+.estado{display:inline-block;border-radius:20px;padding:3px 10px;font-size:12.5px;font-weight:700;margin-top:6px}
+.estado.al-dia{background:#E5F4EA;color:var(--ok)}
+.estado.pronto{background:#FFF1DE;color:#A2520A}
+.estado.toca{background:#FBE6E4;color:var(--alerta)}
+.estado.nunca{background:var(--suave);color:var(--gris)}
+.ej{display:inline-block;background:var(--suave);border:1px solid var(--linea);border-radius:20px;padding:1px 8px;font-size:11.5px;color:var(--gris);margin-left:6px;vertical-align:middle;font-weight:600}
+.acciones{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.acciones .btn{width:100%;margin:0;padding:11px 8px;font-size:14px}
+.mini{background:none;border:0;color:var(--gris);text-decoration:underline;font-size:13px;margin-top:10px;margin-right:14px}
+.banner{display:flex;gap:10px;align-items:center;background:var(--oro2);border:1px solid #F3D88A;border-radius:14px;padding:12px;margin-bottom:12px}
+.banner p{flex:1;font-size:14px}
+.linea{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--linea);font-size:14px}
+.linea s{color:var(--gris);font-size:12.5px;margin-right:6px}
+pre{white-space:pre-wrap;font-size:14px;line-height:1.5;font-family:inherit;background:#e5f7d8;border-radius:12px;padding:12px}
+.vacio{text-align:center;color:var(--gris);padding:18px 10px}
+.lista{padding-left:18px;margin:4px 0}
+.lista li{margin:4px 0;font-size:14.5px}
+.etiquetas{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.etiquetas span{background:var(--suave);border:1px solid var(--linea);border-radius:20px;padding:5px 10px;font-size:13px}
+.qr{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:12px;margin:12px auto;max-width:300px}
+.qr svg{display:block;width:100%;height:auto}
+.enlace{display:block;word-break:break-all;background:#fff;border:1px dashed var(--oro);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--azul);text-decoration:none;text-align:center}
+.solo-papel{display:none}
+#compartir .btn{width:100%;margin-top:8px}
+@media print{header,nav,.aviso,.no-papel{display:none!important}body{background:#fff;padding:0}section{display:none!important}#compartir{display:block!important;text-align:center}.solo-papel{display:block;font-size:20px;margin:8px 0}.qr{border:0;max-width:420px}}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--linea);display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+nav button{flex:1;border:0;background:none;padding:10px 2px;border-radius:12px;font-weight:700;font-size:13px;color:var(--gris)}
+nav button.on{background:var(--suave);color:var(--azul)}
+nav i{font-style:normal;background:var(--alerta);color:#fff;border-radius:20px;padding:0 6px;margin-left:3px;font-size:11.5px}
+@media (max-width:440px){header{flex-wrap:wrap;row-gap:10px}header h1{flex:1 1 calc(100% - 64px);min-width:0}header #compartir-btn,header #instalar{flex:1 1 0;padding:9px 10px;text-align:center;justify-content:center}}
+</style>
+</head>
+<body>
+<div class="marco">
+<header>
+  <img src="servicios_maby_icon_192.png" alt="">
+  <h1>Servicios Maby<small>Especialista en hogar</small></h1>
+  <button class="btn claro" id="compartir-btn" type="button">Compartir</button>
+  <button class="btn claro" id="instalar" type="button">Instalar</button>
+</header>
+<main>
+  <p class="aviso" id="como" hidden></p>
+  <p class="aviso" id="aviso-demo">App de ejemplo: la solicitud no se envía a nadie. <a href="https://serviciosmaby.cl" target="_blank" rel="noopener">Ver el sitio</a></p>
+
+  <section id="pedir" class="on"></section>
+  <section id="urgencias"></section>
+  <section id="hogar"></section>
+
+  <section id="maby">
+    <div class="caja">
+      <h2 style="margin-top:0">Servicios Maby</h2>
+      <p style="font-size:14.5px">Especialista en hogar: gasfitería, destapes, electricidad, cerrajería, vidriería, armado de muebles, limpieza y traslado de pasajeros. Pides por WhatsApp y te confirman el valor antes de ir.</p>
+      <div class="acciones">
+        <button class="btn wsp" type="button" id="btn-wsp">WhatsApp</button>
+        <button class="btn azul" type="button" id="btn-llamar">Llamar</button>
+      </div>
+      <p class="aviso" id="msg-contacto" style="margin:8px 0 0" hidden></p>
+    </div>
+    <h2>Valores publicados</h2>
+    <div class="caja" id="precios"></div>
+    <p class="ref">Valores de serviciosmaby.cl (diciembre 2026), con el descuento web. Pueden cambiar: Maby te confirma el valor de tu trabajo antes de ir.</p>
+    <h2>Formas de pago</h2>
+    <div class="caja"><div class="etiquetas"><span>Tarjeta</span><span>Transferencia</span><span>Mercado Pago</span><span>PayPal</span></div></div>
+    <a class="btn azul" style="display:block" href="https://serviciosmaby.cl" target="_blank" rel="noopener">Ver serviciosmaby.cl</a>
+  </section>
+
+  <section id="compartir">
+    <div class="caja" style="text-align:center">
+      <h2 style="margin-top:0">Comparte la app</h2>
+      <p class="aviso no-papel">Que la escaneen con la cámara del celular, o envía el enlace por WhatsApp.</p>
+      <p class="solo-papel"><b>Servicios Maby</b> · Pide gasfitería, electricidad, cerrajería y más desde el celular</p>
+      <div class="qr"><svg viewBox="0 0 37 37" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#12355b" d="M2 2.5h7m1 0h3m6 0h7m2 0h7m-33 1h1m5 0h1m1 0h5m1 0h1m2 0h1m2 0h1m2 0h1m2 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m2 0h2m4 0h2m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m5 0h1m4 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m2 0h2m2 0h1m1 0h2m4 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h2m3 0h3m2 0h1m1 0h2m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h3m3 0h6m3 0h2m-25 1h1m1 0h2m1 0h3m1 0h4m1 0h5m1 0h2m1 0h2m1 0h1m2 0h1m1 0h2m-33 1h1m2 0h1m3 0h1m2 0h1m2 0h1m2 0h1m1 0h4m1 0h1m2 0h2m1 0h4m-33 1h3m3 0h1m5 0h2m2 0h3m1 0h2m1 0h2m1 0h4m1 0h2m-33 1h1m1 0h1m1 0h1m2 0h4m5 0h1m2 0h2m1 0h2m2 0h2m1 0h1m2 0h1m-32 1h1m2 0h5m5 0h4m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m-30 1h2m4 0h1m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m-28 1h1m1 0h1m1 0h1m1 0h2m2 0h1m3 0h2m2 0h1m1 0h1m1 0h5m-31 1h3m2 0h1m1 0h2m3 0h1m2 0h1m2 0h1m2 0h3m1 0h6m-31 1h1m3 0h1m1 0h3m1 0h3m5 0h1m1 0h3m1 0h3m1 0h3m-30 1h1m1 0h2m2 0h1m1 0h1m1 0h2m1 0h2m1 0h1m2 0h2m1 0h4m1 0h2m1 0h2m-33 1h2m2 0h3m1 0h1m1 0h2m1 0h3m4 0h2m4 0h3m1 0h1m-31 1h1m1 0h2m3 0h1m2 0h1m2 0h1m2 0h3m3 0h5m1 0h1m3 0h1m-33 1h1m3 0h3m3 0h4m2 0h5m3 0h1m4 0h2m1 0h1m-33 1h1m2 0h2m3 0h2m2 0h1m2 0h8m3 0h1m2 0h2m1 0h1m-30 1h2m1 0h5m1 0h1m2 0h1m1 0h1m2 0h2m1 0h3m2 0h1m2 0h2m-32 1h1m1 0h3m3 0h1m2 0h1m1 0h2m2 0h2m3 0h1m3 0h3m1 0h1m-32 1h1m5 0h1m1 0h1m1 0h2m1 0h2m1 0h2m2 0h1m3 0h6m2 0h1m-25 1h1m1 0h1m2 0h1m1 0h2m2 0h1m1 0h1m1 0h2m3 0h2m-30 1h7m1 0h3m3 0h1m3 0h4m1 0h2m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h5m3 0h5m-33 1h1m1 0h3m1 0h1m2 0h3m1 0h3m1 0h1m1 0h1m1 0h8m1 0h1m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m3 0h4m3 0h1m4 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h4m1 0h1m2 0h1m1 0h6m-28 1h1m5 0h1m2 0h5m3 0h2m1 0h1m3 0h2m1 0h2m3 0h1m-33 1h7m1 0h2m2 0h1m3 0h4m1 0h1m1 0h1m2 0h1m1 0h3"/></svg></div>
+      <p class="solo-papel">Escanea con la cámara y toca Instalar</p>
+      <a class="enlace" id="enlace" href="https://muestras.multidigital.cl/servicios_maby_app.html">muestras.multidigital.cl/servicios_maby_app.html</a>
+      <p class="aviso no-papel" id="msg" style="margin-top:8px"></p>
+      <button class="btn wsp no-papel" type="button" id="enviar-enlace">Enviar el enlace</button>
+      <button class="btn claro no-papel" type="button" id="copiar">Copiar el enlace</button>
+      <button class="btn claro no-papel" type="button" id="imprimir">Imprimir el QR</button>
+    </div>
+  </section>
+</main>
+</div>
+<nav>
+  <button type="button" data-v="pedir" class="on">Pedir</button>
+  <button type="button" data-v="urgencias">Urgencias</button>
+  <button type="button" data-v="hogar">Mi hogar<i id="n" hidden></i></button>
+  <button type="button" data-v="maby">Maby</button>
+</nav>
+<script>
+(function(){
+/* DEMO=true: la app es de ejemplo y no escribe al WhatsApp de Servicios Maby.
+   Para el cliente real: DEMO=false y su número en WSP / TEL (solo dígitos, con 56). */
+var DEMO=true, WSP='', TEL='';
+var APP_URL='https://muestras.multidigital.cl/servicios_maby_app.html';
+var LLAVE='app-servicios-maby-v1';
+var ENCABEZADO='Solicitud de servicio – App Servicios Maby';
+var IC={
+ gota:'<path d="M12 3c3 4.5 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 3-6.5 6-11z"/>',
+ destape:'<path d="M12 3v9"/><path d="M6 18a6 5.5 0 0 1 12 0v2H6z"/>',
+ rayo:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+ llave:'<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/>',
+ vidrio:'<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 12l4-4M10 17l6-6"/>',
+ mueble:'<rect x="4" y="4" width="16" height="13" rx="1.5"/><path d="M12 4v13M9.5 10.5h1M13.5 10.5h1M6 17v3M18 17v3"/>',
+ limpieza:'<path d="M14 3l-3 9"/><path d="M7 12h8l2 9H5z"/><path d="M9 16v5M13 16v5"/>',
+ auto:'<path d="M3 16v-3l2-5h14l2 5v3z"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/>',
+ lupa:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',
+ fuego:'<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-4 2.5-5 .2 1.6 1 2.7 2 3-.5-3.5.5-6.5 1.5-9z"/>',
+ calefont:'<rect x="6" y="3" width="12" height="15" rx="2"/><path d="M9 21v-3M15 21v-3M10 8h4M12 11v3"/>',
+ silicona:'<path d="M4 20h16M6 16c2-3 4-3 6 0s4 3 6 0"/>'
+};
+/* precio: valor web publicado en serviciosmaby.cl (con descuento). */
+var SERVICIOS=[
+ {k:'gas',n:'Gasfitería',d:'Fugas, llaves, calefont',ic:'gota',precio:39000,pl:'Visita de gasfitería'},
+ {k:'destape',n:'Destapes',d:'WC, lavaplatos, cámaras',ic:'destape',precio:59000,pl:'Destape'},
+ {k:'elec',n:'Electricidad',d:'Enchufes, luces, tablero',ic:'rayo',precio:35000,pl:'Electricidad'},
+ {k:'cerra',n:'Cerrajería',d:'Aperturas y chapas',ic:'llave',precio:39000,pl:'Visita de cerrajería'},
+ {k:'vidrio',n:'Vidriería',d:'Vidrios, espejos, mamparas',ic:'vidrio',precio:10000,pl:'Visita de vidriería'},
+ {k:'muebles',n:'Armado de muebles',d:'Closets, camas, escritorios',ic:'mueble',precio:29000,pl:'Armado de muebles'},
+ {k:'limpieza',n:'Limpieza de hogar',d:'Casa o departamento',ic:'limpieza',precio:50000,pl:'Limpieza de hogar'},
+ {k:'traslado',n:'Traslado de pasajeros',d:'Aeropuerto, terminal',ic:'auto',precio:19000,pl:'Traslado de pasajeros'},
+ {k:'visita',n:'Visita técnica',d:'No sé qué necesito',ic:'lupa',precio:20000,pl:'Visita técnica'}
+];
+var DESTAPES={'Lavaplatos o lavamanos':59000,'WC':60000,'Cámara de alcantarillado':120000};
+var LISTA=[['Visita técnica',20000,25000],['Gasfitería (visita)',39000,45000],['Destape manual simple',59000,90000],['Destape WC (visita)',60000,90000],['Destape de cámaras',120000,150000],['Electricidad',35000,50000],['Inspección eléctrica',90000,120000],['Cerrajería (visita)',39000,45000],['Vidriería (visita)',10000,15000],['Armado de muebles',29000,35000],['Limpieza de hogar',50000,60000],['Traslado de pasajeros',19000,25000]];
+/* campos por servicio: [clave, etiqueta, tipo, opciones] */
+var CAMPOS={
+ gas:[['problema','¿Qué pasa?','select',['Fuga de agua','Llave o grifo que gotea','WC que corre o no carga','Calefont que no enciende o no calienta','Cambio de llave o flexible','Instalar lavaplatos, lavamanos o WC','Otro']],['lugar','¿Dónde?','select',['Baño','Cocina','Logia','Patio','Otro']]],
+ destape:[['problema','¿Qué está tapado?','select',['Lavaplatos o lavamanos','WC','Cámara de alcantarillado','Ducha o tina','Otro']],['agua','¿Se está rebalsando?','select',['Sí, sale agua','No, solo no corre']]],
+ elec:[['problema','¿Qué necesitas?','select',['Se corta la luz o salta el automático','Enchufe o interruptor que no funciona','Instalar lámpara o foco','Instalar enchufes nuevos','Inspección eléctrica completa','Otro']],['lugar','¿Dónde?','select',['Toda la casa','Cocina','Baño','Living o comedor','Dormitorio','Exterior','Otro']]],
+ cerra:[['problema','¿Qué pasa?','select',['Quedé afuera','Chapa trabada','Cambio de chapa o cilindro','Instalar chapa nueva','Copia o cambio de llaves','Otro']],['puerta','¿Qué puerta?','select',['Puerta principal','Puerta interior','Reja o portón','Otra']]],
+ vidrio:[['problema','¿Qué necesitas?','select',['Vidrio de ventana roto','Ventanal o puerta de vidrio','Espejo','Mampara de baño','Otro']],['medidas','Medidas aproximadas (alto x ancho)','input']],
+ muebles:[['mueble','¿Qué mueble?','select',['Closet o ropero','Cama o camarote','Escritorio','Cómoda o velador','Mueble de cocina','Rack o mueble de TV','Otro']],['cantidad','¿Cuántos?','select',['1','2','3','4 o más']],['tienda','Tienda o marca (opcional)','input']],
+ limpieza:[['vivienda','Tipo de vivienda','select',['Casa','Departamento','Oficina']],['tam','Tamaño','select',['1 dormitorio','2 dormitorios','3 dormitorios','4 o más']],['tipo','Tipo de limpieza','select',['Limpieza general','Limpieza profunda','Después de una mudanza','Después de una obra']]],
+ traslado:[['origen','Desde dónde','input'],['destino','Hacia dónde','input'],['fecha','Día','date'],['hora','Hora','time'],['pasajeros','Pasajeros','select',['1','2','3','4','5 o más']],['maletas','Maletas','select',['Sin maletas','1 o 2','3 o más']]],
+ visita:[]
+};
+var ETIQ={problema:'Problema',lugar:'Lugar',agua:'Rebalse',puerta:'Puerta',medidas:'Medidas',mueble:'Mueble',cantidad:'Cantidad',tienda:'Tienda o marca',vivienda:'Vivienda',tam:'Tamaño',tipo:'Tipo',origen:'Desde',destino:'Hacia',fecha:'Día',hora:'Hora',pasajeros:'Pasajeros',maletas:'Maletas',comuna:'Comuna o sector',cuando:'Para cuándo',horario:'Horario'};
+var URGENCIAS=[
+ {k:'agua',t:'Sale agua y no para',d:'Fuga o cañería rota',ic:'gota',
+  pasos:['Cierra la llave de paso general. Suele estar junto al medidor de agua o bajo el lavaplatos.','Aleja enchufes y alargadores del agua y seca lo que puedas.','Saca una foto de la fuga para mandarla por WhatsApp.'],
+  ir:['gas',{problema:'Fuga de agua',cuando:'Urgente, hoy'}]},
+ {k:'wc',t:'Se tapó el WC',d:'O se está rebalsando',ic:'destape',
+  pasos:['No vuelvas a tirar la cadena.','Si sube el agua, cierra la llave de paso del estanque (detrás del WC, abajo).','Evita echar productos químicos si vas a pedir el destape.'],
+  ir:['destape',{problema:'WC',cuando:'Urgente, hoy'}]},
+ {k:'luz',t:'Se cortó la luz',d:'Solo en mi casa',ic:'rayo',
+  pasos:['Mira si los vecinos tienen luz: si no, es un corte de la compañía eléctrica.','Abre el tablero: si un automático bajó, desenchufa lo último que conectaste y súbelo una sola vez.','Si vuelve a saltar, déjalo abajo y pide un eléctrico. No toques cables ni el tablero con las manos mojadas.'],
+  ir:['elec',{problema:'Se corta la luz o salta el automático',lugar:'Toda la casa',cuando:'Urgente, hoy'}]},
+ {k:'afuera',t:'Quedé afuera',d:'No puedo entrar a mi casa',ic:'llave',
+  pasos:['Piensa si alguien más tiene copia de la llave.','No fuerces la chapa ni las ventanas: puedes dañarlas y la reparación sale más cara.','Ten a mano tu carnet: el cerrajero puede pedirte acreditar que vives ahí.'],
+  ir:['cerra',{problema:'Quedé afuera',puerta:'Puerta principal',cuando:'Urgente, hoy'}]},
+ {k:'vidrio',t:'Se quebró un vidrio',d:'Ventana, puerta o espejo',ic:'vidrio',
+  pasos:['Aleja a niños y mascotas del lugar.','Junta los trozos con guantes y una escoba, nunca con la mano.','Cubre el hueco con cartón y cinta mientras llega el vidriero.'],
+  ir:['vidrio',{problema:'Vidrio de ventana roto',cuando:'Urgente, hoy'}]}
+];
+/* plan de mantención del hogar: cada = meses (referencial) */
+var PLAN=[
+ {k:'calefont',t:'Revisión del calefont',cada:12,ic:'calefont',por:'Una vez al año, antes del invierno',ir:['gas',{problema:'Calefont que no enciende o no calienta',nota:'Revisión anual del calefont.'}]},
+ {k:'camaras',t:'Limpieza de cámaras',cada:12,ic:'destape',por:'Una vez al año, antes de las lluvias',ir:['destape',{problema:'Cámara de alcantarillado',agua:'No, solo no corre',nota:'Limpieza preventiva de cámaras.'}]},
+ {k:'electrica',t:'Inspección eléctrica',cada:24,ic:'rayo',por:'Cada 2 años, o al llegar a una casa nueva',ir:['elec',{problema:'Inspección eléctrica completa',lugar:'Toda la casa'}]},
+ {k:'sellos',t:'Sellos de baño y cocina',cada:12,ic:'silicona',por:'Una vez al año, si hay hongos o filtraciones',ir:['gas',{problema:'Otro',lugar:'Baño',nota:'Cambiar sellos de silicona de tina, ducha o lavaplatos.'}]},
+ {k:'limpieza',t:'Limpieza profunda',cada:3,ic:'limpieza',por:'Cada 3 meses',ir:['limpieza',{tipo:'Limpieza profunda'}]}
+];
+var MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function $(id){return document.getElementById(id)}
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+function boton(c,x,f){var b=el('button',c,x);b.type='button';b.onclick=f;return b}
+function icono(k,cls){var d=el('span','ic'+(cls?' '+cls:''));d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';return d}
+function peso(n){return '$'+n.toLocaleString('es-CL')}
+function serv(k){for(var i=0;i<SERVICIOS.length;i++)if(SERVICIOS[i].k===k)return SERVICIOS[i]}
+function hace(m){var d=new Date();d.setMonth(d.getMonth()-m);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)}
+
+var D;try{D=JSON.parse(localStorage.getItem(LLAVE))}catch(e){}
+if(!D||!D.f){D={f:{servicio:'',cuando:'Esta semana',horario:'Me da lo mismo'},
+ plan:{calefont:{ultima:hace(13),ejemplo:true},camaras:{ultima:hace(7),ejemplo:true},electrica:{ultima:'',ejemplo:false},sellos:{ultima:'',ejemplo:false},limpieza:{ultima:hace(1),ejemplo:true}},
+ solicitudes:[{fecha:'Ejemplo · Armado de muebles',f:{servicio:'muebles',mueble:'Closet o ropero',cantidad:'1',comuna:'Tu comuna'},ejemplo:true}]}}
+function guardar(){try{localStorage.setItem(LLAVE,JSON.stringify(D))}catch(e){}}
+
+/* ---------- fechas del plan ---------- */
+function ym(s){var p=(s||'').split('-');return p.length===2?{a:+p[0],m:+p[1]-1}:null}
+function textoMes(d){return MESES[d.getMonth()]+' de '+d.getFullYear()}
+function proxima(p){var u=ym((D.plan[p.k]||{}).ultima);if(!u)return null;var m=u.m+p.cada;return new Date(u.a+Math.floor(m/12),m%12,1)}
+function estado(p){var x=proxima(p);if(!x)return{c:'nunca',t:'Sin registro: anota cuándo fue la última'};var dias=(x-new Date())/864e5;
+ if(dias<=0)return{c:'toca',t:'Le toca desde '+textoMes(x)};
+ if(dias<=45)return{c:'pronto',t:'Le toca en '+textoMes(x)};
+ return{c:'al-dia',t:'Al día · próxima en '+textoMes(x)}}
+function pendientes(){return PLAN.filter(function(p){var s=estado(p).c;return s==='toca'||s==='pronto'})}
+function contador(){var n=pendientes().length;$('n').hidden=!n;$('n').textContent=n}
+
+/* ---------- pedir ---------- */
+function campos(){
+ var s=D.f.servicio,c=(CAMPOS[s]||[]).slice();
+ if(s!=='traslado')c.push(['comuna','Comuna o sector','input']);
+ if(s!=='traslado')c.push(['cuando','¿Para cuándo?','select',['Urgente, hoy','Mañana','Esta semana','A coordinar']]);
+ if(s!=='traslado')c.push(['horario','Horario','select',['Mañana','Tarde','Me da lo mismo']]);
+ c.push(['nombre','Tu nombre','input']);
+ c.push(['nota',s==='visita'?'Cuéntanos qué pasa en tu casa':'Detalle (opcional)','textarea']);
+ return c;
+}
+function precioActual(){var s=serv(D.f.servicio);if(!s)return null;
+ if(s.k==='destape'&&DESTAPES[D.f.problema])return{v:DESTAPES[D.f.problema],t:'Destape '+(D.f.problema==='WC'?'WC (visita)':D.f.problema==='Cámara de alcantarillado'?'de cámaras':'manual simple')};
+ if(s.k==='elec'&&D.f.problema==='Inspección eléctrica completa')return{v:90000,t:'Inspección eléctrica'};
+ return{v:s.precio,t:s.pl}}
+function pintarPrecio(){var b=$('precio-box');if(!b)return;var p=precioActual();b.textContent='';
+ b.appendChild(document.createTextNode(p.t+': '));var x=el('b',null,'desde '+peso(p.v));b.appendChild(x);
+ b.appendChild(document.createTextNode(' (valor publicado en el sitio). Maby te confirma el valor antes de ir.'))}
+function pedir(){
+ var s=$('pedir');s.textContent='';
+ var p=pendientes();
+ if(p.length){var b=el('div','banner'),t=el('p');t.textContent='En tu hogar: '+p[0].t.toLowerCase()+' '+(estado(p[0]).c==='toca'?'ya toca.':'toca pronto.');b.appendChild(t);
+  b.appendChild(boton('btn chico','Pedirla',function(){irA(p[0].ir[0],p[0].ir[1])}));s.appendChild(b)}
+ s.appendChild(el('h2',null,'¿Qué necesitas en tu casa?'));
+ var g=el('div','tiles');
+ SERVICIOS.forEach(function(x){var b=boton(D.f.servicio===x.k?'on':'',null,function(){if(D.f.servicio!==x.k){limpiarCampos();D.f.servicio=x.k}guardar();pedir();setTimeout(function(){var f=$('form');if(f)f.scrollIntoView({behavior:'smooth',block:'start'})},30)});
+  b.appendChild(icono(x.ic));var t=el('span',null,x.n);t.appendChild(el('small',null,x.d));b.appendChild(t);g.appendChild(b)});
+ s.appendChild(g);
+ if(!D.f.servicio){s.appendChild(el('p','ref','Elige un servicio y te pedimos solo lo necesario. Tu solicitud llega al WhatsApp de Servicios Maby con todos los datos.'));historial(s);return}
+ var c=el('div','caja');c.id='form';
+ c.appendChild(el('b',null,serv(D.f.servicio).n));
+ campos().forEach(function(x){
+  var l=el('label',null,x[1]),i=el(x[2]==='select'||x[2]==='textarea'?x[2]:'input');
+  if(x[2]==='select'){var o0=el('option',null,'Selecciona');o0.value='';i.appendChild(o0);x[3].forEach(function(v){var o=el('option',null,v);o.value=v;i.appendChild(o)})}
+  else if(x[2]==='textarea')i.rows=3;else i.type=x[2]==='input'?'text':x[2];
+  i.value=D.f[x[0]]||'';i.id='f-'+x[0];
+  i.oninput=i.onchange=function(){D.f[x[0]]=i.value;guardar();if(x[0]==='problema')pintarPrecio()};
+  l.appendChild(i);c.appendChild(l)});
+ var pb=el('div','precio');pb.id='precio-box';c.appendChild(pb);
+ if(['gas','destape','elec','vidrio','cerra'].indexOf(D.f.servicio)>=0)c.appendChild(el('p','aviso','Si puedes, saca una foto del problema y mándala en el mismo chat de WhatsApp.')).style.marginTop='10px';
+ c.appendChild(boton('btn wsp','Enviar por WhatsApp',enviar));
+ c.appendChild(boton('mini','Cambiar de servicio',function(){limpiarCampos();D.f.servicio='';guardar();pedir()}));
+ s.appendChild(c);pintarPrecio();
+}
+function limpiarCampos(){var keep={cuando:D.f.cuando,horario:D.f.horario,comuna:D.f.comuna,nombre:D.f.nombre};D.f={servicio:''};for(var k in keep)if(keep[k])D.f[k]=keep[k]}
+function texto(f){
+ var t=ENCABEZADO+'\nServicio: '+serv(f.servicio).n+'\n';
+ var lista=(CAMPOS[f.servicio]||[]).concat(f.servicio==='traslado'?[]:[['comuna'],['cuando'],['horario']]);
+ lista.forEach(function(x){var v=f[x[0]];if(!v)return;
+  if(x[0]==='fecha'){var d=new Date(v+'T12:00:00');v=d.toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'})}
+  t+=ETIQ[x[0]]+': '+v+'\n'});
+ if(f.nota)t+='Detalle: '+f.nota+'\n';
+ if(f.nombre)t+='Nombre: '+f.nombre+'\n';
+ return t.trim();
+}
+function faltan(){var r=[];if(D.f.servicio==='traslado'){['origen','destino','fecha'].forEach(function(k){if(!D.f[k])r.push(k)})}
+ else if(D.f.servicio==='visita'){if(!D.f.nota)r.push('nota')}
+ else{var c=CAMPOS[D.f.servicio];if(c&&c[0]&&!D.f[c[0][0]])r.push(c[0][0])}
+ if(D.f.servicio!=='traslado'&&!D.f.comuna)r.push('comuna');return r}
+function enviar(){
+ var f=faltan();if(f.length){var i=$('f-'+f[0]);if(i){i.focus();i.scrollIntoView({block:'center'})}return}
+ var t=texto(D.f),s=$('pedir');
+ D.solicitudes=D.solicitudes.filter(function(h){return !h.ejemplo});
+ D.solicitudes.unshift({fecha:'Solicitud del '+new Date().toLocaleDateString('es-CL',{day:'numeric',month:'long'}),f:JSON.parse(JSON.stringify(D.f))});
+ D.solicitudes=D.solicitudes.slice(0,5);guardar();
+ s.textContent='';var c=el('div','caja');
+ if(DEMO){
+  c.appendChild(el('p',null,'En la app de Servicios Maby, este mensaje llega a su WhatsApp, y te responden con el día y el valor:'));
+  c.appendChild(el('pre',null,t));
+  c.appendChild(boton('btn wsp','Probar en mi WhatsApp',function(){open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}));
+ }else{
+  open('https://wa.me/'+WSP+'?text='+encodeURIComponent(t),'_blank');
+  c.appendChild(el('p',null,'Listo: se abrió WhatsApp con tu solicitud. Si no se abrió, toca el botón.'));
+  c.appendChild(boton('btn wsp','Abrir WhatsApp',function(){open('https://wa.me/'+WSP+'?text='+encodeURIComponent(t),'_blank')}));
+ }
+ c.appendChild(boton('btn claro','Hacer otra solicitud',function(){limpiarCampos();guardar();pedir()}));
+ s.appendChild(c);scrollTo(0,0);
+}
+function historial(s){
+ if(!D.solicitudes.length)return;
+ s.appendChild(el('h2',null,'Tus últimas solicitudes'));
+ D.solicitudes.forEach(function(h){var c=el('div','caja'),b=el('b',null,h.fecha);if(h.ejemplo)b.appendChild(el('span','ej','Ejemplo'));c.appendChild(b);
+  var sv=serv(h.f.servicio);if(sv){var l=el('div','linea');l.appendChild(el('span',null,'Servicio'));l.appendChild(el('b',null,sv.n));c.appendChild(l)}
+  ['problema','mueble','tipo','destino','comuna'].forEach(function(k){if(h.f[k]){var l=el('div','linea');l.appendChild(el('span',null,ETIQ[k]));l.appendChild(el('b',null,h.f[k]));c.appendChild(l)}});
+  c.appendChild(boton('btn claro','Pedir de nuevo',function(){var f=JSON.parse(JSON.stringify(h.f));delete f.fecha;delete f.hora;D.f=f;guardar();pedir();setTimeout(function(){var x=$('form');if(x)x.scrollIntoView({block:'start'})},30)}));
+  s.appendChild(c)});
+}
+function irA(k,extra){limpiarCampos();D.f.servicio=k;for(var x in extra)D.f[x]=extra[x];guardar();ver('pedir');setTimeout(function(){var f=$('form');if(f)f.scrollIntoView({block:'start'})},30)}
+
+/* ---------- urgencias ---------- */
+var abierta=null;
+function urgencias(){
+ var s=$('urgencias');s.textContent='';
+ s.appendChild(el('h2',null,'¿Qué está pasando?'));
+ s.appendChild(el('p','aviso','Qué hacer mientras llega el técnico, y la solicitud lista para enviar.'));
+ var g=el('div','peligro');g.appendChild(el('h3',null,'¿Huele a gas?'));
+ var ul=el('ul','lista');['Abre puertas y ventanas.','No enciendas ni apagues luces, enchufes ni fósforos.','Cierra la llave del gas y sal de la casa.','Desde afuera, llama a la emergencia de tu compañía de gas o a Bomberos.'].forEach(function(x){ul.appendChild(el('li',null,x))});
+ g.appendChild(ul);var a=el('a','btn rojo','Llamar a Bomberos (132)');a.href='tel:132';g.appendChild(a);s.appendChild(g);
+ URGENCIAS.forEach(function(u){
+  var b=boton('urg'+(abierta===u.k?' on':''),null,function(){abierta=abierta===u.k?null:u.k;urgencias()});
+  b.appendChild(icono(u.ic,'rojo'));var t=el('div');t.appendChild(el('h3',null,u.t));t.appendChild(el('p',null,u.d));b.appendChild(t);s.appendChild(b);
+  if(abierta===u.k){var c=el('div','caja');c.appendChild(el('b',null,'Mientras tanto'));var ol=el('ol','pasos');u.pasos.forEach(function(x){ol.appendChild(el('li',null,x))});c.appendChild(ol);
+   c.appendChild(boton('btn','Pedir '+serv(u.ir[0]).n.toLowerCase()+' urgente',function(){irA(u.ir[0],u.ir[1])}));s.appendChild(c)}
+ });
+ s.appendChild(el('p','ref','Recomendaciones generales para el hogar. Si hay peligro para las personas, llama primero a emergencias.'));
+}
+
+/* ---------- mi hogar ---------- */
+function hogar(){
+ var s=$('hogar');s.textContent='';
+ s.appendChild(el('h2',null,'Mi hogar'));
+ s.appendChild(el('p','aviso','Anota cuándo fue la última vez y la app te avisa cuándo toca de nuevo.'));
+ PLAN.forEach(function(p){
+  var reg=D.plan[p.k]||(D.plan[p.k]={ultima:''});
+  var c=el('div','caja'),r=el('div','item'),t=el('div');
+  r.appendChild(icono(p.ic));
+  var h=el('h3',null,p.t);if(reg.ejemplo&&reg.ultima)h.appendChild(el('span','ej','Ejemplo'));t.appendChild(h);
+  t.appendChild(el('p',null,p.por));
+  if(reg.ultima){var u=ym(reg.ultima);t.appendChild(el('p',null,'Última vez: '+textoMes(new Date(u.a,u.m,1))))}
+  var st=estado(p);t.appendChild(el('span','estado '+st.c,st.t));
+  r.appendChild(t);c.appendChild(r);
+  var a=el('div','acciones');
+  a.appendChild(boton('btn','Pedir a Maby',function(){irA(p.ir[0],p.ir[1])}));
+  a.appendChild(boton('btn claro','Ya lo hice',function(){reg.ultima=hace(0);reg.ejemplo=false;guardar();contador();hogar()}));
+  c.appendChild(a);
+  var l=el('label',null,'Última vez (mes y año)'),i=el('input');i.type='month';i.value=reg.ultima||'';i.onchange=function(){reg.ultima=i.value;reg.ejemplo=false;guardar();contador();hogar()};l.appendChild(i);c.appendChild(l);
+  var x=proxima(p);if(x&&x>new Date())c.appendChild(boton('mini','Agregar el aviso a mi calendario',function(){calendario(p,x)}));
+  s.appendChild(c)});
+ s.appendChild(el('p','ref','Frecuencias referenciales. El técnico te dice lo ideal para tu casa.'));
+}
+function calendario(p,x){
+ function f(d){return d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)}
+ var fin=new Date(x.getFullYear(),x.getMonth(),x.getDate()+1);
+ var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Servicios Maby//App//ES','BEGIN:VEVENT','UID:'+p.k+'-'+f(x)+'@serviciosmaby','DTSTAMP:'+f(new Date())+'T000000Z','DTSTART;VALUE=DATE:'+f(x),'DTEND;VALUE=DATE:'+f(fin),
+  'SUMMARY:'+p.t+' (Servicios Maby)','DESCRIPTION:Pídelo desde la app de Servicios Maby.','BEGIN:VALARM','TRIGGER:-P3D','ACTION:DISPLAY','DESCRIPTION:'+p.t,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='servicios-maby-'+p.k+'.ics';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);
+}
+
+/* ---------- maby ---------- */
+function precios(){var c=$('precios');c.textContent='';LISTA.forEach(function(x){var l=el('div','linea');l.appendChild(el('span',null,x[0]));var v=el('span');v.appendChild(el('s',null,peso(x[2])));v.appendChild(el('b',null,peso(x[1])));l.appendChild(v);c.appendChild(l)})}
+function contactoDemo(t){var m=$('msg-contacto');m.hidden=false;m.textContent=t}
+$('btn-wsp').onclick=function(){if(DEMO)return contactoDemo('En la app de Servicios Maby, este botón abre su WhatsApp.');open('https://wa.me/'+WSP,'_blank')};
+$('btn-llamar').onclick=function(){if(DEMO)return contactoDemo('En la app de Servicios Maby, este botón los llama.');location.href='tel:+'+TEL};
+
+/* ---------- navegación y compartir ---------- */
+function ver(v){
+ if(v==='pedir')pedir();if(v==='urgencias')urgencias();if(v==='hogar')hogar();
+ [].forEach.call(document.querySelectorAll('section'),function(s){s.classList.toggle('on',s.id===v)});
+ [].forEach.call(document.querySelectorAll('nav button'),function(b){b.classList.toggle('on',b.getAttribute('data-v')===v)});
+ scrollTo(0,0);
+}
+[].forEach.call(document.querySelectorAll('nav button'),function(b){b.onclick=function(){ver(b.getAttribute('data-v'))}});
+if(!DEMO)$('aviso-demo').hidden=true;
+$('compartir-btn').onclick=function(){ver('compartir')};
+$('copiar').onclick=function(){var m=$('msg');try{navigator.clipboard.writeText(APP_URL).then(function(){m.textContent='Enlace copiado.'},function(){m.textContent=APP_URL})}catch(e){m.textContent=APP_URL}};
+$('enviar-enlace').onclick=function(){
+ if(navigator.share){navigator.share({title:'Servicios Maby',text:'Pide gasfitería, electricidad, cerrajería y más a Servicios Maby desde esta app:',url:APP_URL}).catch(function(){});return}
+ open('https://wa.me/?text='+encodeURIComponent('Pide gasfitería, electricidad, cerrajería y más a Servicios Maby desde esta app: '+APP_URL),'_blank');
+};
+$('imprimir').onclick=function(){print()};
+var aviso=null;
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();aviso=e});
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('instalar').hidden=true;
+$('instalar').onclick=function(){
+ if(aviso){aviso.prompt();aviso=null;return}
+ var c=$('como');c.hidden=false;
+ c.textContent=/iphone|ipad/i.test(navigator.userAgent)?'En iPhone: abre este enlace en Safari, toca Compartir y luego "Agregar a inicio".':'Abre el menú del navegador (⋮) y toca "Instalar aplicación" o "Agregar a la pantalla principal".';
+};
+addEventListener('appinstalled',function(){$('instalar').hidden=true});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('servicios_maby_app_sw.js',{scope:'./servicios_maby_app'});
+precios();pedir();contador();
+})();
+</script>
+</body>
+</html>
