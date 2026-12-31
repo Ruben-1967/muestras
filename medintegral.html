@@ -233,7 +233,7 @@ html{scroll-behavior:smooth}
 <div class="ok" id="ok" role="status" hidden><h3 id="ok-titulo"></h3><p id="ok-detalle"></p><p class="note">Muestra: en el sitio final, la solicitud llega al WhatsApp de la consulta. Aquí la puedes ver en el <a href="medintegral_admin.html">Admin</a>.</p></div>
 </div></div></section>
 
-<section class="sec-pad"><div class="wrap">
+<section class="sec-pad" id="resenas"><div class="wrap">
 <div class="head"><h2>Reseñas</h2></div>
 <div class="g3"><article class="card"><span class="ex">Ejemplo</span><div aria-label="Cinco estrellas de ejemplo" role="img" style="color: #B87700; font-size: 22px; letter-spacing: 3px">★★★★★</div><p>Aquí se mostrarán tus reseñas de Google</p></article><article class="card"><span class="ex">Ejemplo</span><div aria-label="Cinco estrellas de ejemplo" role="img" style="color: #B87700; font-size: 22px; letter-spacing: 3px">★★★★★</div><p>Aquí se mostrarán tus reseñas de Google</p></article><article class="card"><span class="ex">Ejemplo</span><div aria-label="Cinco estrellas de ejemplo" role="img" style="color: #B87700; font-size: 22px; letter-spacing: 3px">★★★★★</div><p>Aquí se mostrarán tus reseñas de Google</p></article></div></div></section>
 
@@ -343,6 +343,18 @@ $('compartir').addEventListener('click',function(){
   if(navigator.share){navigator.share({title:'Medintegral',text:'La app de Medintegral:',url:APP}).catch(function(){});return}
   var m=$('copiado');try{navigator.clipboard.writeText(APP).then(function(){m.textContent='Link copiado.'},function(){m.textContent=APP})}catch(e){m.textContent=APP}
 });
+})();
+</script>
+<script>
+/* lo que se cambia en el Admin de la muestra (solo en este navegador) */
+(function(){
+var d;try{d=JSON.parse(localStorage.getItem('medintegral-demo'))||{}}catch(e){return}
+if(d.areas){document.querySelectorAll('#areas article.area').forEach(function(a,i){var x=d.areas[i];if(!x)return;a.querySelector('h3').textContent=x.t;a.querySelector('p').textContent=x.d;a.hidden=!!x.oculta;a.style.display=x.oculta?'none':''})}
+if(d.extras){var t=document.querySelector('#areas .tags');if(t){t.textContent='';d.extras.forEach(function(n){var s=document.createElement('span');s.textContent=n;t.appendChild(s)});t.parentNode.hidden=!d.extras.length}}
+if(d.fotos){document.querySelectorAll('img').forEach(function(im){var k=im.getAttribute('src');if(d.fotos[k]){im.src=d.fotos[k];var n=im.parentNode.querySelector('.ex');if(n)n.hidden=true}})}
+var a=d.aviso,hoy=new Date();hoy=hoy.getFullYear()+'-'+('0'+(hoy.getMonth()+1)).slice(-2)+'-'+('0'+hoy.getDate()).slice(-2);
+if(a&&a.activo&&a.texto&&(!a.hasta||a.hasta>=hoy)){var b=document.createElement('div');b.id='aviso-sitio';b.style.cssText='background:#0A7864;color:#fff;text-align:center;padding:10px 16px;font-weight:600';b.appendChild(document.createTextNode(a.texto+' '));var l=document.createElement('a');l.href='#formulario';l.textContent='Pide tu hora';l.style.cssText='color:#fff;text-decoration:underline;margin-left:6px';b.appendChild(l);var h=document.querySelector('header.bar');h.style.height='auto';h.appendChild(b)}
+if(d.horario){var c=document.querySelector('#contacto h2');if(c){var p=document.createElement('p');p.id='horario-sitio';p.style.fontWeight='600';p.textContent='Horario: '+d.horario;c.parentNode.insertBefore(p,c.nextSibling)}}
 })();
 </script>
 <script src="https://agendabot-backend-bbw5.onrender.com/chat-web/widget.js" data-clave="demo-medintegral" defer></script>
