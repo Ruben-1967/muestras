@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B4560">
+<title>Medintegral · Mi salud</title>
+<link rel="manifest" href="medintegral_app.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="medintegral_icon_180.png">
+<link rel="icon" href="medintegral_icon_192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Medintegral">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script src="ios-instalar.js" defer></script>
+<style>
+:root{--verde:#0A7864;--verde2:#0A6F5C;--azul:#0B4560;--azul2:#083447;--suave:#EFF8F6;--tinta:#183440;--gris:#526A74;--linea:#DCEDE8}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--suave);color:var(--tinta);line-height:1.45;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.marco{max-width:560px;margin:0 auto}
+header{background:linear-gradient(120deg,var(--azul2),var(--azul) 55%,var(--verde));color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+header img{width:46px;height:46px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+header h1{font-size:19px;flex:1;line-height:1.2}
+header small{display:block;font-weight:400;font-size:12.5px;opacity:.92}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:12px;background:var(--azul);color:#fff;font-weight:700;padding:13px 18px;min-height:46px}
+.btn.claro{background:#fff;color:var(--azul);border:1px solid var(--linea)}
+.btn.wsp{background:var(--verde)}
+#instalar{padding:9px 12px;animation:titila 2s ease-in-out infinite}
+#compartir-btn{padding:9px 10px}
+@keyframes titila{0%,100%{background:#fff;color:var(--azul);box-shadow:0 0 0 0 rgba(255,255,255,.7)}50%{background:#5EE0AE;color:var(--azul2);box-shadow:0 0 0 7px rgba(255,255,255,0)}}
+@media (prefers-reduced-motion:reduce){#instalar{animation:none}}
+main{padding:12px}
+section{display:none}section.on{display:block}
+.aviso{font-size:13px;color:var(--gris);margin-bottom:10px}
+.ref{font-size:12.5px;color:var(--gris);background:#fff;border-left:4px solid var(--verde);border-radius:8px;padding:8px 10px;margin:10px 0}
+input,textarea,select{width:100%;border:1px solid var(--linea);border-radius:12px;padding:12px;font-size:16px;font-family:inherit;background:#fff;color:var(--tinta);min-height:46px}
+select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%230B4560' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:38px}
+h2{font-size:17px;margin:16px 0 8px;color:var(--azul)}
+.caja{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(11,69,96,.06)}
+.caja>.btn{width:100%;margin-top:12px}
+label{display:block;font-size:13px;color:var(--gris);margin-top:10px}
+label input,label textarea,label select{margin-top:4px}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.tres button{border:1px solid var(--linea);background:#fff;border-radius:12px;padding:11px 4px;font-weight:700;font-size:14px;color:var(--gris)}
+.tres button.on{border-color:var(--verde);background:var(--suave);color:var(--verde2)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+pre{white-space:pre-wrap;font-size:14px;line-height:1.5;font-family:inherit;background:#e5f7d8;border-radius:12px;padding:12px}
+.vacio{text-align:center;color:var(--gris);padding:14px 10px;font-size:14px}
+.linea{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--linea);font-size:14px}
+.linea>span:first-child{color:var(--gris)}
+.linea b{text-align:right}
+.quitar{border:0;background:none;color:var(--gris);font-size:20px;width:36px;height:36px;flex:none}
+.grafico{display:block;width:100%;height:90px;margin:6px 0}
+.cuenta{text-align:center;background:linear-gradient(120deg,var(--azul),var(--verde));color:#fff;border-radius:16px;padding:18px;margin-bottom:12px}
+.cuenta b{display:block;font-size:40px;line-height:1.1}
+.check{display:flex;align-items:center;gap:10px;margin:0;padding:8px 0;font-size:15px;color:var(--tinta)}
+.check input{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--verde)}
+.mapa{width:100%;height:200px;border:0;border-radius:12px;margin-top:10px;background:var(--linea)}
+.equipo{display:block;width:100%;border-radius:12px}
+.etiquetas{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.etiquetas span{background:var(--suave);border:1px solid var(--linea);border-radius:20px;padding:5px 10px;font-size:13px}
+.logo{display:block;max-width:240px;width:75%;margin:2px auto 10px}
+.qr{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:12px;margin:12px auto;max-width:300px}
+.qr svg{display:block;width:100%;height:auto}
+.enlace{display:block;word-break:break-all;background:#fff;border:1px dashed var(--verde);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--azul);text-decoration:none;text-align:center}
+.solo-papel{display:none}
+@media print{header,nav,.aviso,.no-papel{display:none!important}body{background:#fff;padding:0}section{display:none!important}#compartir{display:block!important;text-align:center}.solo-papel{display:block;font-size:20px;margin:8px 0}.qr{border:0;max-width:420px}}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--linea);display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+nav button{flex:1;border:0;background:none;padding:10px 2px;border-radius:12px;font-weight:700;font-size:13px;color:var(--gris)}
+nav button.on{background:var(--suave);color:var(--verde2)}
+@media (max-width:440px){header{flex-wrap:wrap;row-gap:10px}header h1{flex:1 1 calc(100% - 64px);min-width:0}header #compartir-btn,header #instalar{flex:1 1 0;padding:9px 10px;text-align:center}}
+</style>
+</head>
+<body>
+<div class="marco">
+<header>
+  <img src="medintegral_icon_192.png" alt="">
+  <h1>Medintegral<small>Consultas médicas · Viña del Mar</small></h1>
+  <button class="btn claro" id="compartir-btn" type="button">Compartir</button>
+  <button class="btn claro" id="instalar" type="button">Instalar</button>
+</header>
+<main>
+  <p class="aviso" id="como" hidden></p>
+  <p class="aviso">App de ejemplo: la solicitud no se envía a nadie. Lo que anotes queda solo en este teléfono.</p>
+
+  <section id="hora" class="on"></section>
+
+  <section id="control">
+    <h2>Mi control en casa</h2>
+    <p class="aviso">Anota tus mediciones y muéstralas en la consulta.</p>
+    <div class="caja">
+      <div class="tres" id="tipos"></div>
+      <div class="dos">
+        <label id="l1"><span id="t1"></span><input id="v1" inputmode="decimal" autocomplete="off"></label>
+        <label id="l2"><span id="t2"></span><input id="v2" inputmode="numeric" autocomplete="off"></label>
+      </div>
+      <label>Fecha<input type="date" id="fecha"></label>
+      <p class="aviso" id="err" role="alert" style="color:#A32A14;font-weight:700;margin:8px 0 0" hidden></p>
+      <button class="btn wsp" type="button" id="anotar">Anotar</button>
+    </div>
+    <div class="caja" id="registro"></div>
+    <h2>Mis medicamentos</h2>
+    <div class="caja">
+      <div id="remedios"></div>
+      <label>Nombre, como sale en tu receta<input id="med" autocomplete="off"></label>
+      <label>¿Cuándo lo tomas?<select id="cuando-med"><option>En la mañana</option><option>Al mediodía</option><option>En la tarde</option><option>En la noche</option><option>Según indicación</option></select></label>
+      <button class="btn claro" type="button" id="agregar-med">Agregar medicamento</button>
+    </div>
+    <div class="caja">
+      <p class="aviso" style="margin:0">Junta tus mediciones y medicamentos en un solo mensaje.</p>
+      <button class="btn" type="button" id="resumen">Ver resumen para mi consulta</button>
+      <div id="resumen-caja" hidden><pre id="resumen-texto" style="margin-top:12px"></pre><button class="btn claro" type="button" id="copiar-resumen" style="width:100%;margin-top:8px">Copiar resumen</button></div>
+    </div>
+    <p class="ref">Este registro no entrega diagnósticos: tu médico revisa tus números. No cambies tus medicamentos por tu cuenta. Si te sientes muy mal, llama al 131.</p>
+  </section>
+
+  <section id="proximo">
+    <h2>Mi próximo control</h2>
+    <div class="cuenta" id="cuenta"></div>
+    <div class="caja">
+      <label style="margin-top:0">Fecha del control<input type="date" id="c-fecha"></label>
+      <div class="dos">
+        <label>Hora<input type="time" id="c-hora"></label>
+        <label>Modalidad<select id="c-mod"><option>Presencial</option><option>Online</option><option>A domicilio</option></select></label>
+      </div>
+      <button class="btn claro" type="button" id="calendario">Guardar en mi calendario</button>
+    </div>
+    <h2>Qué llevar</h2>
+    <div class="caja" id="llevar"></div>
+    <div class="caja"><label style="margin-top:0">Preguntas para mi médico<textarea id="preguntas" rows="3"></textarea></label></div>
+  </section>
+
+  <section id="consulta">
+    <div class="caja">
+      <img class="logo" src="medintegral_logo.png" alt="Medintegral">
+      <div class="linea"><span>Dirección</span><b>Av. Libertad 448, oficina 8, Viña del Mar</b></div>
+      <div class="linea"><span>Atención</span><b>Presencial y online</b></div>
+      <div class="linea"><span>A domicilio</span><b>Concón, Reñaca Bajo y Mantagua</b></div>
+      <div class="linea"><span>Previsión</span><b>FONASA, ISAPRES y particulares</b></div>
+      <iframe class="mapa" loading="lazy" title="Mapa de Medintegral" src="https://maps.google.com/maps?q=Av.%20Libertad%20448%2C%20Vi%C3%B1a%20del%20Mar&amp;z=16&amp;output=embed"></iframe>
+      <a class="btn wsp" style="display:block;text-align:center;text-decoration:none;margin-top:12px" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.+Libertad+448%2C+Vi%C3%B1a+del+Mar" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <h2>Tus médicos</h2>
+    <div class="caja">
+      <img class="equipo" src="medintegral_equipo.jpg" alt="Dra. Greta Vivanco y Dr. Nicolás Espinoza">
+      <div class="linea"><span>Médico</span><b>Dr. Nicolás Espinoza Torres</b></div>
+      <div class="linea"><span>Médico de familia</span><b>Dra. Greta Vivanco</b></div>
+      <div class="etiquetas"><span>Sobrepeso y obesidad</span><span>Enfermedades crónicas</span><span>Medicina general</span><span>Salud mental</span><span>Respiratorias</span><span>Certificados médicos</span><span>Auriculoterapia</span></div>
+    </div>
+  </section>
+
+  <section id="compartir">
+    <div class="caja" style="text-align:center">
+      <h2 style="margin-top:0">Comparte la app</h2>
+      <p class="aviso no-papel">Que la escaneen con la cámara del celular, o envía el enlace por WhatsApp.</p>
+      <p class="solo-papel"><b>Medintegral</b> · Tu consulta en el celular</p>
+      <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#0b4560" d="M2 2.5h7m1 0h2m1 0h3m3 0h4m1 0h2m2 0h7m-33 1h1m5 0h1m1 0h2m1 0h1m1 0h1m3 0h2m1 0h4m2 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m12 0h2m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m3 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h4m4 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m3 0h3m1 0h1m4 0h4m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m2 0h1m2 0h1m2 0h2m4 0h2m-25 1h1m1 0h2m1 0h3m2 0h1m3 0h1m1 0h3m1 0h2m1 0h2m1 0h1m2 0h1m1 0h2m-33 1h2m2 0h1m2 0h1m1 0h2m1 0h1m3 0h1m1 0h4m1 0h1m2 0h2m1 0h2m1 0h1m-31 1h2m2 0h2m2 0h1m3 0h1m1 0h2m2 0h1m2 0h7m1 0h2m-31 1h1m1 0h2m2 0h2m3 0h2m1 0h1m2 0h2m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m-32 1h1m1 0h2m1 0h2m1 0h2m4 0h1m2 0h2m2 0h1m1 0h2m2 0h2m1 0h2m-30 1h1m1 0h1m7 0h1m2 0h2m1 0h1m2 0h1m1 0h1m2 0h1m2 0h2m-32 1h1m1 0h1m2 0h7m1 0h4m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1m-29 1h1m2 0h2m2 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h3m1 0h3m1 0h3m-29 1h3m1 0h6m2 0h2m2 0h1m1 0h7m1 0h3m-27 1h1m2 0h1m1 0h2m4 0h1m1 0h1m2 0h1m2 0h4m1 0h2m1 0h2m-32 1h1m1 0h1m1 0h3m1 0h2m1 0h4m1 0h1m2 0h2m3 0h1m1 0h2m1 0h1m-29 1h4m2 0h2m3 0h2m1 0h1m6 0h4m1 0h1m3 0h1m-31 1h2m2 0h1m4 0h1m1 0h1m4 0h4m7 0h2m1 0h1m-33 1h1m2 0h1m3 0h1m1 0h1m2 0h1m1 0h2m1 0h7m2 0h1m2 0h2m1 0h1m-31 1h1m1 0h4m3 0h4m1 0h2m2 0h2m1 0h1m1 0h1m1 0h1m3 0h2m-32 1h4m2 0h6m1 0h1m1 0h1m1 0h2m3 0h1m5 0h1m-30 1h1m1 0h1m1 0h4m2 0h1m1 0h2m1 0h3m1 0h2m3 0h5m2 0h1m-24 1h1m1 0h8m1 0h1m3 0h2m3 0h2m-30 1h7m1 0h2m1 0h1m2 0h1m4 0h2m1 0h3m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h2m1 0h2m1 0h2m4 0h2m1 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m4 0h1m3 0h1m1 0h1m1 0h3m1 0h6m1 0h1m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m3 0h1m1 0h4m3 0h1m1 0h1m2 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h2m3 0h1m4 0h6m2 0h1m-31 1h1m5 0h1m2 0h2m1 0h8m4 0h5m3 0h1m-33 1h7m1 0h2m3 0h6m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1"/></svg>
+</div>
+      <p class="solo-papel">Escanea con la cámara y toca Instalar</p>
+      <a class="enlace" href="https://muestras.multidigital.cl/medintegral_app.html">muestras.multidigital.cl/medintegral_app.html</a>
+      <p class="aviso no-papel" id="msg" style="margin-top:8px"></p>
+      <button class="btn wsp no-papel" type="button" id="enviar-enlace">Enviar el enlace</button>
+      <button class="btn claro no-papel" type="button" id="copiar">Copiar el enlace</button>
+      <button class="btn claro no-papel" type="button" id="imprimir">Imprimir el QR</button>
+    </div>
+  </section>
+</main>
+</div>
+<nav>
+  <button type="button" data-v="hora" class="on">Pedir hora</button>
+  <button type="button" data-v="control">Mi control</button>
+  <button type="button" data-v="proximo">Próximo</button>
+  <button type="button" data-v="consulta">Consulta</button>
+</nav>
+<script>
+(function(){
+var LLAVE='app-medintegral-v1';
+function $(id){return document.getElementById(id)}
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+function boton(c,x,f){var b=el('button',c,x);b.type='button';b.onclick=f;return b}
+var D;try{D=JSON.parse(localStorage.getItem(LLAVE))}catch(e){}
+D=D||{};D.datos=D.datos||{modalidad:'Presencial'};D.mediciones=D.mediciones||[];D.remedios=D.remedios||[];D.control=D.control||{};D.llevar=D.llevar||{};
+function guardar(){try{localStorage.setItem(LLAVE,JSON.stringify(D))}catch(e){}}
+function hoy(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function fechaTxt(f){return new Date(f+'T12:00:00').toLocaleDateString('es-CL',{day:'numeric',month:'long'})}
+function copiar(t,destino){var ok=function(){destino.textContent='Copiado ✓'};try{navigator.clipboard.writeText(t).then(ok,function(){})}catch(e){}}
+
+/* Pedir hora */
+var CAMPOS=[
+ ['motivo','Motivo','select',['Control de peso','Enfermedad crónica','Medicina general','Salud mental','Enfermedad respiratoria','Certificado médico','Plan de seguimiento']],
+ ['prevision','Previsión','select',['FONASA','ISAPRE','Particular']],
+ ['horario','Horario que te acomoda','select',['En la mañana','En la tarde','Me acomoda cualquiera']],
+ ['comuna','Comuna para la visita','select',['Concón','Reñaca Bajo','Mantagua'],'domicilio'],
+ ['nombre','Nombre del paciente','input']
+];
+function texto(d){
+  var t='Hola, quiero pedir una hora en Medintegral\nPaciente: '+d.nombre+'\nMotivo: '+d.motivo+'\nModalidad: '+d.modalidad;
+  if(d.modalidad==='A domicilio'&&d.comuna)t+=' ('+d.comuna+')';
+  return t+'\nPrevisión: '+d.prevision+'\nHorario: '+d.horario+'\n\n¿Me confirman la hora?';
+}
+function hora(){
+  var s=$('hora');s.textContent='';
+  s.appendChild(el('h2',null,'Pide tu hora'));
+  var c=el('div','caja');
+  c.appendChild(el('label',null,'¿Cómo quieres atenderte?')).style.marginTop='0';
+  var t=el('div','tres');
+  ['Presencial','Online','A domicilio'].forEach(function(o){t.appendChild(boton(D.datos.modalidad===o?'on':'',o,function(){D.datos.modalidad=o;guardar();hora()}))});
+  c.appendChild(t);
+  CAMPOS.forEach(function(x){
+    if(x[4]==='domicilio'&&D.datos.modalidad!=='A domicilio')return;
+    var l=el('label',null,x[1]),i=el(x[2]);
+    if(x[2]==='select'){x[3].forEach(function(v){i.appendChild(el('option',null,v))})}
+    else i.autocomplete='name';
+    if(!D.datos[x[0]]&&x[2]==='select')D.datos[x[0]]=x[3][0];
+    i.value=D.datos[x[0]]||'';
+    i.oninput=i.onchange=function(){D.datos[x[0]]=i.value;guardar()};
+    l.appendChild(i);c.appendChild(l);
+  });
+  var e=el('p','aviso','Escribe el nombre del paciente para continuar.');e.style.cssText='color:#A32A14;font-weight:700;margin:8px 0 0';e.hidden=true;c.appendChild(e);
+  c.appendChild(boton('btn wsp','Enviar por WhatsApp',function(){
+    if(!(D.datos.nombre||'').trim()){e.hidden=false;return}
+    var t=texto(D.datos);s.textContent='';var k=el('div','caja');
+    k.appendChild(el('p',null,'En tu app, este mensaje llega al WhatsApp de Medintegral, que te confirma la hora:'));
+    k.appendChild(el('pre',null,t));
+    k.appendChild(boton('btn','Pedir otra hora',function(){ver('hora')}));
+    s.appendChild(k);scrollTo(0,0);
+  }));
+  s.appendChild(c);
+}
+
+/* Mi control */
+var TIPOS={presion:{n:'Presión',a:'Máxima (mmHg)',b:'Mínima (mmHg)'},peso:{n:'Peso',a:'Peso (kg)'},glicemia:{n:'Glicemia',a:'Glicemia (mg/dL)'}};
+var tipo='presion';
+function num(v){var n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>0&&n<1000?n:null}
+function valorTxt(m){return m.tipo==='presion'?m.a+'/'+m.b+' mmHg':m.tipo==='peso'?String(m.a).replace('.',',')+' kg':m.a+' mg/dL'}
+function deTipo(t){return D.mediciones.filter(function(m){return m.tipo===t}).sort(function(x,y){return x.fecha<y.fecha?1:x.fecha>y.fecha?-1:0})}
+function grafico(lista){
+  var vs=lista.slice(0,10).reverse().map(function(m){return m.a});
+  var min=Math.min.apply(null,vs),max=Math.max.apply(null,vs),r=max-min||1;
+  var pts=vs.map(function(v,i){return (10+i*(280/(vs.length-1))).toFixed(1)+','+(75-(v-min)/r*60).toFixed(1)});
+  var ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg');s.setAttribute('viewBox','0 0 300 90');s.setAttribute('class','grafico');s.setAttribute('preserveAspectRatio','none');s.setAttribute('aria-hidden','true');
+  var p=document.createElementNS(ns,'polyline');p.setAttribute('points',pts.join(' '));p.setAttribute('fill','none');p.setAttribute('stroke','#0A7864');p.setAttribute('stroke-width','3');p.setAttribute('vector-effect','non-scaling-stroke');s.appendChild(p);
+  return s;
+}
+function control(){
+  var t=$('tipos');t.textContent='';
+  Object.keys(TIPOS).forEach(function(k){t.appendChild(boton(k===tipo?'on':'',TIPOS[k].n,function(){tipo=k;$('v1').value='';$('v2').value='';$('err').hidden=true;control()}))});
+  $('t1').textContent=TIPOS[tipo].a;$('t2').textContent=TIPOS[tipo].b||'';$('l2').hidden=!TIPOS[tipo].b;
+  if(!$('fecha').value)$('fecha').value=hoy();
+  var r=$('registro');r.textContent='';var l=deTipo(tipo);
+  if(!l.length){r.appendChild(el('div','vacio','Aún no anotas '+TIPOS[tipo].n.toLowerCase()+'.'))}
+  else{
+    if(l.length>1)r.appendChild(grafico(l));
+    l.slice(0,8).forEach(function(m){var f=el('div','linea');f.appendChild(el('span',null,fechaTxt(m.fecha)));var b=el('b',null,valorTxt(m));b.style.marginLeft='auto';f.appendChild(b);
+      var q=boton('quitar','×',function(){D.mediciones.splice(D.mediciones.indexOf(m),1);guardar();control()});q.setAttribute('aria-label','Borrar la medición del '+fechaTxt(m.fecha));f.appendChild(q);r.appendChild(f)});
+  }
+  var rm=$('remedios');rm.textContent='';
+  D.remedios.forEach(function(x,i){var f=el('div','linea');f.appendChild(el('b',null,x.n));var c=el('span',null,x.c);c.style.cssText='margin-left:auto;color:var(--gris)';f.appendChild(c);
+    var q=boton('quitar','×',function(){D.remedios.splice(i,1);guardar();control()});q.setAttribute('aria-label','Quitar '+x.n);f.appendChild(q);rm.appendChild(f)});
+  $('resumen-caja').hidden=true;$('copiar-resumen').textContent='Copiar resumen';
+}
+$('anotar').onclick=function(){
+  var a=num($('v1').value),b=TIPOS[tipo].b?num($('v2').value):null,e=$('err');
+  if(a===null||(TIPOS[tipo].b&&b===null)){e.textContent='Escribe el número de tu medición.';e.hidden=false;return}
+  e.hidden=true;D.mediciones.push({tipo:tipo,a:a,b:b,fecha:$('fecha').value||hoy()});guardar();$('v1').value='';$('v2').value='';control();
+};
+$('agregar-med').onclick=function(){var n=$('med').value.trim();if(!n)return;D.remedios.push({n:n,c:$('cuando-med').value});guardar();$('med').value='';control()};
+$('resumen').onclick=function(){
+  var t='Mi control para la consulta en Medintegral';
+  Object.keys(TIPOS).forEach(function(k){var l=deTipo(k).slice(0,5);if(!l.length)return;t+='\n\n'+TIPOS[k].n+':';l.forEach(function(m){t+='\n- '+fechaTxt(m.fecha)+': '+valorTxt(m)})});
+  if(D.remedios.length){t+='\n\nMedicamentos:';D.remedios.forEach(function(x){t+='\n- '+x.n+' ('+x.c.toLowerCase()+')'})}
+  if(D.control.preguntas)t+='\n\nMis preguntas:\n'+D.control.preguntas;
+  if(t.indexOf('\n')<0)t+='\n\nAún no hay mediciones ni medicamentos anotados.';
+  $('resumen-texto').textContent=t;$('resumen-caja').hidden=false;
+};
+$('copiar-resumen').onclick=function(){copiar($('resumen-texto').textContent,$('copiar-resumen'))};
+
+/* Próximo control */
+var LLEVAR=['Exámenes recientes','Lista de mis medicamentos','Mis mediciones de la app','Cédula de identidad','Mis preguntas anotadas'];
+function proximo(){
+  var c=$('cuenta');c.textContent='';
+  var f=D.control.fecha;
+  if(!f){c.appendChild(el('span',null,'Anota la fecha que te dio tu médico y la app te muestra cuánto falta.'))}
+  else{
+    var d=Math.round((new Date(f+'T12:00:00')-new Date(hoy()+'T12:00:00'))/86400000);
+    c.appendChild(el('span',null,d>1?'Faltan':d===1?'Es':d===0?'Es':'Tu control fue'));
+    c.appendChild(el('b',null,d>1?d+' días':d===1?'mañana':d===0?'hoy':'el '+fechaTxt(f)));
+    c.appendChild(el('span',null,d>=0?fechaTxt(f)+(D.control.hora?' a las '+D.control.hora:'')+' · '+(D.control.mod||'Presencial'):'Anota tu nueva fecha o pide una hora.'));
+  }
+  $('c-fecha').value=D.control.fecha||'';$('c-hora').value=D.control.hora||'';$('c-mod').value=D.control.mod||'Presencial';$('preguntas').value=D.control.preguntas||'';
+  var l=$('llevar');l.textContent='';
+  LLEVAR.forEach(function(x){var w=el('label','check'),i=el('input');i.type='checkbox';i.checked=!!D.llevar[x];i.onchange=function(){D.llevar[x]=i.checked;guardar()};w.appendChild(i);w.appendChild(el('span',null,x));l.appendChild(w)});
+}
+$('c-fecha').onchange=function(){D.control.fecha=this.value;guardar();proximo()};
+$('c-hora').onchange=function(){D.control.hora=this.value;guardar();proximo()};
+$('c-mod').onchange=function(){D.control.mod=this.value;guardar();proximo()};
+$('preguntas').oninput=function(){D.control.preguntas=this.value;guardar()};
+$('calendario').onclick=function(){
+  var f=D.control.fecha;if(!f){$('c-fecha').focus();return}
+  var dia=f.replace(/-/g,''),h=D.control.hora,ini,fin;
+  if(h){ini='DTSTART:'+dia+'T'+h.replace(':','')+'00';fin='DURATION:PT30M'}
+  else{ini='DTSTART;VALUE=DATE:'+dia;fin='DURATION:P1D'}
+  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Medintegral//App//ES','BEGIN:VEVENT','UID:control-'+dia+'@medintegral','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',ini,fin,'SUMMARY:Control médico en Medintegral',
+   'LOCATION:'+((D.control.mod||'Presencial')==='Presencial'?'Av. Libertad 448\\, oficina 8\\, Viña del Mar':D.control.mod),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Mañana tienes control médico','TRIGGER:-P1D','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='control-medintegral.ics';document.body.appendChild(a);a.click();a.remove();
+};
+
+function ver(v){
+  if(v==='hora')hora();if(v==='control')control();if(v==='proximo')proximo();
+  [].forEach.call(document.querySelectorAll('section'),function(s){s.classList.toggle('on',s.id===v)});
+  [].forEach.call(document.querySelectorAll('nav button'),function(b){b.classList.toggle('on',b.getAttribute('data-v')===v)});
+  scrollTo(0,0);
+}
+[].forEach.call(document.querySelectorAll('nav button'),function(b){b.onclick=function(){ver(b.getAttribute('data-v'))}});
+
+/* Compartir */
+var APP_URL='https://muestras.multidigital.cl/medintegral_app.html';
+$('compartir-btn').onclick=function(){ver('compartir')};
+$('copiar').onclick=function(){var m=$('msg');try{navigator.clipboard.writeText(APP_URL).then(function(){m.textContent='Enlace copiado.'},function(){m.textContent=APP_URL})}catch(e){m.textContent=APP_URL}};
+$('enviar-enlace').onclick=function(){
+  if(navigator.share){navigator.share({title:'Medintegral',text:'Instala la app de Medintegral:',url:APP_URL}).catch(function(){});return}
+  open('https://wa.me/?text='+encodeURIComponent('Instala la app de Medintegral: '+APP_URL),'_blank');
+};
+$('imprimir').onclick=function(){print()};
+
+var aviso=null;
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();aviso=e});
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('instalar').hidden=true;
+$('instalar').onclick=function(){
+  if(aviso){aviso.prompt();aviso=null;return}
+  var c=$('como');c.hidden=false;
+  c.textContent=/iphone|ipad/i.test(navigator.userAgent)?'En iPhone: abre este enlace en Safari, toca Compartir y luego "Agregar a inicio".':'Abre el menú del navegador (⋮) y toca "Instalar aplicación" o "Agregar a la pantalla principal".';
+};
+addEventListener('appinstalled',function(){$('instalar').hidden=true});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('medintegral_app_sw.js',{scope:'./medintegral_app'});
+hora();
+})();
+</script>
+<script src="visita.js" defer></script>
+</body>
+</html>

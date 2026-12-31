@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medintegral Chile · Consultas médicas en Viña del Mar</title>
+<meta name="description" content="Consultas médicas en Viña del Mar, presenciales y online. FONASA, ISAPRES y particulares.">
+<link rel="icon" href="medintegral_icon_192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0A6F5C}a:hover{color:#0B4560}
+.mi{container-type:inline-size;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#3D5560;background:#fff;font-size:17px;line-height:1.55;overflow-x:clip}
+.mi *{box-sizing:border-box}
+.mi h1,.mi h2,.mi h3{color:#0B4560;margin:0;line-height:1.18;letter-spacing:-.015em;text-wrap:balance}
+.mi p{margin:0}
+.mi section,.mi [id]{scroll-margin-top:84px}
+.bar{position:sticky;top:0;z-index:30;height:76px;background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(11,69,96,.08)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.barin{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{height:40px;width:auto;display:block}
+.links{display:flex;gap:24px}
+.mi .nl{color:#0B4560;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+.mi .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 26px;border-radius:999px;border:2px solid #0A7864;background:#0A7864;color:#fff;font:700 16px/1.2 inherit;font-family:inherit;text-decoration:none;cursor:pointer;text-align:center}
+.mi .btn:hover{background:#086552;color:#fff}
+.mi .btn.sec{background:#fff;color:#0A6F5C}
+.mi .btn.sm{min-height:44px;padding:8px 20px;font-size:15px}
+.burger{display:none;width:48px;height:48px;border-radius:14px;border:1px solid #CFE3DD;background:#fff;color:#0B4560;align-items:center;justify-content:center;cursor:pointer}
+.drop{position:absolute;top:76px;left:0;right:0;background:#fff;padding:8px 24px 24px;display:flex;flex-direction:column;box-shadow:0 20px 30px rgba(11,69,96,.15)}
+.mi .drop .nl{font-size:18px;min-height:52px;border-bottom:1px solid #EEF4F3}
+.hero{position:relative;margin-top:-76px;min-height:860px;display:flex;flex-direction:column;justify-content:flex-end;gap:24px;padding:108px 0 32px;background:#0B3345;overflow:hidden}
+.vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,34,48,.82) 0%,rgba(4,34,48,.6) 45%,rgba(4,34,48,.2) 100%)}
+.hero .wrap{position:relative;width:100%}
+.glass{max-width:580px;padding:28px;border-radius:28px;background:rgba(255,255,255,.12);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.3);color:#fff;text-shadow:0 1px 3px rgba(0,25,38,.75);display:flex;flex-direction:column;gap:18px}
+.mi .glass h1{color:#fff;font-size:52px}
+.hello{position:relative;padding:16px 52px 16px 18px;border-radius:18px;background:rgba(4,40,54,.55);border:1px solid rgba(255,255,255,.22);font-size:15px}
+.close{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:transparent;color:#fff;font-size:26px;cursor:pointer}
+.track{height:5px;border-radius:9px;background:rgba(255,255,255,.25);margin:12px 0 6px;overflow:hidden}
+.fill{display:block;height:100%;background:#5EE0AE}
+.eyebrow{font-weight:700;font-size:14px;letter-spacing:.04em;color:#A8F0D4}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.mi .glass .btn.sec{background:rgba(4,40,54,.45);color:#fff;border-color:#fff}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:rgba(255,255,255,.95);border-radius:22px;padding:14px 18px}
+.fact{display:flex;align-items:center;gap:12px;color:#0B4560;font-weight:700;font-size:15px;line-height:1.35}
+.badge{flex:none;width:44px;height:44px;border-radius:14px;background:#E3F5EF;color:#0A7864;display:flex;align-items:center;justify-content:center}
+.tag{position:absolute;right:16px;top:92px;background:rgba(255,255,255,.92);color:#0B4560;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700}
+.sec-pad{padding:104px 0}
+.tint{background:#EFF8F6}
+.head{max-width:680px;margin:0 auto 52px;text-align:center;display:flex;flex-direction:column;gap:12px}
+.mi h2{font-size:40px}
+.mi h3{font-size:20px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start}
+.card{background:#fff;border:1px solid #DCEDE8;border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:16px;box-shadow:0 14px 34px rgba(11,69,96,.07)}
+.card .btn{margin-top:auto}
+.pick{display:flex;flex-direction:column;gap:22px}
+.mi fieldset{border:0;margin:0;padding:0;min-width:0}
+.mi legend{font-weight:700;color:#0B4560;margin-bottom:10px;padding:0}
+.mi .chip{min-height:46px;padding:8px 18px;border-radius:999px;border:1.5px solid #BFDCD3;background:#fff;color:#0B4560;font:600 15px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer}
+.mi .chip[aria-pressed="true"]{background:#0B4560;border-color:#0B4560;color:#fff}
+.sum{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #E6F0ED;padding-bottom:10px}
+.sum b{color:#0B4560;text-align:right}
+.ex{align-self:flex-start;background:#FFF1D6;color:#7A4E00;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.note{font-size:14px;color:#526A74}
+.photo{position:relative;border-radius:28px;overflow:hidden}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.photo .ex{position:absolute;left:14px;bottom:14px}
+.step{display:flex;flex-direction:column;gap:14px}
+.step .photo{aspect-ratio:4/3}
+.num{width:44px;height:44px;border-radius:50%;background:#0A7864;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.bubble{max-width:85%;padding:12px 16px;border-radius:18px;font-size:15px;background:#EFF8F6;color:#0B4560;align-self:flex-start}
+.bubble.me{align-self:flex-end;background:#0B4560;color:#fff}
+.mi details{background:#fff;border:1px solid #DCEDE8;border-radius:18px;padding:4px 20px}
+.mi summary{cursor:pointer;font-weight:700;color:#0B4560;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mi details p{padding-bottom:16px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.mi label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px;color:#0B4560;min-width:0}
+.mi select,.mi input{width:100%;min-height:52px;border-radius:14px;border:1.5px solid #BFDCD3;background:#fff;padding:0 14px;font:500 16px 'Plus Jakarta Sans',system-ui,sans-serif;color:#0B4560}
+.ok{background:#E3F5EF;border:2px solid #0A7864;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px;color:#0B4560}
+.map{min-height:260px;border-radius:26px;border:2px dashed #9CCBBE;background:#EFF8F6;display:flex;align-items:center;justify-content:center;font-weight:800;color:#0B4560;text-align:center;padding:20px}
+.foot{background:#0B3345;color:#D5E7EC;padding:56px 0 104px}
+.foot .wrap{display:flex;flex-direction:column;gap:22px;align-items:center;text-align:center}
+.mi .foot .nl{color:#fff}
+.plate{background:#fff;border-radius:18px;padding:12px 18px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:40;font-family:'Plus Jakarta Sans',system-ui,sans-serif;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.fabbtn{width:62px;height:62px;border-radius:50%;border:3px solid #fff;background:#0A7864;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 26px rgba(4,40,54,.35)}
+.panel{width:310px;max-width:calc(100vw - 36px);background:#fff;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 50px rgba(4,40,54,.28);color:#0B4560;font-size:14px;line-height:1.5}
+.panel button{min-height:44px;border-radius:12px;border:1.5px solid #BFDCD3;background:#fff;color:#0B4560;font:600 14px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;text-align:left;padding:6px 12px}
+.facts-top{display:none}
+@container (max-width:1080px){.links{display:none}.burger{display:flex}.barin .cta{margin-left:auto}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:760px){
+.wrap{padding:0 18px}.logo{height:30px}.barin{gap:10px}.barin .cta{padding:8px 12px;font-size:14px;white-space:nowrap}
+.g4,.g3,.g2,.fields{grid-template-columns:minmax(0,1fr)}
+.sec-pad{padding:68px 0}.mi h2{font-size:30px}.head{margin-bottom:34px}
+.hero{min-height:780px;justify-content:flex-start;padding:88px 0 36px;gap:12px}
+.scrim{background:rgba(4,34,48,.66)}
+.facts{display:none}.facts-top{display:block;background:rgba(255,255,255,.95);color:#0B4560;border-radius:16px;padding:10px 14px;font-weight:700;font-size:13px;line-height:1.45;text-align:center}
+.glass{padding:18px;gap:14px}.mi .glass h1{font-size:33px}
+.glass .row .btn{width:100%}.tag{top:auto;bottom:10px}
+.card{padding:22px}.hello{font-size:14px}
+}
+@media (max-width:420px){.logo{max-width:150px;object-fit:contain}}
+</style>
+<style>
+html{scroll-behavior:smooth}
+[hidden]{display:none!important}
+.bar.bajada{background:rgba(255,255,255,.86);box-shadow:0 8px 24px rgba(11,69,96,.12)}
+.scrim{background:linear-gradient(90deg,rgba(4,34,48,.62) 0%,rgba(4,34,48,.32) 48%,rgba(4,34,48,.04) 100%)}
+.facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.area{padding:0 0 24px;overflow:hidden;gap:14px;transition:transform .25s,box-shadow .25s}
+.area:hover{transform:translateY(-4px);box-shadow:0 24px 48px rgba(11,69,96,.14)}
+.area .photo{border-radius:0;aspect-ratio:4/3}
+.area .photo .ex{font-size:10px;padding:2px 9px;opacity:.92}
+.area .badge,.area h3,.area p{margin-left:22px;margin-right:22px}
+.area .badge{margin-top:2px}.area .btn{margin-left:22px;margin-right:22px}
+.mas{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;margin-top:26px}
+.mas>div{background:#fff;border:1px solid #DCEDE8;border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.mas .domi{background:#0B4560;border-color:#0B4560;color:#E3F5EF;align-items:flex-start}
+.mi .mas .domi h3{color:#fff}
+.tags span{background:#EFF8F6;border:1px solid #DCEDE8;border-radius:999px;padding:8px 16px;font-weight:600;color:#0B4560;font-size:15px}
+.grupo{display:contents}
+.photo.equipo{max-width:520px;width:100%;justify-self:center;box-shadow:0 24px 54px rgba(11,69,96,.16)}
+.photo.equipo img{height:auto}
+.step .photo img{object-position:center top}
+.qrcard{align-items:center;text-align:center;max-width:360px;width:100%;justify-self:center}
+.qr{width:220px;max-width:100%}.qr svg{display:block;width:100%;height:auto}
+.mi .enlace{word-break:break-all;font-size:13px}
+.mapabox{display:flex;flex-direction:column;gap:12px;min-height:340px}
+.mapabox iframe{flex:1;width:100%;min-height:280px;border:0;border-radius:26px;background:#EFF8F6}
+@container (max-width:1180px){.links{display:none}.burger{display:flex}.barin .cta{margin-left:auto}}
+@container (max-width:1080px){.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@container (max-width:760px){.facts{display:none}.mas{grid-template-columns:minmax(0,1fr)}.hero{min-height:760px}.scrim{background:rgba(4,34,48,.46)}.drop{max-height:calc(100vh - 80px);overflow:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.area{transition:none}}
+</style>
+</head>
+<body>
+<!-- Diseño: Claude Design (Medintegral Chile · Muestra). drive-usados: 1DkvC0CnASiRvtsC1K02aKrhKKFk7pLjz,1PBOKFyME0ZFNkqbNJAERj3s0d7tYI8Ul,1_blMAamwMnV__9e2V6U0ikNuF7BpNKDg,1URKdFiZaybA0D9tOVdff88vjsyRlIoXS,118G8CjaQ97eUEMpSo4SKSBTwodTChItl,1B78fwOWRcGd2H8PI6yJlptmaKGSm9EPE,1LeEZV4dtoGDREFY1r9gTQbwGd_g1DrmS,1lP9UNwag4Xj3xKlEmkyeSezQjvsNTSTG,15pBAvWRMH50S1B7vt1Ju3joArCeVB4qg,1Mn0_lm1nM0v3MjCLBt4g1rl8AaTpIFxE -->
+<div class="mi" id="inicio">
+<header class="bar"><div class="wrap barin">
+<a href="#inicio"><img class="logo" src="medintegral_logo.png" alt="Medintegral Chile, inicio"></a>
+<nav class="links" aria-label="Menú"><a class="nl" href="#areas">Áreas</a><a class="nl" href="#como">Cómo te atiendo</a><a class="nl" href="#prepara">Prepara tu consulta</a><a class="nl" href="#planes">Planes</a><a class="nl" href="#app">La app</a><a class="nl" href="#contacto">Contacto</a><a class="nl" href="medintegral_admin.html">Admin</a></nav>
+<a class="btn sm cta" href="#formulario">Pide tu hora</a>
+<button type="button" class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</div>
+<nav class="drop" id="drop" aria-label="Menú móvil" hidden><a class="nl" href="#areas">Áreas</a><a class="nl" href="#como">Cómo te atiendo</a><a class="nl" href="#prepara">Prepara tu consulta</a><a class="nl" href="#planes">Planes</a><a class="nl" href="#app">La app</a><a class="nl" href="#contacto">Contacto</a><a class="nl" href="medintegral_admin.html">Admin</a></nav>
+</header>
+
+<section class="hero">
+<video class="vid" id="video" poster="medintegral_poster.jpg" src="medintegral_video.mp4" muted autoplay loop playsinline preload="auto" aria-hidden="true"></video>
+<div class="scrim"></div>
+<span class="tag">Video de ejemplo</span>
+<div class="wrap"><div class="facts-top">+25 años de experiencia · +4.000 pacientes · Presencial y online<br>FONASA, ISAPRES y particulares</div></div>
+<div class="wrap"><div class="glass">
+<div class="hello" id="hello" role="status">
+<strong>Preparado para el Dr. Nicolás Espinoza, Medintegral</strong>
+<p>Armamos esta muestra para que tus pacientes te cuenten qué necesitan y te dejen la hora solicitada.</p>
+<button type="button" class="close" id="cerrar-hello" aria-label="Cerrar saludo">×</button>
+<div class="track"><span class="fill" id="barra" style="width:100%"></span></div>
+<small>Este mensaje se cierra en <span id="secs">20</span> s</small>
+</div>
+<span class="eyebrow">Consultas médicas · Viña del Mar</span>
+<h1>Tu salud merece estar en manos expertas</h1>
+<div class="row"><a class="btn" href="#formulario">Pide tu hora</a><a class="btn sec" href="#areas">Ver áreas de atención</a></div>
+</div></div>
+<div class="wrap"><div class="facts"><div class="fact"><span class="badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20a6 6 0 0 1 12 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14.5a6 6 0 0 1 3 5.5"/></svg></span>Más de 4.000 pacientes atendidos</div><div class="fact"><span class="badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v3M17 3v3M4 8h16M5 5h14v15H5zM12 11v6M9 14h6"></path></svg></span>Más de 25 años de experiencia</div><div class="fact"><span class="badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H4zM2 20h20"></path></svg></span>Atención presencial y online</div><div class="fact"><span class="badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.500 8-7 10-3.500-2-7-5-7-10V6zM9 12l2 2 4-4"></path></svg></span>FONASA, ISAPRES y particulares</div></div></div>
+</section>
+
+<section id="areas" class="sec-pad tint"><div class="wrap">
+<div class="head"><h2>Áreas de atención</h2><p>Atención médica cercana, personalizada y con más de 25 años de experiencia.</p></div>
+<div class="g4"><article class="card area"><div class="photo"><img src="medintegral_peso.jpg" alt="Doctora revisando el plan de una paciente en una tablet" loading="lazy"><span class="ex">Foto de ejemplo</span></div><span class="badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 12l3.5-3.5M8 16h8"></path></svg></span><h3>Control de sobrepeso y obesidad</h3><p>Un plan realista para tu peso, con controles que te acompañan.</p><a class="btn sec" href="#prepara" data-consulta="Control de peso" aria-label="Consultar por control de sobrepeso y obesidad">Consultar</a></article><article class="card area"><div class="photo"><img src="medintegral_cronicas.jpg" alt="Control de presión a una adulta mayor" loading="lazy"><span class="ex">Foto de ejemplo</span></div><span class="badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg></span><h3>Enfermedades crónicas</h3><p>Hipertensión, diabetes, colesterol e hipotiroidismo, con controles periódicos.</p><a class="btn sec" href="#prepara" data-consulta="Enfermedad crónica" aria-label="Consultar por enfermedades crónicas">Consultar</a></article><article class="card area"><div class="photo"><img src="medintegral_general.jpg" alt="Médica conversando con una paciente en la consulta" loading="lazy"><span class="ex">Foto de ejemplo</span></div><span class="badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"></path></svg></span><h3>Medicina general y salud mental</h3><p>Cuerpo y ánimo: también ansiedad, depresión y estrés.</p><a class="btn sec" href="#prepara" data-consulta="Medicina general" aria-label="Consultar por medicina general y salud mental">Consultar</a></article><article class="card area"><div class="photo"><img src="medintegral_seguimiento.jpg" alt="Médico explicando resultados a un paciente" loading="lazy"><span class="ex">Foto de ejemplo</span></div><span class="badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v3H8zM8 5H5v16h14V5h-3M8.500 14l2.500 2.500 4.500-5"></path></svg></span><h3>Planes de atención y seguimiento</h3><p>No quedas solo después de la consulta: seguimos tu avance.</p><a class="btn sec" href="#prepara" data-consulta="Plan de seguimiento" aria-label="Consultar por planes de atención y seguimiento">Consultar</a></article></div>
+<div class="mas">
+<div><h3>También atendemos</h3><div class="row tags"><span>Enfermedades respiratorias</span><span>Certificados médicos</span><span>Auriculoterapia y bienestar</span></div></div>
+<div class="domi"><h3>Atención a domicilio</h3><p>Concón, Reñaca Bajo y Mantagua.</p><a class="btn sm" href="#prepara" data-consulta="Medicina general" data-modalidad="A domicilio">Pedir visita</a></div>
+</div></div></section>
+
+<section id="prepara" class="sec-pad"><div class="wrap">
+<div class="head"><h2>Prepara tu consulta</h2><p>Cuatro respuestas y llegas con todo listo.</p></div>
+<div class="g2">
+<div class="pick"><fieldset><legend>¿Cuál es tu motivo?</legend><div class="row"><span class="grupo" data-grupo="motivo"></span></div></fieldset><fieldset><legend>¿Cómo prefieres atenderte?</legend><div class="row"><span class="grupo" data-grupo="modalidad"></span></div></fieldset><fieldset><legend>¿Cuál es tu previsión?</legend><div class="row"><span class="grupo" data-grupo="prevision"></span></div></fieldset><fieldset><legend>¿Es tu primera vez?</legend><div class="row"><span class="grupo" data-grupo="primera"></span></div></fieldset></div>
+<div class="card" style="background: #EFF8F6" aria-live="polite">
+<h3>Tu resumen</h3>
+<div class="sum"><span>Motivo</span><b id="t_motivo"></b></div>
+<div class="sum"><span>Modalidad</span><b id="t_modalidad"></b></div>
+<div class="sum"><span>Previsión</span><b id="t_prevision"></b></div>
+<div class="sum"><span>Primera vez</span><b id="t_primera"></b></div>
+<h3>Qué conviene tener a mano</h3>
+<span class="ex">Ejemplo</span>
+<p id="tips"></p>
+<a class="btn" href="#formulario" id="pedir">Pedir hora</a>
+<p class="note">Orientación referencial, no reemplaza una evaluación médica</p>
+</div></div></div></section>
+
+<section class="sec-pad tint" id="medicos"><div class="wrap g2" style="align-items: center">
+<div class="photo equipo"><img src="medintegral_equipo.jpg" alt="Dra. Greta Vivanco y Dr. Nicolás Espinoza, de Medintegral" loading="lazy"></div>
+<div style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
+<span class="eyebrow" style="color: #0A6F5C">Tus médicos</span>
+<h2>Dr. Nicolás Espinoza Torres</h2>
+<p style="font-size: 26px; font-weight: 800; color: #0A6F5C">más de 25 años de experiencia</p>
+<p>Junto a la <b>Dra. Greta Vivanco</b>, médico de familia. Atención cercana y personalizada, presencial y online, en Viña del Mar.</p>
+<a class="btn" href="#formulario">Pide tu hora</a>
+</div></div></section>
+
+<section id="como" class="sec-pad"><div class="wrap">
+<div class="head"><h2>Cómo te atiendo</h2><p>Tres pasos simples.</p></div>
+<div class="g3"><div class="step"><div class="photo"><img src="medintegral_app_paso.jpg" alt="Pedir hora desde la app de Medintegral" loading="lazy"><span class="ex">Muestra de la app</span></div><span class="num">1</span><h3>Pide tu hora</h3><p>Desde el sitio, el asistente o la app: motivo, previsión y horario.</p></div><div class="step"><div class="photo"><img src="medintegral_online.jpg" loading="lazy" alt="Paciente en una videollamada médica"><span class="ex">Foto de ejemplo</span></div><span class="num">2</span><h3>Conversemos en la consulta u online</h3><p>Ven a Av. Libertad 448 o conéctate desde tu casa.</p></div><div class="step"><div class="photo"><img src="medintegral_caminata.jpg" loading="lazy" alt="Persona caminando por la costanera al atardecer"><span class="ex">Foto de ejemplo</span></div><span class="num">3</span><h3>Seguimiento de tu plan</h3><p>Revisamos tu avance y ajustamos lo que haga falta.</p></div></div></div></section>
+
+<section id="planes" class="sec-pad tint"><div class="wrap">
+<div class="head"><h2>Planes de atención y seguimiento</h2><p>Un camino claro, adaptado a lo que necesitas.</p></div>
+<div class="g3"><article class="card"><span class="ex">Ejemplo</span><h3>Plan Peso y hábitos</h3><p>Para quienes quieren bajar de peso con acompañamiento.</p><div class="fact" style="font-weight: 600"><span style="color: #0A7864; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg></span>Evaluación inicial</div><div class="fact" style="font-weight: 600"><span style="color: #0A7864; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg></span>Metas acordadas contigo</div><div class="fact" style="font-weight: 600"><span style="color: #0A7864; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg></span>Controles de avance</div><a class="btn sec" href="#formulario" data-consulta="Plan de seguimiento">Me interesa</a></article><article class="card"><span class="ex">Ejemplo</span><h3>Plan Crónicos</h3><p>Para mantener al día tus controles de largo plazo.</p><div class="fact" style="font-weight: 600"><span style="color: #0A7864; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg></span>Revisión de exámenes</div><div class="fact" style="font-weight: 600"><span style="color: #0A7864; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg></span>Lista de medicamentos al día</div><div class="fact" style="font-weight: 600"><span style="color: #0A7864; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg></span>Controles programados</div><a class="btn sec" href="#formulario" data-consulta="Plan de seguimiento">Me interesa</a></article><article class="card"><span class="ex">Ejemplo</span><h3>Plan Seguimiento</h3><p>Para continuar después de tu primera consulta.</p><div class="fact" style="font-weight: 600"><span style="color: #0A7864; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg></span>Control presencial u online</div><div class="fact" style="font-weight: 600"><span style="color: #0A7864; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg></span>Resumen de indicaciones</div><div class="fact" style="font-weight: 600"><span style="color: #0A7864; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg></span>Próxima hora sugerida</div><a class="btn sec" href="#formulario" data-consulta="Plan de seguimiento">Me interesa</a></article></div></div></section>
+
+<section class="sec-pad"><div class="wrap">
+<div class="head"><h2>Asistente 24/7</h2><p>Pruébalo: está en el botón de chat, abajo a la derecha. No diagnostica ni receta.</p></div>
+<div class="g2">
+<div style="display: flex; flex-direction: column; gap: 12px"><span class="ex">Preguntas de ejemplo</span><details><summary>¿Atienden FONASA?<span aria-hidden="true">+</span></summary><p>Sí. Atendemos FONASA, ISAPRES y particulares.</p></details><details><summary>¿Hay consulta online?<span aria-hidden="true">+</span></summary><p>Sí. Puedes atenderte presencial u online.</p></details><details><summary>¿Dónde queda la consulta?<span aria-hidden="true">+</span></summary><p>En Av. Libertad 448, oficina 8, Viña del Mar.</p></details></div>
+<div class="card"><span class="ex">Ejemplo</span>
+<div class="bubble me">Hola, ¿puedo atenderme online?</div>
+<div class="bubble">¡Hola! Sí, hay consulta presencial y online. ¿Quieres dejar tu solicitud de hora?</div>
+<div class="bubble me">¿Me puedes recetar algo?</div>
+<div class="bubble">No puedo diagnosticar ni recetar. Eso se ve en la consulta con el doctor.</div>
+</div></div></div></section>
+
+<section id="formulario" class="sec-pad tint"><div class="wrap" style="max-width: 760px">
+<div class="head"><h2>¡Da hoy el primer paso hacia una vida más saludable!</h2><p>Deja tu solicitud de hora. No necesitas contar detalles de salud.</p></div>
+<div class="card">
+<div class="fields"><label>Motivo<select id="f_motivo"><option>Control de peso</option><option>Enfermedad crónica</option><option>Medicina general</option><option>Salud mental</option><option>Enfermedad respiratoria</option><option>Certificado médico</option><option>Plan de seguimiento</option></select></label><label>Modalidad<select id="f_modalidad"><option>Presencial</option><option>Online</option><option>A domicilio</option></select></label><label>Previsión<select id="f_prevision"><option>FONASA</option><option>ISAPRE</option><option>Particular</option></select></label><label>Horario que te acomoda<select id="f_horario"><option>En la mañana</option><option>En la tarde</option><option>Me acomoda cualquiera</option></select></label>
+<label>Nombre<input type="text" autocomplete="name" id="f_nombre"></label>
+<label>Comuna<input type="text" autocomplete="address-level2" id="f_comuna"></label></div>
+<p id="error" role="alert" style="color: #A32A14; font-weight: 700" hidden>Escribe tu nombre y tu comuna para continuar.</p>
+<button type="button" class="btn" id="enviar">Enviar solicitud</button>
+<div class="ok" id="ok" role="status" hidden><h3 id="ok-titulo"></h3><p id="ok-detalle"></p><p class="note">Muestra: en el sitio final, la solicitud llega al WhatsApp de la consulta. Aquí la puedes ver en el <a href="medintegral_admin.html">Admin</a>.</p></div>
+</div></div></section>
+
+<section class="sec-pad"><div class="wrap">
+<div class="head"><h2>Reseñas</h2></div>
+<div class="g3"><article class="card"><span class="ex">Ejemplo</span><div aria-label="Cinco estrellas de ejemplo" role="img" style="color: #B87700; font-size: 22px; letter-spacing: 3px">★★★★★</div><p>Aquí se mostrarán tus reseñas de Google</p></article><article class="card"><span class="ex">Ejemplo</span><div aria-label="Cinco estrellas de ejemplo" role="img" style="color: #B87700; font-size: 22px; letter-spacing: 3px">★★★★★</div><p>Aquí se mostrarán tus reseñas de Google</p></article><article class="card"><span class="ex">Ejemplo</span><div aria-label="Cinco estrellas de ejemplo" role="img" style="color: #B87700; font-size: 22px; letter-spacing: 3px">★★★★★</div><p>Aquí se mostrarán tus reseñas de Google</p></article></div></div></section>
+
+<section id="app" class="sec-pad tint"><div class="wrap g2" style="align-items: center">
+<div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+<span class="eyebrow" style="color:#0A6F5C">App para pacientes</span>
+<h2>Medintegral en tu celular</h2>
+<p>Pide tu hora, anota tu presión, peso o glicemia para mostrarlos en la consulta y no olvides tu próximo control.</p>
+<a class="btn" href="medintegral_app.html">Abrir la app</a>
+</div>
+<div class="card qrcard"><div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#0b4560" d="M2 2.5h7m1 0h2m1 0h3m3 0h4m1 0h2m2 0h7m-33 1h1m5 0h1m1 0h2m1 0h1m1 0h1m3 0h2m1 0h4m2 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m12 0h2m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m3 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h4m4 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m3 0h3m1 0h1m4 0h4m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m2 0h1m2 0h1m2 0h2m4 0h2m-25 1h1m1 0h2m1 0h3m2 0h1m3 0h1m1 0h3m1 0h2m1 0h2m1 0h1m2 0h1m1 0h2m-33 1h2m2 0h1m2 0h1m1 0h2m1 0h1m3 0h1m1 0h4m1 0h1m2 0h2m1 0h2m1 0h1m-31 1h2m2 0h2m2 0h1m3 0h1m1 0h2m2 0h1m2 0h7m1 0h2m-31 1h1m1 0h2m2 0h2m3 0h2m1 0h1m2 0h2m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m-32 1h1m1 0h2m1 0h2m1 0h2m4 0h1m2 0h2m2 0h1m1 0h2m2 0h2m1 0h2m-30 1h1m1 0h1m7 0h1m2 0h2m1 0h1m2 0h1m1 0h1m2 0h1m2 0h2m-32 1h1m1 0h1m2 0h7m1 0h4m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1m-29 1h1m2 0h2m2 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h3m1 0h3m1 0h3m-29 1h3m1 0h6m2 0h2m2 0h1m1 0h7m1 0h3m-27 1h1m2 0h1m1 0h2m4 0h1m1 0h1m2 0h1m2 0h4m1 0h2m1 0h2m-32 1h1m1 0h1m1 0h3m1 0h2m1 0h4m1 0h1m2 0h2m3 0h1m1 0h2m1 0h1m-29 1h4m2 0h2m3 0h2m1 0h1m6 0h4m1 0h1m3 0h1m-31 1h2m2 0h1m4 0h1m1 0h1m4 0h4m7 0h2m1 0h1m-33 1h1m2 0h1m3 0h1m1 0h1m2 0h1m1 0h2m1 0h7m2 0h1m2 0h2m1 0h1m-31 1h1m1 0h4m3 0h4m1 0h2m2 0h2m1 0h1m1 0h1m1 0h1m3 0h2m-32 1h4m2 0h6m1 0h1m1 0h1m1 0h2m3 0h1m5 0h1m-30 1h1m1 0h1m1 0h4m2 0h1m1 0h2m1 0h3m1 0h2m3 0h5m2 0h1m-24 1h1m1 0h8m1 0h1m3 0h2m3 0h2m-30 1h7m1 0h2m1 0h1m2 0h1m4 0h2m1 0h3m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h2m1 0h2m1 0h2m4 0h2m1 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m4 0h1m3 0h1m1 0h1m1 0h3m1 0h6m1 0h1m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m3 0h1m1 0h4m3 0h1m1 0h1m2 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h2m3 0h1m4 0h6m2 0h1m-31 1h1m5 0h1m2 0h2m1 0h8m4 0h5m3 0h1m-33 1h7m1 0h2m3 0h6m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1"/></svg>
+</div>
+<p class="note">Escanéalo con la cámara del celular</p>
+<a class="enlace" href="https://muestras.multidigital.cl/medintegral_app.html">muestras.multidigital.cl/medintegral_app.html</a>
+<button type="button" class="btn sec sm" id="compartir">Compartir el link</button>
+<span class="note" id="copiado" role="status"></span></div>
+</div></section>
+
+<section id="contacto" class="sec-pad"><div class="wrap g2" style="align-items: stretch">
+<div class="card"><h2>Contacto</h2>
+<div class="fact"><span class="badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11zM12 8a2 2 0 1 0 0 4a2 2 0 0 0 0-4z"></path></svg></span>Av. Libertad 448, oficina 8, Viña del Mar</div>
+<div class="fact"><span class="badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H4zM2 20h20"></path></svg></span>Presencial y online</div>
+<div class="fact"><span class="badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></span>Asistente 24/7: botón de chat, abajo a la derecha</div>
+<a class="btn" href="#formulario">Pide tu hora</a></div>
+<div class="mapabox"><iframe title="Mapa de Medintegral, Av. Libertad 448, Viña del Mar" src="https://maps.google.com/maps?q=Av.%20Libertad%20448%2C%20Vi%C3%B1a%20del%20Mar&amp;z=16&amp;hl=es&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<a class="btn sec sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.+Libertad+448%2C+Vi%C3%B1a+del+Mar" target="_blank" rel="noopener">Cómo llegar</a></div>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+<div class="plate"><img class="logo" src="medintegral_logo.png" alt="Medintegral Chile"></div>
+<nav class="row" aria-label="Menú del pie" style="justify-content: center; column-gap: 24px"><a class="nl" href="#areas">Áreas</a><a class="nl" href="#como">Cómo te atiendo</a><a class="nl" href="#prepara">Prepara tu consulta</a><a class="nl" href="#planes">Planes</a><a class="nl" href="#contacto">Contacto</a><a class="nl" href="medintegral_app.html">La app</a><a class="nl" href="medintegral_admin.html">Admin</a></nav>
+<p class="note" style="color: #B9D3DA">Propuesta de demostración creada por Multidigital</p>
+</div></footer>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var todos=function(s){return [].slice.call(document.querySelectorAll(s))};
+/* menú y barra */
+var burger=$('burger'),drop=$('drop');
+function menu(abrir){drop.hidden=!abrir;burger.setAttribute('aria-expanded',abrir?'true':'false')}
+burger.addEventListener('click',function(){menu(drop.hidden)});
+todos('#drop a').forEach(function(a){a.addEventListener('click',function(){menu(false)})});
+var barra=document.querySelector('.bar');
+function alBajar(){barra.classList.toggle('bajada',window.scrollY>20)}
+addEventListener('scroll',alBajar,{passive:true});alBajar();
+/* video */
+var v=$('video');v.muted=true;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
+else{var p=v.play();if(p)p.catch(function(){})}
+/* saludo de 20 s, se detiene si la pestaña no está a la vista */
+var secs=20,hello=$('hello');
+var reloj=setInterval(function(){
+  if(document.visibilityState!=='visible')return;
+  secs--;$('secs').textContent=secs;$('barra').style.width=(secs*5)+'%';
+  if(secs<=0)cerrar();
+},1000);
+function cerrar(){clearInterval(reloj);hello.hidden=true}
+$('cerrar-hello').addEventListener('click',cerrar);
+/* prepara tu consulta */
+var OPC={motivo:['Control de peso','Enfermedad crónica','Medicina general','Salud mental','Enfermedad respiratoria','Certificado médico','Plan de seguimiento'],
+ modalidad:['Presencial','Online','A domicilio'],prevision:['FONASA','ISAPRE','Particular'],primera:['Sí','No']};
+var sel={motivo:'Control de peso',modalidad:'Presencial',prevision:'FONASA',primera:'Sí'};
+var TIPS={'Control de peso':'Exámenes recientes, lista de tus medicamentos y lo que ya has intentado antes.',
+ 'Enfermedad crónica':'Exámenes recientes y lista de tus medicamentos.',
+ 'Medicina general':'Lista de tus medicamentos y las preguntas que quieras hacer.',
+ 'Salud mental':'Lista de tus medicamentos y, si te sirve, anota lo que quieres conversar.',
+ 'Enfermedad respiratoria':'Desde cuándo tienes las molestias y qué medicamentos o inhaladores usas.',
+ 'Certificado médico':'Para qué trámite es el certificado y tus exámenes si los tienes.',
+ 'Plan de seguimiento':'Indicaciones anteriores, exámenes recientes y lista de tus medicamentos.'};
+function pintar(){
+  Object.keys(OPC).forEach(function(k){
+    var g=document.querySelector('[data-grupo="'+k+'"]');
+    if(!g.firstChild)OPC[k].forEach(function(o){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=o;
+      b.addEventListener('click',function(){sel[k]=o;pintar()});g.appendChild(b)});
+    [].forEach.call(g.children,function(b){b.setAttribute('aria-pressed',b.textContent===sel[k]?'true':'false')});
+    $('t_'+k).textContent=sel[k];
+  });
+  $('tips').textContent=TIPS[sel.motivo]+(sel.primera==='Sí'?' Como es tu primera vez, trae también tu cédula.':'')
+    +(sel.modalidad==='A domicilio'?' A domicilio vamos a Concón, Reñaca Bajo y Mantagua.':'');
+}
+pintar();
+function alFormulario(){['motivo','modalidad','prevision'].forEach(function(k){$('f_'+k).value=sel[k]});$('ok').hidden=true}
+$('pedir').addEventListener('click',alFormulario);
+todos('[data-consulta]').forEach(function(a){a.addEventListener('click',function(){
+  sel.motivo=a.getAttribute('data-consulta');if(a.getAttribute('data-modalidad'))sel.modalidad=a.getAttribute('data-modalidad');
+  pintar();alFormulario();
+})});
+/* formulario: la muestra queda guardada solo en este navegador, para verla en el Admin */
+var CLAVE='medintegral-demo';
+$('enviar').addEventListener('click',function(){
+  var d={};['motivo','modalidad','prevision','horario','nombre','comuna'].forEach(function(k){d[k]=$('f_'+k).value.trim()});
+  if(!d.nombre||!d.comuna){$('error').hidden=false;$('ok').hidden=true;return}
+  $('error').hidden=true;
+  try{var db=JSON.parse(localStorage.getItem(CLAVE))||{};db.consultas=db.consultas||[];
+    db.consultas.unshift({num:'MI-'+(1001+db.consultas.length),fecha:new Date().toISOString(),nombre:d.nombre,motivo:d.motivo,modalidad:d.modalidad,prevision:d.prevision,horario:d.horario,comuna:d.comuna,estado:'Nueva'});
+    localStorage.setItem(CLAVE,JSON.stringify(db))}catch(e){}
+  $('ok-titulo').textContent='Solicitud lista, '+d.nombre;
+  var t=$('ok-detalle');t.textContent='';
+  [['Motivo',d.motivo],['Modalidad',d.modalidad],['Previsión',d.prevision],['Horario',d.horario],['Comuna',d.comuna]].forEach(function(r){
+    t.appendChild(document.createTextNode(r[0]+': '+r[1]));t.appendChild(document.createElement('br'))});
+  $('ok').hidden=false;
+});
+/* compartir la app */
+var APP='https://muestras.multidigital.cl/medintegral_app.html';
+$('compartir').addEventListener('click',function(){
+  if(navigator.share){navigator.share({title:'Medintegral',text:'La app de Medintegral:',url:APP}).catch(function(){});return}
+  var m=$('copiado');try{navigator.clipboard.writeText(APP).then(function(){m.textContent='Link copiado.'},function(){m.textContent=APP})}catch(e){m.textContent=APP}
+});
+})();
+</script>
+<script src="https://agendabot-backend-bbw5.onrender.com/chat-web/widget.js" data-clave="demo-medintegral" defer></script>
+<script src="visita.js" defer></script>
+</body>
+</html>
